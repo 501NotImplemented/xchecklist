@@ -1,0 +1,82 @@
+# Cirrus Vision SF50 - interactive checklist for Xchecklist
+# Source: X-Plane SF50 Pilot Operating Manual (PDF in the aircraft folder), pages 42-61
+# Note: Simplified simulator checklist. The manual has no emergency procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: CirrusSF50.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:CABIN DOOR|CLOSED
+sw_item:BATTERY 1 AND 2|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:FUEL CONTROL|AUTO
+sw_item:ENGINE START/STOP|RUN:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE INDICATIONS|IN THE GREEN
+sw_item:GENERATOR 1 AND 2|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:PROBE HEAT, ICE PROTECTION|AS REQUIRED
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_item:ELEVATOR TRIM|TAKEOFF
+sw_item:FLAPS|SET 10 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:TAXI LIGHTS|ON
+sw_item:TRANSPONDER|ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TRANSPONDER|ALT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:ROTATE|90 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=90
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THRUST|SET AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:ALTIMETER|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:FLAPS|SET AS REQUIRED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:LANDING SPEED FULL FLAPS|87 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:82|95
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TRANSPONDER|ON
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHTS|OFF
+sw_item:TRANSPONDER|STANDBY
+sw_item:ENGINE START/STOP|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:PROBE HEAT, ICE PROTECTION|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:GENERATOR 1 AND 2|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 90, landing full flap 87 KIAS
+sw_itemvoid:Stall clean 86, landing configuration 67 KIAS
+sw_itemvoid:VX 91, VY 160, best glide 104 KIAS
+sw_itemvoid:VFE 170, gear operating 170, gear extended 150 KIAS
+sw_itemvoid:VNO 300, VNE 320 KIAS
+sw_itemvoid:Demonstrated crosswind 16 KT
+sw_item:SPEEDS|READ

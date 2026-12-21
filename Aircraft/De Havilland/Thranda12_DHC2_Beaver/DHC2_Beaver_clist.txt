@@ -1,0 +1,183 @@
+# DHC-2 Beaver (Thranda, REP) - interactive checklist for Xchecklist
+# Source: SimCoders REP DHC-2 Beaver Checklists, text file in the aircraft folder
+# Note: Source speeds are in mph; automatic checks use them converted to knots
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DHC2_Beaver.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONTROLS|UNLOCKED
+sw_item:TRIM|AS REQUIRED
+sw_item:AVIONICS MASTER SWITCH|OFF
+sw_item:BATTERY MASTER SWITCH|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:THROTTLE|1/4 TO 1/2 IN OPEN
+sw_item:PROPELLER LEVER|FULL DECREASE RPM
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:CARBURETTOR HOT AIR|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:PROPELLER AREA|CLEAR
+sw_item:FUEL AND OIL EMERGENCY LEVER|OPEN
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|FULL RICH OR AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1/4 TO 1/2 IN OPEN
+sw_item:WOBBLE PUMP|MAXIMUM 5 PSI
+sw_item:PRIMER|AS REQUIRED
+sw_item:IGNITION SWITCHES|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER SWITCH|HOLD TO STARTER
+sw_item:BOOSTER COIL SWITCH|BOOSTER COIL
+sw_item:ENGINE FIRES|RELEASE SWITCHES:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|500-800 RPM
+sw_item:PRIMER|LOCKED OFF
+sw_item:OIL PRESSURE|50 PSI, WITHIN 30 SEC OR STOP
+sw_item:PROPELLER LEVER|FULL INCREASE
+sw_item:ALTERNATOR SWITCH|ON
+sw_item:AVIONICS MASTER SWITCH|ON
+sw_continue:Warm-Up
+
+sw_checklist:Warm-Up:3 Warm-Up
+sw_item:THROTTLE|1000 RPM
+sw_item:OIL TEMPERATURE|40 C, THEN 1000-1400 RPM
+sw_item:MIXTURE|FULL RICH OR AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:FUEL PRESSURE|CHECK
+sw_item:TANK FEEDS|ROTATE FUEL SELECTOR
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONTROL COLUMN|FULLY BACK
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:PROPELLER LEVER|FULL INCREASE
+sw_item:THROTTLE|1750 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1800
+sw_item:MAGNETO LEFT|CHECK, MAX DROP 100 RPM:sim/cockpit2/engine/actuators/ignition_key[0]:1
+sw_item:MAGNETO RIGHT|CHECK, MAX DROP 100 RPM:sim/cockpit2/engine/actuators/ignition_key[0]:2
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|600 RPM, GROUND CHECK:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:500|700
+sw_item:THROTTLE|FIELD PRESSURE, ABOUT 2100 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:>=2000
+sw_item:GENERATOR|CUTS IN AT ABOUT 1400 RPM
+sw_item:ENGINE GAUGES|CHECK
+sw_item:THROTTLE|1600 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1550|1650
+sw_item:PROPELLER|CYCLE ONCE
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PROPELLER LEVER|FULL INCREASE
+sw_item:OIL AND CYLINDER TEMPERATURE|CHECK
+sw_item:BRAKES AND STEERING|CHECK
+sw_item:WHEN STOPPED|1200-1400 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:ELEVATOR TRIM|AS REQUIRED
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER LEVER|INCREASE RPM
+sw_item:FUEL SELECTOR|AS DESIRED
+sw_item:FLAPS|TAKE-OFF:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:GYROS|UNCAGED AND SET
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:CARBURETTOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:CYLINDER HEAD TEMPERATURE|BELOW 450 F
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|TAKEOFF POWER, SMOOTHLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:ROTATE|55-65 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=48
+sw_item:CLIMB|65 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:SPEED AT SAFE HEIGHT|80 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=68
+sw_item:POWER NORMAL WEIGHT|30 IN HG, 2000 RPM
+sw_item:POWER FULL WEIGHT|33.5 IN HG, 2200 RPM
+sw_item:FLAPS ABOVE 500 FT|CLIMB
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLE|AS REQUIRED
+sw_item:PROPELLER LEVER|2000 RPM OR LESS
+sw_item:MIXTURE|LEAN OR AUTO LEAN
+sw_item:ENGINE GAUGES|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:SPEED|AS REQUIRED
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:INSTRUMENTS|CHECK
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:SPEED|BELOW 90 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=78
+sw_item:PROPELLER LEVER|INCREASE RPM
+sw_item:MIXTURE|FULL RICH OR AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FLAPS|LANDING OR AS DESIRED:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:APPROACH SPEED|80 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:64|76
+sw_item:TRIM|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|SLOWLY TO TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:FLAPS|TAKE-OFF
+sw_item:FLAPS AT SAFE ALTITUDE|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:11 After Landing
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELEVATOR TRIM|NEUTRAL
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CARBURETTOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:AVIONICS MASTER SWITCH|OFF
+sw_item:THROTTLE|IDLE TO COOL DOWN
+sw_item:THROTTLE|1000-1200 RPM
+sw_item:PROPELLER LEVER|DECREASE RPM
+sw_item:THROTTLE|800 RPM
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL SELECTOR|OFF
+sw_item:ALL SWITCHES|OFF EXCEPT GENERATOR
+
+sw_checklist:Engine Failure Takeoff Run:E Engine Failure Takeoff Run
+sw_item:BRAKES|APPLY
+sw_item:CONTROL COLUMN|FULLY BACK
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|FULLY DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL SELECTOR|OFF
+sw_item:BATTERY MASTER SWITCH|OFF
+
+sw_checklist:Engine Failure Below 800 FT:E Engine Failure Below 800 FT
+sw_item:AIRSPEED|65 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER LEVER|DECREASE RPM
+sw_item:FUEL AND OIL EMERGENCY CUT-OFF|CLOSED
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:BATTERY SWITCH|OFF
+sw_item:FUEL SELECTOR|OFF
+sw_item:LAND|STRAIGHT AHEAD, RUDDER ONLY
+
+sw_checklist:Engine Failure Above 800 FT:E Engine Failure Above 800 FT
+sw_item:NOSE|LOWER
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PROPELLER LEVER|FULL DECREASE RPM
+sw_item:AIRSPEED|95 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:78|88
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|95 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:78|88
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:FUEL PRESSURE|NORMAL RANGE
+sw_item:OIL PRESSURE|AVAILABLE, ELSE NO RESTART
+sw_item:THROTTLE|OPEN 1/3 IN
+sw_item:IGNITION SWITCHES|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:NO FUEL PRESSURE|BOOSTER OR WOBBLE PUMP
+sw_item:IF RESTART FAILS|IGNITION AND FUEL OFF
+sw_item:PROPELLER LEVER|FULL DECREASE RPM
+sw_item:DEAD ENGINE LANDING|PERFORM

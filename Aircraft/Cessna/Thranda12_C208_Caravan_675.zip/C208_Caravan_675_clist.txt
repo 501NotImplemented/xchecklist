@@ -1,0 +1,273 @@
+# Cessna 208 Caravan 675 - interactive checklist for Xchecklist
+# Source: Thranda C208 Caravan checklist.txt in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: C208_Caravan_675.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN DOORS|LATCHED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SWITCHES|OFF
+sw_item:IGNITION SWITCH|NORM
+sw_item:FUEL TANK SELECTORS|LEFT ON, RIGHT ON
+sw_item:BLEED AIR HEAT|OFF
+sw_item:EMERGENCY POWER LEVER|NORMAL
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|MAX:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FIREWALL FUEL SHUTOFF|ON, PUSHED IN
+sw_item:INERTIAL SEPARATOR|BYPASS IF MOISTURE BELOW 4 C
+sw_item:BATTERY SWITCH|ON
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FIRE DETECTOR TEST|PRESS TO TEST
+sw_item:ANNUNCIATOR LAMP TEST|PRESS TO TEST
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY SWITCH|ON
+sw_item:BEACON AND NAV LIGHTS|ON AS REQUIRED
+sw_item:VOLTMETER|24 VOLTS MINIMUM
+sw_item:EMERGENCY POWER LEVER|NORMAL, FULL AFT
+sw_item:PROPELLER AREA|CLEAR
+sw_item:FUEL BOOST SWITCH|ON
+sw_item:STARTER SWITCH|START
+sw_item:IGNITION ANNUNCIATOR|ON
+sw_item:OIL PRESSURE|CHECK INDICATION
+sw_item:NG|STABLE ABOVE 12 PERCENT:sim/cockpit2/engine/indicators/N1_percent[0]:>=12
+sw_item:FUEL CONDITION LEVER|LOW IDLE
+sw_item:FUEL FLOW|80-110 PPH
+sw_item:ITT|MONITOR, MAX 1090 C FOR 2 SEC
+sw_item:NG|52 PERCENT MINIMUM:sim/cockpit2/engine/indicators/N1_percent[0]:>=52
+sw_item:STARTER SWITCH|OFF
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:GENERATOR|ANNUNCIATOR OFF
+sw_item:FUEL BOOST SWITCH|NORM
+sw_item:STANDBY POWER SWITCH|OFF
+sw_item:AVIONICS NO 1 AND NO 2|ON
+sw_item:SUCTION GAUGE|CHECK
+sw_item:RADIOS|AS REQUIRED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHT|ON AS REQUIRED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:FUEL BOOST SWITCH|RECHECK NORM
+sw_item:FUEL TANK SELECTORS|RECHECK BOTH ON
+sw_item:FIREWALL FUEL SHUTOFF|RECHECK FULLY ON
+sw_item:TRIM CONTROLS|SET FOR TAKEOFF
+sw_item:POWER LEVER|400 FT-LBS
+sw_item:SUCTION AND VOLT/AMMETER|CHECK
+sw_item:INERTIAL SEPARATOR|CHECK, THEN NORMAL
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:OVERSPEED GOVERNOR|CHECK, FIRST FLIGHT OF DAY
+sw_itemvoid:Propeller stabilizes at 1750 +/- 60 RPM
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STANDBY POWER SYSTEM|CHECK
+sw_item:AUTOPILOT|PREFLIGHT TEST COMPLETE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:PITOT/STATIC HEAT|ON BELOW 4 C
+sw_item:WINDSHIELD AND PROP ANTI-ICE|AS REQUIRED
+sw_item:AVIONICS|CHECK AND SET
+sw_item:STROBE AND LANDING LIGHTS|ON AS REQUIRED
+sw_item:ANNUNCIATORS|EXTINGUISHED
+sw_item:WING FLAPS|0-20 DEG, 10 RECOMMENDED:sim/cockpit2/controls/flap_handle_request_ratio:<=0.75
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FUEL CONDITION LEVER|HIGH IDLE
+sw_item:STANDBY POWER SWITCH|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:POWER|SET FOR TAKEOFF:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:ROTATE|70-75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_item:CLIMB SPEED|85-95 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=85)
+sw_item:WING FLAPS|RETRACT AFTER 90 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ANNUNCIATORS|CHECK
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:AIRSPEED|115-125 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:115|125
+sw_item:PROPELLER|1600-1900 RPM:sim/cockpit2/engine/indicators/prop_speed_rpm[0]:1580|1920
+sw_item:TORQUE|SET WITHIN LIMITS
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:PITOT/STATIC HEAT|ON BELOW 4 C
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:PROPELLER|1600-1900 RPM:sim/cockpit2/engine/indicators/prop_speed_rpm[0]:1580|1920
+sw_item:POWER|SET PER CRUISE TABLES
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:PITOT/STATIC HEAT|ON BELOW 4 C
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:PITOT/STATIC HEAT|ON BELOW 4 C
+sw_item:SEAT BELT SIGN|AS REQUIRED
+sw_item:ALTIMETER|SET
+sw_item:POWER|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:FUEL TANK SELECTORS|LEFT ON, RIGHT ON
+sw_item:FUEL CONDITION LEVER|HIGH IDLE
+sw_item:PROPELLER LEVER|MAX:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:WEATHER RADAR|OFF
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:WING FLAPS|AS DESIRED
+sw_itemvoid:10 deg below 175, 20 deg below 150, 30 deg below 125 KIAS
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_item:WING FLAPS|FULL DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AIRSPEED|75-85 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:75|85
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:POWER LEVER|BETA AFTER TOUCHDOWN
+sw_item:BRAKES|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ICE PROTECTION|OFF
+sw_item:STANDBY POWER SWITCH|OFF
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:FUEL CONDITION LEVER|LOW IDLE WHEN CLEAR
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS POWER|OFF
+sw_item:STANDBY POWER SWITCH|OFF
+sw_item:FUEL BOOST SWITCH|OFF
+sw_item:BLEED AIR HEAT AND FANS|OFF
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ITT|STABILIZED ONE MINUTE
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:LIGHTING SWITCHES|OFF
+sw_item:BATTERY SWITCH|OFF
+sw_item:FUEL TANK SELECTORS|LEFT OR RIGHT OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER LEVER|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:WING FLAPS|RETRACT TO 20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.75
+sw_item:CLIMB SPEED|77 KIAS UNTIL CLEAR:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=77
+sw_item:WING FLAPS|RETRACT AT SAFE ALTITUDE, 90 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure Takeoff Roll:E Engine Failure Takeoff Roll
+sw_item:POWER LEVER|BETA RANGE
+sw_item:BRAKES|APPLY
+sw_item:WING FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:If the airplane cannot be stopped on the runway
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FIREWALL FUEL SHUTOFF|OFF, PULL OUT
+sw_item:FUEL TANK SELECTORS|OFF
+sw_item:BATTERY SWITCH|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|85 KIAS
+sw_item:PROPELLER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:WING FLAPS|AS REQUIRED, FULL RECOMMENDED
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FIREWALL FUEL SHUTOFF|OFF, PULL OUT
+sw_item:FUEL TANK SELECTORS|OFF
+sw_item:BATTERY SWITCH|OFF
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|95 KIAS
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL BOOST SWITCH|OFF
+sw_item:FIREWALL FUEL SHUTOFF|OFF, PULL OUT
+sw_item:IGNITION SWITCH|NORM
+sw_item:STANDBY POWER SWITCH|OFF
+sw_item:ELECTRICAL LOAD|REDUCE
+
+sw_checklist:Airstart With Starter:E Airstart With Starter
+sw_item:ELECTRICAL LOAD|REDUCE
+sw_item:STANDBY POWER AND AVIONICS|OFF
+sw_item:IGNITION SWITCH|NORM
+sw_item:BLEED AIR HEAT|OFF
+sw_item:EMERGENCY POWER LEVER|NORMAL
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|MIN RPM
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FIREWALL FUEL SHUTOFF|ON, PUSHED IN
+sw_item:FUEL TANK SELECTORS|LEFT ON, RIGHT ON
+sw_item:BATTERY SWITCH|ON
+sw_item:FUEL BOOST SWITCH|ON
+sw_item:ALTITUDE|20000 FT MAXIMUM
+sw_item:STARTER SWITCH|START
+sw_item:NG|12 PERCENT MINIMUM:sim/cockpit2/engine/indicators/N1_percent[0]:>=12
+sw_item:FUEL CONDITION LEVER|LOW IDLE
+sw_item:ITT|MONITOR, MAX 1090 C
+sw_item:NG|52 PERCENT MINIMUM:sim/cockpit2/engine/indicators/N1_percent[0]:>=52
+sw_item:STARTER SWITCH|OFF
+sw_item:FUEL BOOST SWITCH|NORM
+sw_item:FUEL CONDITION LEVER|HIGH IDLE
+sw_item:PROPELLER AND POWER|AS DESIRED
+
+sw_checklist:Landing Without Power:E Landing Without Power
+sw_item:AIRSPEED|95 KIAS FLAPS UP, 80 KIAS DOWN
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL BOOST SWITCH|OFF
+sw_item:IGNITION SWITCH|NORM
+sw_item:STANDBY POWER SWITCH|OFF
+sw_item:FIREWALL FUEL SHUTOFF|OFF, PULL OUT
+sw_item:FUEL TANK SELECTORS|OFF
+sw_item:WING FLAPS|AS REQUIRED, FULL RECOMMENDED
+sw_item:CREW DOORS|UNLATCH BEFORE TOUCHDOWN
+sw_item:BATTERY SWITCH|OFF WHEN LANDING ASSURED
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:FUEL CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FIREWALL FUEL SHUTOFF|OFF, PULL OUT
+sw_item:CABIN HEAT FIREWALL SHUTOFF|PULL OFF
+sw_item:FORWARD SIDE VENTS|CLOSE
+sw_item:OVERHEAD VENTS|OPEN
+sw_item:VENTILATION FANS|ON
+sw_item:WING FLAPS|10-30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.25
+sw_item:AIRSPEED|80 KIAS
+sw_item:FORCED LANDING|EXECUTE
+
+sw_checklist:Inadvertent Icing:E Inadvertent Icing
+sw_item:IGNITION SWITCH|ON
+sw_item:INERTIAL SEPARATOR|BYPASS
+sw_item:PITOT/STATIC HEAT|ON
+sw_item:STALL WARNING HEAT|ON
+sw_item:WINDSHIELD ANTI-ICE|AUTO
+sw_item:PROP ANTI-ICE|AUTO
+sw_item:ALTITUDE OR HEADING|CHANGE TO LEAVE ICING
+sw_item:BLEED AIR HEAT|ON
+sw_item:PROPELLER|1900 RPM:sim/cockpit2/engine/indicators/prop_speed_rpm[0]:>=1850
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 70-75 KIAS, climb out 85-95 KIAS
+sw_itemvoid:Best climb 107 KIAS at sea level, 101 KIAS at 10000 ft
+sw_itemvoid:Cruise climb 115-125 KIAS
+sw_itemvoid:Flaps 10 deg 175, 20 deg 150, 30 deg 125 KIAS
+sw_itemvoid:Landing 75-85 KIAS, short field 78 KIAS
+sw_itemvoid:Glide without pod 96 at 8000 lb, 85 at 6300, 72 at 4600
+sw_itemvoid:Glide with cargo pod 99 at 8000 lb, 88 at 6300, 75 at 4600
+sw_item:SPEEDS|READ

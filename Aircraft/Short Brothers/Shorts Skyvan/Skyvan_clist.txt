@@ -1,0 +1,153 @@
+# Short SC.7 Skyvan - interactive checklist for Xchecklist
+# Source: Skyvan for X-Plane normal procedures checklist (Docs/checklist.txt)
+# Note: Source has normal procedures only, no speeds and no emergencies
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Skyvan.acf
+
+sw_checklist:Cockpit Check:1 Cockpit Check
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AMMETERS|ZERO
+sw_item:EXTERNAL POWER|OFF, OR ON TO CHARGE BATTERIES
+sw_item:REAR DOOR RAMP|CLOSED
+sw_item:PASSENGER DOOR|CLOSED AND LOCKED
+sw_item:PILOT AND COPILOT DOORS|CLOSED AND LOCKED
+sw_item:DEICING TANKS|CHECK QUANTITY
+sw_item:OXYGEN|CHECK LEVEL
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:EXTERNAL POWER|OFF
+sw_item:BATTERY SWITCHES|BOTH ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:LIGHTS|AS REQUIRED
+sw_item:SEATBELT AND NO SMOKING SIGNS|ON
+sw_item:GENERATOR SWITCHES|BOTH OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:AMMETERS|SHOWING DRAW
+sw_item:INVERTERS|BOTH ON
+sw_item:ENGINE AIR BLEED|BOTH ON
+sw_item:PITOT HEAT|ON, GREEN LIGHT, THEN OFF
+sw_item:ICE OBSERVATION LIGHT|OFF
+sw_item:AIRFRAME DEICING|ON, CHECK, THEN OFF
+sw_item:WINDSHIELD ANTI-ICING|ON, CHECK, THEN OFF
+sw_item:INTAKE ANTI-ICING|BOTH ON, CHECK, THEN OFF
+sw_item:PROPELLER ANTI-ICING|BOTH ON, CHECK AMPS, THEN OFF
+sw_item:WIPER|CHECK, THEN OFF
+sw_item:HYDRAULIC SWITCH|ON, GREEN
+sw_item:MAIN HYDRAULIC PRESSURE|1900 TO 2500 PSI
+sw_item:FUEL|CHECK BOTH TANKS
+sw_item:FUEL BOOSTER PUMPS|BOTH OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_continue:Before Start 2
+
+sw_checklist:Before Start 2:3 Before Start 2
+sw_item:O.A.T. GAUGE|CHECK
+sw_item:LOW OIL PRESSURE WARNINGS|BOTH ON
+sw_item:FEATHER HANDLES|BOTH OFF (UP)
+sw_item:ENGINE FUEL HANDLES|BOTH ON
+sw_item:RPM LEVERS|TAXI
+sw_item:FLAPS|AS REQUIRED
+sw_item:AILERON AND RUDDER TRIM|ZERO
+sw_item:DOOR WARNING|OFF
+sw_item:BATTERY VOLTAGE|24 TO 28 V
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:BUS TIE SWITCH|ON
+sw_item:PORT FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:PORT IGNITER|ON
+sw_item:PORT START SWITCH|HOLD TO 25-30 PERCENT RPM
+sw_item:PORT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:PORT OIL PRESSURE|ABOVE 50 PSI
+sw_item:PORT IGNITER|OFF
+sw_item:PORT GENERATOR|ON, CHARGING:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:STARBOARD FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0
+sw_item:STARBOARD IGNITER|ON
+sw_item:STARBOARD START SWITCH|HOLD TO 25-30 PERCENT RPM
+sw_item:STARBOARD ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:STARBOARD OIL PRESSURE|ABOVE 50 PSI
+sw_item:STARBOARD IGNITER|OFF
+sw_item:STARBOARD GENERATOR|ON, CHARGING:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:MASTER WARNING|PRESS, ALL LIGHTS OUT
+sw_item:ANNUNCIATOR LIGHTS|TEST
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:5 Before Taxi
+sw_item:AVIONICS SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIOS|CHECK AND SET
+sw_item:TRANSPONDER|ON
+sw_item:ALTIMETER|SET
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:O.A.T. COMPUTER|SET, FIND MAX EGT
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:RPM LEVERS|TAXI
+sw_item:WHEEL BRAKES|TEST
+sw_item:NOSEWHEEL STEERING|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:TRIMS|SET FOR TAKEOFF
+sw_item:FUEL|CHECK
+sw_item:FLAPS|AS REQUIRED
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:AMMETERS|CHARGING
+sw_item:FLYING CONTROLS|FULL AND FREE
+sw_continue:Runway Checks
+
+sw_checklist:Runway Checks:8 Runway Checks
+sw_item:DOORS|ALL CLOSED
+sw_item:ANTI-ICING|AS REQUIRED
+sw_item:PITOT HEATERS|ON, GREEN:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:ENGINE AIR BLEED|NORMALLY OFF
+sw_item:RPM LEVERS|TAKE-OFF
+sw_item:ENGINE INSTRUMENTS|NORMAL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:9 Takeoff
+sw_item:POWER LEVERS|SET MAX TAKE-OFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT-OFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:FLAPS|UP AND INDICATED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:NOSEWHEEL STEERING|STRAIGHT
+sw_item:CABIN SIGNS|AS REQUIRED
+sw_continue:Landing Checks
+
+sw_checklist:Landing Checks:10 Landing Checks
+sw_item:FUEL BOOSTER PUMPS|BOTH ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:ENGINES|NOTE EGT LIMITS
+sw_item:FUEL|SUFFICIENT
+sw_item:WHEEL BRAKES|CHECKED
+sw_item:FLAPS|AS REQUIRED
+sw_item:CABIN SIGNS|AS REQUIRED
+sw_continue:Final Approach
+
+sw_checklist:Final Approach:11 Final Approach
+sw_item:FLAPS|AS REQUIRED
+sw_item:RPM LEVERS|TAKE-OFF
+sw_item:ENGINE AIR BLEED|OFF
+sw_item:NOSEWHEEL STEERING|STRAIGHT
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:RPM LEVERS|TAXI
+sw_item:FLAPS|AS REQUIRED
+sw_item:WHEEL BRAKES|CHECK
+sw_item:PROPELLER AND AIRFRAME ANTI-ICING|OFF
+sw_item:PITOT HEATERS|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINES|3 MINUTES AT TAXI RPM
+sw_item:POWER LEVERS|GROUND IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL BOOSTER PUMPS|BOTH OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:LIGHTS|ALL OFF
+sw_item:SEATBELT AND NO SMOKING SIGNS|OFF
+sw_item:ANTI-ICING SWITCHES|ALL OFF
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:INVERTERS|OFF
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:HEATING AND VENTILATION|OFF
+sw_item:BATTERY SWITCHES|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ENGINE FUEL LEVERS|BOTH OFF
+sw_item:FEATHER HANDLES|BOTH ON (DOWN)

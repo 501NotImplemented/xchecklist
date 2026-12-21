@@ -1,0 +1,217 @@
+# Cessna 172S - interactive checklist for Xchecklist
+# Source: Cessna 172S (Nav III) Normal and Emergency Checklists, rev. 16 Feb 2021, https://www.dbq.edu/media/Academics/Aviation/Forms/Cessna-172S---Normal-and-Emergency-Checklists.pdf
+# Note: Source is for the G1000 aircraft. G1000 and standby battery items are left out so it also fits the analog panel
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: C172_NG_ANALOG.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|TEST AND SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF
+sw_item:ELECTRICAL EQUIPMENT|OFF
+sw_item:FUEL SHUTOFF|ON, FULL IN
+sw_item:FUEL SELECTOR|BOTH
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MASTER SWITCH|ON:(sim/cockpit2/electrical/battery_on[0]:1)&&(sim/cockpit2/electrical/generator_on[0]:1)
+sw_item:BEACON|ON
+sw_item:NAVIGATION LIGHTS|AS REQUIRED
+sw_item:THROTTLE|1/4 INCH OPEN
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:PRIME|AS REQUIRED
+sw_item:PROPELLER AREA|CLEAR
+sw_item:MAGNETOS|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|FULL RICH AS ENGINE STARTS
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:AMMETER|POSITIVE
+sw_item:LOW VOLTS ANNUNCIATOR|OFF
+sw_item:AVIONICS|ON
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MIXTURE|ADJUST FOR TAXI
+sw_item:RADIOS|SET
+sw_item:ALTIMETERS|SET
+sw_item:TRANSPONDER|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI LIGHT|ON
+sw_item:BRAKES, STEERING, INSTRUMENTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHT|OFF
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:MAGNETOS|CHECK
+sw_itemvoid:Max drop 150 RPM, max difference 50 RPM
+sw_item:ENGINE INDICATORS|CHECK
+sw_item:VACUUM|CHECK
+sw_item:VOLTMETERS AND AMMETERS|CHECK
+sw_item:ANNUNCIATORS|CHECK CLEAR
+sw_item:THROTTLE|IDLE, THEN 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:MIXTURE|ADJUST
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:DOORS AND WINDOWS|CLOSED AND LOCKED
+sw_item:MAGNETOS|BOTH
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:AUTOPILOT|CHECK, DISCONNECT:sim/cockpit2/autopilot/servos_on:0
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_item:FLAPS|SET:sim/cockpit2/controls/flap_handle_request_ratio:<=0.4
+sw_item:TRIM|SET
+sw_item:FUEL SELECTOR|BOTH
+sw_item:TAKEOFF BRIEFING|COMPLETE
+sw_item:RADIOS|SET
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:LANDING, TAXI, STROBE LIGHTS|ON
+sw_item:MIXTURE|FULL RICH
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|55 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:CLIMB|AT VY:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70)
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:AIRSPEED|70-85 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|85
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:MIXTURE|ADJUST ABOVE 3000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:TRIM|SET
+sw_item:POWER|2100-2700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2100|2700
+sw_item:MIXTURE|ADJUST
+sw_item:ENGINE INDICATORS|CHECK
+sw_item:VACUUM AND AMMETERS|CHECK
+sw_item:LIGHTS|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:LANDING LIGHT|ON
+sw_item:FUEL SELECTOR|BOTH
+sw_item:POWER|AS REQUIRED
+sw_item:MIXTURE|ADJUST
+sw_item:ALTIMETERS|SET
+sw_item:NAV SOURCE|SELECT
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MIXTURE|FULL RICH
+sw_item:LANDING AND TAXI LIGHTS|ON
+sw_item:AUTOPILOT|DISCONNECT:sim/cockpit2/autopilot/servos_on:0
+sw_item:FLAPS|AS REQUIRED
+sw_itemvoid:Downwind 85, base 75, final 65 KIAS
+sw_itemvoid:Short field final 61 KIAS at max landing weight
+sw_item:FINAL APPROACH SPEED|65 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|70
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:RADIO|SET
+sw_item:LANDING LIGHT|OFF
+sw_item:TAXI LIGHT|ON
+sw_item:STROBE LIGHTS|OFF
+sw_item:PITOT HEAT|OFF
+sw_item:MIXTURE|ADJUST
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|SET
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHT|OFF
+sw_item:AVIONICS|OFF
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MAGNETOS|CHECK
+sw_item:THROTTLE|1000 RPM
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|RIGHT TANK
+
+sw_checklist:Engine Failure Before Rotation:E Engine Failure Before Rotation
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure After Rotation:E Engine Failure After Rotation
+sw_item:AIRSPEED|70 KIAS FLAPS UP, 65 KIAS DOWN
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:FUEL SHUTOFF|OFF, PULL OUT
+sw_item:FLAPS|AS REQUIRED
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:CABIN DOOR|UNLATCH
+sw_item:LAND|STRAIGHT AHEAD
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|68 KIAS
+sw_item:FUEL SELECTOR|BOTH
+sw_item:FUEL SHUTOFF|ON, FULL IN
+sw_item:MIXTURE|RICH
+sw_item:FUEL PUMP|ON
+sw_item:MAGNETOS|BOTH, START IF PROP STOPPED
+sw_itemvoid:If the engine does not start
+sw_item:FUEL PUMP|OFF
+sw_item:FORCED LANDING|EXECUTE
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:AIRSPEED|70 KIAS FLAPS UP, 65 KIAS DOWN
+sw_item:FUEL SHUTOFF|OFF, PULL OUT
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:RADIO|MAYDAY 121.50
+sw_item:MAGNETOS|OFF
+sw_item:FLAPS|AS REQUIRED
+sw_item:MASTER SWITCH|OFF WHEN LANDING ASSURED:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:DOOR|UNLATCH
+sw_item:TOUCHDOWN|TAIL LOW
+sw_item:BRAKES|APPLY HEAVILY
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:FUEL SHUTOFF|OFF, PULL OUT
+sw_item:FUEL PUMP|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:CABIN VENTS|OPEN
+sw_item:CABIN HEAT AND AIR|OFF
+sw_item:AIRSPEED|100 KIAS
+sw_item:FORCED LANDING|EXECUTE
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:STARTER|CONTINUE CRANKING
+sw_itemvoid:If the engine starts
+sw_item:THROTTLE|1800 RPM FOR A FEW MINUTES
+sw_item:ENGINE|SHUT DOWN AND INSPECT
+sw_itemvoid:If the engine does not start
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:STARTER|CONTINUE CRANKING
+sw_item:FUEL SHUTOFF|OFF, PULL OUT
+sw_item:FUEL PUMP|OFF
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 55 KIAS, climb 70-85 KIAS
+sw_itemvoid:Short field takeoff at 2550 lb, rotate 51, obstacle 56 KIAS
+sw_itemvoid:Downwind 85, base 75, final 65 KIAS, short field 61 KIAS
+sw_itemvoid:Glide 68 KIAS
+sw_itemvoid:Engine out landing 70 KIAS flaps up, 65 KIAS flaps down
+sw_item:SPEEDS|READ

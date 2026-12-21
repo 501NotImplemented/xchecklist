@@ -1,0 +1,140 @@
+# Mudry CAP 10B - interactive checklist for Xchecklist
+# Source: CAP 10 B Manuel de Vol (manuel_cap_10_b.pdf) sections 3 and 4, pages 35-41
+# Note: Speeds in km/h as in the manual. 150 km/h = 81 kt
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: cap10b-XP11.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SEATS|ADJUSTED AND LOCKED
+sw_item:SEAT BELTS|FASTENED
+sw_item:FUEL|SUFFICIENT, REAR TANK EMPTY FOR AEROS
+sw_item:MASTER SWITCH|OFF
+sw_item:MAGNETO SELECTOR|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CANOPY JETTISON|NOT UNLOCKED
+sw_continue:Engine Start Cold
+
+sw_checklist:Engine Start Cold:2 Engine Start Cold
+sw_item:MASTER SWITCH|ON
+sw_item:THROTTLE|FULL FORWARD:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETO SELECTOR|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:ELECTRIC PUMP|ON 10 SECONDS, THEN OFF
+sw_item:THROTTLE|1 CM
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|1+2
+sw_item:STARTER|PRESS AS NEEDED:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|RICH WHEN ENGINE TURNS:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_itemvoid:Hot engine, throttle 4-5 cm, mixture cut-off, no priming
+sw_continue:Warm Up
+
+sw_checklist:Warm Up:3 Warm Up
+sw_item:THROTTLE|1000-1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:950|1250
+sw_item:OIL PRESSURE|4-6 BAR, MIN 1.8 WITHIN 30 SEC
+sw_item:FUEL PRESSURE|CHECK ON FUEL FLOW
+sw_item:MAGNETO CUT-OUT TEST|OFF, THEN 1+2
+sw_item:RADIO|TEST
+sw_item:REAR TANK IF USED|TEST 3 MINUTES
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES AND STEERING|TEST AT ONCE
+sw_item:TAIL WHEEL|LOCKED, FOLLOWS PEDALS
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:BRAKES|HOLD WITH FEET
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|FULL, 2200-2300 RPM
+sw_item:MANIFOLD PRESSURE, AMMETER|CHECK WHEN REDUCING
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:MAGNETOS|CHECK, DROP 125, DIFFERENCE 50 RPM
+sw_item:MIXTURE|PULL, THEN PUSH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:MAGNETOS|1+2:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:MIXTURE|FULL RICH, MAX POWER AT ALTITUDE
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:OIL PRESSURE|4-6 BAR
+sw_item:OIL TEMPERATURE|30 C MINIMUM
+sw_item:FUEL SELECTOR|FRONT TANK, MIN 1/4
+sw_item:ELECTRIC PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FLAPS|FIRST NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ELEVATOR TAB|SET
+sw_item:SEAT BELTS|TIGHT
+sw_item:PITOT HEAT|IF NEEDED
+sw_item:TAIL WHEEL|LOCKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:TAKEOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|150-160 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:77|92
+sw_item:ENGINE RPM AT FULL POWER|2300-2400
+sw_item:PRESSURES AND TEMPERATURES|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:MIXTURE|LEAN TO PEAK, THEN ENRICH
+sw_itemvoid:One division rich for economy, two for best power
+sw_item:FUEL PRESSURE AND FLOW|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Approach
+
+sw_checklist:Descent and Approach:9 Descent and Approach
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ENGINE RPM|1700-1800 RPM
+sw_item:DESCENT SPEED|200 KM/H
+sw_item:APPROACH SPEED NO FLAPS|150 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=86
+sw_item:FLAPS|TWO NOTCHES:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH SPEED|120 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=70
+sw_item:TOUCHDOWN|THREE POINT:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIO|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:MAGNETO CUT-OUT TEST|OFF, THEN 1+2
+sw_item:ENGINE AFTER SHORT TAXI|1 MIN AT 1100 RPM
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:OIL PRESSURE|CORRECT
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF
+sw_item:FUEL SELECTOR|OFF
+
+sw_checklist:Fire In Flight:E Fire In Flight
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETOS AFTER ENGINE STOP|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Engine Out Landing:E Engine Out Landing
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:ALL SWITCHES|OFF
+sw_item:SEAT BELTS|TIGHT
+
+sw_checklist:Engine Restart In Flight:E Engine Restart In Flight
+sw_itemvoid:Height loss is about 300 m
+sw_item:FUEL SELECTOR|OPEN, PREFERABLY FRONT TANK
+sw_item:MASTER SWITCH|ON
+sw_item:MAGNETOS|1+2:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|HALF TRAVEL:sim/cockpit2/engine/actuators/throttle_ratio_all:0.4|0.6
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:DIVE|TO ABOUT 280 KM/H
+sw_item:STARTER IF LOW OR PROP STOPPED|SHORT PRESS
+
+sw_checklist:Engine Pump Failure:E Engine Pump Failure
+sw_item:ELECTRIC PUMP|ON AT ONCE:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:IF ENGINE STOPPED|RESTART PROCEDURE

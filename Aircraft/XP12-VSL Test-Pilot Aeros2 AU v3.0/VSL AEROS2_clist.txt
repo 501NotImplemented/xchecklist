@@ -1,0 +1,104 @@
+# Aeros-2 Trike (Rotax 503) - interactive checklist for Xchecklist
+# Source: VSKYLABS Aeros-2 POH.pdf (aircraft folder), normal and emergency procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL AEROS2.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|PARK POSITION:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:WING|FULL AND FREE MOVEMENT
+sw_item:THROTTLE|FULL AND FREE MOVEMENT
+sw_item:WIND|CHECK DIRECTION AND STRENGTH
+sw_item:INSTRUMENTS|CHECK, SET
+sw_item:SWITCHES|ALL ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:HAND AND FOOT THROTTLE|OFF:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER AREA|CLEAR
+sw_item:KEY SWITCH|ON
+sw_item:ENGINE|RUNNING, SLIGHTLY ABOVE IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|WITHIN 10 SECONDS
+sw_item:WARM UP|2000 RPM FOR 5 MIN
+sw_item:THEN|3000 RPM UNTIL 50 C
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|SLOWLY, TILT WING INTO TURN
+sw_itemvoid:Headwind nose low, tailwind nose high, crosswind upwind tip low
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FULL THROTTLE CHECK|COMPLETE
+sw_item:IGNITIONS AT 4000 RPM|MAX DROP 300 RPM
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:CONTROL BAR|FORWARD, WINGS LEVEL
+sw_item:LIFTOFF|EASE BAR BACK TO TRIM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|44 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=42
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:POWER|BELOW 6500 RPM WHEN ESTABLISHED
+sw_itemvoid:Takeoff 6800 RPM max 5 minutes, avoid steep climbs
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:THROTTLE|AS REQUIRED FOR LEVEL FLIGHT
+sw_item:CRUISE SPEED|54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:48|60
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:8 Approach and Landing
+sw_item:APPROACH|LONG, STRAIGHT, INTO WIND
+sw_item:APPROACH SPEED|41 KT, CROSSWIND 46 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=41
+sw_item:TOUCHDOWN|REAR WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:CONTROL BAR|PULL IN FOR AERODYNAMIC BRAKING
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARKING BRAKE|APPLY AND LOCK:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:IGNITION KEY|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ELECTRICAL SWITCH AND RADIO|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:TRIKE|PARK CROSSWIND
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:AIRSPEED AND SINK RATE|CHECK BEFORE CLIMB
+
+sw_checklist:Engine Failure On Takeoff Run:E Engine Failure On Takeoff Run
+sw_item:CONTROL BAR|PULL IN, STAY ON GROUND
+sw_item:DIRECTION|HOLD WITH PEDALS
+sw_item:BRAKES|APPLY
+sw_item:IGNITION KEY|OFF
+
+sw_checklist:Engine Failure After Liftoff:E Engine Failure After Liftoff
+sw_item:CONTROL BAR|PULL IN, KEEP AIRSPEED
+sw_item:AT TOUCHDOWN|PUSH OUT BRIEFLY TO FLARE
+sw_item:IGNITION KEY|OFF
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:FUEL LEVEL|CHECK
+sw_item:IGNITION KEY|CHECK ON
+sw_itemvoid:Restart only if one of these was found wrong
+sw_item:AIRSPEED|MAINTAIN
+sw_item:FORCED LANDING|PROCEED
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:AIRSPEED|41 KT
+sw_item:THROTTLE|CLOSE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:IGNITION KEY|OFF
+sw_item:LANDING|NORMAL POWER-OFF LANDING
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Stall 37, climb and engine-off glide 44, cruise 54 kt
+sw_itemvoid:Best glide in the emergency section 38 kt
+sw_itemvoid:Approach 41, crosswind 46, Va 64, Vne 72 kt
+sw_itemvoid:Max crosswind 11, max wind 23 kt
+sw_item:SPEEDS|READ

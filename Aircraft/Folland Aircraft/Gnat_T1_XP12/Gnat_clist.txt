@@ -1,0 +1,147 @@
+# Folland Gnat T1 - interactive checklist for Xchecklist
+# Source: Gnat T Mk 1 Flight Reference Cards AP 101B-1801-14 Issue 8 (AL9, March 1978), cards 2-9A, https://scottbouch.com/rtfm/
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Gnat.acf
+
+sw_checklist:Internal Checks:1 Internal Checks
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ACC MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:WARNING SYSTEM|CANCEL
+sw_item:CANOPY|CLOSED OR VENT CATCH
+sw_item:UNDERCARRIAGE SELECTOR|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:THROTTLE|FULL TRAVEL, THEN HP OFF
+sw_item:BRAKE PARACHUTE|SET
+sw_item:BOOSTER PUMP|OFF
+sw_item:PRESSURE HEAD HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:LANDING LAMP|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:ENGINE ANTI-ICE|OFF
+sw_item:UNDERCARRIAGE INDICATOR|THREE GREENS
+sw_item:STANDBY INSTRUMENT SWITCH|NORMAL BATT
+sw_item:OXYGEN|SUFFICIENT
+sw_item:WARNING SYSTEM|TEST
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_item:FLASHING LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:HYDRAULIC SELECTOR|ALL ON
+sw_item:LP COCK|ON
+sw_item:UHF|SET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:AIR STARTER|READY
+sw_item:BOOSTER PUMP|ON
+sw_item:PRESSURE HEAD HEATER|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:THROTTLE|CLOSED POSITION:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RELIGHT BUTTON|PRESS UNTIL JPT 300 C
+sw_item:LIGHT UP|7-8 PCT RPM
+sw_item:OIL CAPTION|OUT BEFORE IDLE
+sw_item:JPT TOWARDS 700 C|THROTTLE HP OFF
+sw_item:IDLE|35-38 PCT IN 17 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Starting
+
+sw_checklist:After Starting:3 After Starting
+sw_item:AIR STARTER|DISCONNECTED
+sw_item:JPT|ABOUT 450 C, MAX 585 C
+sw_item:WARNING CAPTIONS|OUT
+sw_item:STANDBY AND FEEL TRIM|TEST
+sw_item:TAILPLANE TRIM|6 DEG NOSE UP
+sw_item:INSTRUMENTS, COMPASS|ERECT, SYNCHRONISED
+sw_item:TACAN|ON
+sw_item:FLAPS|TEST FULL RANGE, UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:HYDRAULIC PRESSURE|2470-3050 PSI
+sw_continue:Taxying
+
+sw_checklist:Taxying:4 Taxying
+sw_item:RADIOS|TEST
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:BRAKES|TEST
+sw_item:FLIGHT INSTRUMENTS IN TURNS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:TRIM|6 DEG NOSE UP
+sw_item:ANTI-ICING|AS REQUIRED
+sw_item:FUEL|SUFFICIENT, LOW WARNING OUT
+sw_item:FLAPS|UP OR 20 DEG
+sw_item:PRESSURE HEAD HEATER|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:INSTRUMENTS|ERECT, SYNCHRONISED
+sw_item:OXYGEN|AS REQUIRED
+sw_item:HOOD|CLOSED AND LOCKED
+sw_item:HARNESS|TIGHT AND LOCKED
+sw_item:HYDRAULICS|ALL ON, 2470-3050 PSI
+sw_item:CONTROLS|FULL AND FREE
+sw_item:CAPTIONS|ALL OUT
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:6 Takeoff and Climb
+sw_item:RPM AND JPT|WITHIN LIMITS:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:BRAKES|ON MOMENTARILY
+sw_item:UNDERCARRIAGE ABOVE 145 KT|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS BEFORE 200 KT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:UNDERCARRIAGE LIGHTS|OUT
+sw_item:PRESSURISATION|ON
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Joining
+
+sw_checklist:Descent and Joining:7 Descent and Joining
+sw_item:FUEL|CONTENTS
+sw_item:INSTRUMENTS|ERECT, SYNCHRONISED
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:DEMIST|AS REQUIRED
+sw_item:DESCENT SPEED|MACH 0.80 OR 300 KT
+sw_item:INSTRUMENT DESCENT|75 PCT, AIRBRAKES OUT
+sw_continue:Pre-Landing
+
+sw_checklist:Pre-Landing:8 Pre-Landing
+sw_item:UNDERCARRIAGE BELOW 250 KT|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FUEL|ENOUGH FOR OVERSHOOT
+sw_item:FLAPS|10 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:HARNESS|TIGHT AND LOCKED
+sw_item:UNDERCARRIAGE|THREE GREENS
+sw_item:TAILPLANE|DATUM SHIFT OPERATED
+sw_item:END OF DOWNWIND|160-170 KT, 65 PCT
+sw_item:FINALS TURN|170-150 KT, FLAPS 30
+sw_item:LINED UP|150-140 KT, FLAPS 50
+sw_item:THRESHOLD BY FUEL STATE|130-145 KT
+sw_item:BRAKES AT ROUND-OUT|TOES OFF
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BRAKE PARACHUTE|JETTISON IF USED
+sw_item:PRESSURE HEAD HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE ANTI-ICING|OFF
+sw_item:PRESSURISATION|OFF
+sw_item:HOOD|AS REQUIRED
+sw_item:NON-ESSENTIAL ELECTRICS|OFF
+sw_item:FEEL TRIM|FULLY NOSE DOWN
+sw_continue:Stopping the Engine
+
+sw_checklist:Stopping the Engine:10 Stopping the Engine
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RPM AND JPT|STABILISED
+sw_item:FLAPS|DOWN
+sw_item:THROTTLE|HP OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BOOSTER PUMP|OFF
+sw_item:ACC MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:UHF|OFF
+sw_item:HOOD|OPEN
+
+sw_checklist:Threshold Speeds:E Threshold Speeds
+sw_item:FUEL ABOVE 1850 LB|145 KT
+sw_item:FUEL 1501-1850 LB|140 KT
+sw_item:FUEL 1001-1500 LB|135 KT
+sw_item:FUEL BELOW 1001 LB|130 KT
+sw_item:WITHOUT SLIPPER TANKS|140 KT
+sw_item:MANUAL OR FLAPLESS|ADD 5 KT
+
+sw_checklist:Failure to Start:E Failure to Start
+sw_item:THROTTLE|HP OFF
+sw_item:RELIGHT BUTTON|RELEASE
+sw_item:FUEL IN JET PIPE|DRY RUN
+sw_item:SECOND START|ONE ATTEMPT ONLY

@@ -1,0 +1,124 @@
+# Tupolev Tu-134A-3 / Tu-134B-3 - interactive checklist for Xchecklist
+# Source: procedures.txt of the Tu-134A-3 model (virtual crew script with the crew check cards, in Russian)
+# Note: Translated from Russian; the B-3 uses the A-3 cards. Speeds are in km/h
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Tu-134.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FLIGHT RECORDERS|ON
+sw_item:DOORS AND HATCHES|CLOSED
+sw_item:CONTROLS|UNLOCKED, FREE
+sw_item:ELECTRIC TRIMS|ON, NEUTRAL
+sw_item:TAKEOFF DATA|SET
+sw_item:BATTERIES|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:APU|STARTED, ON BUS
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Either engine first; watch each start
+sw_item:RPM|RISING
+sw_item:FUEL AND OIL PRESSURE|PRESENT
+sw_item:EXHAUST GAS TEMPERATURE|RISING
+sw_item:HYDRAULIC PUMP|RUNNING
+sw_item:STARTER|DISENGAGED
+sw_item:GENERATORS OF THE ENGINE|ON
+sw_item:OTHER ENGINE|START THE SAME WAY
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:GENERATORS AND CONVERTERS|ON
+sw_item:WINDOW HEAT|ON, LOW
+sw_item:APU|OFF
+sw_item:PRESSURIZATION|ON
+sw_item:STABILIZER|-1.5 DEGREES
+sw_item:RUDDER BOOSTER AND LOAD FEEL|ON
+sw_item:FLAPS|10 CHECK
+sw_item:YAW DAMPER|CHECK
+sw_item:AUTONOMOUS HYDRAULICS|CHECK, AUTO
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:START PANEL|CLOSED
+sw_item:COMPASS SYSTEM|ALIGNED
+sw_item:FUEL SYSTEM|ON
+sw_item:ATTITUDE INDICATORS, BANK MONITOR|ON, CHECKED
+sw_item:TRANSPONDER|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:HEADLIGHTS|SMALL
+sw_item:NOSE WHEEL STEERING|55 DEGREES, ON
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:DE-ICING|OFF
+sw_item:TURN INDICATORS|ON
+sw_item:KURS-MP|ON
+sw_item:ADF 1 OUTER, ADF 2 INNER BEACON|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLAPS|10:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:PRESSURIZATION|OFF
+sw_item:APU|OFF
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADIO ALTIMETERS|SET
+sw_item:SPOILERS|ON, RETRACTED
+sw_item:DAMPERS|ON
+sw_item:CONTROLS|FREE
+sw_item:WINDOWS|CLOSED
+sw_item:PITOT HEAT|ON
+sw_item:NOSE WHEEL STEERING|OFF
+sw_item:RED LIGHTS|NONE
+sw_item:STABILIZER DE-ICING|AUTO
+sw_item:TRANSPONDER|ATC MODE
+sw_item:HEADLIGHTS|BIG
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_itemvoid:Takeoff thrust
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Headlights off and retracted
+sw_item:AIRSPEED AT 120 M|330 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=178
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:STABILIZER|0
+sw_item:THRUST AT 200 M|NOMINAL
+sw_item:PRESSURIZATION|ON
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:LANDING DATA AND CHART|REVIEWED
+sw_item:RADIO ALTIMETER BUG|SET
+sw_item:COMPASS SYSTEM|GYRO MODE, ALIGNED
+sw_item:KURS-MP|SET
+sw_item:LANDING COURSE|SET
+sw_item:HYDRAULIC PRESSURE|NORMAL
+sw_item:PITOT HEAT|ON
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ADF|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:SPOILERS|ON
+sw_item:APPROACH SYSTEM|TESTED
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:STABILIZER|-2.5 DEGREES
+sw_item:FLAPS|30:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:PRESSURIZATION|OFF
+sw_item:HEADLIGHTS|EXTENDED, ON
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSE|ON, THEN OFF
+sw_item:NOSE WHEEL STEERING|ON
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPOILERS|RETRACTED
+sw_item:STABILIZER|0
+sw_item:HEADLIGHTS|SMALL
+sw_item:APU|START
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:HEADLIGHTS|OFF
+sw_item:ENGINES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)

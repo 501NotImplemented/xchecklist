@@ -1,0 +1,221 @@
+# Airbus A319 (ToLiss) - interactive checklist for Xchecklist
+# Source: ToLiss A319 Aircraft Manual, chapters 3 and 4 (PDF in the aircraft folder)
+# Note: Parking brake and lights use switches of the add-on, so these items are ticked by hand
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: a319_StdDef.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:ENGINE MASTER SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ENGINE MODE SELECTOR|NORM
+sw_item:WEATHER RADAR AND PWS|OFF
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:WIPERS|OFF
+sw_item:BATTERIES|VOLTAGE ABOVE 25.5 V, THEN AUTO
+sw_item:EXTERNAL POWER|ON IF AVAILABLE
+sw_item:APU FIRE TEST|PERFORM
+sw_item:APU MASTER, THEN APU START|ON
+sw_item:APU BLEED|ON WHEN AVAILABLE
+sw_item:SPEED BRAKE LEVER|RETRACTED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:PARKING BRAKE|ON, PRESSURE CHECKED
+sw_item:FUEL PUMPS|ON
+sw_item:CREW OXYGEN|ON
+sw_item:ADIRS 1, 3, 2|NAV
+sw_item:STROBE|AUTO
+sw_item:NAV AND LOGO LIGHTS|ON
+sw_item:SEAT BELTS, NO SMOKING|ON, AUTO
+sw_item:EMERGENCY EXIT LIGHT|ARM
+sw_item:PROBE AND WINDOW HEAT|AUTO
+sw_item:ENGINE FIRE TESTS|PERFORM
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TRANSPONDER|STANDBY
+sw_item:MCDU INIT AND FLIGHT PLAN|COMPLETE
+sw_item:MCDU WEIGHTS, FUEL AND PERF TAKEOFF|COMPLETE
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BARO REFERENCE|SET, BOTH SIDES:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FLIGHT DIRECTORS|ON, BOTH SIDES
+sw_item:FCU SPEED WINDOW|DASHED
+sw_item:FCU ALTITUDE|FIRST CLEARED ALTITUDE
+sw_item:IRS ALIGNMENT|COMPLETE
+sw_item:APU|AVAILABLE
+sw_item:EXTERNAL POWER|OFF, DISCONNECTED
+sw_item:APU BLEED|ON
+sw_item:WINDOWS AND DOORS|CLOSED
+sw_item:BEACON|ON
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_itemvoid:Start valve closes at 50 pct N2
+sw_itemvoid:Idle about 60 pct N2, 20 pct N1
+sw_item:ENGINE MODE SELECTOR|IGN/START
+sw_item:ENGINE 2 MASTER|ON
+sw_item:ENGINE 2|STABLE AT IDLE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 1 MASTER|ON
+sw_item:ENGINE 1|STABLE AT IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:ENGINE MODE SELECTOR|NORM
+sw_item:APU BLEED|OFF
+sw_item:ENGINE AND WING ANTI ICE|AS REQUIRED
+sw_item:APU MASTER|OFF
+sw_item:GROUND SPOILERS|ARM
+sw_item:RUDDER TRIM|ZERO
+sw_item:FLAPS|TAKEOFF POSITION
+sw_item:PITCH TRIM|TAKEOFF SETTING
+sw_item:SLIDES|ARMED
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:NOSEWHEEL LIGHT|TAXI
+sw_item:PARKING BRAKE|OFF
+sw_item:TAXI|STARTED:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:FMA|CLB AND NAV ARMED
+sw_item:TRANSPONDER|CODE SET, XPNDR
+sw_item:AUTO BRAKE|MAX
+sw_item:CABIN|READY
+sw_item:TAKEOFF CONFIG|TEST, NO ALARM
+sw_item:TAKEOFF MEMO|NO BLUE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_itemvoid:Brakes max 150 C with fans on, max 300 C if the fans did not run
+sw_item:BRAKE TEMPERATURE|CHECK
+sw_item:PACKS 1 AND 2|AS REQUIRED
+sw_item:ENGINE MODE SELECTOR|AS REQUIRED
+sw_item:RUNWAY TURN OFF AND LANDING LIGHTS|ON
+sw_item:NOSEWHEEL LIGHT|TAKEOFF
+sw_item:STROBE|ON
+sw_item:TRANSPONDER|TA/RA
+sw_item:WEATHER RADAR|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:Half forward stick to 80 kt, neutral at 100 kt
+sw_item:THRUST LEVERS|50 PCT N1, STABILIZED:(sim/cockpit2/engine/indicators/N1_percent[0]:>=45)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=45)
+sw_item:THRUST LEVERS|FLEX OR TOGA
+sw_item:ONE HUNDRED KNOTS|CHECK:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:ROTATION|AT VR
+sw_item:POSITIVE RATE|CONFIRMED:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100)
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:8 After Takeoff
+sw_item:GROUND SPOILERS|DISARM
+sw_item:NOSEWHEEL AND TURN OFF LIGHTS|OFF
+sw_item:THRUST LEVERS|CLB
+sw_item:PACKS 1 AND 2|ON
+sw_item:FLAPS AT F SPEED, IF 2 OR 3|ONE NOTCH UP
+sw_item:FLAPS AT S SPEED|0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:APU|AS REQUIRED
+sw_item:ENGINE ANTI ICE|AS REQUIRED
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_item:BARO REFERENCE|STANDARD AT TRANSITION
+sw_item:FCU CRUISE LEVEL|SET
+sw_item:LANDING LIGHTS ABOVE 10000 FT|OFF, RETRACTED
+sw_item:SEAT BELT SIGNS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:10 Cruise
+sw_item:SYSTEM PAGES|CHECK PERIODICALLY
+sw_item:FUEL PREDICTION|CHECK EVERY 30 MINUTES
+sw_item:ARRIVAL PAGE|COMPLETE
+sw_item:PERF APPROACH PAGE|COMPLETE
+sw_item:DESCENT WINDS|ENTER
+sw_item:AUTO BRAKE|AS REQUIRED
+sw_item:ENGINE ANTI ICE|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_item:FCU ALTITUDE|INITIAL APPROACH ALTITUDE
+sw_item:DESCENT MODE|ENGAGE
+sw_item:BARO REFERENCE|ARRIVAL QNH, BOTH SIDES:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING LIGHTS BELOW 10000 FT|ON
+sw_item:SEAT BELT SIGNS|ON
+sw_item:LS AND RAD NAV|AS REQUIRED, CHECKED
+sw_continue:Approach
+
+sw_checklist:Approach:12 Approach
+sw_item:APPROACH PHASE|ACTIVATED
+sw_item:SPEED|MANAGED
+sw_item:FLAPS BELOW 230 KT|1
+sw_item:APPR MODE|ARM
+sw_item:GO AROUND ALTITUDE|SET
+sw_item:FLAPS AT 2000 FT AGL|2
+sw_item:LANDING GEAR|DOWN, GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:GROUND SPOILERS|ARM
+sw_item:AUTO BRAKE|CONFIRM
+sw_item:FLAPS BELOW VFE NEXT|3
+sw_item:FLAPS|FULL OR 3:sim/cockpit2/controls/flap_handle_request_ratio:>=0.7
+sw_item:AUTOTHRUST|SPEED MODE
+sw_item:NOSEWHEEL LIGHT|TAXI
+sw_item:TURN OFF AND LANDING LIGHTS|ON
+sw_item:CABIN|READY
+sw_item:LANDING MEMO|NO BLUE
+sw_continue:Landing
+
+sw_checklist:Landing:13 Landing
+sw_itemvoid:AP off by 400 ft without autoland, flare at 50 ft
+sw_item:THRUST LEVERS AT 20 FT|IDLE
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSE|IDLE, THEN MAX
+sw_item:GROUND SPOILERS|CHECK EXTENDED
+sw_item:REVERSE AT 70 KT|IDLE
+sw_item:AUTO BRAKE BY 20 KT|DISENGAGE
+sw_item:THRUST LEVERS|FORWARD IDLE
+sw_continue:After Landing
+
+sw_checklist:After Landing:14 After Landing
+sw_item:LANDING LIGHTS|OFF
+sw_item:STROBE|AUTO
+sw_item:GROUND SPOILERS|DISARM:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:ENGINE MODE SELECTOR|NORM
+sw_item:WEATHER RADAR|OFF
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|TA/RA OFF
+sw_item:APU MASTER, THEN APU START|ON IF REQUIRED
+sw_item:BRAKE TEMPERATURE|CHECK
+sw_itemvoid:Brake fan not before 5 minutes after landing
+sw_continue:Parking
+
+sw_checklist:Parking:15 Parking
+sw_item:PARKING BRAKE|ON
+sw_item:ANTI ICE|OFF
+sw_item:APU BLEED OR EXTERNAL POWER|ON
+sw_item:ENGINE MASTER SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:TURN OFF, WING, NOSEWHEEL LIGHTS|OFF
+sw_item:BEACON WHEN ENGINES SPOOLED DOWN|OFF
+sw_item:SEAT BELT SIGNS|OFF
+sw_item:FUEL PUMPS, ALL 6|OFF
+sw_item:TRANSPONDER|STANDBY
+sw_item:BRAKE FAN|OFF IF NOT REQUIRED
+sw_continue:Securing the Aircraft
+
+sw_checklist:Securing the Aircraft:16 Securing the Aircraft
+sw_item:PARKING BRAKE|ON
+sw_item:CREW OXYGEN|OFF
+sw_item:ADIRS 1, 3, 2|OFF
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:APU BLEED AND APU MASTER|OFF
+sw_item:EMERGENCY EXIT LIGHT|OFF
+sw_item:NO SMOKING SIGNS|OFF
+sw_item:BATTERIES|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VFE flaps 1 230 KT, 1+F 215 KT
+sw_itemvoid:VFE flaps 2 200 KT, 3 185 KT, FULL 177 KT
+sw_itemvoid:VLO gear retraction 220 KT, extension 250 KT
+sw_itemvoid:VLE gear extended 280 KT or M 0.67
+sw_itemvoid:VMO 350 KT, MMO 0.82
+sw_item:SPEEDS|READ

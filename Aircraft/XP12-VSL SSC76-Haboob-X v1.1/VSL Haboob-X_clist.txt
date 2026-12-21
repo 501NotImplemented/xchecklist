@@ -1,0 +1,47 @@
+# SKYSCENDERS 76 Haboob-X - interactive checklist for Xchecklist
+# Source: VSKYLABS SKYSCENDERS 76 POH.pdf (aircraft folder), Haboob-X section
+# Note: Gear position selects VTOL mode (gear down) or horizontal flight (gear up)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL Haboob-X.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Cold and Dark Start:1 Cold and Dark Start
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:APU SWITCH|ENGAGE, WAIT FOR POWER-UP
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:AUTOMATIC CHECK-UP|COMPLETED
+sw_item:LEFT ENGINE STARTER|HOLD 3 SECONDS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT ENGINE STARTER|HOLD 3 SECONDS:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:LIGHTS|AS DESIRED
+sw_itemvoid:One throttle lever controls both engines
+sw_itemvoid:Auto-brakes engage at idle RPM
+sw_continue:Vertical Takeoff
+
+sw_checklist:Vertical Takeoff:2 Vertical Takeoff
+sw_item:GEAR|DOWN, VTOL MODE:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_continue:Horizontal Flight
+
+sw_checklist:Horizontal Flight:3 Horizontal Flight
+sw_item:GEAR|UP, HORIZONTAL MODE:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AIRSPEED|ABOVE 150 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>150
+sw_itemvoid:Flaps and propeller RPM are automatic
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Slow Down and Landing
+
+sw_checklist:Slow Down and Landing:4 Slow Down and Landing
+sw_item:AIRSPEED|NOT BELOW 150 KT IN HORIZONTAL MODE
+sw_item:GEAR|DOWN, VTOL MODE:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLE|IDLE, AUTO-BRAKES:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):5 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+

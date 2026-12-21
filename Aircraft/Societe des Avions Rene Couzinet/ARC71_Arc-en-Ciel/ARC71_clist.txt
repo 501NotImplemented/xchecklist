@@ -1,0 +1,87 @@
+# Couzinet 71 Arc-en-Ciel - interactive checklist for Xchecklist
+# Source: Documentation supplied with the aircraft, checklist section 5
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ARC71.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MAIN SWITCH|DAY OR NIGHT
+sw_item:SIGNAL LIGHT|CHECK
+sw_item:AMMETER|SHOWS DISCHARGE
+sw_item:FUEL|CHECK
+sw_item:POSITION LIGHTS|AS REQUIRED
+sw_item:GYROCLINOMETER AND CLOCK|SET
+sw_item:MIXTURE|MINIMUM:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[2]:<0.05)
+sw_item:THROTTLES|MINIMUM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:OIL COOLERS|SHUT
+sw_item:START SELECTOR|ARRET
+sw_item:INJECTION|ASPIRATE, THEN INJECT
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:SIGNAL LIGHT|ON
+sw_item:MIXTURE|MAXIMUM:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[2]:>0.95)
+sw_item:MAGNETOS|1+2:(sim/cockpit2/engine/actuators/ignition_key[0]:3)&&(sim/cockpit2/engine/actuators/ignition_key[1]:3)&&(sim/cockpit2/engine/actuators/ignition_key[2]:3)
+sw_item:OIL COOLERS|OPEN
+sw_item:START SELECTOR|ON THE ENGINE TO START
+sw_item:COMPRESSED AIR|8 BAR OR MORE
+sw_item:INJECTION VALVE|HOLD UNTIL START
+sw_item:ALL THREE ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:START SELECTOR|ARRET
+sw_item:POSITION LIGHTS|AS REQUIRED
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:MAGNETOS|TEST AT 1000 RPM, MAX LOSS 100
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:ENGINE SPEED|ABOUT 800 RPM
+sw_item:TRIMS|NEUTRAL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLES|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:LIFT OFF|ABOUT 150 KM/H (81 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=78
+sw_item:ENGINE SPEED|2000 RPM
+sw_item:CLIMB|160 KM/H (86 KT), 10 TO 15 DEG
+sw_item:TRIMS|SET
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:ENGINE SPEED|1800 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1700|1900)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[2]:1700|1900)
+sw_item:TRIMS|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent And Landing
+
+sw_checklist:Descent And Landing:7 Descent And Landing
+sw_item:DESCENT|1000 RPM
+sw_item:APPROACH|1300 RPM, TRIMS NEUTRAL
+sw_item:LANDING|1500 RPM
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|SOFTLY
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MIXTURE|BACK:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[2]:<0.05)
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)
+sw_item:MAGNETOS|0:(sim/cockpit2/engine/actuators/ignition_key[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[1]:0)&&(sim/cockpit2/engine/actuators/ignition_key[2]:0)
+sw_itemvoid:The red emergency button stops all three engines
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:FIRE FLAG (FEU)|IDENTIFY ENGINE
+sw_item:EXTINGUISHER LEVER|PULL
+
+sw_checklist:Speeds:E Speeds
+sw_item:STALL 54 KT|READ
+sw_item:LANDING CONFIGURATION 70 KT|READ
+sw_item:BEST CLIMB 81 KT|READ
+sw_item:VNO 151 KT|READ
+sw_item:VNE 173 KT|READ

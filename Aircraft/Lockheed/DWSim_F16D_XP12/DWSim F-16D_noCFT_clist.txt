@@ -1,0 +1,96 @@
+# DWSim F-16C/D - interactive checklist for Xchecklist
+# Source: DWSim F-16 C&D Manual.pdf, sections 9.1-9.6 and 10, pages 98-109
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DWSim F-16D_noCFT.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CANOPY|CLOSE AND SPIDER LOCK
+sw_item:MASTER FUEL|ON, GUARD CLOSED
+sw_item:ENGINE FEED|NORM
+sw_item:AIR SOURCE|NORM
+sw_item:MAIN POWER|MAIN PWR
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:START SWITCH|START 2
+sw_item:RPM|20 PERCENT MIN, SEC LIGHT OFF:sim/cockpit2/engine/indicators/N2_percent[0]:>=20
+sw_item:THROTTLE|IDLE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:START SWITCH|OFF
+sw_item:MFDS|ON
+sw_item:DED AND HUD BRIGHTNESS|SET
+sw_item:SEAT|LOCK
+sw_item:STANDBY ADI|SET
+sw_item:EGI|NORM, ALIGN THEN NAV
+sw_itemvoid:Alignment takes about 4 minutes
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:ALTIMETER|SET
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:EGI|NAV
+sw_item:CHOCKS|REMOVE
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES AND NWS|CHECK:sim/flightmodel/position/groundspeed:>1
+sw_item:HEADING|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ALT FLAPS|NORM
+sw_item:MANUAL TF FLYUP|ENABLE
+sw_item:TRIM|CENTERED
+sw_item:ENGINE CONTROL|PRI
+sw_item:SPEEDBRAKES|CLOSED
+sw_item:CANOPY|CLOSED
+sw_item:FUEL QUANTITY SELECTOR|NORM
+sw_item:PROBE HEAT|ON
+sw_item:EJECTION LEVER|ARM
+sw_item:FLIGHT CONTROLS|CYCLE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:35|90
+sw_item:MSL FLOOR|SET
+sw_item:WARNING LIGHTS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|ADVANCE:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:INITIAL|ABOUT 300 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<320
+sw_item:LEVEL BREAK|SPEEDBRAKES OPEN
+sw_item:DOWNWIND|GEAR DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:BASE|GEAR CHECK
+sw_item:FINAL|13 DEG AOA
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:DRAG CHUTE|IF NEEDED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHTS|OFF
+sw_item:MFDS|OFF
+sw_item:THROTTLE|IDLE THEN CUTOFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MASTER FUEL|OFF
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:INTERIOR LIGHTS|OFF
+sw_item:MAIN POWER|OFF
+sw_item:CANOPY|OPEN
+
+sw_checklist:Gear Will Not Extend:E Gear Will Not Extend
+sw_item:ALTERNATE GEAR LEVER|USE
+sw_item:GEAR|CHECK DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:Limits:E Limits
+sw_itemvoid:Max 800 KCAS / M2.05
+sw_itemvoid:Stall clean 170 KIAS, landing configuration 130 KIAS
+sw_item:LIMITS|READ

@@ -1,0 +1,197 @@
+# Rutan Model 158 Pond Racer (PT6A) - interactive checklist for Xchecklist
+# Source: VSKYLABS Rutan Model-158 POH.pdf (aircraft folder), condensed pilot checklist and fast guide
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL Rutan-158.acf
+
+sw_checklist:Cockpit Check:1 Cockpit Check
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELEVATOR AND RUDDER TRIMS|ZERO
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:NAV LIGHTS|CHECK, OFF
+sw_item:ANNUNCIATOR PANEL|TEST
+sw_item:BATTERY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FIREWALL SHUTOFF SWITCHES|ON
+sw_item:CANOPY SEAL|RELEASE
+sw_item:FUEL CUTOFF HANDLES|OUT:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:IGNITION AND STARTER SWITCHES|OFF
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:AUTO-FEATHER AND AUTO-IGNITION|OFF
+sw_item:PRESSURIZATION AND POWER PANELS|ALL OFF
+sw_item:BLEED LEFT AND RIGHT|ON
+sw_item:ANTI-ICE AND DE-ICE|ALL OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:AUTOPILOT SERVO|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:BOOST PUMPS AND CROSSFEED|ALL OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:CONTROLS|FREE
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROP LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:OXYGEN|NORM, ON, FLOW CHECKED
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:CROSSFEED|CHECK, OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:STROBE AND NAV LIGHTS|ON:(sim/cockpit2/switches/strobe_lights_on:1)&&(sim/cockpit2/switches/navigation_lights_on:1)
+sw_item:LH IGNITION|ON
+sw_item:LH STARTER|ENGAGE
+sw_item:LH FUEL CUTOFF|PUSH IN ABOVE 15 PERCENT N1:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ITT|BELOW 1000 C
+sw_item:LH IGNITION|OFF ABOVE 40 PERCENT N1
+sw_item:LH GENERATOR|ON, CHECK LOAD:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:INVERTER 1|ON
+sw_item:AVIONICS SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RH IGNITION|ON
+sw_item:RH STARTER|ENGAGE
+sw_item:RH FUEL CUTOFF|PUSH IN ABOVE 15 PERCENT N1:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ITT|BELOW 1000 C
+sw_item:RH IGNITION|OFF ABOVE 40 PERCENT N1
+sw_item:RH GENERATOR|ON, CHECK LOAD:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:INVERTER 2|ON
+sw_continue:After Start and Taxi
+
+sw_checklist:After Start and Taxi:4 After Start and Taxi
+sw_item:CANOPY SEAL|ON, BLUE LIGHT
+sw_item:PRESS MODE|NORM
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:LIGHTS|AS REQUIRED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:STICK|KEEP AFT PRESSURE
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:TURN INDICATORS AND COMPASS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:STICK|FULL AFT:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:POWER|30 PERCENT TORQUE
+sw_item:ENGINE ANTI-ICE|ON, TORQUE DROPS, BOTH ENGINES
+sw_item:POWER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AUTO-FEATHER TEST|PUSH AND HOLD
+sw_item:POWER|78-80 PERCENT N1, 2 LIGHTS ON
+sw_item:LH THROTTLE|REDUCE, LIGHT 2 OUT, LH FEATHERS
+sw_item:LH THROTTLE|BACK TO 78-80 PERCENT N1
+sw_item:AUTO-FEATHER TEST|REPEAT OPPOSITE ENGINE
+sw_item:MANUAL FEATHER|CHECK BOTH ENGINES
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:AUTOPILOT SERVO|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:TRIMS|NEUTRAL
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:PROP LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:AUTO-FEATHER|ARMED
+sw_item:ANTI-ICE AND DE-ICE|AS REQUIRED
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:PRESSURIZATION AND FUEL LEVEL|CHECKED
+sw_item:BLEED AIR|OPEN
+sw_item:ANNUNCIATOR PANELS|CHECK
+sw_item:BOOSTER PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:AUTO-IGNITION|ARMED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|TORQUE ABOVE 80 PERCENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFTOFF|100 KT:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Apply brakes, stay below 180 kt until gear is locked up
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:CLIMB POWER|SET MAXIMUM
+sw_item:PROPELLERS|1800 RPM
+sw_item:AUTO-FEATHER|OFF
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:PRESSURIZATION|CHECKED
+sw_item:CLIMB SPEED|250 KT TO MACH 0.55
+sw_itemvoid:Then climb at Mach 0.55
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:LONG RANGE CRUISE|MACH 0.55 AT FL250
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:WINDSHIELD ANTI-ICE|AS REQUIRED
+sw_item:DESCENT POWER|AS REQUIRED
+sw_item:PROPELLERS|2200 RPM FOR RAPID DESCENT
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:PRESSURIZATION|CHECKED
+sw_item:AUTO-FEATHER|ARMED
+sw_item:PROP LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:SPEED FOR GEAR|BELOW 180 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<180
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+sw_item:ANNUNCIATOR PANEL|CHECKED
+sw_item:APPROACH SPEED|150-180 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:145|185
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_item:AUTOPILOT SERVO|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:GEAR|CHECK DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+sw_item:FINAL SPEED|130-150 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=152
+sw_item:THRESHOLD SPEED|100-120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=122
+sw_itemvoid:Reduce power gradually in the flare, not abruptly to idle
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_itemvoid:No brakes until the tailwheel settles, stick aft in braking
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:ANTI-ICE AND DE-ICE|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:AUTO-IGNITION AND AUTO-FEATHER|OFF
+sw_item:TRIMS|NEUTRAL
+sw_item:CANOPY SEAL|RELEASE
+sw_item:PRESS MODE|RAM
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:INVERTERS|OFF
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/taxi_light_on:0)
+sw_item:ITT|CHECKED
+sw_item:FUEL CUTOFF HANDLES|PULL:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:PROPELLER LEVERS|FEATHERED
+sw_item:BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:CROSSFEED|OFF
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|MAXIMUM WITHIN LIMITS
+sw_item:AIRSPEED|ABOVE 110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>110
+sw_item:GEAR|UP BELOW 180 KT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+
+sw_checklist:Engine Failure Or Fire:E Engine Failure Or Fire
+sw_item:THROTTLE AFFECTED ENGINE|IDLE
+sw_item:PROPELLER LEVER|FEATHER
+sw_item:FUEL CUTOFF HANDLE|PULL
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+sw_item:AUTO-IGNITION|OFF
+sw_item:GENERATOR AFFECTED ENGINE|OFF
+sw_item:ELECTRICAL LOAD|CHECK
+sw_itemvoid:In case of fire
+sw_item:FIRE EXTINGUISHER|ACTUATE
+sw_item:FIREWALL VALVE|CLOSED
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 110 kt in speed table, liftoff 100 in checklist
+sw_itemvoid:Single engine climb and best glide about 150 kt
+sw_itemvoid:Gear max 180, stall about 90-100 kt
+sw_item:SPEEDS|READ

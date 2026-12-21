@@ -1,0 +1,96 @@
+# Piper PA-18 Super Cub - interactive checklist for Xchecklist
+# Source: X-Plane PA-18 Super Cub Pilot's Operating Manual (Laminar), pages 29-50
+# Note: Manual is for the PA-18-150; the Large Window Mod is a PA-18-180 based on the same model
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: PA-18-180_big window.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN DOOR|CLOSED
+sw_item:PARKING BRAKE|CHECK ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MASTER (BATTERY)|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL PRIMER, COLD WEATHER ONLY|3 CYCLES
+sw_item:STARTER BUTTON|PUSH AND RELEASE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK IN GREEN:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:60|86
+sw_item:AMMETER|CHECK CHARGING
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS YAW|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:DIRECTIONAL GYRO|SET FROM COMPASS
+sw_item:TRANSPONDER|ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:OIL TEMP AND PRESSURE|CHECK
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:MAGNETOS|TEST, RPM DROP
+sw_item:CARBURETOR HEAT|TEST, RPM DROP
+sw_item:AMMETER|CHECK
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CABIN DOOR AND WINDOW|CLOSED
+sw_item:MIXTURE|CHECK FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|CHECK OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ELEVATOR TRIM|SET SLIGHTLY NOSE DOWN
+sw_item:FLAPS|ONE NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_itemvoid:Rotate 40 KIAS
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLE|SET AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:ALTIMETER|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FLAPS|AS REQUIRED
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TRANSPONDER|OFF
+sw_item:MIXTURE|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MASTER (BATTERY)|OFF:sim/cockpit2/electrical/battery_on[0]:0

@@ -1,0 +1,148 @@
+# Junkers Ju 87 B-2 - interactive checklist for Xchecklist
+# Source: Original German manual Betriebsanleitung Ju 87 B-2, June 1940, section 10
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: JU87.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CIRCUIT SWITCHES|ON
+sw_item:OXYGEN VALVES|OPEN FOR HIGH FLIGHT
+sw_item:CONTROLS|FREE
+sw_item:ALTIMETER|SET
+sw_item:TRIMS|CENTER MARKS
+sw_item:FLAP LEVER|0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:DIVE BRAKE LEVER|0:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:TAILWHEEL LOCK|LOOSE
+sw_item:SUPERCHARGER|LOW GEAR (BODENLADER)
+sw_item:OIL COOLER FLAPS|OPEN
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL COCK|TOP POSITION, BOTH TANKS
+sw_item:ELECTRIC FUEL PUMPS|CHECK BRIEFLY, 0.75 AT
+sw_item:HAND FUEL PUMP|CHECK PRESSURE
+sw_item:IGNITION|M1+M2
+sw_item:THROTTLE|IDLE OR SLIGHTLY OPEN
+sw_item:PRIMER|6 TO 8 STROKES, NOT IF WARM
+sw_item:STARTER HANDLE|PUSH ABOUT 10 SEC
+sw_item:STARTER HANDLE|PULL UNTIL ENGINE FIRES
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|WITHIN 15 SEC OR STOP
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:3 Warm-up
+sw_item:ENGINE SPEED|600 RPM UNTIL OIL PRESSURE
+sw_item:ENGINE SPEED|1000 TO 1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1000|1250
+sw_item:OIL PRESSURE|MAX 7 AT
+sw_item:COOLANT OUTLET|60 TO 70 C
+sw_item:OIL INLET|30 TO 40 C
+sw_item:BRAKES|HOLD AT 1600 RPM:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLAPS AND DIVE BRAKES|CHECK OPERATION
+sw_item:GENERATOR|CHECK CHARGE AT 1400 RPM
+sw_item:PROPELLER|CYCLE SEVERAL TIMES
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:RADIATOR FLAPS|OPEN
+sw_item:FLAPS|0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELEVATOR|FULL BACK
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|MIN 2200 RPM AT 1.35 ATA
+sw_item:MAGNETOS|CHECK AT 0.90 TO 1.00 ATA
+sw_itemvoid:Max drop 50 rpm on M1, 100 rpm on M2
+sw_item:ENGINE SPEED|1000 TO 1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1000|1250
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:RADIATOR FLAPS|FULL OPEN
+sw_item:FLAPS|START
+sw_item:TAILWHEEL|ROLL STRAIGHT, THEN LOCK
+sw_item:PITOT HEAT|ON IF HUMID AND BELOW 0 C
+sw_item:FUEL PUMPS|ON
+sw_item:ELEVATOR|FREE
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|FULL, 2300 RPM, 1.35 ATA:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:LIFT OFF|115 KM/H (62 KT):sim/flightmodel/failures/onground_any:0
+sw_itemvoid:1.35 ata for 1 minute only
+sw_item:THROTTLE|1.15 ATA, 2300 RPM, MAX 30 MIN
+sw_item:SAFE ALTITUDE|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|215 KM/H (116 KT)
+sw_itemvoid:10 km/h less for each 1000 m
+sw_item:FUEL PUMPS|OFF
+sw_item:AT 3500 M|SUPERCHARGER AUTOMATIC
+sw_item:COOLANT|60 TO 95 C
+sw_item:OIL INLET|30 TO 90 C
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:PROPELLER LEVER|CRUISE (STURZ-REISE)
+sw_item:ENGINE|2100 RPM, 1.10 ATA
+sw_item:COOLANT AND OIL|70 TO 80 C
+sw_item:OIL PRESSURE|4 TO 6 AT
+sw_item:FUEL PRESSURE|1.0 TO 1.5 AT
+sw_item:FUEL TANKS|CHECK EVEN USE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:FUEL PUMPS|ON
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS|LANDING:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH SPEED|150 KM/H (81 KT)
+sw_item:TOUCHDOWN|THREE-POINT:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|AS LITTLE AS POSSIBLE
+sw_item:TAILWHEEL LOCK|LOOSE
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:FLAPS|LEAVE IN LANDING POSITION
+sw_itemvoid:They retract by themselves as speed builds
+sw_item:SAFE ALTITUDE|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:RADIATOR FLAPS|FULL OPEN
+sw_item:ENGINE SPEED|1400 RPM, MIN 2 MIN
+sw_item:COOLANT|BELOW 60 C IF POSSIBLE
+sw_item:MAGNETOS|1 MIN ON M1, 1 MIN ON M2
+sw_item:PROPELLER LEVER|CRUISE
+sw_item:FUEL COCK|CLOSED
+sw_item:IGNITION|OFF
+sw_item:RADIATOR FLAPS|CLOSE
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAIN CUT-OUT SWITCH|PRESS
+
+sw_checklist:Engine Trouble:E Engine Trouble
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL COCK|CLOSED
+sw_item:IGNITION|OFF
+sw_item:PROPELLER LEVER|CRUISE
+sw_item:GLIDE SPEED|160-180 KM/H (86-97 KT)
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:CANOPIES|OPEN
+sw_item:FLARES|JETTISON
+sw_item:MAIN CUT-OUT SWITCH|PRESS
+
+sw_checklist:Hydraulic Failure:E Hydraulic Failure
+sw_item:LEVER OF THE SYSTEM|SELECT
+sw_item:HAND PUMP|OPERATE
+sw_itemvoid:Takes 3 to 4 times longer
+
+sw_checklist:Speeds:E Speeds
+sw_item:STALL 130 KM/H (70 KT), FLAPS 110 (59)|READ
+sw_item:LIFT OFF 115 KM/H (62 KT)|READ
+sw_item:CLIMB 215 KM/H (116 KT)|READ
+sw_item:APPROACH 150 KM/H (81 KT)|READ
+sw_item:GLIDE 160-180 KM/H (86-97 KT)|READ
+sw_item:MAX DIVE 600 KM/H (324 KT)|READ

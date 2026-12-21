@@ -1,0 +1,214 @@
+# Airbus A350-900 (FlightFactor) - interactive checklist for Xchecklist
+# Source: Interactive checklist of the add-on (normal.txt in the aircraft folder), v1.7
+# Note: Most switches are custom, so items are ticked by hand. The add-on also has its own interactive checklist
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A350_xp11.acf
+
+sw_checklist:Power-up:1 Power-up
+sw_item:ENGINE MASTER SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ENGINE START SELECTOR|NORM
+sw_item:WIPERS|OFF
+sw_item:BAT 1, EMER 1, EMER 2, BAT 2|ON
+sw_item:EXTERNAL POWER 1 AND 2|ON IF AVAILABLE
+sw_item:ECAM|ON, AUTO MODE
+sw_item:NSS DATA TO AVCS, CAB DATA TO NSS|ON
+sw_item:COOLING AND CABIN FANS|ON
+sw_item:APU MASTER, THEN APU START|ON
+sw_item:APU|AVAIL
+sw_item:RMP 1 AND 2|CONFIRM, TUNE FREQUENCIES
+sw_item:SQUAWK|SELECT
+sw_item:APU AND ENGINE FIRE TEST|PERFORM
+sw_continue:Cockpit Preparation
+
+sw_checklist:Cockpit Preparation:2 Cockpit Preparation
+sw_item:CREW OXYGEN|ON
+sw_item:PRIM AND SEC COMPUTERS|ON
+sw_item:ADIRS 1, 2, 3|NAV
+sw_item:ADR AND IR 1, 2, 3|ON
+sw_item:STROBE AND BEACON|OFF
+sw_item:NAV LIGHTS|ON
+sw_item:SEAT BELTS AND NO SMOKING|ON
+sw_item:CROSSBLEED, AIR FLOW|AUTO, NORM
+sw_item:ALL BATTERIES CURRENT|BELOW 60 A
+sw_item:APU GENERATOR|ON
+sw_item:ENGINE GENERATORS|ON, FAULT LIGHTS VISIBLE
+sw_item:FUEL PUMPS MAIN AND 1, 2|ON
+sw_item:FUEL PUMPS STANDBY AND CTR FEED|AUTO
+sw_item:HYD ELEC PUMPS GREEN, YELLOW|ON
+sw_item:GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:ANTI SKID|ON
+sw_item:PARKING BRAKE|ON
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:REVERSE LEVERS|STOWED
+sw_item:SURV SYSTEMS 1 AND 2|ON
+sw_item:TRANSPONDER, TCAS|AUTO, TA/RA
+sw_item:WEATHER RADAR AND TAWS MODES|AUTO, ON
+sw_item:FMS INIT PAGE|COMPLETE
+sw_item:BARO REFERENCE|SET, BOTH
+sw_item:FCU ALTITUDE|INITIAL CLEARANCE
+sw_continue:Before Pushback
+
+sw_checklist:Before Pushback:3 Before Pushback
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ZFW AND ZFCG IN FMS|CHECK
+sw_item:EXTERNAL POWER|OFF
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|OFF
+sw_item:PUSHBACK TRUCK|CALL
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:HYD ENGINE 1 AND 2 PUMPS|ON
+sw_item:BEACON|ON
+sw_item:APU BLEED|ON
+sw_item:ECAM AUTO MODE|CHECK
+sw_item:ENGINE START SELECTOR|START
+sw_item:ENGINE MASTER 1|ON
+sw_item:ENGINE 1|AVAIL, N1 ABOVE 20 PCT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE MASTER 2|ON
+sw_item:ENGINE 2|AVAIL, N1 ABOVE 20 PCT:(sim/flightmodel/engine/ENGN_running[1]:1)&&((sim/cockpit2/engine/indicators/N1_percent[0]:>=20)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=20))
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:PARKING BRAKE|ON
+sw_item:ENGINE START SELECTOR|NORM
+sw_item:ENGINE BLEEDS 1 AND 2|ON
+sw_item:APU BLEED|OFF
+sw_item:PACKS AND HOT AIR 1 AND 2|ON
+sw_item:ANTI ICE|AS REQUIRED
+sw_item:APU MASTER AND APU GENERATOR|OFF
+sw_item:GROUND SPOILERS|ARM
+sw_item:RUDDER TRIM|ZERO
+sw_item:FLAP LEVER|SET FOR TAKEOFF
+sw_item:PITCH TRIM|CHECK
+sw_item:ECAM STATUS|CHECK
+sw_item:ELMU, PAX SYS, GALLEY, COMMERCIAL|ON
+sw_item:CABIN ALTITUDE AND V/S MODE|AUTO
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:NOSE LIGHTS|TAXI
+sw_item:RUNWAY TURN OFF LIGHTS|ON
+sw_item:PARKING BRAKE|OFF
+sw_item:TAXI|STARTED:sim/flightmodel/position/groundspeed:>1
+sw_item:AUTOBRAKE|RTO
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:PACKS|ON
+sw_item:TAXI CAMERA|OFF
+sw_item:ND RANGE AND EFIS OPTIONS|CHECK
+sw_item:STROBE LIGHTS|ON
+sw_item:TABLE|STOWED
+sw_item:TCAS|TA/RA
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:8 Takeoff
+sw_item:CHRONO|START
+sw_item:THRUST LEVERS|FLEX OR TOGA:(sim/cockpit2/engine/indicators/N1_percent[0]:>=60)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=60)
+sw_item:ROTATION|AT VR
+sw_item:AIRCRAFT|AIRBORNE:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100)
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:THRUST LEVERS|CL
+sw_item:FLAPS|ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RUNWAY TURN OFF LIGHTS|OFF
+sw_item:GROUND SPOILERS|DISARM:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:APU BLEED AND APU MASTER|OFF
+sw_item:ANTI ICE|AS REQUIRED
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_item:BARO REFERENCE|STD AS REQUIRED
+sw_item:CRUISE FL|SET
+sw_item:SEAT BELTS|AS REQUIRED
+sw_item:ECAM MEMO|REVIEW
+sw_item:OPTIMUM AND MAXIMUM ALTITUDE|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:10 Cruise
+sw_item:ALT CRZ|CHECK
+sw_item:ECAM MEMO AND SYSTEM PAGES|REVIEW
+sw_item:WEATHER|OBTAINED
+sw_item:APPROACH DATA|INSERT
+sw_item:AUTOBRAKE|AS REQUIRED
+sw_itemvoid:On short runways use 3 or higher
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_item:BARO REFERENCE|SET
+sw_item:EXTERIOR LIGHTS AT 10000 FT|SET
+sw_item:SEAT BELTS|ON
+sw_item:RATE OF DESCENT AND SPEED BRAKES|AS REQUIRED
+sw_continue:Approach
+
+sw_checklist:Approach:12 Approach
+sw_item:APPROACH PHASE AND MANAGED SPEED|CHECK
+sw_item:APPROACH MODE|SELECT
+sw_item:FLAPS|1
+sw_item:TCAS|TA/RA
+sw_item:FLAPS|2
+sw_item:GEAR LEVER|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AUTOBRAKE|CONFIRM
+sw_item:GROUND SPOILERS|ARM
+sw_item:LANDING LIGHTS|ON
+sw_item:FLAPS|3, THEN FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:ECAM WHEEL PAGE|CHECK
+sw_item:TABLE|STOWED
+sw_continue:Landing
+
+sw_checklist:Landing:13 Landing
+sw_itemvoid:Stabilized by 500 ft in landing configuration at VAPP
+sw_item:AUTOPILOT, MANUAL LANDING|OFF
+sw_item:THRUST LEVERS IN FLARE|IDLE
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSERS|PULL
+sw_item:GROUND SPOILERS|CHECK DEPLOYED
+sw_item:REVERSERS BELOW 40 KT|IDLE, THEN STOW
+sw_item:AUTOBRAKE|DISARMED
+sw_continue:After Landing
+
+sw_checklist:After Landing:14 After Landing
+sw_item:GROUND SPOILERS|DISARM:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:APU MASTER, THEN APU START|ON
+sw_item:APU BLEED|ON WHEN AVAIL
+sw_item:ENGINE START SELECTOR|NORM
+sw_item:ANTI ICE|AS REQUIRED
+sw_item:LANDING LIGHTS|OFF
+sw_item:NOSE LIGHTS|TAXI
+sw_item:STROBE LIGHTS|OFF
+sw_item:WEATHER AND TERRAIN ON ND|OFF
+sw_item:BRAKE TEMPERATURE|MONITOR
+sw_continue:Parking
+
+sw_checklist:Parking:15 Parking
+sw_item:NOSE AND RUNWAY TURN OFF LIGHTS|OFF
+sw_item:ANTI ICE, WING, ENGINE, PROBE|OFF
+sw_item:PARKING BRAKE|ON
+sw_item:ENGINE MASTER SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEAT BELTS|OFF
+sw_item:BEACON|OFF
+sw_item:FUEL PUMPS 1 AND 2|OFF
+sw_continue:Securing the Aircraft
+
+sw_checklist:Securing the Aircraft:16 Securing the Aircraft
+sw_item:PARKING BRAKE|ON
+sw_item:CREW OXYGEN|OFF
+sw_item:ADIRS 1, 2, 3|OFF
+sw_item:APU BLEED|OFF
+sw_item:EXTERNAL POWER|ON IF AVAILABLE
+sw_item:APU MASTER|OFF
+sw_item:NO SMOKING|OFF
+sw_item:FUEL PUMPS AND FEEDS|OFF
+sw_item:ALL 4 BATTERIES|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:THRUST LEVERS|TOGA:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATION|CHECK
+sw_item:GEAR LEVER|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:NAV MODE|SELECT
+sw_item:THRUST LEVERS|CL
+sw_item:FLAPS|ZERO ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05

@@ -1,0 +1,179 @@
+# McDonnell F-101B Voodoo - interactive checklist for Xchecklist
+# Source: Flight Manual T.O. 1F-101B-1 (15 July 1963), pages 2-5 to 2-42 and 3-2 to 3-6, usaf-sig.org
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: McDonnell-F-101B Voodoo.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PUSHER AND HORN SWITCHES|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:EMERGENCY GEAR HANDLE|IN AND SECURE
+sw_item:LANDING AND TAXI LIGHTS|OFF
+sw_item:SPEED BRAKE SWITCH|CLOSED
+sw_item:ENGINE MASTER SWITCHES|OFF
+sw_item:ENGINE FUEL CONTROL SWITCHES|NORM
+sw_item:ANTI-SKID|ON AND TEST
+sw_item:GEAR INDICATORS|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:DRAG CHUTE HANDLE|IN AND SECURE
+sw_item:ALTIMETER|SET
+sw_item:TAKEOFF TRIM|SET
+sw_item:FIRE WARNING|TEST
+sw_item:GENERATOR SWITCHES|ON
+sw_item:PITOT HEAT|TEST AND OFF
+sw_item:ILS/TACAN|ON
+sw_item:WARNING LIGHTS|TEST
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:EXTERNAL POWER AND AIR|CONNECT
+sw_item:LEFT ENGINE MASTER|ON
+sw_item:LEFT START SWITCH|START
+sw_item:LEFT THROTTLE WHEN RPM RISES|IDLE
+sw_itemvoid:Shut down if there is no light-off within 10 seconds
+sw_item:FUEL FLOW|800-1000 PPH
+sw_item:EGT|WITHIN LIMITS
+sw_item:OIL PRESSURE|35 PSI MINIMUM
+sw_item:LEFT ENGINE|RUNNING, IDLE STABILIZED:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:POWER SELECTOR|GEN
+sw_item:BATTERY SWITCH|ON
+sw_item:HYDRAULIC PRESSURE|WITHIN LIMITS
+sw_item:RIGHT ENGINE|START THE SAME WAY
+sw_item:RIGHT ENGINE|RUNNING, IDLE STABILIZED:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:EXTERNAL POWER AND AIR|DISCONNECT
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:PITCH CONTROL|CHECK:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:STAB AUGMENTATION SWITCH|STAB-AUG
+sw_item:SPEED BRAKES|TEST
+sw_item:FLAPS|EXTEND AND CHECK:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:EMERGENCY FUEL CONTROL|TEST, THEN NORMAL
+sw_item:NOSE GEAR STEERING|ENGAGE
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Do not exceed 25 knots
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CANOPY|CLOSED, LIGHT OUT:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TAKEOFF TRIM|SET, LIGHT ON
+sw_item:EPR GAGES|SET
+sw_item:VOLTMETER|115 V
+sw_item:BATTERY|ON
+sw_item:PITOT HEAT|ON
+sw_item:ENGINES, ONE AT A TIME|OPEN, EPR WITHIN LIMITS
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_itemvoid:Hold brakes at 80 percent rpm, check instruments, release
+sw_item:THROTTLES|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_itemvoid:Nose wheel off at about 155 KIAS, 5 degrees pitch
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AFTERBURNERS|AS REQUIRED
+sw_item:EPR GAGES|CHECK
+sw_item:AIRSPEED|350 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=350
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_itemvoid:Pitch 10 deg military thrust, 25 deg maximum thrust
+sw_item:PUSHER SWITCH ABOVE 5000 FT|ON
+sw_item:CABIN PRESSURE|NORM
+sw_item:ALTIMETER AT 23500 FT|29.92
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:FUEL QUANTITY SELECTOR|TOTAL
+sw_item:EXTERNAL AND WING TANK FUEL|TRANSFER
+sw_item:FUSELAGE TANK TRANSFER|NORM WHEN TANKS EMPTY
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ALTIMETER BELOW FL 240|STATION PRESSURE
+sw_item:DEFROST|NORM
+sw_item:FUEL QUANTITY|CHECK, ON NO. 2
+sw_item:MASTER ARM|SAFE
+sw_item:HYDRAULIC PRESSURE|WITHIN LIMITS
+sw_item:PUSHER SWITCH AT 5000 FT|OFF
+sw_item:AFCS|STAND-BY
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:BREAK|350 KIAS
+sw_item:THROTTLES|80 PERCENT RPM MINIMUM
+sw_item:SPEED BRAKES|OPEN, CLOSE AT 250 KIAS
+sw_item:AIRSPEED|BELOW 250 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=250
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|EXTEND:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:BASE LEG|220-230 KIAS
+sw_item:SPEED BRAKES ON FINAL|OPEN
+sw_itemvoid:Final 185, touchdown 170 KIAS with 6000 lb of fuel
+sw_itemvoid:Keep power on until over the runway, then idle
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:DRAG CHUTE|DEPLOY
+sw_item:NOSE GEAR AT 120 KIAS|LOWER
+sw_item:BRAKES BELOW 110 KNOTS|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED BRAKES|CLOSE
+sw_item:COCKPIT PRESSURIZATION|RAM AND DUMP
+sw_item:UNESSENTIAL ELECTRICAL EQUIPMENT|OFF
+sw_item:DRAG CHUTE|RELEASE
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:BRAKES|APPLY
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LEFT THROTTLE|CLOSED
+sw_item:HYDRAULIC PRESSURE|WITHIN LIMITS
+sw_item:RIGHT THROTTLE|CLOSED
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ENGINE MASTER SWITCHES|OFF
+sw_item:BATTERY SWITCH|OFF
+sw_item:ELECTRICAL SWITCHES EXCEPT GENERATORS|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:DRAG CHUTE|JETTISON IF DEPLOYED
+sw_item:THROTTLES|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:SPEED BRAKES|CLOSE
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure on Takeoff:E Engine Failure on Takeoff
+sw_item:OPERATING ENGINE|AFTERBURNER
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:EXTERNAL TANKS|JETTISON IF ALTITUDE NOT HELD
+sw_item:FLIGHT|STRAIGHT AHEAD
+sw_item:FLAPS AT SAFE SPEED|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FAILED ENGINE|THROTTLE CLOSED, MASTER OFF
+sw_item:LAND|AS SOON AS PRACTICABLE
+
+sw_checklist:Engine Failure in Flight:E Engine Failure in Flight
+sw_item:FAILED ENGINE|DETERMINE
+sw_item:THROTTLE, FAILED ENGINE|CLOSED
+sw_item:NON-MECHANICAL FAILURE|ATTEMPT AIR START
+sw_item:MECHANICAL FAILURE|SHUT DOWN
+sw_item:LAND|AS SOON AS PRACTICABLE
+
+sw_checklist:Air Start:E Air Start
+sw_itemvoid:Below 30000 ft; keep at least 250 KIAS
+sw_item:THROTTLE, FAILED ENGINE|CLOSED
+sw_item:EMERGENCY IGNITION BUTTON|DEPRESS
+sw_item:THROTTLE|IDLE
+sw_item:RPM AND EGT|CHECK
+sw_item:NO START|FUEL CONTROL EMERG, REPEAT
+
+sw_checklist:Compressor Stall:E Compressor Stall
+sw_item:NOSE|DOWN IF SPEED LOW
+sw_item:THROTTLE|RETURN TO ORIGINAL POSITION
+sw_item:STALL CONTINUES WITH HIGH EGT|THROTTLE CLOSED
+sw_item:AIR START|ATTEMPT

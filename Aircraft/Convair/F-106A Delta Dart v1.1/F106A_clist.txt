@@ -1,0 +1,160 @@
+# Convair F-106A Delta Dart - interactive checklist for Xchecklist
+# Source: T.O. 1F-106A-1CL-1 pilot checklist, 30 Oct 1978 (usaf-sig.org), N-13 to N-33 and E pages
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F106A.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:NAVIGATION LIGHTS|ON
+sw_item:BOOST PUMPS|ON
+sw_item:MASTER ELECTRICAL|ON
+sw_item:IGNITION BUTTON|HOLD
+sw_item:THROTTLE|START, THEN OFF
+sw_item:THROTTLE|IDLE WHEN RPM RISES
+sw_item:FUEL FLOW AND EGT|RISING
+sw_item:HYDRAULIC LIGHT|OUT AT 8 TO 10 PERCENT
+sw_item:IGNITION BUTTON|RELEASE AT 30 PERCENT
+sw_item:IDLE|59 TO 61 PERCENT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE LIGHT|OUT
+sw_item:EXTERNAL POWER|DISCONNECT
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_item:GENERATOR|ON
+sw_item:MA-1 SYSTEM|ON
+sw_item:BOOST PUMPS|ON
+sw_item:OXYGEN|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:PITOT HEAT|CHECK, THEN OFF
+sw_item:SPEED BRAKES|CHECK
+sw_item:HYDRAULIC PRESSURE|2900 TO 3100 PSI
+sw_item:FLIGHT MODE|PITCH DAMPER
+sw_item:TRIM|SET
+sw_item:INSTRUMENTS|CHECK
+sw_item:BAROMETER|SET
+sw_item:CHOCKS|REMOVE
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:BRAKES AND NWS|CHECK:sim/flightmodel/position/groundspeed:>1
+sw_item:IDLE THRUST CONTROL|AS DESIRED
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:CABIN AIR|PRESS
+sw_item:IDLE THRUST CONTROL|OFF
+sw_item:FLIGHT MODE|DIRECT MANUAL
+sw_item:WARNING LIGHTS|OUT
+sw_item:NAVIGATION LIGHTS|ON
+sw_item:PITOT HEAT|ON
+sw_item:IFF|ON
+sw_item:FUEL CONTROL|EMERGENCY CHECK
+sw_item:THROTTLE|FULL MIL, CHECK EGT AND RPM
+sw_item:OIL QUANTITY|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:THROTTLE|AFTERBURNER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:NOSE|RAISE AT 120 TO 135 KCAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=118
+sw_item:LIFT-OFF|10 DEG NOSE UP:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:FLIGHT MODE|PITCH DAMPER ABOVE 5000 FT
+sw_item:ALTIMETER|29.92 AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:FUEL QUANTITY AND BALANCE|CHECK
+sw_item:ALTIMETER|SET
+sw_item:BOOST PUMPS|ON
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:CANOPY DEFOG|AS REQUIRED
+sw_item:IDLE THRUST CONTROL|OFF
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:LANDING LIGHTS|ON
+sw_item:FLIGHT MODE|DIRECT MANUAL
+sw_item:SPEED BRAKES|OUT
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:TOUCHDOWN|THROTTLE IDLE IN FLARE:(sim/flightmodel/failures/onground_any:1)&&(sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05)
+sw_item:DRAG CHUTE|PULL
+sw_item:NOSE|LOWER
+sw_item:IDLE THRUST CONTROL|ON
+sw_item:BRAKES|APPLY
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|MIL OR MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:DRAG CHUTE HANDLE|IN
+sw_item:SPEED BRAKES|CLOSED
+sw_item:IDLE THRUST CONTROL|OFF
+sw_item:LANDING GEAR|UP WHEN AIRBORNE:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+
+sw_checklist:After Landing:10 After Landing
+sw_item:DRAG CHUTE|JETTISON
+sw_item:IFF|OFF
+sw_item:TRIM|TAKEOFF
+sw_item:LANDING LIGHT|OFF
+sw_item:OXYGEN AND CABIN AIR|OFF
+sw_item:PITOT HEAT AND ANTI-ICE|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:CANOPY|OPEN
+sw_item:MA-1 SYSTEM|OFF
+sw_item:BOOST PUMPS|OFF
+sw_item:IDLE THRUST CONTROL|OFF
+sw_item:GENERATOR|OFF
+sw_item:THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:UHF|OFF
+sw_item:MASTER ELECTRICAL|OFF
+
+sw_checklist:Abort Takeoff:E Abort Takeoff
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:DRAG CHUTE|PULL
+sw_item:TAILHOOK|EXTEND IF NEEDED
+sw_item:NOSE WHEEL STEERING|ENGAGE
+sw_item:IDLE THRUST CONTROL|ON
+sw_item:BRAKES|APPLY
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:THROTTLE|MINIMUM THRUST
+sw_itemvoid:Only if fire is confirmed, continue
+sw_item:THROTTLE|OFF
+sw_item:FUEL SHUTOFF|CLOSE
+sw_itemvoid:Fire continues, eject
+
+sw_checklist:Air Start:E Air Start
+sw_item:THROTTLE|INBOARD
+sw_item:FUEL CONTROL|EMERGENCY
+sw_item:IGNITION BUTTON|PRESS
+sw_itemvoid:No start, throttle off and 250 KCAS
+sw_item:IGNITION BUTTON|HOLD
+sw_item:THROTTLE|START, OFF, IDLE
+sw_item:RAT|EXTEND
+
+sw_checklist:Gear Emergency Extension:E Gear Emergency Extension
+sw_item:SPEED|BELOW EMERGENCY EXTENSION LIMIT
+sw_item:EMERGENCY GEAR|EXTEND
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:GEAR|DOWN AND LOCKED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:LANDING OR TAXI LIGHTS|ON
+
+sw_checklist:Flameout Landing:E Flameout Landing
+sw_item:RAT|EXTEND
+sw_item:HIGH KEY|250 KCAS, 12,000 FT MINIMUM
+sw_item:GEAR|EMERGENCY EXTEND
+sw_item:LOW KEY|230 KCAS MINIMUM
+sw_item:THROTTLE, FUEL, MASTER SWITCH|OFF
+sw_item:TOUCHDOWN|155 TO 175 KCAS:sim/flightmodel/failures/onground_any:1
+sw_item:DRAG CHUTE|DEPLOY

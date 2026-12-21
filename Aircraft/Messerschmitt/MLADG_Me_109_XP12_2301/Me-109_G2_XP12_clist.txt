@@ -1,0 +1,73 @@
+# Messerschmitt Me 109 (MLADG) - interactive checklist for Xchecklist
+# Source: MLADG Me 109 manual supplied with the aircraft, pp 18-19 (G-2, G-6, G-10, K-4, F-4)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Me-109_G2_XP12.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:MAIN BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL CUT-OFF LEVER|UP
+sw_item:FUEL PUMPS|ON
+sw_item:THROTTLE|ONE THIRD:sim/cockpit2/engine/actuators/throttle_ratio_all:0.2|0.45
+sw_item:ELECTRICAL FUEL PUMP MAIN SWITCH|ON
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER|PULL
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:After Start
+
+sw_checklist:After Start:2 After Start
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:ELECTRICAL EQUIPMENT|ON
+sw_item:CANOPY|CLOSE
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:BRAKES|SET:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:ENGINE SPEED|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK, MAX DIFFERENCE 50 RPM
+sw_item:ENGINE SPEED|CHECK TAKEOFF SETTING
+sw_item:FUEL QUANTITY|CHECK
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:GEAR INDICATION|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:TAIL WHEEL|LOCK WHEN ALIGNED
+sw_item:PROPELLER|AUTOMATIC
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|2600 RPM, 1.3 ATA:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:>=2400
+sw_item:ROTATE|ABOVE 180 KM/H (97 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=97
+sw_item:ACCELERATE|250 KM/H (135 KT)
+sw_item:LANDING GEAR|UP, MAX 350 KM/H (189 KT):(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP, MAX 250 KM/H (135 KT):sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB SPEED|270 KM/H (146 KT)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:AIRSPEED|220 KM/H (119 KT)
+sw_item:PROPELLER|AUTOMATIC
+sw_item:LANDING GEAR|DOWN, GREEN:(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|FULL BELOW 250 KM/H (135 KT):sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FLARE|ABOUT 180 KM/H (97 KT)
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:ENGINE SPEED|1800 RPM
+sw_item:FUEL PUMPS|OFF
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:ELECTRICAL EQUIPMENT|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:ROTATE 97 KT|READ
+sw_item:APPROACH 119 KT|READ
+sw_item:FLARE 97 KT|READ
+sw_item:CLIMB 146 KT|READ
+sw_item:FLAPS MAX 135 KT|READ
+sw_item:GEAR MAX 189 KT|READ

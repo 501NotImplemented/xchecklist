@@ -1,0 +1,391 @@
+# Aircraft covered
+
+330 aircraft models plus 24 VSKYLABS RC models, 706 checklists in total. Variants are grouped;
+[`CHECKLISTS.md`](CHECKLISTS.md) lists every file.
+
+## Airliners and transports (63)
+
+- Airbus A220-100 / A220-300
+- Airbus A300-600ST Beluga
+- Airbus A319
+- Airbus A320 / A320neo
+- Airbus A321
+- Airbus A330-300
+- Airbus A330-900neo
+- Airbus A340-600
+- Airbus A350
+- Airbus A380
+- Airbus A400M
+- Antonov An-12
+- Antonov An-225
+- Antonov An-28
+- ATR 42
+- ATR 72
+- BAe 146-100 / -200 / -300
+- Beechcraft 1900D
+- Blackburn Beverley
+- Boeing 720
+- Boeing 737-200
+- Boeing 737-300
+- Boeing 737-400
+- Boeing 737-800
+- Boeing 747-8
+- Boeing 757-200 / -300
+- Boeing 767-200 / -300 / -400
+- Boeing 787-9
+- Boeing C-17 Globemaster III
+- Bombardier CRJ200
+- Breguet 763 Provence
+- Couzinet 70/71 Arc-en-Ciel
+- de Havilland Canada Dash 8 Q400
+- de Havilland Canada Dash 8-100
+- de Havilland Canada DHC-5 Buffalo
+- de Havilland Canada DHC-6 Twin Otter
+- de Havilland DH.91 Albatross
+- Dornier Do 228
+- Embraer E170 / E175
+- Embraer E190 / E195
+- Embraer ERJ-135 / 140 / 145 / 145XR
+- Fairchild Metro III
+- Fokker 50
+- Fokker F27 / Fairchild F-27 / FH-227
+- Ford Tri-Motor 5-AT
+- Ilyushin Il-76
+- Ilyushin Il-86
+- Leonardo C-27J Spartan
+- Lockheed C-130 / L-100-30 Hercules
+- Lockheed L-18 Lodestar
+- Lockheed Model 12 Electra Junior
+- Lockheed Model 14 Super Electra
+- McDonnell Douglas MD-11
+- McDonnell Douglas MD-80
+- NAMC YS-11
+- Saab 340
+- ShinMaywa US-1A / US-2
+- Short SC.7 Skyvan
+- Sud Aviation Caravelle III
+- Tupolev Tu-134
+- Tupolev Tu-204 / Tu-214
+- VFW 614
+- Yakovlev Yak-42
+
+## Business jets and turboprops (21)
+
+- Beechcraft King Air 350
+- Bombardier Global 5000
+- Bombardier Global Express XRS
+- Cessna 208 Caravan
+- Cessna Citation M2
+- Cessna Citation Mustang
+- Cirrus SF50 Vision Jet
+- Daher TBM 850 / TBM 910
+- Dassault Falcon 2000
+- de Havilland Canada Turbo Otter
+- Embraer Legacy 650
+- Embraer Phenom 300
+- Gulfstream G550
+- Gulfstream G650
+- Gulfstream IV
+- Hawker 900XP / HS.125
+- Lancair Evolution
+- Pilatus PC-12
+- Piper PA-31T Cheyenne
+- Piper PA-31T3
+- Piper PA-46-500TP Meridian
+
+## General aviation (70)
+
+- Aermacchi AL-60 / C4M Kudu
+- Aero Ae-145
+- Aeronca C-3 / 11AC Chief / Champ / L-16
+- American Champion Decathlon
+- Anderson Greenwood AG-14
+- Antonov An-2
+- Aquila A210 / A211
+- Beechcraft A36 Bonanza
+- Beechcraft Baron 58
+- Beechcraft F33 Bonanza
+- Beechcraft V35 Bonanza
+- Britten-Norman BN-2 Islander
+- CAP 10
+- Cessna 140
+- Cessna 152
+- Cessna 170B
+- Cessna 172
+- Cessna 180
+- Cessna 182
+- Cessna 206
+- Cessna 210 Centurion
+- Cessna 404 Titan
+- Corben Ace
+- Corby CJ-1 Starlet
+- CT/4
+- de Havilland Canada DHC-2 Beaver
+- Diamond DA20
+- Diamond DA40
+- Dornier Do 27
+- Edgley Optica
+- Fuji FA-200
+- Grob G 120A / G 120TP
+- Grumman G-21 Goose
+- Howard DGA-15
+- Lancair Legacy
+- Maule M-7
+- Max Holste MH.1521 Broussard
+- Meyers 200
+- Mooney M20R Ovation
+- Piper Aerostar 700
+- Piper Aerostar LP M603B
+- Piper PA-18 Super Cub
+- Piper PA-22 Tri-Pacer
+- Piper PA-23 Apache
+- Piper PA-24 Comanche
+- Piper PA-28 Cherokee / Warrior / Archer
+- Piper PA-28-235 Charger
+- Piper PA-28R Arrow / Turbo Arrow
+- Piper PA-30 Twin Comanche
+- Piper PA-31 Chieftain
+- Piper PA-32 Cherokee Six
+- Piper PA-38 Tomahawk
+- Piper PA-44 Seminole
+- PZL-101 Gawron
+- PZL-104 Wilga
+- PZL-Mielec M-18 Dromader
+- Republic RC-3 Seabee
+- Robin DR221 / DR400 / DR401
+- Rockwell Aero Commander 500S
+- Rutan Long-EZ
+- Rutan Quickie Q2
+- Ryan Navion 205
+- Socata MS.893 Rallye
+- Socata TB 30 Epsilon
+- Socata TB10 / TB20
+- Spartan 7W Executive
+- Tecnam P2006T
+- Van's RV-7 / RV-8 / RV-9A / RV-10
+- Zlin Z-142
+- Zlin Z-226
+
+## Gliders (5)
+
+- Let L-13 Blanik
+- Schempp-Hirth Discus B / CS
+- Schleicher ASG 29
+- Schleicher ASK 21
+- Wassmer Espadon
+
+## Ultralights, light sport and motor gliders (20)
+
+- Aero-Works Aerolite 103
+- Aeromot AMT-200S Super Ximango
+- Aeroprakt A-22
+- Aeropro EuroFOX
+- Aeros 2 trike
+- Europa XS
+- Flight Design CTLS
+- Genesis ultralight
+- ICON A5
+- Ikarus C42
+- L-13 Blanik (jet)
+- MG Aeronautics MG-2
+- Pipistrel Alpha Trainer
+- Pipistrel Virus
+- Polaris FIB
+- Pottier P.130UL
+- Scheibe SF-25C Falke
+- Shark.Aero Shark
+- Spectr-Aero SP-30
+- Tecnam P2002 Sierra
+
+## Helicopters (36)
+
+- AgustaWestland AW101 Merlin
+- AgustaWestland AW109
+- AgustaWestland AW139
+- Airbus / Eurocopter AS350 / H125
+- Airbus / Eurocopter Dauphin / AS565 Panther
+- Aérospatiale Alouette III
+- Aérospatiale SA 315B Lama
+- Aérospatiale SA 341 / SA 342 Gazelle
+- Bell 206B3 / 206L3
+- Bell 407
+- Bell 47G
+- Bell AH-1Z Viper
+- Boeing AH-64
+- Boeing CH-47 Chinook
+- Boeing-Sikorsky RAH-66 Comanche
+- Dynali H3
+- Eurocopter EC130
+- Eurocopter EC135
+- Guimbal Cabri G2
+- HC-02
+- Kaman K-1200 K-MAX
+- MBB Bo 105
+- MD 500E
+- MD 902 Explorer
+- Mil Mi-24
+- Mil Mi-8
+- PZL W-3A Sokół
+- Revolution Mini-500
+- Robinson R22
+- Robinson R44
+- Robinson R66
+- Schweizer S300CBi
+- Sikorsky / Westland Sea King
+- Sikorsky CH-53E
+- Sikorsky S-76C
+- Sikorsky UH-60M Black Hawk
+
+## Gyroplanes, tiltrotors and eVTOL (6)
+
+- AutoGyro Cavalon
+- Beta ALIA-250 / CX300
+- Magni M16 / M22
+- Nisus gyroplane
+- RAF 2000
+- Tensor 600X
+
+## Modern and Cold War military (60)
+
+- Aermacchi AM.3C Bosbok
+- Aero L-159 ALCA
+- Aero L-29 Delfin
+- Avro Vulcan B.2
+- Blackburn Buccaneer
+- Boeing B-47 / RB-47E
+- Breguet Alizé
+- CASA C-101
+- Cessna A-37 Dragonfly
+- Convair F-106A
+- Dassault Mirage IIIC / F1
+- Dassault Super Étendard
+- de Havilland Vampire
+- Dornier Alpha Jet
+- Douglas A-4 Skyhawk
+- Douglas X-3 Stiletto
+- English Electric Lightning
+- Eurofighter Typhoon
+- Fairchild Republic A-10
+- Fairey Gannet
+- Folland Gnat
+- Fouga CM.170 Magister
+- Grumman A-6 / EA-6B Prowler
+- Grumman F-14D
+- Hawker Hunter
+- Leonardo M-346
+- Lockheed EP-3 Orion
+- Lockheed F-104 Starfighter
+- Lockheed F-117A Nighthawk
+- Lockheed F-19
+- Lockheed Martin F-16C / F-16D
+- Lockheed Martin F-22
+- Lockheed Martin F-35A / F-35B
+- Lockheed P-80
+- Lockheed SR-71
+- Lockheed U-2 / ER-2
+- McDonnell Douglas AV-8B Harrier II
+- McDonnell Douglas F-15C
+- McDonnell Douglas F-4 Phantom II
+- McDonnell Douglas F/A-18
+- McDonnell F-101B Voodoo
+- MiG-15
+- MiG-17
+- MiG-21
+- MiG-23
+- MiG-29
+- Morane-Saulnier MS.733 Alcyon
+- North American F-86 / Canadair Sabre
+- North American OV-10 Bronco
+- Northrop B-2 Spirit
+- Northrop T-38 Talon
+- Northrop YF-23
+- Panavia Tornado
+- Pilatus PC-21
+- Rockwell B-1A / B-1B
+- SEPECAT Jaguar
+- SIAI-Marchetti SF.260
+- Vought F-8 Crusader
+- Yakovlev Yak-52
+- Yakovlev Yak-55M
+
+## Warbirds and vintage (44)
+
+- Albatros D.Va
+- Avro Lancaster
+- Blériot XI
+- Boeing B-29
+- Boeing Stearman
+- Caudron C.561
+- Caudron C.641 Typhon
+- Curtiss H-75
+- Curtiss P-40 Warhawk
+- Curtiss R3C
+- de Havilland DH.82 Tiger Moth
+- de Havilland Hornet / Sea Hornet
+- de Havilland Mosquito
+- Fieseler Fi 156 Storch
+- Focke-Wulf Fw 190
+- Fokker B.IVa
+- Fokker Dr.I
+- Hawker Hurricane
+- Heinkel He 111Z
+- Junkers Ju 87
+- Junkers Ju 88
+- Kawanishi N1K1
+- Kyushu J7W1 / J7W2
+- Lockheed P-38 Lightning
+- Macchi M.5
+- Martin B-26 Marauder
+- Messerschmitt Bf 109
+- Mitsubishi A6M2 Zero
+- Nieuport 17
+- Nord 3202
+- North American P-51 Mustang
+- North American T-6 / SNJ Texan
+- Polikarpov I-16
+- PZL P.11
+- Republic P-47 Thunderbolt
+- Ryan NYP Spirit of St. Louis
+- Ryan ST
+- Siebel Fh 104
+- Sopwith Camel
+- Sopwith Tabloid / Schneider
+- SPAD S.XIII
+- Supermarine Spitfire
+- Vickers Wellington
+- Yakovlev Yak-3
+
+## VSKYLABS concept and experimental aircraft (5)
+
+- Contra-Ventus
+- Haboob-X
+- Machbully
+- Rutan Model 158 Pond Racer
+- Spherescram
+
+## VSKYLABS radio-controlled models (24)
+
+- A10X
+- AH64X
+- ANT-20X
+- AV8X
+- B2X
+- C30X
+- CH47X
+- DH88X
+- DMD550X
+- F16X
+- F86
+- J10X
+- J7W2X
+- JU52X
+- KA27X
+- P-38X
+- S38X
+- SR71X
+- VB-2X
+- X29X
+- XB70X
+- XF5FX
+- XF5UX
+- XFY1X

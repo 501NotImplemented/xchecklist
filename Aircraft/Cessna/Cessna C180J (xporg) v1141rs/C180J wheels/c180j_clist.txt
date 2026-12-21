@@ -1,0 +1,109 @@
+# Cessna 180J - interactive checklist for Xchecklist
+# Source: c180j Checklist.doc in the aircraft folder (Original documents)
+# Note: Landplane checklist. It has no landing gear items, so set the amphibian wheels by hand for land or water
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: c180j.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL SHUTOFF VALVE|ON
+sw_item:AVIONICS POWER|OFF
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:COWL FLAPS|OPEN
+sw_item:ALTERNATE STATIC|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MIXTURE|RICH
+sw_item:PROPELLER|HIGH RPM
+sw_item:MASTER SWITCH|ON
+sw_item:FUEL PUMP|ON
+sw_item:THROTTLE|FULL, THEN CLOSE AFTER 2 SECONDS
+sw_item:PROPELLER|CLEAR
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:30|60
+sw_item:LIGHTS|CHECK AND SET
+sw_item:COMPASS AND DIRECTIONAL GYRO|CHECK
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:ATTITUDE AND TURN INDICATORS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:DOORS|LOCKED
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:INSTRUMENTS|CHECK AND SET
+sw_item:FUEL SHUTOFF VALVE|ON
+sw_item:FUEL SELECTOR|BOTH
+sw_item:FUEL QUANTITY|CHECK
+sw_item:MIXTURE|RICH, OR LEAN FOR ELEVATION
+sw_item:TRIM|SET
+sw_item:COWL FLAPS|OPEN
+sw_item:RUN-UP|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CHECK, MAX DROP 150 RPM
+sw_item:PROPELLER|CYCLE
+sw_item:SUCTION AND CHARGING|CHECK
+sw_item:RADIOS AND TRANSPONDER|SET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:FLAPS|20 OR 30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.83
+sw_item:STROBES|ON
+sw_item:PITOT HEAT|SET
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:INITIAL CLIMB|85 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80)
+sw_itemvoid:When obstacles are cleared
+sw_item:CLIMB SPEED|100 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=95
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:ALTIMETER|SET
+sw_item:COWL FLAPS|CLOSED
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MIXTURE|RICH
+sw_item:PROPELLER|HIGH RPM
+sw_item:FLAPS|10 TO 40 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_itemvoid:Downwind 80, final 70, short field 60 KIAS
+sw_item:FINAL APPROACH SPEED|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|75
+sw_continue:After Landing
+
+sw_checklist:After Landing:7 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:COWL FLAPS|OPEN
+sw_item:TRIM|CENTERED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:AVIONICS POWER|OFF
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:PROPELLER|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Emergency Landing:E Emergency Landing
+sw_item:TRIM|FOR 75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|80
+sw_item:FIELD|CHOOSE AND TURN TO IT
+sw_item:FUEL SELECTOR AND PRIMER|CHECK
+sw_item:MIXTURE AND MAGNETOS|CHECK
+sw_item:ENGINE RESTART|TRY
+sw_item:MAYDAY|121.5, SQUAWK 7700
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:MAGNETOS AND MASTER|OFF
+sw_item:DOOR|UNLATCHED
+sw_item:FLAPS|40 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Best glide 75 KIAS at 3350 lb, 58 KIAS at 1950 lb
+sw_itemvoid:Maneuvering 118 KIAS at 3350 lb, 90 KIAS at 1950 lb
+sw_itemvoid:VX 57 KIAS flaps 10, 47 flaps 20, 37 flaps 30
+sw_itemvoid:VY 88 KIAS at sea level, 82 KIAS at 10000 ft
+sw_itemvoid:Downwind 80, final 70, short field 60 KIAS
+sw_item:SPEEDS|READ

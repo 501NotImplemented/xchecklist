@@ -1,0 +1,167 @@
+# Gulfstream G550 - interactive checklist for Xchecklist
+# Source: Checklist for Gulfstream G550 (document in the aircraft folder)
+# Note: The source gives no numeric speeds and no emergencies
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: G550.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:L AND R BATTERIES|ON, 22 V MIN:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:APU|START
+sw_item:APU GENERATOR|ON WHEN APU READY
+sw_item:BEACON LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:EMERGENCY GEAR BOTTLE|CHECK 3000 PSI
+sw_item:CABIN DIFFERENTIAL PRESSURE|CHECK 0
+sw_item:SEAT BELT, NO SMOKE SIGNS|ON
+sw_item:GEAR HANDLE|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:YAW DAMPER|DISENGAGE:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:PITCH TRIM|SLIGHTLY NOSE UP
+sw_item:SPEED BRAKE|OFF:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:RUDDER AND AILERON TRIM|NEUTRAL
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:APU BLEED AIR|ON
+sw_item:BLEED AIR PRESSURE|40 PSI MIN
+sw_item:START MASTER|ON
+sw_item:L AND R BOOST PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:L AND R IGNITION|ON
+sw_item:R ENGINE AIR|ON
+sw_item:FUEL CONTROL SWITCHES|BOTH RUN
+sw_item:BLEED AIR ISOLATION VALVE|OPEN
+sw_item:R ENGINE START|HOLD UNTIL TGT RISES
+sw_item:FUEL FLOW|MONITOR
+sw_item:HP RPM|58 PERCENT OR HIGHER:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|25 PSI MIN
+sw_item:BLEED AIR ISOLATION VALVE|CLOSED
+sw_item:L ENGINE AIR|ON
+sw_item:L ENGINE|START THE SAME WAY:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:L AND R GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:E-INVERTER|ON
+sw_item:L AND R BUS TIE SWITCHES|AUTO
+sw_item:MASTER WARNING AND CAUTION|CLEAR
+sw_item:ANNUNCIATOR PANELS|NO RED WARNINGS
+sw_item:LIGHTS|AS REQUIRED
+sw_item:STALL BARRIER|ON
+sw_item:ANNUNCIATORS, STALL WARNING|TEST
+sw_item:SPEED BRAKES|ARM AND CHECK
+sw_item:RADIOS AND AUDIO PANEL|SET:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FLIGHT COMPUTER, AUTOPILOT, NAV|SET
+sw_item:CABIN PRESSURE CONTROL|SET
+sw_item:ANTI-ICE AND PITOT HEAT|AS REQUIRED
+sw_item:CRANK MASTER, START MASTER|OFF
+sw_item:NOSEWHEEL STEERING|OFF, THEN ON
+sw_item:GROUND POWER AND AIR HOSE|STOWED
+sw_item:ALL DOORS|CLOSED:sim/cockpit2/switches/door_open[1]:0
+sw_item:EMERGENCY POWER|ON
+sw_item:PFD AND MAP|ACTIVATE
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:BRAKES|CHECKED
+sw_item:FLAPS|10 TO 20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.15
+sw_item:PITCH TRIM|GREEN RANGE
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CABIN PRESSURE CONTROL|CHECK
+sw_item:THRUST REVERSERS|CHECK
+sw_item:BLEED AIR PANEL|APU OFF, L AND R ENGINE ON
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|10 DEG OR MORE:sim/cockpit2/controls/flap_handle_request_ratio:>=0.15
+sw_item:TRIM|SLIGHTLY NOSE UP
+sw_item:THRUST REVERSERS|CHECK
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FLIGHT INSTRUMENTS AND RADIOS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|APPLY GRADUALLY
+sw_item:ROTATE AT VR|SEE FREF SCREEN:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|V2 OR ABOVE UNTIL CLEAR
+sw_item:LANDING GEAR|UP WHEN CLEAR:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP WHEN CLEAR:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB POWER|SET
+sw_item:CABIN PRESSURE CONTROL|CRUISE ALTITUDE
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:SEAT BELT, NO SMOKE SIGNS|AS REQUIRED
+sw_item:APU|SHUT DOWN IF NOT REQUIRED
+sw_item:INTERNAL BAGGAGE DOOR|CLOSED ABOVE 40000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:PANEL SWEEP|PERFORM
+sw_item:FUEL QUANTITY|CHECK
+sw_item:POWER|SET
+sw_item:TRIM|ADJUST
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ATIS|RECEIVED
+sw_item:POWER|AS DESIRED
+sw_item:FLIGHT INSTRUMENTS|SET
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_item:LIGHTS|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:SEAT BELT, NO SMOKE SIGNS|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LIGHTS|AS REQUIRED
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:GROUND STEERING|ON
+sw_item:FLAPS|SET
+sw_item:SPEED BRAKE|ARM
+sw_item:AIRSPEED|ADJUST
+sw_item:TRIM|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:REVERSERS|APPLY
+sw_item:BRAKES|AS REQUIRED
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ANTI-ICE|OFF
+sw_item:APU|AS REQUIRED
+sw_item:TAXI LIGHTS|AS REQUIRED
+sw_item:TRIMS|TAKEOFF RANGE
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SPEED BRAKE|OFF:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:SEAT BELT, NO SMOKE SIGNS|OFF
+sw_item:L AND R FUEL BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:L AND R IGNITION|OFF
+sw_item:L AND R FUEL CONTROL|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/beacon_on:0)
+sw_item:APU GENERATOR|OFF
+sw_item:APU|OFF
+sw_item:ELECTRICAL AND AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:BATTERIES AND GENERATORS|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&((sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0))
+sw_item:L AND R BUS TIE SWITCHES|OFF
+sw_item:INVERTER|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|APPLY
+sw_item:FLAPS|RETRACT TO T.O. 10 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.6

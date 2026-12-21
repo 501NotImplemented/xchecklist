@@ -1,0 +1,164 @@
+# Lancair Legacy RG - interactive checklist for Xchecklist
+# Source: Aerobask Lancair Legacy RG Normal Operations Checklist, based on the real Legacy POH (manuals/Legacy RG - Checklist Normal.pdf)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Legacy_RG.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|CHECK AND HOLD:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:BATTERY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GEAR SWITCH|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:CANOPY|LATCHED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ALTERNATE AIR|OFF
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|OPEN 1/4 INCH
+sw_item:PROPELLER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:BOOST PUMP|CHECK OPERATION
+sw_item:PRIME|AS REQUIRED
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STARTER|ENGAGE
+sw_item:MAGNETOS|BOTH
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1200
+sw_item:OIL PRESSURE|CHECK WITHIN 30 SEC:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:33|75
+sw_item:ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:AVIONICS|ON AS REQUIRED:sim/cockpit2/switches/avionics_power_on:1
+sw_item:MIXTURE|LEAN FOR TAXI
+sw_continue:Taxi And Run-up
+
+sw_checklist:Taxi And Run-up:3 Taxi And Run-up
+sw_item:AREA AROUND AND AFT|CLEAR
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:CANOPY|LOCKED
+sw_item:BRAKES|SET:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:CHT AND OIL TEMPERATURE|GREEN:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:50|125
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:PROPELLER|CYCLE TWICE
+sw_item:MAGNETOS|CHECK, MAX DROP 150, MAX DIFF 50 RPM
+sw_item:THROTTLE|IDLE, THEN 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1200
+sw_item:SUCTION|4.8 TO 5.2 IN HG
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:CANOPY|RECHECK LOCKED
+sw_item:HARNESS|SECURE
+sw_item:FUEL QUANTITY|CHECK
+sw_item:OIL PRESSURE AND TEMPERATURE|GREEN:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:33|75)&&(sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:50|125)
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIOS|ON AND SET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:PROPELLER|FULL IN, MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL PUMP|AS DESIRED
+sw_item:TRIMS|SET
+sw_item:FLAPS|SET 10 DEG
+sw_item:CONTROLS|FREE
+sw_item:DOOR SEAL|ON
+sw_item:READY FOR RUNWAY|CONFIRM
+sw_continue:Runway Checks
+
+sw_checklist:Runway Checks:5 Runway Checks
+sw_item:STROBES|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:APPROACH AND TAKEOFF AREA|CLEAR
+sw_item:BOOST PUMP|AS REQUIRED
+sw_item:CLEARANCE|RECEIVED
+sw_item:OIL TEMPERATURE|MIN 38 C
+sw_item:CYLINDER HEAD TEMPERATURE|MIN 65 C
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:TAKEOFF POWER|2700 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|65-75 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:POSITIVE CLIMB|GEAR UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:INITIAL CLIMB TO 1000 FT|120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=115
+sw_item:ABOVE 800 FT AGL|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:PROPELLER|2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2400|2580
+sw_item:MIXTURE|LEAN FOR CLIMB
+sw_item:CYLINDER HEAD TEMPERATURE|MAX 260 C
+sw_item:OIL TEMPERATURE|MAX 116 C
+sw_item:CLIMB SPEED|140 KT OR MORE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=138
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:THROTTLE|AS DESIRED
+sw_item:PROPELLER|2400 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2300|2480
+sw_item:MIXTURE|LEAN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:FUEL SELECTOR|AS DESIRED
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:ALTIMETER|SET
+sw_item:MIXTURE|ENRICHEN DURING DESCENT
+sw_item:POWER|REDUCE GRADUALLY
+sw_item:CYLINDER HEAD TEMPERATURE|KEEP ABOVE 82 C
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:FUEL SELECTOR|AS DESIRED
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:SPEED|BELOW 140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<140
+sw_item:LANDING GEAR|DOWN, 3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW 120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<120
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:BRAKES|CHECK AND PUMP
+sw_item:NORMAL APPROACH|ESTABLISH
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:STROBES|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:LIGHTS|AS REQUIRED
+sw_item:TRIM|RESET FOR TAKEOFF
+sw_item:CANOPY SEAL|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:RADIOS|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)
+sw_item:ALTERNATOR AND BATTERY|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/battery_on[0]:0)
+sw_item:CHOCKS|SECURE
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRSPEED|95 KT, ESTABLISH CLIMB:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=92
+sw_item:FLAPS|RETRACT TO 20 DEG
+sw_item:GEAR|RETRACT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+
+sw_checklist:Flooded Engine Start:E Flooded Engine Start
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|1/2 OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.4|0.6
+sw_item:MAGNETOS|BOTH
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|IDLE, ABOUT 1000 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.2
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 65-75 kt
+sw_itemvoid:VX 102 kt until obstacles cleared
+sw_itemvoid:VY 135 kt, normal climb 140 kt or more
+sw_itemvoid:Gear down max 140 kt, full flaps max 120 kt
+sw_itemvoid:Balked landing climb 95 kt
+sw_item:SPEEDS|READ

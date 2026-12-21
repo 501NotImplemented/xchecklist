@@ -1,0 +1,74 @@
+# Boeing Stearman N2S-2 (Lycoming R-680) - interactive checklist for Xchecklist
+# Source: Pilot's Handbook N2S-1, N2S-2 and N2S-3, report A75N1-9001, pages 23-34, scan in the Stearman folder
+# Note: Closest handbook for the Lycoming Spirit of Artemis; its engine has 300 hp instead of 220
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Stearman_spirit.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:IGNITION SWITCH|OFF
+sw_item:PROPELLER|PULLED THROUGH
+sw_item:FUEL COCK|ON
+sw_item:CARBURETOR AIR|FULL COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|1/2 INCH OPEN
+sw_item:PRIMER|2 TO 4 FULL STROKES
+sw_item:STARTER|ENERGIZE
+sw_item:IGNITION SWITCH|ON
+sw_item:STARTER|ENGAGE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:2 Warm-up
+sw_item:THROTTLE|500 TO 700 RPM
+sw_item:OIL PRESSURE WITHIN 1 MINUTE|REGISTERING
+sw_item:WARM-UP|700 RPM
+sw_item:OIL TEMPERATURE|20 C
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:PITCH CONTROL|UNLOCKED, FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FREE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TAIL WHEEL|LOCKED
+sw_item:ELEVATOR TRIM TAB|CHECK SETTING
+sw_item:MIXTURE|FULL RICH
+sw_item:CARBURETOR AIR|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ALTIMETER, COMPASS, AIRSPEED, TURN AND BANK|CHECK
+sw_item:OIL PRESSURE|50-75 PSI
+sw_item:OIL TEMPERATURE|20 C
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_itemvoid:Ground rpm about 1600
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_itemvoid:Level cruise at 2000 ft is 83 knots at 1785 rpm
+sw_item:MIXTURE BELOW 3000 FT|FULL RICH
+sw_itemvoid:Above 3000 ft lean for a drop of 20 rpm
+sw_item:CARBURETOR AIR|COLD
+sw_item:OIL PRESSURE|70 PSI
+sw_item:OIL TEMPERATURE|50-60 C
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:MIXTURE|FULL RICH
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:THROTTLE|IDLE ABOUT 500 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL COCK|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:THROTTLE|OPEN SLOWLY UNTIL ENGINE STOPS
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Never exceed 186 mph (161.7 knots)
+sw_itemvoid:Snap rolls max 92.1 knots, slow rolls max 107.7 knots
+sw_itemvoid:No inverted flight, inverted spins or outside loops
+sw_item:SPEEDS|READ

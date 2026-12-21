@@ -1,0 +1,120 @@
+# Embraer E-Jets Family - interactive checklist for Xchecklist
+# Source: X-Crafts E-Jets checklist file (E170.txt) in the aircraft folder, valid for E170, E175, E190, E195, Lineage
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: E170_XP11.acf
+
+sw_checklist:Safety Inspection:1 Safety Inspection
+sw_item:WINDSHIELD WIPERS|OFF
+sw_item:ELECTRIC AND FUEL PANELS|CHECK
+sw_item:HYDRAULIC AND AIR COND PANELS|CHECK
+sw_item:ELT SWITCH|ARM
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:START/STOP SELECTORS|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SPEEDBRAKE LEVER|CLOSE:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:RAT MANUAL DEPLOY LEVER|STOW
+sw_item:SLAT/FLAP LEVER|VERIFY POSITION
+sw_continue:Power Up
+
+sw_checklist:Power Up:2 Power Up
+sw_item:BATT 1|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:BATT 2|AUTO
+sw_item:BATTERY VOLTAGE|22.5 V MINIMUM
+sw_item:GPU BUTTON|PUSH IN IF APPLICABLE
+sw_item:FIRE EXTINGUISHER PANEL|CHECK
+sw_item:APU CONTROL PANEL|AS REQUIRED
+sw_item:ANNUNCIATORS TEST|PRESS
+sw_item:EMER LT SELECTOR|ON, THEN ARMED
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:HYDRAULIC PANEL|AS REQUIRED
+sw_continue:Before Start
+
+sw_checklist:Before Start:3 Before Start
+sw_item:PASSENGER SIGNS|SET
+sw_item:PRESSURIZATION|SET
+sw_item:FLIGHT INSTRUMENTS|CROSSCHECKED
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:MCDU|SET
+sw_item:TRIM|PITCH SET, ROLL AND YAW ZERO
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:RED BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:FIRST START/STOP SELECTOR|START 2 SEC, RUN
+sw_item:ENGINE PARAMETERS|MONITOR
+sw_item:SECOND START/STOP SELECTOR|START 2 SEC, RUN
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:GROUND EQUIPMENT|REMOVED
+sw_item:SLAT/FLAP|SET:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:BRAKE TEMPERATURE|CHECKED
+sw_item:EICAS|CHECKED
+sw_item:TRANSPONDER|TA/RA:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:TAKEOFF CONFIGURATION|CHECKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SLAT/FLAP|0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:APU|AS REQUIRED
+sw_item:AIR COND AND PRESSURIZATION|CHECK
+sw_item:ALTIMETERS AT TRANSITION|SET, CROSSCHECKED
+sw_item:SIGNS ABOVE 10000 FT|AS REQUIRED
+sw_item:EXTERNAL LIGHTS ABOVE 10000 FT|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:AUTOBRAKE SELECTOR|SET
+sw_item:LANDING DATA|SET
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:PASSENGER SIGNS|SET
+sw_item:EXTERNAL LIGHTS|ON
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:APPROACH AIDS|FREQUENCY AND COURSE SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SLAT/FLAP|SET:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:APU|AS REQUIRED
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:SLAT/FLAP|AS REQUIRED
+sw_item:PITCH TRIM E170 AND E175|4 UP
+sw_item:PITCH TRIM E190, E195, L1000|2 UP
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|APPLY:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRIC PANEL|ON GPU OR APU
+sw_item:START/STOP SELECTORS|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:HYDRAULIC SYS 3 PUMP A|OFF
+sw_item:RED BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:STERILE AND FASTEN BELTS|OFF
+sw_continue:Leaving Aircraft
+
+sw_checklist:Leaving Aircraft:14 Leaving Aircraft
+sw_item:PASSENGER SIGNS|OFF
+sw_item:APU MASTER SELECTOR|OFF
+sw_item:GPU BUTTON|OFF
+sw_item:BATT 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0

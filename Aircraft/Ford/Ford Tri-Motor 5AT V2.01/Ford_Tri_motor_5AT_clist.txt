@@ -1,0 +1,71 @@
+# Ford Tri-Motor 5-AT - interactive checklist for Xchecklist
+# Source: Tri-motor POH manual V2.pdf in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Ford_Tri_motor_5AT.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|CLOSED
+sw_item:CONTROLS|CHECK
+sw_item:ALTIMETER|SET
+sw_item:JOHNSON BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CARB HEAT, ALL|OFF
+sw_item:FUEL SELECTOR|LEFT OR RIGHT
+sw_item:PRIMER|3 STROKES
+sw_item:MAIN BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:POSITION LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:LEFT MIXTURE|RICH
+sw_item:LEFT MAGNETOS|START, THEN BOTH
+sw_item:CENTER MIXTURE|RICH
+sw_item:CENTER MAGNETOS|START, THEN BOTH
+sw_item:RIGHT MIXTURE|RICH
+sw_item:RIGHT MAGNETOS|START, THEN BOTH
+sw_item:ALL ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)
+sw_item:GENERATOR|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)&&(sim/cockpit2/electrical/generator_on[2]:1)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RUN UP|MAGNETO CHECK LEFT AND RIGHT
+sw_itemvoid:Full throttle for a few seconds only
+sw_item:TRIM|9 O'CLOCK POSITION
+sw_item:BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:4 Takeoff and Climb
+sw_item:OUTBOARD ENGINES|1000 RPM BEFORE CENTER
+sw_item:ALL THROTTLES|OPEN SLOWLY TO FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_itemvoid:Abort if one engine cuts
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB|ABOUT 950 FT/MIN
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:CRUISE SPEED|ABOUT 115 MPH
+sw_item:CARB HEAT|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:LANDING LIGHTS|ON
+sw_item:CARB HEAT|ON
+sw_item:APPROACH SPEED|80 MPH (STALL 64)
+sw_continue:After Landing
+
+sw_checklist:After Landing:7 After Landing
+sw_item:LANDING LIGHTS|OFF
+sw_item:CARB HEAT|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RADIOS|OFF
+sw_item:GENERATOR|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)&&(sim/cockpit2/electrical/generator_on[2]:0)
+sw_item:MIXTURE|LEAN TO CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[2]:<0.05)
+sw_item:MAGNETOS|OFF
+sw_item:POSITION LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0

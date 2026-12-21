@@ -1,0 +1,201 @@
+# SIAI-Marchetti SF.260D - interactive checklist for Xchecklist
+# Source: SimCoders REP SF.260D Checklists (aircraft folder)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: SF-260DG1000.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:CANOPY|SECURE
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PROPELLER PITCH|HIGH RPM
+sw_item:MIXTURE|LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:NAVIGATION LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:BEACON LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:FUEL SELECTOR|MORE EMPTY MAIN TANK
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL PUMP|ON
+sw_item:ENGINE AREAS|CLEAR
+sw_item:THROTTLE|10 PERCENT:sim/cockpit2/engine/actuators/throttle_ratio_all:0.04|0.25
+sw_item:ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:ALTERNATOR SWITCH|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_item:FUEL PUMP|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|NEUTRAL
+sw_item:AVIONICS|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TRANSPONDER|SET
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:HEADING INDICATOR|CHECK HEADING
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:FUEL PUMP|ON
+sw_item:FUEL SELECTOR|FULLEST MAIN TANK
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER PITCH|HIGH RPM
+sw_item:THROTTLE|2100 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2000|2200
+sw_item:PROPELLER PITCH|CYCLE THREE TIMES
+sw_item:CARBURETTOR HEAT|CHECK
+sw_item:MAGNETOS|CHECK EACH SIDE
+sw_item:THROTTLE|1100 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1000|1200
+sw_item:CANOPY|SECURE
+sw_item:RADIOS|SET
+sw_item:FUEL QUANTITY|CHECK
+sw_item:OIL TEMPERATURE|CHECK
+sw_item:MIXTURE|SET AS REQUIRED
+sw_item:ELEVATOR TRIM|TAKEOFF
+sw_item:FLAPS|10-20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.15|0.5
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:STROBE LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:ROTATE|75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=73
+sw_item:POSITIVE RATE|CONFIRM:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP ABOVE 250 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|SET
+sw_item:LANDING LIGHT|OFF ABOVE 1500 FT AGL:sim/cockpit2/switches/landing_lights_on:0
+sw_item:FUEL PUMP|OFF ABOVE 1500 FT AGL
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:AIRSPEED|CHECK
+sw_item:FUEL SELECTOR|FULLEST TIP OR FULLEST MAIN
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:RADIOS|CHECK
+sw_item:PROPELLER PITCH|SET AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:MIXTURE|SET
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:RADIOS|SET
+sw_continue:Downwind
+
+sw_checklist:Downwind:8 Downwind
+sw_item:FUEL PUMP|ON
+sw_item:FUEL SELECTOR|FULLEST MAIN TANK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:MAGNETOS|BOTH
+sw_item:CARBURETTOR HEAT|AS REQUIRED
+sw_item:FLAPS|20 DEG BELOW 125 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:SPEED|105 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<110
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:AIRSPEED|95 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<100
+sw_item:FLAPS|20-50 DEG BELOW 108 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:PROPELLER PITCH|HIGH RPM
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMP|OFF
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:ELEVATOR TRIM|NEUTRAL
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:AVIONICS|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF
+sw_item:NAVIGATION LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:BEACON LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:CABIN AND INSTRUMENT LIGHTS|OFF
+sw_item:BATTERY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ALTERNATOR SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_continue:Aerobatics
+
+sw_checklist:Aerobatics:12 Aerobatics
+sw_item:PROPELLER|2500 OR 2700 RPM
+sw_item:THROTTLE|25 INHG AT 2500 RPM, OR FULL
+sw_item:TRIM|SET FOR 150 KIAS
+sw_item:LANDING GEAR|CHECK UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|CHECK UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TIP TANKS|CHECK EMPTY
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:ALTITUDE AND POSITION|CHECK
+sw_item:AREA|CLEAR
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:ATTITUDE|NOSE DOWN
+sw_item:AIRSPEED|90 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:84|98
+sw_item:LANDING FIELD|SELECT
+sw_item:FLAPS|AS REQUIRED
+sw_item:LANDING GEAR|UP (DOWN IF SOFT FIELD)
+sw_item:MIXTURE|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SHUTOFF|OFF
+sw_item:BATTERY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:THROTTLE|OPEN 1 CM
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ALTERNATE AIR|SELECT
+sw_item:IGNITION SWITCH|START IF PROPELLER STOPPED
+sw_item:THROTTLE|ADJUST WHEN ENGINE FIRES
+sw_itemvoid:No start and altitude permits - 150 KIAS and kick rudder
+sw_item:FORCED LANDING|EXECUTE BELOW 4000 FT AGL
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:SPEED|90 KIAS BEST GLIDE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:84|98
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER|LOW RPM
+sw_item:FUEL SHUTOFF|OFF
+sw_item:MAGNETOS|OFF
+sw_item:BATTERY SWITCH|CHECK ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_itemvoid:Before touchdown
+sw_item:LANDING GEAR|DOWN IF RUNWAY AVAILABLE
+sw_item:FLAPS|AS REQUIRED
+sw_item:BATTERY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Gear Extension Failure:E Gear Extension Failure
+sw_item:SPEED|108 KIAS OR BELOW:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<109
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:LANDING GEAR SWITCH|CHECK DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:LANDING GEAR INDICATOR|CHECK
+sw_item:MANUAL EXTENSION HANDLE COVER|REMOVE
+sw_item:MANUAL EXTENSION HANDLE|CRANK ABOUT 27 TURNS
+sw_item:GEAR|DOWN AND LOCKED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_itemvoid:No green lights - yaw and increase G to lock the gear
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 70-75 KIAS
+sw_itemvoid:VX 87 KIAS, VY 108 KIAS
+sw_itemvoid:Best glide 90 KIAS
+sw_itemvoid:Gear 108 KIAS max
+sw_itemvoid:Flaps 20 deg 125 KIAS max, 50 deg 108 KIAS max
+sw_itemvoid:Approach 87 KIAS, before landing 95 KIAS
+sw_itemvoid:VA 162 KIAS, rough air 187 KIAS, VNE 236 KIAS
+sw_itemvoid:Max crosswind 25 knots dual, 12 knots solo
+sw_item:SPEEDS|READ

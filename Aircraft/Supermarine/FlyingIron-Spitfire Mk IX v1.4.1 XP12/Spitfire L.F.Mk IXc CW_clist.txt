@@ -1,0 +1,106 @@
+# Supermarine Spitfire L.F. Mk IX - interactive checklist for Xchecklist
+# Source: Pilot's Notes Spitfire IX, XI and XVI (AP 1565J), il2sturmovik forum copy; DCS Spitfire LF Mk IX manual
+# Note: Speeds in mph IAS
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Spitfire L.F.Mk IXc CW.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:MAIN FUEL COCK|ON
+sw_item:IGNITION|OFF
+sw_item:THROTTLE|1/2 TO 1 IN OPEN
+sw_item:PROPELLER|FULLY FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:IDLE CUT-OFF|AFT
+sw_item:SUPERCHARGER|AUTO NORMAL
+sw_item:AIR INTAKE|FILTER
+sw_item:BOOSTER PUMP|ON 30 SEC, THEN OFF
+sw_item:IDLE CUT-OFF|RUN
+sw_item:PRIME|AS REQUIRED
+sw_item:IGNITION|ON
+sw_item:STARTER AND BOOSTER COIL|PRESS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1000 TO 1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:950|1250
+sw_item:FUEL PRESSURE LIGHT|OUT
+sw_item:MAIN BOOSTER PUMP|ON
+sw_continue:Run-up
+
+sw_checklist:Run-up:2 Run-up
+sw_item:TEMPERATURES AND PRESSURES|CHECK
+sw_item:FLAPS|CHECK:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RADIATOR FLAPS|TEST
+sw_item:OIL|15 C MINIMUM
+sw_item:COOLANT|60 C MINIMUM
+sw_item:THROTTLE|0 BOOST
+sw_item:SUPERCHARGER|TEST
+sw_item:PROPELLER|EXERCISE
+sw_item:MAGNETOS|MAX DROP 150 RPM
+sw_item:BRAKE PRESSURE|80 PSI
+sw_item:PNEUMATIC SUPPLY|220 PSI
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:ELEVATOR TRIM|1 DIV NOSE DOWN
+sw_item:RUDDER TRIM|FULLY RIGHT
+sw_item:PROPELLER|FULLY FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MAIN FUEL COCK|ON
+sw_item:DROP AND REAR TANKS|OFF
+sw_item:BOOSTER PUMP|ON
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SUPERCHARGER|AUTO NORMAL
+sw_item:AIR INTAKE|FILTER
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|+7 TO +9 LB:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.5
+sw_item:LIFT-OFF|90 TO 95 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP, RED LIGHT:(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AIR INTAKE|NORMAL AT 1000 FT
+sw_item:CLIMB SPEED|180 MPH (155 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=145
+sw_item:CLIMB POWER|2850 RPM, +12 LB
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:5 Before Landing
+sw_item:SPEED|BELOW 160 MPH (138 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<140
+sw_item:HOOD|OPEN
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:PROPELLER|2650 RPM, FORWARD ON FINAL
+sw_item:MAIN FUEL COCK|ON
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:BRAKE AND PNEUMATIC PRESSURE|80 / 220 PSI
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:INITIAL APPROACH|115 TO 120 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<108
+sw_item:FINAL|95 MPH (82 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<88
+sw_itemvoid:Rear view fuselage 100 to 105 mph
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.5
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|140 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=117
+sw_item:FLAPS|UP AT 300 FT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:7 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BOOSTER PUMP|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:THROTTLE|800 TO 900 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:700|1000
+sw_item:IDLE CUT-OFF|CUT-OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:IGNITION|OFF
+sw_item:MAIN FUEL COCK|OFF
+
+sw_checklist:Emergency Gear Extension:E Emergency Gear Extension
+sw_itemvoid:Do not return the emergency lever afterwards
+sw_item:GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:EMERGENCY LEVER|FORWARD AND DOWN 180 DEG
+sw_item:GEAR|CHECK GREEN:(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Gear and flaps 160 mph
+sw_itemvoid:Climb 180 mph, go around 140 mph
+sw_itemvoid:Glide with gear and flaps down 100-110 mph
+sw_item:SPEEDS|READ

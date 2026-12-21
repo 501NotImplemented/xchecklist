@@ -1,0 +1,156 @@
+# Britten-Norman BN-2A Islander - interactive checklist for Xchecklist
+# Source: Thranda BN-2A built-in checklist (manifest.json, list01-list24) and BN-2A manual, checklist section
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: BN-2A_Islander.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY MASTER SWITCH|ON
+sw_item:DOORS|CLOSED AND LOCKED
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RUDDER AND ELEVATOR TRIM|FULL TRAVEL, NEUTRAL
+sw_item:FUEL COCKS|FREE AND ON
+sw_item:GENERATOR LOW-VOLT LAMPS|CHECK
+sw_item:ALTIMETERS|CROSSCHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FUEL CONTENTS|CHECK
+sw_item:ENGINE AND FLIGHT INSTRUMENTS|CHECK
+sw_item:FLIGHT CONTROLS|FREE
+sw_item:FLAPS|OPERATE FULL RANGE
+sw_item:RADIOS|OFF
+sw_item:THROTTLES|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLERS|FULL FORWARD
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL SELECTORS|LH PORT TANK, RH STBD TANK
+sw_item:AUXILIARY FUEL PUMPS|ON, CHECK PRESSURE
+sw_item:RIGHT THROTTLE|PUMP 1-4 TIMES
+sw_item:RIGHT THROTTLE|1/10 OPEN
+sw_item:RIGHT ENGINE LEFT MAGNETO|ON
+sw_item:STARTER|RIGHT ENGINE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:RIGHT ENGINE RIGHT MAGNETO|ON
+sw_item:RIGHT ENGINE|1000-1200 RPM
+sw_item:OIL PRESSURE|WITHIN 30 SEC OR SHUT DOWN
+sw_item:LEFT ENGINE|REPEAT PROCESS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:LEFT ENGINE MAGNETOS|BOTH ON
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:AUXILIARY FUEL PUMPS|OFF
+sw_item:GENERATORS|ON, LAMPS OUT
+sw_item:VACUUM GAUGE|3-5 IN HG
+sw_item:AMMETER|NORMAL, SELECT BATT
+sw_item:OIL AND FUEL PRESSURE|NORMAL
+sw_item:FLIGHT INSTRUMENTS|NORMAL
+sw_item:RADIOS|SET
+sw_item:ICE PROTECTION|CYCLE AND OFF
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PASSENGER NOTICES|ON
+sw_item:DOORS AND DV PANELS|CLOSED
+sw_item:PROPELLERS|MAX RPM
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:CARBURETTOR HEAT|OFF:(sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/carb_heat_ratio[1]:<0.05)
+sw_item:TRIM TABS|NEUTRAL
+sw_item:FLAPS|TAKE-OFF, 25 DEG:(sim/cockpit2/controls/flap_handle_request_ratio:>=0.3)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.8)
+sw_item:FUEL|CONTENTS AND PRESSURE
+sw_item:AUXILIARY FUEL PUMPS|ON
+sw_item:ENGINE AND FLIGHT INSTRUMENTS|CHECKED
+sw_item:PITOT AND STALL WARNING HEAT|AS REQUIRED
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:FLIGHT CONTROLS|FULL AND FREE
+sw_item:CABIN HEATER|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:5 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:FLAPS ABOVE 200 FT|UP AND RETRIM:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AUXILIARY FUEL PUMPS AT SAFE HEIGHT|OFF
+sw_item:RPM AND MANIFOLD PRESSURE|CLIMB POWER
+sw_item:MIXTURE|LEAN AS APPROPRIATE
+sw_item:CARBURETTOR HEAT|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:FUEL|CONTENTS AND SELECTION
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:CARBURETTOR HEAT|OFF:(sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/carb_heat_ratio[1]:<0.05)
+sw_item:PROPELLERS|MAX RPM
+sw_item:AUXILIARY FUEL PUMPS|ON, CHECK PRESSURE
+sw_item:WARNING LAMPS|OUT
+sw_item:CABIN HEATER|OFF
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:PASSENGER NOTICES|ON
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FLAPS ON FINAL|DOWN, 56 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:ENGINES|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:CLIMB|POSITIVE RATE:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:FLAPS|TAKE-OFF, ACCELERATE 61 KNOTS
+sw_item:CLIMB OUT|65 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=62
+sw_item:FLAPS ABOVE 200 FT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:7 After Landing
+sw_item:AUXILIARY FUEL PUMPS|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PITOT AND STALL WARNING HEAT|OFF
+sw_item:UNREQUIRED SERVICES|OFF
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:CABIN HEATER|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:ENGINES|1000 RPM UNTIL TEMPS DROP
+sw_item:MAGNETOS|CHECK DEAD CUT
+sw_item:MIXTURES|CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:FUEL COCKS|OFF
+sw_item:IGNITION SWITCHES|OFF
+sw_item:GENERATORS|OFF
+sw_item:OTHER SERVICES|OFF
+sw_item:BATTERY MASTER SWITCH|OFF
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONTROLS|LOCKED
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:BOTH ENGINES|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:MIXTURES|FULL RICH
+sw_item:INOPERATIVE ENGINE|IDENTIFY
+sw_item:DEAD ENGINE MIXTURE|CUT-OFF
+sw_item:DEAD ENGINE PROPELLER|FEATHER
+sw_item:AIRSPEED|BUILD TO 65 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:FLAPS|UP, RETRIM:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:DEAD ENGINE THROTTLE|CLOSED
+sw_item:DEAD ENGINE FUEL, MAGNETOS, PUMP|OFF
+sw_item:DEAD ENGINE GENERATOR|OFF
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:DEAD ENGINE MIXTURE|CUT-OFF
+sw_item:DEAD ENGINE PROPELLER|FEATHER
+sw_item:DEAD ENGINE THROTTLE|CLOSED
+sw_item:DEAD ENGINE FUEL TANK|OFF
+sw_item:DEAD ENGINE MAGNETOS|OFF
+sw_item:DEAD ENGINE PUMP AND GENERATOR|OFF
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:AFFECTED ENGINE|SHUT DOWN
+sw_item:MAGNETOS|OFF
+sw_item:BATTERY MASTER SWITCH|OFF
+sw_item:FUEL TANKS|OFF
+
+sw_checklist:Single Engine Landing:E Single Engine Landing
+sw_item:INITIAL APPROACH|65 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|72
+sw_item:FLAPS|TAKE-OFF, 25 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:WHEN COMMITTED|FLAPS DOWN, 56 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+
+sw_checklist:Battery Failure:E Battery Failure
+sw_item:BATTERY MASTER SWITCH|OFF
+sw_item:BOTH GENERATORS|ON
+sw_item:PITOT AND STALL WARNING HEAT|OFF
+sw_item:NAV, LANDING AND BEACON LIGHTS|OFF
+sw_item:DE-ICING AND CABIN HEATER|OFF

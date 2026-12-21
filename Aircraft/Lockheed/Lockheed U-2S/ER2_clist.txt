@@ -1,0 +1,50 @@
+# Lockheed U-2S - interactive checklist for Xchecklist
+# Source: U2 Manual.pdf supplied with the add-on
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ER2.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION|ON
+sw_item:FUEL SELECTOR|ALL
+sw_item:STARTER|ENGAGE ABOUT 5 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BRAKES|RELEASE BEFORE THROTTLE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:THROTTLE|ADVANCE:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_continue:Climb
+
+sw_checklist:Climb:4 Climb
+sw_item:AUTOPILOT|FLC CLIMB
+sw_item:OXYGEN|ON ABOVE 30,000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:5 Descent
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEEDBRAKES|FULL
+sw_item:TOP OF APPROACH|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:FLAPS|FIRST NOTCH AT 140 KT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:FLAPS|SECOND NOTCH AT 130 KT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.45
+sw_item:FLAPS|FULL AT 110 KT:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:STALL STRIPS|EXTEND
+sw_item:APPROACH|TRIM 110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<118
+sw_item:THRESHOLD|THROTTLE IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|LIFT SPOILERS:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|APPLY
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:PARK BRAKE|SET, POGOS ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL CONTROL|OFF:sim/flightmodel/engine/ENGN_running[0]:0

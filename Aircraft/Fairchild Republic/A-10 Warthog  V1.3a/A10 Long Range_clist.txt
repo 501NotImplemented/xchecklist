@@ -1,0 +1,162 @@
+# Fairchild A-10A Thunderbolt II - interactive checklist for Xchecklist
+# Source: Flight Manual TO 1A-10A-1 (15 March 1988), section II, archive.org item T.O.1A10A1FlightManualA10ASerno7500258AndSubsequent15031988
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A10 Long Range.acf
+
+sw_checklist:Cockpit Check:1 Cockpit Check
+sw_item:FLIGHT CONTROL MODE SWITCH|NORM
+sw_item:MAIN AND WING BOOST PUMPS|ON
+sw_item:CROSSFEED|OFF
+sw_item:EXTERNAL TANK SWITCHES|OFF
+sw_item:THROTTLES|OFF
+sw_item:FLAP LEVER|SET TO FLAP POSITION
+sw_item:SPEED BRAKE|AGREE WITH POSITION
+sw_item:APU|OFF
+sw_item:ENGINE OPERATE SWITCHES|NORM
+sw_item:ENGINE FUEL FLOW SWITCHES|NORM
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:LANDING/TAXI LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:STANDBY ATTITUDE INDICATOR|CAGE
+sw_item:FIRE HANDLES|IN
+sw_item:APU GENERATOR|OFF
+sw_item:INVERTER|OFF
+sw_item:AC GENERATORS|PWR
+sw_item:OXYGEN|CHECK
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:BLEED AIR|BLEED AIR
+sw_continue:Prior to Engine Start
+
+sw_checklist:Prior to Engine Start:2 Prior to Engine Start
+sw_item:BATTERY|PWR:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:INVERTER|STANDBY
+sw_item:ENGINE INSTRUMENTS|ITT BELOW 150 C
+sw_item:FIRE DETECT AND BLEED LEAK|TEST
+sw_item:GEAR LIGHTS|CHECK
+sw_item:SIGNAL LIGHTS|TEST
+sw_item:FUEL QUANTITY|CHECK AND TEST
+sw_item:OXYGEN QUANTITY|CHECK
+sw_item:APU|START
+sw_item:LEFT FUEL PRESSURE LIGHT|OFF
+sw_item:APU GENERATOR|PWR, LIGHT OUT
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:LEFT THROTTLE|IDLE
+sw_item:ITT|RISING WITHIN 20 SEC
+sw_item:OIL PRESSURE|RISING
+sw_item:HYDRAULIC PRESSURE|NORMAL AT 40 PCT CORE
+sw_item:LEFT GENERATOR LIGHT|OUT AT 52 PCT CORE
+sw_item:START CYCLE LIGHT|OUT
+sw_item:IDLE RPM|WITHIN 60 SEC
+sw_item:RIGHT ENGINE|START SAME WAY:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Before Taxiing
+
+sw_checklist:Before Taxiing:4 Before Taxiing
+sw_item:RADIOS|AS REQUIRED
+sw_item:IFF|STANDBY
+sw_item:CROSSFEED|OFF
+sw_item:EMERGENCY BRAKE HANDLE|FORWARD
+sw_item:FLAPS|CYCLE
+sw_item:SPEED BRAKES|CHECK, CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:ANTI-SKID|ON
+sw_item:SAS|ENGAGE AND TEST
+sw_item:TRIM|CHECK
+sw_item:TAKEOFF TRIM BUTTON|PRESS, LIGHT ON
+sw_item:BRAKES|CHECK, ANTI-SKID OFF
+sw_item:PITOT HEAT|CHECK
+sw_item:TACAN|TEST
+sw_item:FLIGHT INSTRUMENTS|CHECK, UNCAGE STANDBY
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:NAVIGATION MODE PANEL|AS DESIRED
+sw_item:APU GENERATOR|OFF
+sw_item:APU|OFF AFTER 2 MIN
+sw_item:CHOCKS|REMOVED
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:NOSEWHEEL STEERING|ENGAGE
+sw_item:THROTTLES|AS REQUIRED
+sw_item:BRAKES|CHECK
+sw_item:TURN NEEDLE|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FLAPS|SET FOR TAKEOFF
+sw_item:SPEED BRAKES|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:IFF|AS REQUIRED
+sw_item:TAKEOFF TRIM|CHECK
+sw_item:TACAN|SET
+sw_item:CANOPY DEFOG, WINDSHIELD|AS REQUIRED
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:EJECTION SEAT LEVER|ARMED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ANTI-SKID|ON
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:WARNING AND CAUTION LIGHTS|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:7 Takeoff and Climb
+sw_item:THROTTLES|90 PCT CORE, CHECK
+sw_item:BRAKES|RELEASE
+sw_item:THROTTLES|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:ROTATE 10 KT BEFORE TAKEOFF SPEED|10 DEG:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS 10 KT ABOVE TAKEOFF SPEED|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB POWER AND SPEED|SET
+sw_item:FUEL, PRESSURIZATION, OXYGEN|MONITOR
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Before Landing
+
+sw_checklist:Descent and Before Landing:8 Descent and Before Landing
+sw_item:CANOPY DEFOG, WINDSHIELD|PREHEAT
+sw_item:ALTIMETER|CHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:INITIAL APPROACH|250-300 KT
+sw_item:DOWNWIND|150 KT MIN BEFORE GEAR
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:ANTI-SKID AND LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:SPEED BRAKES ON BASE|40 PCT
+sw_item:FINAL TURN|135 KT, 145 KT NO FLAPS
+sw_item:FINAL|120 KT, 130 KT NO FLAPS
+sw_itemvoid:At 30000 lb, add 2 kt per 1000 lb above
+sw_item:TOUCHDOWN|THROTTLES IDLE, MINUS 10 KT
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:SPEED BRAKES|AS REQUIRED
+sw_item:NOSEWHEEL STEERING|AS REQUIRED
+sw_item:ANTI-SKID|OFF
+sw_item:EJECTION SEAT LEVER|SAFE
+sw_item:CANOPY|AS DESIRED
+sw_item:TACAN, ILS|OFF
+sw_item:IFF|STANDBY
+sw_item:HUD|OFF
+sw_item:LANDING/TAXI LIGHTS|AS REQUIRED
+sw_item:WINDSHIELD DEFOG|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:ANTI-COLLISION LIGHTS|OFF
+sw_item:FLAPS|AS REQUIRED
+sw_continue:Engine Shutdown
+
+sw_checklist:Engine Shutdown:10 Engine Shutdown
+sw_item:BRAKES|HOLD UNTIL CHOCKED
+sw_item:IFF|OFF
+sw_item:STANDBY ATTITUDE INDICATOR|CAGE
+sw_item:LEFT THROTTLE|OFF AFTER 5 MIN IDLE
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:RIGHT THROTTLE|OFF AT LEFT CORE 5 PCT:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:INVERTER|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:RADIOS|OFF
+
+sw_checklist:Missed Approach:E Missed Approach
+sw_item:THROTTLES|AS REQUIRED
+sw_item:SPEED BRAKES|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB|200-250 KT, 1000 FT/MIN MIN

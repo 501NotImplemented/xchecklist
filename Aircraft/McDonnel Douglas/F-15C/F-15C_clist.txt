@@ -1,0 +1,125 @@
+# McDonnell Douglas F-15C Eagle (FACO) - interactive checklist for Xchecklist
+# Source: F15C_Quick_Start.pdf v1.3 in the aircraft folder, F-15C abbreviated checklists, pages 7-8
+# Note: The source has no takeoff, approach or landing checklist
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-15C.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:ENGINE MASTER SWITCHES|ON
+sw_item:JFS SWITCH|ON
+sw_item:JFS HANDLE|PULL
+sw_item:STARTER READY LIGHT|ON WITHIN 15 SECONDS
+sw_item:FIRE EXTINGUISHER SWITCH|TEST
+sw_item:FINGER LIFT|RAISE AND RELEASE
+sw_item:TACHOMETER|INDICATING
+sw_item:THROTTLE AT 18 PERCENT|IDLE
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:JFS DECELERATION|CONFIRM
+sw_item:WARNING AND CAUTION LIGHTS|TEST
+sw_item:EMER BST ON LIGHT|ON
+sw_item:OTHER ENGINE|START
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:JFS|CONFIRM OFF
+sw_item:ECS|CHECK
+sw_item:INLET RAMP SWITCHES|AUTO
+sw_item:EEC SWITCHES|CYCLE
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_item:INS|ALIGN
+sw_item:OBOGS|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:AVIONICS|AS REQUIRED
+sw_item:SPEED BRAKE|CYCLE
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:SLIPWAY DOOR|CHECK
+sw_item:TRIM|CHECK AND SET
+sw_item:PITCH CONTROL|CHECK:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|CHECK:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECK:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:CAS|RESET
+sw_item:FLIGHT CONTROLS|REPEAT CHECK
+sw_item:PITCH RATIO SWITCH|AUTO
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STANDBY ATTITUDE INDICATOR|CAGE
+sw_item:INS MODE KNOB WHEN ALIGNED|INS
+sw_item:OWS SEVERITY CODES|CLEARED
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:EJECTION CONTROLS SAFETY LEVER|ARMED
+sw_item:JFS LOW LIGHT|OUT
+sw_item:BIT LIGHTS|CHECK
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:BRAKES|CHECK
+sw_item:NOSE GEAR STEERING|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:RADAR|OPERATE
+sw_item:HARNESS|CHECK
+sw_item:EJECTION CONTROLS SAFETY LEVER|ARMED
+sw_item:FLIGHT CONTROLS|CHECK FREE
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:IFF|AS REQUIRED
+sw_item:T/O TRIM|CHECK
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:WARNING, CAUTION, BIT LIGHTS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Max climb 350 KIAS to Mach 0.90, then Mach 0.90
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:6 Descent
+sw_item:DEFOG|AS REQUIRED
+sw_item:MASTER ARM|SAFE
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):7 Before Landing (generic)
+sw_item:SPEED|BELOW VLE 350 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<350
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW VFE 300 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<300
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:TAIL HOOK|AS REQUIRED
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):8 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:EJECTION SAFETY LEVER|LOCKED
+sw_item:SPEED BRAKE|IN
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SLIPWAY|CHECK
+sw_item:IFF MODE SWITCHES|OUT
+sw_item:RADAR POWER SWITCH|STANDBY
+sw_item:TRIM|T/O
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:FORMATION LIGHTS|OFF
+sw_item:PITOT HEAT AND ANTI-ICE|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:SLIPWAY SWITCH|CLOSE
+sw_item:INS|OFF
+sw_item:VIDEO RECORD|STANDBY 10 SECONDS, THEN OFF
+sw_item:AVIONICS SWITCHES|OFF
+sw_item:ENGINE ANTI-ICE|OFF
+sw_item:THROTTLES|OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+

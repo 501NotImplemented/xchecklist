@@ -1,0 +1,132 @@
+# Diamond DA40 NG - interactive checklist for Xchecklist
+# Source: SimSolutions DA40 NG cockpit checklist (objects/checklists.dds, pages 1, 2, 3 and 5) ; Line up, after takeoff, before landing and speeds from Normal Checklist DA40NG rev 3 (22.03.2022), https://res.cloudinary.com/absoluttweb/image/upload/bak/Normal_Checklist_DA40NG_ughxc6.pdf
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DA40-XP12.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL VALVE|NORMAL
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ALTERNATE AIR|CLOSED
+sw_item:ELECTRIC MASTER|OFF
+sw_item:AVIONIC MASTER|OFF
+sw_item:ESSENTIAL BUS|OFF
+sw_item:ENGINE MASTER|OFF
+sw_item:VOTER SWITCH|AUTO
+sw_item:FUEL PUMPS|OFF
+sw_item:ALL LIGHT SWITCHES|OFF
+sw_item:FLAP SELECTOR|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PITOT HEAT|OFF
+sw_item:FUEL TRANSFER|OFF
+sw_item:ELECTRIC MASTER|ON
+sw_item:REAR DOOR|CLOSED AND LATCHED
+sw_item:FRONT CANOPY|POSITION 1 OR 2
+sw_item:G1000|POWERED, ACKNOWLEDGED
+sw_item:FUEL QUANTITY AND TEMPERATURE|CHECKED
+sw_item:MFD EIS|SYSTEM PAGE
+sw_item:ACL STROBE|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE MASTER|ON
+sw_item:ANNUNCIATIONS, ENGINE INSTRUMENTS|CHECKED
+sw_item:GLOW INDICATION|OFF
+sw_item:START KEY|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|OUT OF RED WITHIN 3 SEC
+sw_item:VOLTAGE AND ELECTRICAL LOAD|CHECK
+sw_item:ANNUNCIATIONS, ENGINE INSTRUMENTS|CHECK
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:OIL PRESSURE|CHECKED
+sw_item:RPM 710 +/- 30|CHECKED
+sw_item:PITOT HEAT|ON, CHECK, THEN OFF
+sw_item:AVIONICS MASTER|ON
+sw_item:FMS SETUP|COMPLETED
+sw_item:AUTOPILOT TEST|COMPLETED:sim/cockpit2/autopilot/servos_on:0
+sw_item:POSITION LIGHTS|ON AS REQUIRED
+sw_item:FLAPS|FULL TRAVEL CHECKED, THEN T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:ALTIMETERS|SET
+sw_item:STANDBY HORIZON|CHECKED
+sw_item:TRANSPONDER|CODE AND MODE CHECKED
+sw_item:ENGINE TEMPERATURES|CHECKED
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_itemvoid:Max power 50 percent until temperatures are green
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:REAR DOOR AND FRONT CANOPY|CLOSED AND LATCHED
+sw_item:DOOR WARNING LIGHT|OFF
+sw_item:ELEVATOR TRIM|T/O SET
+sw_item:FLAPS|CHECKED T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MFD|EIS SYSTEM
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:VOTER SWITCH|A, AUTO, B, AUTO
+sw_item:ECU TEST|PERFORMED
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:TRANSPONDER|CODE AND MODE CHECKED
+sw_item:FUEL PUMPS|ON
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Line Up
+
+sw_checklist:Line Up:6 Line Up
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FUEL PUMPS|ON
+sw_item:CANOPY AND WINDOWS|CLOSED
+sw_item:COMPASS AND HEADING BUG|CHECKED AND SET
+sw_item:PITOT HEAT, ALTERNATE AIR|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:ROTATE|67 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=67
+sw_item:CLIMB SPEED|72 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=72)
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FUEL PUMPS|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:POWER|SET
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:APPROACH BRIEF|SET AND GIVEN
+sw_item:ALTIMETERS|SET
+sw_item:FUEL VALVE|NORMAL
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FUEL PUMPS|ON
+sw_item:LIGHTS|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PITOT HEAT|OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:ALTERNATE AIR|CLOSED
+sw_item:LANDING AND TAXI LIGHT|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:POWER LEVER|MAX 10 PERCENT FOR 1 MIN
+sw_item:ENGINE SYSTEM PAGE|CHECKED
+sw_item:AVIONIC MASTER|OFF
+sw_item:CONSUMERS EXCEPT STROBE|OFF
+sw_item:ENGINE MASTER|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ACL STROBE|OFF
+sw_item:ELECTRIC MASTER|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VSO 60, VS1 66, VR 67 KIAS
+sw_itemvoid:VX 72, VY 72, best glide 88 KIAS
+sw_itemvoid:VA 101-113 KIAS
+sw_item:SPEEDS|READ

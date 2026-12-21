@@ -1,0 +1,199 @@
+# ATR 72-500 - interactive checklist for Xchecklist
+# Source: ATR Checklists.txt in the Aerosoft ATR 72-500 folder (ATR 72-500 Checklists and Procedures)
+# Note: For the ATR 42-500 this is the checklist of the larger 72-500. Check its own speeds
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ATR72.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:LANDING GEAR|DOWN, THREE GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:CONDITION LEVERS|FUEL CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:FUEL PUMPS|CHECK OFF
+sw_item:FUEL CROSS FEED|CHECK OFF
+sw_item:MAIN AND AUXILIARY BATTERIES|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:INVERTERS 1 AND 2|ON
+sw_item:BUS TIE|ON
+sw_item:SEAT BELT SIGN|ON
+sw_item:NAVIGATION LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:ESSENTIAL DC BUS, AVIONICS|ON
+sw_item:OUTSIDE AIR TEMPERATURE|CHECK
+sw_item:ANTI-ICING|AS REQUIRED
+sw_item:BRAKE LEVER|PARKING:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AUXILIARY HYDRAULIC PUMP|ON
+sw_item:POWER LEVERS|GROUND IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FLAP LEVER|CHECK UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Cockpit Preparation 2
+
+sw_checklist:Cockpit Preparation 2:2 Cockpit Preparation 2
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ANNUNCIATORS|TEST
+sw_item:BLEED AIR|OFF
+sw_item:PRESSURIZATION DUMP|ON
+sw_item:CABIN ALTITUDE|SET TO LANDING ELEVATION
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:BRAKES|CHECK PARKING:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONDITION LEVERS|FEATHER
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:FUEL PUMPS|ON
+sw_item:GENERATOR 2|ON
+sw_item:PROPELLER 2 AREA|CLEAR
+sw_item:ENGINE 2|HOLD START UNTIL NP 100 RPM:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:GENERATOR 1|ON
+sw_item:PROPELLER 1 AREA|CLEAR
+sw_item:ENGINE 1|HOLD START UNTIL NP 100 RPM:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:BATTERY AMPS|CENTERED OR POSITIVE
+sw_item:GENERATOR ANNUNCIATORS|CHECK OFF:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:BLEED AIR|ON
+sw_item:PRESSURIZATION DUMP|OFF
+sw_item:CONDITION LEVERS|AUTO
+sw_item:AUXILIARY HYDRAULIC PUMP|OFF
+sw_item:FMS|PROGRAM AND CHECK
+sw_item:TRANSPONDER|ENTER CODE
+sw_item:FLIGHT DIRECTOR BARS|ON
+sw_item:HEADING BUG|RUNWAY HEADING
+sw_item:ALTITUDE|SET
+sw_item:VERTICAL SPEED|1600 FT/MIN
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:5 Before Taxi
+sw_item:TAXI T.O. LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:CONDITION LEVERS|MAXIMUM RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:TAXI CLEARANCE|RECEIVED
+sw_item:POWER|INCREASE, RELEASE BRAKES:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES AND STEERING|CHECK
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_itemvoid:Max 15 KT straight and 10 KT in turns
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AILERON TRIM|RIGHT WING DOWN TWO UNITS
+sw_item:ELEVATOR TRIM|LOWER HALF OF GREEN RANGE
+sw_item:RUDDER TRIM|AS REQUIRED FOR WIND
+sw_item:SPEED BUG|SET VR
+sw_itemvoid:72-500 VR 102 KT at half payload, 110 KT at max gross
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:BRAKES|SET
+sw_item:CONDITION LEVERS|CHECK MAXIMUM RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS AND TRIM|CHECK SET FOR TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AUTOBRAKES|RTO
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:STROBE LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:TAKEOFF CLEARANCE|RECEIVED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:8 Takeoff
+sw_item:HEADING BUG|MATCHES RUNWAY
+sw_item:POWER|NG 70 PERCENT, CHECK GAUGES
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|NG 100 PERCENT
+sw_item:ROTATE AT VR|5 DEG NOSE UP:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP AT POSITIVE CLIMB:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Autopilot only above 400 ft AGL
+sw_item:YAW DAMPER|ON:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:AILERON AND RUDDER TRIM|CENTERED
+sw_item:FLAPS|UP AT 140 KT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_item:CLIMB SPEED|170-190 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:165|195
+sw_item:CONDITION LEVERS|1100 RPM
+sw_itemvoid:Passing 10000 ft or at level-off below it
+sw_item:FUEL PUMPS|OFF
+sw_item:TAXI T.O. LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:BUS TIE|OFF
+sw_item:CABIN ALTITUDE|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:10 Cruise
+sw_item:SEAT BELT SIGN|OFF
+sw_item:INDICATED AIRSPEED|MAX 242 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=242
+sw_item:CONDITION LEVERS|AS REQUIRED
+sw_itemvoid:1000 RPM for best speed, 900 RPM for economy
+sw_item:FUEL LEVELS|MONITOR, BALANCE WITHIN 100 LB
+sw_item:CABIN ALTITUDE|MONITOR
+sw_itemvoid:Descend 3 NM before destination per 1000 ft
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_itemvoid:At 10000 ft, or at start of descent if lower
+sw_item:SEAT BELT SIGN|ON
+sw_item:BUS TIE|ON
+sw_item:FUEL PUMPS|ON
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:CABIN ALTITUDE|SET TO LANDING ELEVATION
+sw_item:AUXILIARY HYDRAULIC PUMP|ON
+sw_continue:Approach
+
+sw_checklist:Approach:12 Approach
+sw_item:CONDITION LEVERS|MAXIMUM RPM BELOW 5000 FT AGL:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:AUTOBRAKES|AS REQUIRED
+sw_item:NAVIGATION SOURCE AND COURSE|SET
+sw_item:DECISION HEIGHT|SET
+sw_item:FLAPS|15 DEG AT OR BELOW 186 KT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:LANDING GEAR|DOWN AT OR BELOW 170 KT:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|30 DEG AT OR BELOW 150 KT:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH SPEED|110-120 KT BY WEIGHT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:105|125
+sw_continue:Landing
+
+sw_checklist:Landing:13 Landing
+sw_item:AUTOPILOT|OFF AT 500 FT:sim/cockpit2/autopilot/servos_on:0
+sw_item:POWER|REDUCE SMOOTHLY AT 10 FT
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSE THRUST|AS REQUIRED, OFF AT 50 KT
+sw_item:BRAKES|APPLY
+sw_continue:After Landing
+
+sw_checklist:After Landing:14 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:PRESSURIZATION DUMP|ON
+sw_item:FLIGHT DIRECTOR|OFF
+sw_item:YAW DAMPER|OFF:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:TAXI LIGHT|ON AS REQUIRED
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_continue:Parking
+
+sw_checklist:Parking:15 Parking
+sw_item:BRAKES|PARKING:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONDITION LEVERS|FEATHER 15 SEC, THEN CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:TRANSPONDER|OFF
+sw_item:BLEED AIR|OFF
+sw_item:TRIMS|NEUTRAL
+sw_item:AUXILIARY HYDRAULIC PUMP|OFF
+sw_item:SEAT BELT SIGN|OFF
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:ANTI-ICING|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:16 Shutdown
+sw_item:AVIONICS|OFF
+sw_item:BUS TIE|OFF
+sw_item:INVERTERS|OFF
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:MAIN BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:BATTERY AMPS|ZERO DRAIN
+sw_item:AUXILIARY BATTERY|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:ATR 72-500, VR 102 at half payload, 110 at max gross
+sw_itemvoid:Flaps up 140 KT, climb 170-190 KT
+sw_itemvoid:Flaps 15 max 186 KT, landing gear max 170 KT
+sw_itemvoid:Flaps 30 max 150 KT
+sw_itemvoid:Final approach 110-120 KT by weight
+sw_itemvoid:Cruise max 242 KT indicated
+sw_item:SPEEDS|READ

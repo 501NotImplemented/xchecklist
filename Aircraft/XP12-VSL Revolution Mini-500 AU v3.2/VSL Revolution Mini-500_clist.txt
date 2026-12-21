@@ -1,0 +1,116 @@
+# Revolution Mini-500 - interactive checklist for Xchecklist
+# Source: VSKYLABS Mini-500 POH.pdf (aircraft folder), sections 3, 4 and 5
+# Note: Approach and landing are not itemized in this manual
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL Revolution Mini-500.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:DOORS|SECURE:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:FRICTION|OFF
+sw_item:FLIGHT CONTROLS|FULL TRAVEL, FREE
+sw_item:FRICTION|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL VALVE|ON
+sw_item:PRIMER|IF NECESSARY
+sw_item:CYCLIC AND PEDALS|NEUTRAL
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AREA|CLEAR
+sw_item:IGNITION SWITCH|START THEN RELEASE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:WATER TEMPERATURE|IDLE UNTIL GAUGE REGISTERS
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:LOW ROTOR ALARM|CHECK, RAISE COLLECTIVE SLIGHTLY
+sw_item:COLLECTIVE|LOWER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:THROTTLE|ROTOR 100 PERCENT
+sw_item:LOW ROTOR LIGHT|OUT AT ABOUT 95 PERCENT
+sw_item:DUAL IGNITION|LEFT-BOTH, RIGHT-BOTH
+sw_item:THROTTLE|CLOSE, NEEDLES SPLIT
+sw_item:THROTTLE|BACK TO 100 PERCENT
+sw_item:FRICTION|AS DESIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:ROTOR RPM|TOP OF GREEN
+sw_item:LIFT TO HOVER|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Keep rotor RPM at top of green below 500 ft AGL
+sw_item:CLIMB SPEED|40 KT BEST RATE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=40
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:CRUISE SPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|70
+sw_item:ENGINE RPM|98-102 PERCENT
+sw_item:ROTOR RPM|96-104 PERCENT
+sw_item:WATER TEMPERATURE|130-184 F
+sw_itemvoid:Turbulence max 65 kt
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):6 Before Landing (generic)
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):7 Landing (generic)
+sw_item:APPROACH to HOVER|CONTROLLED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|NEUTRAL, FRICTION ON
+sw_item:PEDALS|NEUTRAL
+sw_item:THROTTLE|IDLE UNTIL WATER ABOUT 150 F:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITION SWITCH|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure Above 500 Ft:E Engine Failure Above 500 Ft
+sw_item:COLLECTIVE|LOWER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:GLIDE SPEED|ABOUT 52 KT
+sw_item:ROTOR RPM|KEEP GREEN WITH COLLECTIVE
+sw_item:LANDING AREA|SELECT, INTO WIND
+sw_item:RESTART|IF TIME PERMITS
+sw_item:SWITCHES AND FUEL VALVE|OFF
+sw_item:FLARE|ABOUT 35 FT AGL
+sw_item:LEVEL, RAISE COLLECTIVE|ABOUT 5 FT AGL
+
+sw_checklist:Engine Failure 10 To 500 Ft:E Engine Failure 10 To 500 Ft
+sw_item:COLLECTIVE|LOWER TO KEEP ROTOR RPM
+sw_item:AIRSPEED|MAINTAIN UNTIL NEAR GROUND
+sw_item:FLARE|REDUCE FORWARD SPEED
+sw_item:LEVEL, RAISE COLLECTIVE|ABOUT 8 FT AGL
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:AUTOROTATION|ENTER
+sw_item:FUEL VALVE|OFF
+sw_item:LANDING|AUTOROTATION
+
+sw_checklist:Tail Rotor Failure In Flight:E Tail Rotor Failure In Flight
+sw_item:AIRSPEED, COLLECTIVE, THROTTLE|KEEP FORWARD FLIGHT
+sw_item:LANDING|SHALLOW APPROACH, RUN-ON
+sw_item:HEADING|CONTROL WITH THROTTLE AT TOUCHDOWN
+sw_item:IF SPIRALING|THROTTLE OFF, AUTOROTATE
+sw_itemvoid:In hover close throttle, cushion with collective
+
+sw_checklist:Water Temperature High:E Water Temperature High
+sw_item:AIRSPEED|INCREASE RAM AIR
+sw_item:LANDING|IMMEDIATELY IF NEAR RED LINE 203 F
+sw_item:IF UNCONTROLLED|AUTOROTATE
+sw_item:IGNITION AND MASTER|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Best rate 40, cruise 65, autorotation 52 kt
+sw_itemvoid:Vne 104, turbulence max 65 kt
+sw_item:SPEEDS|READ

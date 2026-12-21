@@ -1,0 +1,210 @@
+# Airbus A320neo - interactive checklist for Xchecklist
+# Source: FlyByWire A32NX Checklist (1 APR 2024) and SOP (30 NOV 2021), docs.flybywiresim.com pilots-corner a32nx sop
+# Note: Real procedures of the A320-251N as written for another simulator add-on, some switches may be inoperative here
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A320.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:ENGINE MASTER SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ENGINE MODE SELECTOR|NORM
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:WIPERS|OFF
+sw_item:BATTERY 1 AND 2|VOLTAGE ABOVE 25.5 V, THEN AUTO:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:EXTERNAL POWER|ON IF AVAILABLE
+sw_item:APU FIRE TEST|PERFORM
+sw_item:APU MASTER, THEN APU START|ON
+sw_itemvoid:Wait 3 seconds between APU MASTER and APU START
+sw_item:APU BLEED|ON
+sw_item:FLAPS LEVER|CHECK POSITION
+sw_item:SPEEDBRAKE LEVER|RETRACTED, DISARMED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CREW OXYGEN SUPPLY|ON
+sw_item:IR MODE SELECTORS|NAV
+sw_item:STROBE|AUTO
+sw_item:NAV AND LOGO LIGHTS|AS REQUIRED
+sw_item:SEAT BELT SIGNS|ON
+sw_item:NO SMOKING AND EMER EXIT LIGHT|AUTO, ARM
+sw_item:PROBE AND WINDOW HEAT|AUTO
+sw_item:ENGINE FIRE TESTS|PERFORM
+sw_item:ANTI SKID AND NOSEWHEEL STEERING|ON
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TRANSPONDER|STANDBY
+sw_item:MCDU|FLIGHT PLAN, FUEL, V SPEEDS INSERTED
+sw_item:BARO REFERENCE|SET, BOTH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:TAKEOFF SPEEDS AND THRUST|CHECKED
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:WINDOWS AND DOORS|CLOSED
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|ON, PRESSURE CHECKED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_itemvoid:Idle about 19 pct N1, 68 pct N2, EGT 520 C, 290 kg/h
+sw_item:ENGINE MODE SELECTOR|IGN/START
+sw_item:ENGINE MASTER 2|ON
+sw_item:ENGINE 2|IDLE, AVAIL SHOWN:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE MASTER 1|ON
+sw_item:ENGINE 1|IDLE, AVAIL SHOWN:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IDLE PARAMETERS|CHECK:(sim/cockpit2/engine/indicators/N1_percent[0]:>=15)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=15)
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:ENGINE MODE SELECTOR|NORM
+sw_item:APU BLEED|OFF
+sw_item:ENGINE AND WING ANTI ICE|AS REQUIRED
+sw_item:APU MASTER|OFF
+sw_item:GROUND SPOILERS|ARM
+sw_item:RUDDER TRIM|ZERO
+sw_item:FLAPS|TAKEOFF POSITION
+sw_item:PITCH TRIM|SET
+sw_item:ECAM STATUS|CHECKED
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:NOSE LIGHT|TAXI:sim/cockpit2/switches/taxi_light_on:1
+sw_item:RUNWAY TURN OFF LIGHTS|ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|STARTED:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:RADAR AND PREDICTIVE WINDSHEAR|ON, AUTO
+sw_item:AUTO BRAKE|MAX
+sw_item:TAKEOFF CONFIG|TEST, NORMAL
+sw_item:TAKEOFF MEMO|NO BLUE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:FLAP SETTING|CONFIRMED
+sw_item:FLIGHT DIRECTORS|ON
+sw_item:TAKEOFF RUNWAY|CONFIRMED
+sw_item:STROBE|ON
+sw_item:TCAS|TA OR TA/RA
+sw_item:PACKS 1 AND 2|AS REQUIRED
+sw_item:NOSE LIGHT|TAKEOFF
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:CABIN|READY
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THRUST LEVERS|50 PCT N1, STABILIZED:(sim/cockpit2/engine/indicators/N1_percent[0]:>=45)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=45)
+sw_item:THRUST LEVERS|FLX OR TOGA
+sw_item:ONE HUNDRED KNOTS|CHECK:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:ROTATION|AT VR
+sw_item:POSITIVE CLIMB|CONFIRMED:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100)
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:8 After Takeoff
+sw_item:THRUST LEVERS|CL
+sw_item:PACKS 1 AND 2|ON
+sw_itemvoid:Pack 2 at least 10 seconds after pack 1
+sw_item:FLAPS|1, THEN 0 ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:GROUND SPOILERS|DISARM
+sw_item:NOSE AND TURN OFF LIGHTS|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:TCAS|TA/RA
+sw_item:ANTI ICE|AS REQUIRED
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_itemvoid:Default speed limit 250 kt below 10000 ft
+sw_item:BARO REFERENCE|STD AT TRANSITION
+sw_item:LANDING LIGHTS ABOVE 10000 FT|RETRACT:sim/cockpit2/switches/landing_lights_on:0
+sw_item:SEAT BELT SIGNS|AS REQUIRED
+sw_item:ECAM MEMO|REVIEW
+sw_item:OPTIMUM AND MAXIMUM ALTITUDE|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:10 Cruise
+sw_item:ECAM MEMO AND SYSTEM PAGES|REVIEW
+sw_item:FLIGHT PROGRESS AND FUEL|CHECK
+sw_item:WEATHER AND LANDING INFORMATION|OBTAIN
+sw_item:MCDU ARRIVAL AND APPROACH PAGES|COMPLETE
+sw_item:AUTO BRAKE|AS REQUIRED
+sw_item:APPROACH BRIEFING|PERFORM
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_item:FCU ALTITUDE|SET
+sw_item:DESCENT|INITIATE
+sw_item:ANTI ICE|AS REQUIRED
+sw_item:LANDING LIGHTS|SET
+sw_item:SEAT BELT SIGNS|ON
+sw_item:BARO REFERENCE|SET, BOTH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:MINIMUM|SET
+sw_item:ENGINE MODE SELECTOR|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:12 Before Landing
+sw_item:FLAPS|1
+sw_item:FLAPS|2
+sw_item:LANDING GEAR|DOWN, THREE GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:GROUND SPOILERS|ARM
+sw_item:AUTO BRAKE|CONFIRM
+sw_item:NOSE AND TURN OFF LIGHTS|TAKEOFF, ON
+sw_item:FLAPS|3, THEN FULL:sim/cockpit2/controls/flap_handle_request_ratio:>=0.7
+sw_item:GO AROUND ALTITUDE|SET
+sw_item:WING ANTI ICE|OFF
+sw_item:LANDING MEMO|NO BLUE
+sw_continue:Landing
+
+sw_checklist:Landing:13 Landing
+sw_item:THRUST LEVERS IN FLARE|IDLE
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSERS|MAX OR IDLE
+sw_item:BRAKES|AS REQUIRED
+sw_item:REVERSERS AT 70 KNOTS|IDLE, THEN STOW
+sw_continue:After Landing
+
+sw_checklist:After Landing:14 After Landing
+sw_item:GROUND SPOILERS|DISARM:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:LANDING LIGHTS|RETRACT:sim/cockpit2/switches/landing_lights_on:0
+sw_item:STROBE|AUTO
+sw_item:NOSE LIGHT|TAXI
+sw_item:RADAR AND PREDICTIVE WINDSHEAR|OFF
+sw_item:ENGINE MODE SELECTOR|NORM
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TCAS|STANDBY
+sw_item:APU|START
+sw_item:BRAKE TEMPERATURE|CHECK
+sw_continue:Parking
+
+sw_checklist:Parking:15 Parking
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ANTI ICE|OFF
+sw_item:APU BLEED|ON
+sw_item:ENGINE MASTERS|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEAT BELT SIGNS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:WING LIGHTS|OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:TRANSPONDER|STANDBY
+sw_item:YELLOW ELECTRIC PUMP|OFF
+sw_continue:Securing the Aircraft
+
+sw_checklist:Securing the Aircraft:16 Securing the Aircraft
+sw_item:CREW OXYGEN SUPPLY|OFF
+sw_item:IR MODE SELECTORS|OFF
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:APU BLEED AND APU MASTER|OFF
+sw_item:EMER EXIT LIGHT AND SIGNS|OFF
+sw_item:EXTERNAL POWER|AS REQUIRED
+sw_item:BATTERY 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THRUST LEVERS|TOGA:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATION|PERFORM
+sw_item:FLAPS LEVER|RETRACT AS REQUIRED
+sw_item:POSITIVE CLIMB|CONFIRMED:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:THRUST LEVERS|CL
+sw_item:FLAPS|1, THEN 0 ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:GROUND SPOILERS|DISARM

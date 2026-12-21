@@ -1,0 +1,147 @@
+# AV-8B Harrier II - interactive checklist for Xchecklist
+# Source: X-Trident AV-8 Check List V1.0 (normal procedures), from the X-Trident AV-8B add-on
+# Note: Written for the X-Trident AV-8B, a different model of the same type; items missing in this simpler model were left out
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AV8B_Interceptor.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|BATT
+sw_item:FUEL SHUT-OFF|ON
+sw_item:ANTICOLLISION LIGHTS|ON
+sw_item:FUEL PUMPS|BOTH ON
+sw_item:NOZZLE LIMITER|FULL AFT
+sw_item:LANDING LIGHT|OFF
+sw_item:GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FLAPS|OFF
+sw_item:ALTIMETER|SET
+sw_item:FUEL QUANTITY|CHECK
+sw_item:WARNING AND CAUTION LIGHTS|CHECK
+sw_item:GENERATOR|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENGINE START SWITCH|SELECT
+sw_item:ENGINE RPM|INCREASING
+sw_item:THROTTLE|START, THEN IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:HYDRAULICS|BOTH 3000 PSI
+sw_item:NOZZLES|10 DEG
+sw_item:FLAPS|ON, STOL
+sw_item:NOZZLES|50 DEG, CHECK FLAPS 62 DEG
+sw_item:NOZZLES|10 DEG
+sw_item:FLAPS|CRUISE
+sw_item:PITCH TRIM|0 DEG
+sw_item:ROLL AND YAW TRIM|NEUTRAL
+sw_item:HUD AND DISPLAYS|ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:CANOPY|CLOSED
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK PRESSURE, RELEASE
+sw_item:TAXI SPEED|MAXIMUM 25 KNOTS
+sw_item:TRANSPONDER|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:BRAKES|HOLD
+sw_item:FLAPS|AUTO, CHECK 25 DEG
+sw_item:TRIM|CHECK PITCH, YAW, ROLL
+sw_item:FUEL|CHECK QUANTITY
+sw_item:WARNING AND CAUTION LIGHTS|ALL OFF
+sw_item:LANDING LIGHTS|AS NECESSARY
+sw_item:DUCT PRESSURE|ABOVE 0
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_itemvoid:Conventional takeoff, other types are in the menu
+sw_item:NOZZLES|10 DEG
+sw_item:NOZZLE LIMITER|FULL AFT
+sw_item:FLAPS|AUTO
+sw_item:PITCH TRIM|0-1 DEG
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|AT CALCULATED SPEED:sim/flightmodel/failures/onground_any:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:LANDING LIGHT|AS NECESSARY
+sw_item:FLAPS|AUTO
+sw_item:FUEL AND WEIGHT|CHECK
+sw_item:HUD MODE|NAV OR VSTOL
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_itemvoid:Conventional landing, other types are in the menu
+sw_item:SPEED|BELOW 250 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:FLAPS|AUTO
+sw_item:GEAR|EXTEND:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:PITCH TRIM|2-3 DEG
+sw_item:ANGLE OF ATTACK|10-12 DEG
+sw_item:TOUCHDOWN|THROTTLE IDLE, BRAKES:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:FLAPS|AUTO OR OFF
+sw_item:NOZZLES|10 DEG
+sw_item:LANDING LIGHT|OFF
+sw_item:CANOPY|OPEN IF DESIRED
+sw_item:TAXI SPEED|MAXIMUM 25 KNOTS
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|AUTO OR OFF
+sw_item:NOZZLES|10 DEG
+sw_item:HUD AND DISPLAYS|OFF
+sw_item:THROTTLE|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL PUMPS|BOTH OFF
+sw_item:FUEL SHUT-OFF|CLOSE
+sw_item:EXTERNAL LIGHTS|ALL OFF
+sw_item:CANOPY|OPEN
+sw_item:BATTERY|OFF
+
+sw_checklist:Vertical Takeoff:E Vertical Takeoff
+sw_item:NOZZLE LIMITER|FULL AFT
+sw_item:FLAPS|STOL, CHECK 62 DEG
+sw_item:NOZZLES|83 DEG
+sw_item:DUCT PRESSURE|CHECK
+sw_item:BRAKES|HOLD UNTIL AIRBORNE
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ABOVE 50 FT|HOVER OR TRANSITION:sim/flightmodel/failures/onground_any:0
+
+sw_checklist:Short Takeoff:E Short Takeoff
+sw_item:NOZZLE LIMITER|55 DEG
+sw_item:FLAPS|AUTO
+sw_item:NOZZLES|10 DEG
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:AT LIFT-OFF SPEED|NOZZLES 55 DEG:sim/flightmodel/failures/onground_any:0
+
+sw_checklist:Vertical Landing:E Vertical Landing
+sw_item:SPEED|BELOW 250 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:FLAPS|STOL
+sw_item:GEAR|EXTEND:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:NOZZLES|40-60 DEG
+sw_item:DUCT PRESSURE|CHECK
+sw_item:BELOW 160 KNOTS|CHECK FLAPS AND DROOP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<160
+sw_item:PITCH TRIM|0 DEG
+sw_item:NOZZLES|HOVER, 83 DEG
+sw_item:ANGLE OF ATTACK|10-12 DEG TO SLOW DOWN
+sw_item:AT 50 KNOTS|FLARE SLIGHTLY TO STOP
+sw_item:HOVER ATTITUDE|6 DEG NOSE UP
+sw_item:THROTTLE|CONTROL DESCENT
+sw_item:TOUCHDOWN|IDLE, NOZZLES AFT, BRAKES:sim/flightmodel/failures/onground_any:1
+
+sw_checklist:Fixed Nozzle Landing:E Fixed Nozzle Landing
+sw_item:SPEED|BELOW 250 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:FLAPS|STOL
+sw_item:GEAR|EXTEND:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:NOZZLES|40-60 DEG
+sw_item:BELOW 160 KNOTS|CHECK FLAPS AND DROOP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<160
+sw_item:LINED UP|NOZZLES 60 DEG
+sw_item:ANGLE OF ATTACK|10-12 DEG
+sw_item:THROTTLE|CONTROL DESCENT
+sw_item:TOUCHDOWN|IDLE, NOZZLES AFT, BRAKES:sim/flightmodel/failures/onground_any:1

@@ -1,0 +1,126 @@
+# Ikarus Comco C42 - interactive checklist for Xchecklist
+# Source: C42 Owner's Manual (Microlight) sections 1-4 (Documents/POH.pdf); POH C42 Series Issue 3 Rev 1, 4.1-4.8
+# Note: Where the two manuals differ the Owner's Manual speeds are used
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: C42-Floats.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:MAIN FUEL VALVE|OPEN
+sw_item:MASTER SWITCH|ON
+sw_item:ELECTRIC FUEL PUMP|ON, PRESSURE RISING:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|ON:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:MAGNETOS|BOTH ON
+sw_item:PROPELLER AREA AND REAR|CLEAR
+sw_item:CHOKE|ON FOR COLD START
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:CHOKE|OFF
+sw_item:OIL PRESSURE|CHECK 2 TO 5 BAR
+sw_continue:Warm-up And Ignition Check
+
+sw_checklist:Warm-up And Ignition Check:2 Warm-up And Ignition Check
+sw_item:WARM-UP 2 MINUTES|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1800|2200
+sw_item:THEN|2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2350|2700
+sw_item:OIL TEMPERATURE|MIN 50 C
+sw_item:IGNITION CHECK|3500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:3350|3700
+sw_item:MAGNETOS|CHECK, MAX DROP 300 RPM, MAX DIFF 120
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Taxi And Before Takeoff
+
+sw_checklist:Taxi And Before Takeoff:3 Taxi And Before Takeoff
+sw_itemvoid:Strong tailwind - hold the stick firmly neutral
+sw_item:TAXI|NOSE WHEEL STEERING CHECK:sim/flightmodel/position/groundspeed:>1
+sw_item:TRIM|ONE STEP ABOVE NEUTRAL
+sw_item:FLAPS|STAGE 1 (15 DEG):sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:OIL TEMPERATURE|MIN 50 C
+sw_item:RUNWAY AND APPROACH|CLEAR
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:STICK|SLIGHTLY AFT OF NEUTRAL
+sw_item:THROTTLE|SMOOTHLY FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:NOSE WHEEL|LIFT AT 26 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=26
+sw_item:LIFT-OFF|38 KT:sim/flightmodel/failures/onground_any:0
+sw_item:ACCELERATE|VY 60 KT, FLAPS STAGE 1:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=59
+sw_item:FLAPS|UP AT 150 TO 200 FT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:CLIMB SPEED|62-66 KT (80 HP), 66-70 KT (100 HP):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=62
+sw_item:FUEL PUMP|OFF AT SAFE ALTITUDE:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_itemvoid:Max continuous 5500 rpm (80 hp), 5300 rpm (100 hp)
+sw_item:ENGINE SPEED|ABOUT 4500 RPM
+sw_item:TRIM|SET
+sw_item:SPEED IN TURBULENCE|BELOW VA 82 KT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:7 Approach
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:CARBURETTOR HEAT|ON
+sw_item:BASE LEG SPEED|REDUCE TO 63 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<64
+sw_item:FLAPS|STAGE 1 (15 DEG):sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:SPEED|58 KT, TRIM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<61
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_itemvoid:Crosswind 10 kt or more - keep flaps stage 1 and fly 58 kt
+sw_item:FLAPS|FULL, CROSSWIND BELOW 10 KT:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL APPROACH|55 KT, MINIMUM 52 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:52|58
+sw_item:FLARE|HOLD NOSE WHEEL OFF
+sw_item:TOUCHDOWN|STICK PROGRESSIVELY AFT:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|ONLY AT WALKING PACE
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:ELECTRICAL ACCESSORIES AND RADIOS|OFF
+sw_item:MAGNETOS|OFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:BEST GLIDE|58 KT AND TRIM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|61
+sw_item:LANDING AREA|SELECT, INTO WIND
+sw_item:MASTER SWITCH|ON
+sw_item:MAGNETOS|ON
+sw_item:FUEL VALVE|ON
+sw_item:CHOKE|OFF
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:THROTTLE|1/4 OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.15|0.4
+sw_item:STARTER|PRESS
+sw_itemvoid:If no restart
+sw_item:MAYDAY|TRANSMIT
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MASTER AND MAGNETOS|OFF
+sw_item:FUEL|OFF
+sw_item:FLAPS|FULL BEFORE TOUCHDOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:FUEL VALVE|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:THROTTLE|FULL, BURN REMAINING FUEL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:SPEED|MAX PERMISSIBLE TO BLOW OUT FLAMES
+sw_item:MAYDAY|CALL
+sw_item:EMERGENCY LANDING|CARRY OUT
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:THROTTLE|CLOSE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FLAPS|RAISE IF FULL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RUDDER|OPPOSITE TO ROTATION
+sw_item:STICK|RELEASE BACK PRESSURE
+sw_item:IF SPIN CONTINUES|FULL RUDDER, STICK FORWARD
+sw_item:DIVE|PULL OUT, AVOID OVERSPEED
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VNE 121 kt, 90 kt with doors removed
+sw_itemvoid:VA 82 kt
+sw_itemvoid:VFE 63 kt
+sw_itemvoid:VS1 flaps up 41 kt, VS0 full flaps 32 kt
+sw_itemvoid:VX 48 kt stage 1 (not recommended), VY 60 kt stage 1
+sw_itemvoid:Best glide 58 kt
+sw_itemvoid:Max demonstrated crosswind 15 kt
+sw_item:SPEEDS|READ

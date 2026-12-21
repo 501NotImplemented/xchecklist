@@ -1,0 +1,68 @@
+# Robinson R22 Beta II - interactive checklist for Xchecklist
+# Source: X-Plane R22 Pilot's Operating Manual (Laminar), Checklists, pages 39-53
+# Note: The manual has only start and shutdown procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Robinson R22 Beta II_mariner.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Pre-Flight:1 Pre-Flight
+sw_item:MASTER BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:TAIL ROTOR|BLADES MOVE WITH YAW INPUT
+sw_item:MAIN ROTOR|BLADES MOVE WITH PITCH AND ROLL
+sw_item:LANDING LIGHTS|CHECK
+sw_item:MASTER BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:DOORS|CLOSED AND LATCHED
+sw_item:FUEL SHUT-OFF|ON
+sw_item:CYCLIC FRICTION|OFF
+sw_item:THROTTLE|IDLE
+sw_item:GOVERNOR|OFF
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|FULL RICH (DOWN):sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CLUTCH|DISENGAGED
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ROTOR BRAKE|DISENGAGED:sim/cockpit2/switches/rotor_brake:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:MASTER BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:THROTTLE|CLOSED
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:STARTER KEY|START, THEN BOTH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:CLUTCH|ENGAGED
+sw_item:ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:ENGINE GAGES|GREEN
+sw_item:MAGNETOS LEFT ONLY|CHECK
+sw_item:MAGNETOS RIGHT ONLY|CHECK
+sw_item:MAGNETOS|SET BOTH
+sw_item:GOVERNOR|ON
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):4 Before Landing (generic)
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):5 Landing (generic)
+sw_item:APPROACH to HOVER|CONTROLLED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:6 Shutdown
+sw_item:CYCLIC FRICTION|ON
+sw_item:GOVERNOR|OFF
+sw_item:THROTTLE|CLOSED
+sw_item:CLUTCH|DISENGAGED
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ROTOR BRAKE|ENGAGED UNTIL ROTOR STOPS:sim/cockpit2/switches/rotor_brake:1
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:STROBE|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:MASTER BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

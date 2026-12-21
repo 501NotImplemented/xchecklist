@@ -1,0 +1,187 @@
+# VFW-Fokker 614 - interactive checklist for Xchecklist
+# Source: VFW 614 Flight Handbook, Non Approved part, 1.7.4 and 1.7.5 (Jul 4/78) and 1.8.2 (Aug 21/74), in PA_VFW614_Authentic_Documents
+# Note: The 5 degree takeoff flap setting is from the PA VFW-614 Quick Start document
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: vfw614_PA.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:APU|RUNNING
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:HP BLEED VALVES|AUTO
+sw_item:ENGINE BLEED VALVES|CLSD/RESET
+sw_item:BLEED AIR X-FEED|AUTO
+sw_item:SHUT OFF VALVES|AUTO
+sw_item:FUEL QUANTITY|CHECK
+sw_item:TAKEOFF BUGS|SET
+sw_item:THRUST METER INDEX|SET
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:HP COCKS|CLOSED
+sw_item:WINDOWS|LOCKED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ANTICOLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:MAIN PUMPS|ON
+sw_item:AUX PUMP 1|OFF
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:TRANSFER UNIT|AUTO, CHECK
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ENGINE START SWITCH|NEUTRAL
+sw_item:ENGINE INDICATIONS|CHECK
+sw_item:GEN 1 AND 2|ON
+sw_item:APU GEN|OFF
+sw_item:ENGINE ANTI-ICING|AS REQUIRED
+sw_item:APU BLEED VALVE|OFF
+sw_item:ENGINE BLEED VALVES|AUTO
+sw_item:HYDRAULIC PRESSURE AND QUANTITY|CHECK
+sw_item:SPOILERS OPERATION|CHECK
+sw_item:DOOR LIGHTS|OUT
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:ANTI-SKID|ON, NORMAL
+sw_item:BRAKES|CHECK
+sw_item:FLAPS|SET, 5 DEG TYPICAL:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ALTIMETERS|SET, CROSSCHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:E-PUMP|RUD
+sw_item:TRIMS|CHECK
+sw_item:HP COCKS|FULLY OPEN
+sw_item:APU|SHUT DOWN
+sw_item:CREW BRIEFING|COMPLETE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:MAIN AND AUX PUMPS|ON
+sw_item:ENGINE BLEED VALVES|CLSD/RESET
+sw_item:GROUND SPOILERS|ARMED
+sw_item:PITOT HEAT|ON
+sw_item:WINDSHIELD HEAT|ON
+sw_item:LANDING LIGHTS|ON
+sw_item:COMPASS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THRUST LEVERS|100 PCT THRUST:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:THRUST AND EGT|CHECK BY 50 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:ROTATE AT VR|ABOUT 10 DEG NOSE UP:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS ABOVE 400 FT|IN:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB THRUST|SET
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:GROUND SPOILERS|DISARMED, IN
+sw_item:THRUST METER INDEX|095
+sw_item:ENGINE BLEED VALVES|AUTO
+sw_item:E-PUMP|OFF
+sw_item:PRESSURIZATION|CHECK
+sw_item:AUX PUMPS 1 AND 2|OFF
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETERS|SET
+sw_item:CLIMB SPEED|200-280 KNOTS
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:GEN 1 AND 2, VOLTS AND FREQUENCY|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:PRESSURIZATION|SET
+sw_item:FASTEN SEAT BELTS|ON
+sw_item:IP BLEED VALVES|CLSD
+sw_item:HP BLEED VALVES|AUTO
+sw_item:DESCENT SPEED|200-280 KNOTS
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:PRESSURIZATION|RECHECK
+sw_item:ALTIMETERS|SET, CROSSCHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:MAIN AND AUX PUMPS|ON
+sw_item:TRANSFER UNIT|AUTO
+sw_item:SPEED|BELOW 200 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=200
+sw_item:FLAPS|14 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_item:LANDING BUGS|SET
+sw_item:GO AROUND THRUST INDEX|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:HYDRAULIC PRESSURE AND QUANTITY|CHECK
+sw_item:ANTI-SKID|ON, NORMAL
+sw_item:E-PUMP|RUD
+sw_item:GROUND SPOILERS|ARMED
+sw_item:LANDING LIGHTS|ON
+sw_item:FLAPS AT ABOUT 150 KNOTS|35 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:ENGINE BLEED VALVES|CLSD/RESET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:FLAPS|IN:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:GROUND SPOILERS|DISARMED, IN
+sw_item:E-PUMP|OFF
+sw_item:PITOT HEAT|OFF
+sw_item:WINDSHIELD HEAT|OFF
+sw_item:LANDING LIGHTS|OFF
+sw_item:TRANSPONDER|STBY
+sw_item:APU|START
+sw_item:APU GEN|ON
+sw_item:TRIMS|NEUTRAL
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:GEN 1 AND 2|OFF
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:HP COCKS|CLOSED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:MAIN AND AUX PUMPS|OFF EXCEPT AUX 1
+sw_item:ENGINE ANTI-ICING|OFF
+sw_item:ANTICOLLISION LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:FASTEN SEAT BELTS|OFF
+sw_item:EXTERNAL AND EMERGENCY LIGHTS|OFF
+sw_item:APU BLEED VALVE AND AUX PUMP 1|OFF
+sw_item:APU GEN AND APU|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:THRUST LEVER|IDLE
+sw_item:HP COCK|CLOSED
+sw_item:FIRE T-HANDLE|PULL
+sw_item:FIRE T-HANDLE|SHOT 1
+sw_item:CSD|DISCONNECT
+sw_item:AIRSPEED|MINIMUM COMPATIBLE
+sw_item:MAIN AND AUX PUMP|OFF
+sw_item:WARNING AFTER 30 SEC|SHOT 2
+sw_item:ENGINE BLEED VALVE|CLSD/RESET
+sw_item:IP AND HP BLEED VALVES|CLSD
+sw_item:ENGINE ANTI-ICING|OFF
+sw_itemvoid:Do not relight the engine
+
+sw_checklist:APU Fire:E APU Fire
+sw_item:APU FIRE T-HANDLE|PULL
+sw_item:APU EGT AND RPM|DROPPING
+sw_item:AFTER 2 SEC|TURN T-HANDLE RIGHT
+sw_item:APU START SWITCH|OFF/RESET
+sw_item:APU GEN AND BLEED VALVE|OFF
+sw_itemvoid:Do not restart the APU
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:AUTOPILOT|DISENGAGE:sim/cockpit2/autopilot/servos_on:0
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FLIGHT SPOILER|OUT
+sw_item:SEAT BELTS AND NO SMOKING|ON
+sw_item:STEEP TURN|MAXIMUM BANK 45 DEG
+sw_item:TARGET SPEED|MMO/VMO
+sw_item:TRANSPONDER|7700
+sw_item:LEVEL OFF|10000 FT OR MINIMUM ALTITUDE

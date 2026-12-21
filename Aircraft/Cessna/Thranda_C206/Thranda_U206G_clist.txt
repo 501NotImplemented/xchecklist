@@ -1,0 +1,177 @@
+# Cessna U206G Stationair - interactive checklist for Xchecklist
+# Source: Thranda U206G manual, pages 42-48
+# Note: Source is for the landplane and has no gear items. On the amphibian set the wheels by hand for land or water
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Thranda_U206G.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|TEST AND SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:AVIONICS AND ELECTRICAL|OFF
+sw_item:MASTER SWITCH|ON
+sw_item:FUEL SELECTOR|FULLER TANK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AUX FUEL PUMP|ON
+sw_item:THROTTLE|ADVANCE TO 8 GPH, THEN CLOSED
+sw_item:AUX FUEL PUMP|OFF
+sw_item:PROPELLER AREA|CLEAR
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|IDLE
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:30|60
+sw_item:BEACON AND NAV LIGHTS|ON AS REQUIRED
+sw_item:AVIONICS POWER|ON
+sw_item:RADIOS|ON AND SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DOORS AND WINDOWS|CLOSED AND LOCKED
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:FUEL SELECTOR|FULLER TANK
+sw_item:AUX FUEL PUMP|OFF
+sw_item:MIXTURE|RICH BELOW 3000 FT
+sw_item:ELEVATOR AND RUDDER TRIM|TAKEOFF
+sw_item:THROTTLE|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CHECK
+sw_itemvoid:Max drop 150 RPM, max difference 50 RPM
+sw_item:PROPELLER|CYCLE, RETURN TO HIGH RPM
+sw_item:ENGINE INSTRUMENTS AND AMMETER|CHECK
+sw_item:SUCTION GAUGE|4.6-5.4 IN HG
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:RADIOS|SET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:STROBE LIGHTS|AS DESIRED
+sw_item:WING FLAPS|0-20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.75
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:POWER|FULL THROTTLE, 2850 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:NOSE WHEEL|LIFT AT 50 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:CLIMB SPEED|70-80 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70)
+sw_item:WING FLAPS|RETRACT WHEN CLEAR:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MIXTURE|LEAN FOR FIELD ELEVATION
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:AIRSPEED|90-100 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:90|100
+sw_item:POWER|25 IN HG AND 2550 RPM
+sw_item:MIXTURE|LEAN TO 18 GAL/HR
+sw_item:COWL FLAPS|OPEN AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:POWER|15-25 IN HG, 2200-2550 RPM
+sw_itemvoid:No more than 75 percent power
+sw_item:MIXTURE|LEAN TO 25 DEG RICH OF PEAK
+sw_item:ELEVATOR AND RUDDER TRIM|ADJUST
+sw_item:COWL FLAPS|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:POWER|AS REQUIRED
+sw_item:AUX FUEL PUMP|OFF
+sw_item:MIXTURE|LEAN FOR SMOOTHNESS
+sw_itemvoid:Full rich for idle power
+sw_item:COWL FLAPS|CLOSED:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:FUEL SELECTOR|FULLER TANK
+sw_item:AUX FUEL PUMP|OFF
+sw_item:MIXTURE|RICH BELOW 3000 FT:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:AIRSPEED FLAPS UP|75-85 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:75|85
+sw_item:WING FLAPS|AS DESIRED
+sw_itemvoid:0-10 deg below 140 KIAS, 10-40 deg below 100 KIAS
+sw_item:AIRSPEED FLAPS DOWN|65-75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|75
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKING|MINIMUM REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:WING FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS AND ELECTRICAL|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|FULL THROTTLE, 2850 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:WING FLAPS|RETRACT TO 20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.75
+sw_item:AIRSPEED|80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:WING FLAPS|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+
+sw_checklist:Engine Failure Takeoff Run:E Engine Failure Takeoff Run
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY
+sw_item:WING FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|80 KIAS
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:WING FLAPS|AS REQUIRED, 40 DEG RECOMMENDED
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|75 KIAS
+sw_item:AUX FUEL PUMP|ON
+sw_item:FUEL SELECTOR|OPPOSITE TANK
+sw_item:THROTTLE|HALF OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.4|0.6
+sw_item:AUX FUEL PUMP|OFF
+sw_itemvoid:Pump back ON if fuel flow drops to zero
+sw_item:MIXTURE|LEAN FROM RICH UNTIL RESTART
+sw_item:THROTTLE AND MIXTURE|ADJUST AS REQUIRED
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:AIRSPEED|80 KIAS FLAPS UP, 70 KIAS DOWN
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:WING FLAPS|AS REQUIRED, 40 DEG RECOMMENDED
+sw_item:MASTER SWITCH|OFF
+sw_item:DOORS|UNLATCH BEFORE TOUCHDOWN
+sw_item:TOUCHDOWN|SLIGHTLY TAIL LOW
+sw_item:BRAKES|APPLY HEAVILY
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:MASTER SWITCH|OFF
+sw_item:CABIN HEAT AND AIR|OFF
+sw_item:AIRSPEED|105 KIAS
+sw_item:FORCED LANDING|EXECUTE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Climb 90-100 KIAS
+sw_itemvoid:Best climb 84 KIAS at sea level, 78 KIAS at 10000 ft
+sw_itemvoid:Maneuvering 120 at 3600 lb, 106 at 2900 lb, 93 at 2200 lb
+sw_itemvoid:Glide 75 at 3600 lb, 70 at 3200 lb, 65 at 2800 lb
+sw_itemvoid:Short field takeoff 65 KIAS, landing 64 KIAS
+sw_itemvoid:Flaps 10 deg 140 KIAS, 40 deg 100 KIAS
+sw_item:SPEEDS|READ

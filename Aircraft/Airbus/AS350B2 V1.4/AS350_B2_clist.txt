@@ -1,0 +1,104 @@
+# AS350B1 / AS350B2 Ecureuil - interactive checklist for Xchecklist
+# Source: HSF manual 'AS350 BA/B1/B2 Normal Procedures' (3 AS350 Normal Procedures, PDF in the aircraft folder), pages 2-7
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AS350_B2.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:EXT PWR BATT SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MASTER SW|OFF
+sw_item:GENE SWITCH|ON
+sw_item:BATTERY VOLTAGE|ABOVE 25 V
+sw_itemvoid:Use ground power if the voltage is too low
+sw_item:WARNING PANEL|CHECK
+sw_item:HYDR TEST SWITCH|PRESS 2 SECONDS
+sw_item:CYCLIC|UNLOCKED, NEUTRAL, FREE
+sw_item:YAW PEDALS|NEUTRAL, FREE
+sw_item:COLLECTIVE|FULL DOWN, LOCKED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:ROTOR BRAKE|FORWARD, RELEASED
+sw_item:FUEL FLOW LEVER|BACKWARD, OFF
+sw_item:FUEL SHUT-OFF|FORWARD, OPEN
+sw_item:HEATING|CLOSED, OFF
+sw_item:WARNING LIGHT TEST|PRESS, CHECK PANEL
+sw_item:BLEED VALVE|CHECKED
+sw_item:DELTA NG INDICATOR, B2 ONLY|TEST
+sw_item:GYRO COMPASS SWITCH|ON
+sw_item:ANTI-COLLISION LIGHT|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Keep T4 in limits with the fuel flow lever
+sw_item:FUEL PUMPS 1 AND 2|ON
+sw_item:CHRONOMETER|ON, WAIT 30 SECONDS
+sw_item:STARTER|PRESS
+sw_item:FUEL FLOW LEVER AT 10 PCT NG|FORWARD 1/3
+sw_item:FUEL FLOW LEVER|PUSH GRADUALLY
+sw_item:ROTOR AT 20 PCT NG|TURNING
+sw_item:STARTER AT 45 PCT NG|RELEASE
+sw_item:MGB.P, ENG.P, HYD LIGHTS AT 70 PCT NG|OUT
+sw_item:FUEL FLOW LEVER|CONTINUE FORWARD
+sw_item:HORN SWITCH AT 350 ROTOR RPM|ON, CHECK WARNING
+sw_item:FUEL FLOW LEVER|FULL FORWARD, FLIGHT
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:EXTERNAL POWER|DISCONNECTED
+sw_item:GEN AND BAT LIGHTS|OUT
+sw_item:PITOT SWITCH|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:ALL WARNING LIGHTS|OFF
+sw_continue:System Tests
+
+sw_checklist:System Tests:3 System Tests
+sw_itemvoid:Can be done at 70 pct NG before full forward fuel flow lever
+sw_item:FUEL PUMP 1|OFF, PRESSURE OK, FUEL.P LIGHT ON
+sw_item:FUEL PUMP 1 ON, PUMP 2|OFF, PRESSURE OK
+sw_item:FUEL PUMPS 1 AND 2|ON, FUEL.P LIGHT OUT
+sw_item:COLLECTIVE|LOCKED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:HYDR TEST SWITCH|ON, HYD LIGHT AND HORN
+sw_item:CYCLIC|MOVE 3 TIMES, 10 PCT RANGE
+sw_item:HYDR TEST SWITCH|OFF, HYD LIGHT OUT
+sw_item:HYDR CUTOFF ON COLLECTIVE|ON, HYD LIGHT ON
+sw_item:HYDR CUTOFF ON COLLECTIVE|OFF, HYD LIGHT OUT
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:DOORS|CLOSED
+sw_item:RADIOS AND NAVIGATION|ON, CHECKED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:TEMPERATURES AND PRESSURES|NORMAL RANGE
+sw_item:WARNING PANEL|ALL LIGHTS OFF
+sw_item:COLLECTIVE|UNLOCKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_itemvoid:Hover at 5 ft into wind, check engine and transmission
+sw_item:HOVER|5 FT:sim/flightmodel/failures/onground_any:0
+sw_item:AIRSPEED|40 KT, THEN CLIMB:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=40
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):6 Before Landing (generic)
+sw_item:LANDING LIGHT|ON
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):7 Landing (generic)
+sw_item:APPROACH to HOVER|CONTROLLED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:CYCLIC|NEUTRAL, LOCKED
+sw_item:COLLECTIVE|FULL DOWN, LOCKED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:HORN SWITCH|OFF
+sw_item:UNNECESSARY SYSTEMS|OFF
+sw_item:TEMPERATURES|STABILIZE 30 SECONDS
+sw_itemvoid:Low pitch or 67-70 pct NG with the fuel flow lever a little back
+sw_item:GENE SWITCH|OFF
+sw_item:FUEL PUMPS 1 AND 2|OFF
+sw_item:OTHER CONSUMERS|OFF
+sw_item:FUEL FLOW LEVER|FULLY BACKWARD:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ROTOR BRAKE BELOW 140 NR|APPLY
+sw_item:ANTI-COLLISION LIGHT, ROTOR STOPPED|OFF
+sw_item:EXT PWR BATT SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

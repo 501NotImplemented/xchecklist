@@ -1,0 +1,174 @@
+# Spartan 7W Executive - interactive checklist for Xchecklist
+# Source: FS2004 Manual and Checklist Spartan 7W Executive, Werner Schott, January 2006, simviation.com file Fs9spart.zip
+# Note: Freeware flight simulator checklist for the same type, not a manufacturer document; speeds are in MPH IAS with knots in brackets
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Spartan W7 Executive.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MAGNETOS|OFF
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LANDING GEAR LEVER|CHECK DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PROPELLER|HIGH RPM
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTORS|ON
+sw_item:BATTERY SWITCH|ON
+sw_item:PANEL LIGHTS|AS REQUIRED
+sw_item:FUEL QUANTITY|CHECK
+sw_item:PITCH CONTROL|CHECK:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|CHECK:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECK:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:AVIONICS MASTER SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:ELEVATOR TRIM|SET FOR TAKEOFF
+sw_item:WEATHER|CHECK
+sw_item:TRANSPONDER|STANDBY
+sw_item:BEACON, STROBES|ON:sim/cockpit2/switches/beacon_on:1
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENGINE AND PROPELLER AREA|CLEAR
+sw_item:PROPELLER|HIGH RPM
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|IDLE, CRACKED
+sw_item:MAGNETOS|BOTH
+sw_item:ENGINE START BUTTON|START
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:GENERATOR SWITCH|ON
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LOADMETER AND VOLTMETER|CHECK
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:HEADING INDICATOR|SET
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:INSTRUMENTS|NORMAL OPERATION
+sw_item:RADIOS AND AVIONICS|CHECKED AND SET
+sw_item:AUTOPILOT|SET AND OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI SPEED|20 KT MAXIMUM
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:DIRECTIONAL GYRO|CORRECT IN TURNS
+sw_item:TURN COORDINATOR|CORRECT IN TURNS
+sw_item:ARTIFICIAL HORIZON|ERECT IN TURNS
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL QUANTITY|CHECK
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER|HIGH RPM
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ELEVATOR TRIM|SET FOR TAKEOFF
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:RADIOS AND AVIONICS|SET
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:TRANSPONDER|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|SMOOTHLY TO FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:TAIL UP WITH FORWARD YOKE|55 MPH (48 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=48
+sw_item:ROTATE, PITCH 10 DEG|90 MPH (78 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=78
+sw_item:AIRBORNE, SAFETY SPEED|95 MPH (82 KT):sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR AT POSITIVE CLIMB|RETRACT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+sw_item:TRIM FOR CLIMB|120 MPH (104 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=98
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|130 MPH (113 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:105|125
+sw_item:CLIMB POWER|32 IN, 2300 RPM
+sw_item:CLIMB RATE|1000 FT/MIN
+sw_item:ENGINE INSTRUMENTS|MONITOR
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|30 IN, 2200 RPM
+sw_item:CRUISE SPEED AT 10000 FT|205 MPH (178 KT)
+sw_item:ENGINE TEMPERATURES|STABILIZE
+sw_item:FUEL QUANTITY|CHECK
+sw_item:RADIOS|TUNED AND SET
+sw_item:LIGHTS|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_itemvoid:Service ceiling 24000 ft
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:AIRPORT INFORMATION|CHECK
+sw_item:RADIOS|SET
+sw_item:DESCENT POWER|17 IN
+sw_item:DESCENT|180 MPH (156 KT), 1000 FT/MIN
+sw_item:LANDING GEAR AND FLAPS|CHECK UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL BALANCE|CHECK
+sw_item:ALTIMETER|LOCAL:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:PROPELLER|HIGH RPM
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:SPEED|125 MPH (108 KT), 21 IN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=112
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:SPEED|110 MPH (95 KT), 28 IN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=100
+sw_item:FLAPS|30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.7
+sw_item:SPEED|95 MPH (82 KT), 31 IN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=87
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+sw_item:FLAPS TURNING TO THE RUNWAY|45 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|75 MPH (65 KT), 28 IN
+sw_item:PARKING BRAKE|VERIFY OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:LANDING GEAR|CHECK DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:LANDING SPEED|85 MPH (74 KT)
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:TAIL WHEEL|LOWER
+sw_itemvoid:The source gives 75 mph on final but 85 mph for landing
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TAXI SPEED|20 KT MAXIMUM
+sw_item:ELEVATOR TRIM|TAKEOFF SETTING
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL SELECTORS|OFF
+sw_item:MAGNETOS|OFF
+sw_item:BEACON, STROBES|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:PANEL LIGHTS|OFF
+sw_item:BATTERY SWITCH|OFF
+sw_item:GENERATOR SWITCH|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Tail up 55 mph (48 kt), rotate 90 mph (78 kt)
+sw_itemvoid:Safety speed 95 mph (82 kt), initial climb 120 mph (104 kt)
+sw_itemvoid:Climb 130 mph (113 kt), cruise 205 mph (178 kt)
+sw_itemvoid:Descent 180 mph (156 kt)
+sw_itemvoid:Flaps 15 deg 125 mph, 30 deg 110 mph, gear 95 mph
+sw_itemvoid:Final 75 mph (65 kt), landing 85 mph (74 kt)
+sw_item:SPEEDS|READ

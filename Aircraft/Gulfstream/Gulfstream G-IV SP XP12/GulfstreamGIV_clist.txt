@@ -1,0 +1,207 @@
+# Gulfstream G-IV - interactive checklist for Xchecklist
+# Source: Quick Reference Handbook Gulfstream IV, Normal Procedures rev 1, Jan 12/17 (PDF in the aircraft folder)
+# Note: The source covers normal procedures only. V speeds come from the FMS
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: GulfstreamGIV.acf
+
+sw_checklist:APU Start:1 APU Start
+sw_item:HP FUEL COCKS|SHUT
+sw_item:EPMP BUS SWITCHES|AUTO
+sw_item:BATTERY 1 AND 2|ON, 22 V MIN:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:ELECTRIC MASTER AUX POWER|OFF
+sw_item:APU MASTER|ON
+sw_item:APU OIL PRESSURE LOW LIGHT|ON
+sw_item:LEFT MAIN BOOST PUMP|ON
+sw_item:APU START SWITCH|PRESS
+sw_item:APU START LIGHT|OUT BEFORE 60 PERCENT
+sw_item:OIL PRESSURE LOW LIGHT|OUT BEFORE 95 PERCENT
+sw_item:APU RPM|97-103 PERCENT
+sw_item:APU EGT|988 C MAX
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:LEFT AND RIGHT PWR SWITCHES|OFF
+sw_item:BATTERY 1 AND 2|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ESSENTIAL BUS VOLTS|115 V AC, 22-27 V DC
+sw_item:HP FUEL COCKS|SHUT
+sw_item:ELECTRICAL AUX POWER|ON
+sw_item:DISPLAY SWITCHES|ON
+sw_item:CABIN, GALLEY, RADIO MASTERS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:DISPLAY CONTROLLERS|ON
+sw_item:FMS|INITIALIZE
+sw_item:DISPLAY SWITCHING|NORMAL
+sw_item:PRESSURIZATION CONTROL|CHECK, SET
+sw_item:ANTI-ICE SWITCHES|OFF
+sw_item:FUEL SYSTEM|CHECK
+sw_item:ENGINE SYNC|OFF
+sw_item:ENGINE START SWITCHES|OFF
+sw_item:AUX PUMP, BRAKE SYSTEM|CHECKED
+sw_item:OXYGEN SYSTEMS|ON, CHECK
+sw_item:WARNING LIGHTS|CHECK
+sw_item:EMERGENCY FLAP HANDLE|NEUTRAL
+sw_continue:Before Start 2
+
+sw_checklist:Before Start 2:3 Before Start 2
+sw_item:CLOCKS|CHECK
+sw_item:EFIS AND EICAS|TEST
+sw_item:STANDBY ENGINE INSTRUMENTS|AUTO
+sw_item:ALTIMETERS|SET, CROSS-CHECKED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FLIGHT GUIDANCE PANEL|CHECK
+sw_item:THRUST REVERSER LIGHTS|CHECK
+sw_item:STANDBY ATTITUDE INDICATOR|UNCAGED
+sw_item:FUEL QUANTITY|TEST
+sw_item:CABIN PRESSURIZATION|SET
+sw_item:FLAP INDICATOR|CHECK
+sw_item:LANDING GEAR HANDLE|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FIRE HANDLES|IN
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:SPEED BRAKE HANDLE|RETRACT:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:ELEVATOR TRIM|CHECK, SET
+sw_item:GROUND SPOILER SWITCH|OFF
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIOS|SET
+sw_item:RUDDER AND AILERON TRIM|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:HP FUEL COCKS|SHUT
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:GUST LOCK|OFF
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:APU AIR|ON, 25 PSI MIN
+sw_item:BOOST PUMPS|ONE EACH SIDE ON
+sw_item:ELECTRICAL LOAD|35 PERCENT MAX
+sw_item:ENGINE START MASTER|ON
+sw_item:ENGINE START SWITCH|PRESS
+sw_item:LP RPM|POSITIVE
+sw_item:HP FUEL COCK|OPEN AT 15 PERCENT HP MIN
+sw_item:TGT|MONITOR, 700 C MAX
+sw_item:ENGINE RPM|46.6 PERCENT HP MIN
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:HYDRAULIC PRESSURE|0/3000/3000/0
+sw_item:SECOND ENGINE|START THE SAME WAY:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:HYDRAULIC PRESSURE|3000/3000/0/0
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:START MASTER|OFF
+sw_item:ELECTRIC MASTER L AND R PWR|ON
+sw_item:EXTERNAL POWER AND AIR|OFF, REMOVED
+sw_item:BATTERY AMMETERS|CHECK
+sw_item:DOORS|CLOSE
+sw_item:ANTI-ICE HEAT SWITCHES|ON
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_item:PRESSURIZATION|AUTO, FLIGHT, SET
+sw_item:BOOST PUMPS|ON, CROSSFLOW CLOSED
+sw_item:GROUND SPOILERS|CHECK
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:YAW DAMPER|ON:sim/cockpit2/switches/yaw_damper_on:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_item:BRAKES|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:THRUST REVERSER CHECK|COMPLETE
+sw_item:FUEL TEMPERATURE|CHECK
+sw_item:CREW BRIEFING, EPR, V SPEEDS|BRIEFED
+sw_item:TRIMS|SET
+sw_item:FLAPS|SET TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:HYDRAULIC PRESSURES|3000/3000/0/0
+sw_item:APU|AS DESIRED
+sw_item:FLIGHT GUIDANCE PANEL|SET
+sw_continue:Line Up
+
+sw_checklist:Line Up:7 Line Up
+sw_item:ENGINE BLEED AIR SWITCHES|ON
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:GROUND SPOILERS|ARMED
+sw_item:TRANSPONDER AND TCAS|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:CREW ALERTING SYSTEM|CHECK
+sw_item:AIR START IGNITION|AS REQUIRED
+sw_item:AUTOTHROTTLE|ARM IF DESIRED
+sw_item:RUNWAY ALIGNMENT|CONFIRM
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Max 15 deg bank until flaps are up and above VREF
+sw_item:FLIGHT GUIDANCE PANEL|SET
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:IGNITION|OFF
+sw_item:GROUND SPOILERS|OFF
+sw_item:PRESSURIZATION|CHECK
+sw_item:CLIMB POWER|SET
+sw_item:ENGINE SYNCHRONIZER|AS REQUIRED
+sw_item:ALTIMETERS|SET AT TRANSITION ALTITUDE
+sw_item:APU|SHUT DOWN BEFORE 30000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:POWER|SET FOR CRUISE
+sw_item:PRESSURIZATION|CHECK
+sw_item:PANEL SWEEP|COMPLETE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:CREW BRIEFING, VREF|BRIEFED
+sw_item:FMS|ARRIVAL SET
+sw_item:NAV AIDS|TUNED, IDENTIFIED
+sw_item:COURSE|INBOUND COURSE
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_item:PRESSURIZATION|SET
+sw_item:FUEL BOOST PUMPS|ALL ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:ALTIMETERS|SET, CROSS-CHECKED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ENGINE SYNCHRONIZER|OFF
+sw_item:FLAPS|AS REQUIRED
+sw_item:VREF, GO AROUND POWER|CHECKED
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:12 Before Landing
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:CREW ALERTING SYSTEM|CHECK
+sw_item:GROUND SPOILERS|ARMED
+sw_item:FLAPS|SET FOR LANDING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:AIR START IGNITION|AS REQUIRED
+sw_itemvoid:Keep at least 67 percent HP RPM until landing
+sw_itemvoid:No reverse lever movement before touchdown
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:IGNITION|OFF
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:FLAPS|AS REQUIRED
+sw_item:COWL, WING ANTI-ICE|AS REQUIRED
+sw_item:FUEL BOOST PUMPS|ONE EACH SIDE OFF
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:GROUND SPOILERS|OFF
+sw_item:APU|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:ELECTRIC MASTER L AND R PWR|OFF
+sw_item:HP FUEL COCKS|SHUT:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:RADIOS|OFF
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:FUEL BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:DISPLAY UNITS|OFF
+sw_item:CABIN, GALLEY, RADIO MASTERS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRIC MASTER AUX POWER|OFF
+sw_item:APU|SHUT DOWN BY OVERSPEED TEST
+sw_item:BATTERY 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0

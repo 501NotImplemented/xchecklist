@@ -1,0 +1,71 @@
+# Fieseler Fi 156 Storch - interactive checklist for Xchecklist
+# Source: Storch user guide (docx) in the aircraft folder, plus the Howard Cook flying article PDF there
+# Note: Article is on a Jacobs-engined MS.505, so only airframe items are used ; Speeds in kt are converted from km/h
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Fi156_G530_Opt1.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:TANK SELECTOR|P1 AND P2
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETOS|M1 AND M2:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:PRIMER|A FEW STROKES
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STARTER|HOLD UNTIL IT FIRES:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE|WARM UP
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:TRIM|SET
+sw_item:THROTTLE FRICTION|SET
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETOS|CHECK, BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:PRIMER|LOCKED
+sw_item:FUEL|CHECK
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:GAUGES|CHECK
+sw_item:HARNESS|SECURE
+sw_item:HATCHES|CLOSED
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:3 Takeoff and Climb
+sw_item:THROTTLE|OPEN, STICK BACK TO 20 KT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT OFF|LET IT FLY OFF:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|54 KT (100 KM/H)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:CRUISE SPEED|65 KT (120 KM/H)
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:4 Landing
+sw_item:INITIAL APPROACH|54 KT (100 KM/H)
+sw_item:FLAPS|15-20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:OVER THE THRESHOLD|43 KT (80 KM/H), SOME POWER
+sw_item:TOUCHDOWN|THROTTLE CLOSED:(sim/flightmodel/failures/onground_any:1)&&(sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05)
+sw_continue:After Flight
+
+sw_checklist:After Flight:5 After Flight
+sw_item:ENGINE|IDLE A FEW MINUTES TO COOL
+sw_item:ENGINE|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:NEVER EXCEED|100 KT (185 KM/H)
+sw_item:CLIMB AND APPROACH|54 KT (100 KM/H)
+sw_item:CRUISE|65 KT (120 KM/H)
+sw_item:OVER THE THRESHOLD|43 KT (80 KM/H)
+sw_item:CROSSWIND LIMIT|15 KT

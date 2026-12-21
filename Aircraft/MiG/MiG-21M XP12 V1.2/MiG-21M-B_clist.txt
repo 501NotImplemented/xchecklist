@@ -1,0 +1,179 @@
+# Mikoyan-Gurevich MiG-21M - interactive checklist for Xchecklist
+# Source: MiG-21MF Check Lists, take-off and landing charts and Quick Start Guide from simviation.com MiG-21MFN-extras-1.zip; cruise, descent and emergencies from DCS MiG-21bis Guide, Chuck's Guides
+# Note: Simulator documents for close siblings, the MiG-21MF (R-13 engine) and the later MiG-21bis (R-25); no MiG-21M manual was found
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MiG-21M-B.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:EXTERNAL POWER|CONNECTED
+sw_item:BATTERY|ON
+sw_item:DA-200 TURN INDICATOR|ON
+sw_item:RADIO|ON
+sw_item:ARK-10 RADIO COMPASS|ON, COMPASS MODE
+sw_item:RADIO ALTIMETER|ON
+sw_item:KSI COURSE SYSTEM|ON
+sw_item:WARNING LIGHTS|TEST
+sw_item:DC AND AC GENERATORS|ON
+sw_item:EXTERNAL TANK FUEL PUMPS|ON
+sw_item:TANK GROUP 1 AND 3 FUEL PUMPS|ON
+sw_item:ENGINE START UNITS|ON
+sw_item:START SELECTOR|GROUND
+sw_item:HYDRAULIC AND GENERATOR LIGHTS|ON
+sw_item:VOLTMETER|28 TO 29 V
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE START BUTTON|PRESS 3 SECONDS
+sw_item:OIL PRESSURE AT N2 10 TO 15 PERCENT|RISING
+sw_item:HYDRAULICS AT N2 20 TO 25 PERCENT|185 KG/CM2 MINIMUM
+sw_item:EXHAUST GAS TEMPERATURE|710 C MAXIMUM
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE OFF LIGHT AFTER 40 SECONDS|OUT
+sw_item:HYDRAULIC WARNING LIGHTS|OUT AT 195 KG/CM2
+sw_itemvoid:Stop for falling oil pressure, fast EGT rise, shaking or smoke
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:NOSE CONE|ON
+sw_item:TRIM SYSTEM|ON
+sw_item:FLIGHT RECORDER SARPP|ON
+sw_item:AUTOPILOT POWER|ON
+sw_item:ATTITUDE INDICATOR AGD|ON
+sw_item:TRANSPONDER|ON
+sw_item:ARU-3V|AUTO
+sw_item:SPS|ON
+sw_item:AILERON BOOST|ON
+sw_item:EXTERNAL POWER|DISCONNECTED
+sw_item:FLAPS|TAKEOFF POSITION:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AUTOMATIC BRAKING|ON, TESTED
+sw_item:OXYGEN MASK|ON
+sw_item:CANOPY|CLOSED, LOCKED AND SEALED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHT|ON
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|N2 70 PERCENT
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:THROTTLE|N2 80 PERCENT TO ROLL
+sw_item:SPEED|30 KM/H STRAIGHT, 15 IN TURNS
+sw_item:ARK-10|SET
+sw_item:ALTIMETER|SET
+sw_itemvoid:In sharp turns 5 km/h, no full braking in turns
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CABIN|SECURED AND SEALED
+sw_item:SWITCHES|ALL SYSTEMS ON
+sw_item:OXYGEN|70 KG/CM2 MINIMUM
+sw_item:HYDRAULIC PRESSURE|210 KG/CM2, LIGHTS OUT
+sw_item:FLAPS|TAKEOFF POSITION:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:TRIM|TAKEOFF TRIM LIGHT ON
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:INDICATORS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|HOLD
+sw_item:THROTTLE|100 PERCENT, CHECK RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:AFTERBURNER|STAGE 1
+sw_item:NOSE WHEEL UP|250 TO 270 KM/H (135 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=135
+sw_item:LIFT OFF|320 TO 330 KM/H (175 KT):sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR AT 10 TO 15 M|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS AT 100 TO 200 M|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_itemvoid:Stage 2 afterburner only for a short runway
+sw_itemvoid:Exhaust gas above 800 C, abort or leave the afterburner
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:SPEED|600 KM/H (324 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=320
+sw_item:AFTERBURNER|OFF
+sw_item:ARU-3V|CHECK WORKING
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:RANGE SPEED|600 TO 650 KM/H (325 TO 350 KT)
+sw_item:MINIMUM SPEED|500 KM/H (270 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=270
+sw_item:FUEL|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_itemvoid:Best endurance 480 km/h (260 kt)
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:NOSEWHEEL BRAKE|ON
+sw_item:AIR PRESSURE|ABOVE 10 KG/CM2
+sw_item:DESCENT|600 TO 700 KM/H, 10 M/S
+sw_item:LEVEL AT 1000 M|600 KM/H (325 KT)
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:AIRSPEED AT 1000 M|500 KM/H (270 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=280
+sw_item:LANDING GEAR|DOWN, GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AIRSPEED AT 300 M|400 TO 420 KM/H (220 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=230
+sw_item:FLAPS AT 300 M|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:ARU-3V|ON, LIGHT ON
+sw_item:DESCENT|6 M/S, N1 70 TO 75 PERCENT
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:AIRSPEED AT 60 TO 80 M|360 TO 370 KM/H (197 KT)
+sw_item:AIRSPEED AT 8 TO 10 M|330 TO 340 KM/H (181 KT)
+sw_item:THROTTLE AT 1 M|IDLE, FLARE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|300 KM/H (162 KT):sim/flightmodel/failures/onground_any:1
+sw_item:DRAG CHUTE|280 KM/H (151 KT)
+sw_item:BRAKES|APPLY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Landing speed 350 km/h (190 kt) at most
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:DRAG CHUTE|CUT OFF
+sw_item:TAXI LIGHT|ON
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:THROTTLE|IDLE 2 MINUTES TO COOL:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE SHUTDOWN LEVER|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ALL SYSTEMS|OFF
+sw_item:BATTERY, LAST|OFF
+
+sw_checklist:Engine Relight:E Engine Relight
+sw_item:THROTTLE|FULLY BACK:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:NOSE|DOWN, GAIN SPEED
+sw_item:AIRSPEED ABOVE 8000 M|550 KM/H (297 KT) MINIMUM
+sw_item:AIRSPEED BELOW 8000 M|450 KM/H (243 KT) MINIMUM
+sw_item:AIR RELIGHT SWITCH|ON
+sw_item:RPM|RISING TO IDLE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|ADVANCE SLOWLY
+sw_item:AIR RELIGHT SWITCH|OFF
+sw_itemvoid:Relight switch on for 45 seconds at most, then repeat
+
+sw_checklist:Gear Fails to Extend:E Gear Fails to Extend
+sw_item:MAIN GEAR EMERGENCY HANDLE|TURN
+sw_item:NOSE GEAR EMERGENCY HANDLE|PULL
+sw_item:LANDING GEAR|DOWN, GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:No Air Pressure for Brakes:E No Air Pressure for Brakes
+sw_item:EMERGENCY BRAKE LEVER|PULL
+sw_item:BRAKING|ABOUT HALF OF NORMAL
+sw_item:DRAG CHUTE|NOT AVAILABLE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Nose wheel up 250 to 270 km/h, lift off 320 to 330 (173-178 kt)
+sw_itemvoid:Gear extension limit 600 km/h (324 kt)
+sw_itemvoid:At 300 m 400 to 420 km/h, at 60 to 80 m 360 to 370 km/h
+sw_itemvoid:Threshold 330 to 340 km/h, touchdown 300 km/h (162 kt)
+sw_itemvoid:Drag chute 280 km/h (151 kt)
+sw_itemvoid:Cruise 550 km/h (297 kt), above 500 km/h in normal flight
+sw_itemvoid:Exhaust gas 780 C normal, 850 C with afterburner
+sw_item:SPEEDS|READ

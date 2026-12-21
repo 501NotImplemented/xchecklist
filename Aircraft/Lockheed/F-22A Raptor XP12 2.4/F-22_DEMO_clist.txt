@@ -1,0 +1,97 @@
+# F-22A Raptor - interactive checklist for Xchecklist
+# Source: Add-on kneeboard cold and dark checklist, Kneeboard Checklist.pdf, Get Me Flying.pdf, User Guide
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-22_DEMO.acf
+
+sw_checklist:Cold And Dark:1 Cold And Dark
+sw_item:PARK BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:SYSTEMS|ON OR AUTO
+sw_item:AFTERBURNER LOGIC|AUTO
+sw_item:BAY DOORS|OPEN
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:FUEL 1|ON
+sw_item:APU|START
+sw_item:APU GENERATOR|ON AT 100 PERCENT
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:GENERATOR 1|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:FUEL 2|ON
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:GENERATOR 2|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:APU GENERATOR|OFF
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:ECS|ON
+sw_item:APU|OFF
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:TAILHOOK|UP:sim/cockpit2/switches/tailhook_deploy:0
+sw_item:BAY DOORS|CLOSED
+sw_item:FCS TEST|COMPLETE
+sw_item:IFF|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:COM, NAV, TACAN|SET
+sw_item:GPS DESTINATION|SET
+sw_item:CAUTION AND WARNING|CLEAR
+sw_item:HUD|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:NOSE WHEEL STEERING|ON
+sw_item:PARK BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:ANTI-ICE|ON
+sw_item:EJECTION SEAT|ARM
+sw_item:IFF|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:THROTTLES|50 PERCENT N1, CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_itemvoid:Gear and flaps are automatic
+sw_item:THROTTLES|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:BRAKES|RELEASED:sim/flightmodel/position/groundspeed:>1
+sw_item:ROTATE|140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=140
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SPEED|300 KT MINIMUM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=300
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:SPEED|250 TO 300 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<300
+sw_item:GEAR|DOWN, MAX 300 KT:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|CHECK, AUTOMATIC
+sw_item:APPROACH|ABOUT 140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<155
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:AEROBRAKE|8 TO 10 DEG UNTIL 110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<110
+sw_item:NOSE WHEEL STEERING|BELOW ABOUT 80 TO 100 KT
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:IFF|OFF
+sw_item:ANTI-ICE|OFF
+sw_item:PARK BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:BAY DOORS|OPEN
+sw_item:THROTTLES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:GENERATOR 2|OFF:sim/cockpit2/electrical/generator_on[1]:0
+sw_item:FUEL 2|OFF
+sw_item:GENERATOR 1|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:FUEL 1|OFF
+sw_item:ECS|OFF
+sw_item:NAV AND STROBE LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:BATTERY|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 140 kt, approach about 140 kt
+sw_itemvoid:Gear max 300 kt, after takeoff minimum 300 kt
+sw_itemvoid:Generators need N2 above 30 percent
+sw_item:SPEEDS|READ

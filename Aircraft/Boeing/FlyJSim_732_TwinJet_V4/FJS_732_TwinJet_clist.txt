@@ -1,0 +1,220 @@
+# Boeing 737-200 TwinJet (FlyJSim) - interactive checklist for Xchecklist
+# Source: FJS_732_TwinJet__Procedures_v4.pdf pages 29-46 and FJS_732_TwinJet__Procedures_Simplified.pdf
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: FJS_732_TwinJet.acf
+
+sw_checklist:Power Up:1 Power Up
+sw_item:BATTERY|ON, GUARD CLOSED:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:POSITION LIGHTS|ON
+sw_item:ELECTRIC HYDRAULIC PUMPS|OFF
+sw_item:APU FUEL PUMP AFT 1|ON
+sw_item:APU OR GROUND POWER|START / ON
+sw_item:APU GENERATORS|ON WHEN GEN OFF BUS LIGHT ON
+sw_item:YAW DAMPER|ON
+sw_item:GALLEY POWER|ON
+sw_item:EMERGENCY EXIT LIGHTS|GUARD CLOSED
+sw_item:NO SMOKING AND FASTEN BELTS|AUTO OR ON
+sw_item:WINDOW HEAT L AND R|ON
+sw_item:GASPER FAN|ON
+sw_item:PACKS|ONE ON, ONE OFF
+sw_item:ENGINE AND APU BLEEDS|ON
+sw_item:FLIGHT AND LANDING ALTITUDE|SET
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:GROUND PROXIMITY|SYS TEST
+sw_item:COMM, NAV, ADF|SET
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:TAKEOFF DATA|COMPLETE
+sw_item:FUEL QUANTITY|CHECK
+sw_item:EPR REFERENCE|SET
+sw_item:IAS BUGS|V1, VR, V2+15, FLAPS UP SPEED
+sw_item:AIRSPEED CURSOR|V2
+sw_item:HSI HEADING AND COURSES|SET
+sw_item:ALTITUDE ALERT|SET
+sw_item:BRIEFINGS|COMPLETE
+sw_item:EXTERIOR DOORS|CLOSED
+sw_item:CENTER FUEL PUMPS|ON IF OVER 1000 LB
+sw_item:AFT AND FORWARD FUEL PUMPS|ON
+sw_item:ELECTRIC HYDRAULIC PUMPS|ON
+sw_itemvoid:System A pumps off for pushback without a steering lockout pin
+sw_item:BRAKE AND SYSTEM B PRESSURE|2800 PSI MINIMUM
+sw_item:ANTI COLLISION LIGHT|ON
+sw_item:STABILIZER TRIM|SET, GREEN BAND
+sw_item:AILERON AND RUDDER TRIM|ZERO
+sw_item:TRANSPONDER|SET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:PACKS|OFF
+sw_item:START PRESSURE|30 PSI MINIMUM
+sw_itemvoid:Minus 0.5 psi per 1000 ft above sea level
+sw_item:FIRST ENGINE START SWITCH|GRD
+sw_item:START LEVER AT 20 PERCENT N2|IDLE
+sw_itemvoid:15 percent N2 minimum if 20 percent cannot be reached
+sw_item:START SWITCH AT 35-40 PERCENT N2|OFF
+sw_item:N1, N2, EGT, FUEL FLOW, OIL|NORMAL
+sw_item:SECOND ENGINE|START THE SAME WAY
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:FUEL HEAT|AS NEEDED
+sw_item:GENERATORS 1 AND 2|ON
+sw_item:PITOT STATIC HEAT|ON
+sw_item:WING AND ENGINE ANTI-ICE|AS NEEDED
+sw_item:PACKS|ON
+sw_item:ISOLATION VALVE|AUTO
+sw_item:APU BLEED|OFF
+sw_item:FLIGHT/GROUND SWITCH|FLT
+sw_item:APU|OFF
+sw_item:ENGINE START SWITCHES|LOW IGN
+sw_item:ENGINE START LEVERS|IDLE DETENT
+sw_item:FLAPS|TAKEOFF, LE FLAPS EXT GREEN:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:PITCH CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL TRAVEL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:RECALL|CHECK
+sw_item:TAXI LIGHT|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CABIN|NOTIFIED
+sw_item:RUNWAY AND ENTRY POINT|VERIFY
+sw_item:WEATHER RADAR|SET
+sw_item:TRANSPONDER|TA/RA:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:INBOARD LANDING LIGHTS|ON
+sw_item:STROBES AND RUNWAY TURNOFF LIGHTS|ON
+sw_item:TAXI LIGHT|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_itemvoid:1.4 EPR and stabilize, then takeoff EPR before 60 kts
+sw_itemvoid:At VR rotate toward 15 deg pitch
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Hold V2+15 to 25; about 90 percent N1 at reduction height
+sw_itemvoid:At or below 117000 lb, takeoff flaps 1 - up at 190 KIAS
+sw_itemvoid:Flaps 5 or 2 - to 1 at V2+15, up at 190 KIAS
+sw_itemvoid:Flaps 15 or 10 - to 5 at V2+15, 1 at 170, up at 190
+sw_item:FLAPS|UP ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING GEAR LEVER|OFF
+sw_item:BLEEDS AND PACKS|ON
+sw_item:ENGINE START SWITCHES|AS NEEDED
+sw_item:AUTO BRAKE|OFF
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_itemvoid:250 KIAS below 10000 ft, then 280-300 KIAS to Mach 0.70
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:LANDING LIGHTS|OFF
+sw_item:PASSENGER SIGNS|AS NEEDED
+sw_item:ALTIMETERS AT TRANSITION ALTITUDE|STANDARD
+sw_item:CENTER FUEL PUMPS|OFF WHEN LOW PRESSURE LIGHTS ON
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:AIRSPEED|MACH 0.74-0.76
+sw_item:ARRIVAL PROCEDURE|BRIEFED
+sw_itemvoid:Descent distance in NM is about 3 x altitude to lose / 1000
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_itemvoid:Mach 0.74, then 280-300 KIAS, 250 KIAS below 10000 ft
+sw_item:PRESSURIZATION|LANDING ALTITUDE SET
+sw_item:RECALL|CHECKED
+sw_item:SPEED BUGS|VREF, VREF+15, FLAPS UP SPEED
+sw_item:RADIO ALTIMETER MINIMUMS|SET
+sw_item:NAV RADIOS AND COURSE|SET
+sw_item:AUTO BRAKE|SET
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:PASSENGER SIGNS|AS NEEDED
+sw_item:INBOARD LANDING LIGHTS AT 10000 FT|ON
+sw_item:ALTIMETERS AT TRANSITION LEVEL|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_itemvoid:Flaps 1 at 210, 5 at 190, 10 at 170, 15 at 160 KIAS
+sw_item:ILS|TUNED, LOC AND G/S SHOWN
+sw_item:LANDING GEAR AT GLIDE SLOPE ALIVE|DOWN, GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|15
+sw_item:ENGINE START SWITCHES|LOW IGN
+sw_item:SPEED BRAKE|ARMED, LIGHT ON
+sw_itemvoid:Flaps 25 at 150 KIAS, then 30 or 40
+sw_item:FLAPS|30 OR 40:sim/cockpit2/controls/flap_handle_request_ratio:>=0.8
+sw_item:SPEED|VREF PLUS WIND ADDITIVES
+sw_item:MISSED APPROACH ALTITUDE|SET
+sw_item:AUTOPILOT|DISENGAGE BEFORE LANDING
+sw_continue:Landing Roll
+
+sw_checklist:Landing Roll:12 Landing Roll
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THRUST LEVERS|CLOSED
+sw_item:SPEED BRAKES|UP
+sw_itemvoid:Lower the nose wheel before selecting reverse
+sw_item:REVERSE THRUST|AS NEEDED
+sw_item:SPEED|BELOW 60 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<60
+sw_item:REVERSERS|IDLE, THEN DOWN
+sw_item:AUTO BRAKE|DISARM
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_itemvoid:Run engines 5 minutes for cool down
+sw_item:SPEED BRAKE LEVER|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:WEATHER RADAR|OFF
+sw_item:APU|START AS NEEDED
+sw_item:PITOT STATIC HEAT|OFF
+sw_item:FLIGHT/GROUND SWITCH|GRD
+sw_item:LANDING LIGHTS|OFF
+sw_item:STROBES|OFF
+sw_item:TAXI LIGHT|ON
+sw_item:ENGINE START SWITCHES|OFF
+sw_item:AUTO BRAKE|OFF
+sw_item:FLAP LEVER|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|AS NEEDED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:APU GENERATORS OR GROUND POWER|ON
+sw_item:ENGINE START LEVERS|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FASTEN BELTS|OFF
+sw_item:ANTI COLLISION LIGHT|OFF
+sw_item:FUEL PUMPS|OFF
+sw_itemvoid:Keep the left AFT pump on while the APU runs
+sw_item:WING AND ENGINE ANTI-ICE|OFF
+sw_item:ENGINE HYDRAULIC PUMPS|ON
+sw_item:ELECTRIC HYDRAULIC PUMPS|OFF
+sw_item:PACKS|ONE ON, ONE OFF
+sw_item:ENGINE AND APU BLEEDS|ON
+sw_item:FLIGHT DIRECTOR|OFF
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Secure
+
+sw_checklist:Secure:15 Secure
+sw_item:EMERGENCY EXIT LIGHTS|OFF
+sw_item:WINDOW HEAT|OFF
+sw_item:PACKS|OFF
+sw_item:APU|OFF
+sw_itemvoid:Wait 20 seconds for the APU door
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:GO-AROUND SWITCH|PUSH
+sw_item:AUTOPILOT|DISENGAGE:sim/cockpit2/autopilot/servos_on:0
+sw_item:PITCH|GO-AROUND ATTITUDE
+sw_item:FLAPS|15
+sw_item:THRUST|GO-AROUND SET
+sw_item:LANDING GEAR AT POSITIVE RATE|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:MISSED APPROACH ALTITUDE AND RADIOS|SET
+sw_item:CLIMB THRUST|SET
+sw_item:LANDING GEAR LEVER|OFF

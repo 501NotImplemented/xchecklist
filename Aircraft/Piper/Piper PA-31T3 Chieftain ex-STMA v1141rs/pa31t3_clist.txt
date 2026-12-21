@@ -1,0 +1,281 @@
+# Piper PA-31T3 T-1040 - interactive checklist for Xchecklist
+# Source: Piper T-1040 Checklist (documents folder of the aircraft)
+# Note: Flap limits taken from the limitations table (174/142 KIAS), ; the before landing list of the same document says 181/148
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: pa31t3.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN DOOR|SECURE
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROP CONTROLS|FULL FORWARD
+sw_item:CONDITION LEVERS|STOP
+sw_item:ELECTRICAL SWITCHES|OFF
+sw_item:AVIONICS MASTER|OFF
+sw_item:INVERTER|OFF
+sw_item:BATTERY MASTER|ON
+sw_item:COCKPIT LIGHTS|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY|24 V MIN
+sw_item:FUEL PUMP 1|ON
+sw_item:IGNITION 1|ON
+sw_item:STARTER 1|ON
+sw_item:NG|STABILIZED - 12 PERCENT MIN:(sim/cockpit2/engine/indicators/N1_percent[0]:>=12)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=12)
+sw_item:CONDITION LEVER 1|RUN
+sw_item:IGNITION LIGHT|ON
+sw_item:ITT|MONITOR - 1090 C MAX 2 SEC
+sw_item:STARTER 1|OFF AT 52 PERCENT IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IGNITION 1|OFF
+sw_item:POWER LEVER 1|ADVANCE TO 68 PERCENT NG
+sw_item:GENERATOR 1|ON
+sw_item:OIL PRESSURE|CHECK
+sw_item:GENERATOR 1|OFF WHEN AMMETER 100 OR LESS
+sw_item:ENGINE 2|REPEAT SAME SEQUENCE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:BOTH GENERATORS|ON
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:BATTERY AND GENERATORS|ON
+sw_item:LIGHTS|AS REQUIRED
+sw_item:INVERTER|ON
+sw_item:GYROS|NO FLAGS
+sw_item:ALTIMETER AND CLOCK|SET
+sw_item:AVIONICS MASTER|ON
+sw_item:AUTOPILOT|CHECKED AND OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:RADIOS|CHECKED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECKED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PROP REVERSE|CHECKED
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROP CONTROLS|FEATHER
+sw_item:PROP CONTROLS|FULL FORWARD
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:GENERATORS|ON
+sw_item:AMMETER AND VOLTMETER|CHECKED
+sw_item:PROP SYNC|OFF
+sw_item:FUEL PUMPS 1 AND 2|CHECKED
+sw_item:POWER LEVERS|1625 RPM
+sw_item:SUCTION GAUGE|CHECKED
+sw_item:POWER LEVERS|1800 RPM
+sw_item:ICE PROTECTION|CHECKED
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:GENERATORS|ON
+sw_item:FUEL PUMPS|ON
+sw_item:FUEL PRESSURE|CHECKED
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:OIL COOLER DOORS|CLOSED
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_item:ENGINE GAUGES|CHECKED
+sw_item:WARNING LIGHTS|CHECKED
+sw_item:RADIOS, RADAR, AUTOPILOT|SET
+sw_item:PROP SYNC|OFF
+sw_item:STATIC SOURCE|NORMAL
+sw_item:PROPS|FULL FORWARD, 2200 RPM
+sw_item:TRIM|SET
+sw_item:FLAPS|CHECKED
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:PITOT HEAT|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:DIRECTIONAL GYRO|RUNWAY HEADING
+sw_item:POWER LEVERS|ADVANCE:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_itemvoid:Keep torque and ITT within limits
+sw_item:ROTATION|91 KIAS MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=90
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP BELOW 139 KIAS:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB SPEED|110 KIAS BEST RATE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=106
+sw_item:CLIMB POWER|SET
+sw_item:PROP SYNC AND YAW DAMPER|AS DESIRED
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:TORQUE AND ITT|WITHIN LIMITS
+sw_item:PROP SYNC|AS DESIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Icing Conditions
+
+sw_checklist:Icing Conditions:10 Icing Conditions
+sw_itemvoid:Visible moisture at plus 5 C or lower
+sw_item:ENGINE ICE PROTECTION|ON
+sw_item:PITOT HEAT|ON
+sw_item:WINDSHIELD HEAT|ON
+sw_item:SURFACE DEICE|AS REQUIRED
+sw_item:OIL TEMPERATURE|MONITOR
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_item:ALTIMETER|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:12 Before Landing
+sw_item:PROP SYNC|OFF
+sw_item:PROP CONTROLS|2000 RPM
+sw_item:FLAPS|APPROACH - 174 KIAS MAX:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:GEAR|DOWN BELOW 153 KIAS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:GEAR LIGHTS|3 GREEN
+sw_item:BRAKES|CHECKED
+sw_item:LANDING LIGHTS|AS REQUIRED
+sw_item:AUTOPILOT AND YAW DAMPER|OFF
+sw_item:FLAPS|AS REQUIRED - FULL 142 KIAS MAX
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:PROP CONTROLS|FULL FORWARD
+sw_itemvoid:Reverse as desired above 40 KIAS
+sw_itemvoid:When clear of runway
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RADAR|OFF
+sw_item:STROBES|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF
+sw_item:ELECTRICAL EQUIPMENT|OFF
+sw_item:INVERTER|OFF
+sw_item:BATTERY CHARGE|CHECK
+sw_item:ITT|BELOW 610 C FOR ONE MINUTE
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROP 1|FEATHER
+sw_item:GENERATOR 1|OFF
+sw_item:CONDITION LEVER 1|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL PUMP 1|OFF WHEN NG IS ZERO
+sw_item:PROP 2|FEATHER
+sw_item:GENERATOR 2|OFF
+sw_item:CONDITION LEVER 2|STOP:sim/flightmodel/engine/ENGN_running[1]:0
+sw_item:FUEL PUMP 2|OFF WHEN NG IS ZERO
+sw_item:BATTERY MASTER|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|AS REQUIRED:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:TORQUE AND TEMPERATURES|WITHIN LIMITS
+sw_item:FLAPS|APPROACH
+sw_item:GEAR|UP AT POSITIVE CLIMB:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Securing:E Engine Securing
+sw_item:POWER LEVER|IDLE
+sw_item:PROPELLER|FEATHER
+sw_item:CONDITION LEVER|STOP
+sw_item:GENERATOR|OFF
+sw_item:OIL COOLER DOOR|CLOSE
+sw_item:PROP SYNC|OFF
+sw_item:ELECTRICAL LOAD|REDUCE
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Below 87 KIAS
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|AS REQUIRED
+sw_item:POWER LEVERS|REVERSE AS DESIRED
+sw_itemvoid:Insufficient runway remaining
+sw_item:CONDITION LEVERS|STOP
+sw_item:BATTERY MASTER|OFF
+sw_item:GENERATORS|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|87 KIAS MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=87
+sw_item:DIRECTIONAL CONTROL|MAINTAIN
+sw_item:POWER OPERATING ENGINE|MAXIMUM 500 SHP
+sw_item:GEAR|RETRACT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:PROP INOPERATIVE ENGINE|FEATHER
+sw_item:AIRSPEED|104 KIAS UNTIL CLEAR OF OBSTACLES:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=102
+sw_item:TRIM|5 DEG TOWARD OPERATIVE ENGINE
+sw_item:AIRSPEED|113 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=111
+sw_item:ENGINE SECURING|COMPLETE
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|113 KIAS MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=112
+sw_item:DIRECTIONAL CONTROL|MAINTAIN
+sw_item:INOPERATIVE ENGINE|IDENTIFY AND VERIFY
+sw_item:AIR START|ATTEMPT
+sw_itemvoid:Air start unsuccessful
+sw_item:ENGINE SECURING|COMPLETE
+sw_item:LAND|NEAREST SUITABLE AIRPORT
+
+sw_checklist:Single Engine Landing:E Single Engine Landing
+sw_item:ENGINE SECURING|COMPLETE
+sw_item:FUEL SOURCE|NO CROSSFEED
+sw_item:FLAPS|APPROACH ON DOWNWIND:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:AIRSPEED|113 KIAS MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=112
+sw_item:PROP CONTROL|FULL FORWARD
+sw_item:AUTOPILOT AND YAW DAMPER|OFF
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|FULL WHEN LANDING ASSURED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_itemvoid:Go-around - max 500 SHP, flaps approach, gear up, 113 KIAS min
+
+sw_checklist:Air Start:E Air Start
+sw_item:ELECTRICAL LOAD|MINIMUM REQUIRED
+sw_item:POWER LEVER INOP ENGINE|IDLE
+sw_item:CONDITION LEVER INOP ENGINE|STOP
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL PUMP INOP ENGINE|ON
+sw_item:IGNITION INOP ENGINE|ON
+sw_item:GENERATORS|BOTH OFF
+sw_item:STARTER INOP ENGINE|ON
+sw_item:NG|10 PERCENT MIN
+sw_item:CONDITION LEVER INOP ENGINE|RUN
+sw_item:STARTER|OFF AT STABILIZED IDLE
+sw_item:IGNITION|OFF
+sw_item:GENERATORS|BOTH ON ABOVE 68 PERCENT NG
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:AFFECTED ENGINE|IDENTIFY AND VERIFY
+sw_item:PROP AFFECTED ENGINE|FEATHER
+sw_item:ENGINE SECURING|COMPLETE
+sw_item:IGNITION|OFF
+sw_item:FUEL PUMP|OFF
+sw_item:PROP SYNC|OFF
+sw_item:ELECTRICAL LOAD|MONITOR
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:BATTERY MASTER|OFF
+sw_item:GENERATORS|OFF
+sw_item:ELECTRICAL SWITCHES|OFF
+sw_item:AVIONICS MASTER|OFF
+sw_item:BATTERY MASTER|ON
+sw_item:GENERATORS|ON
+sw_item:SWITCHES|ON ONE AT A TIME TO LOCATE FAULT
+
+sw_checklist:Overspeed Propeller:E Overspeed Propeller
+sw_itemvoid:Above 2300 RPM
+sw_item:POWER LEVER|IDLE
+sw_item:PROP CONTROL|FEATHER
+sw_item:CONDITION LEVER|STOP
+sw_item:ENGINE SECURING|COMPLETE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VY 110 KIAS, VX 86 KIAS
+sw_itemvoid:VYSE 118 KIAS, VXSE 108 KIAS
+sw_itemvoid:VMC 87 KIAS, VSSE 92 KIAS
+sw_itemvoid:VFE approach 174 KIAS, full 142 KIAS
+sw_itemvoid:VLE 156 KIAS
+sw_itemvoid:VLO extend 153 KIAS, retract 142 KIAS
+sw_itemvoid:VA 183 KIAS
+sw_itemvoid:VMO 227 KIAS to 12000 ft
+sw_itemvoid:Stall clean 86 KIAS, landing 78 KIAS
+sw_item:SPEEDS|READ

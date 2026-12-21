@@ -1,0 +1,128 @@
+# Piper PA-28-140 Cherokee 140 - interactive checklist for Xchecklist
+# Source: Piper Cherokee 140 POH, pages 14-19a, and the CHECK LISTS menu of the vFlyteAir aircraft
+# Note: All speeds MPH; sources contain no emergency procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Cherokee140.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|DESIRED TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:RADIOS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1/8-1/4 INCH OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.3
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:PRIMER|1-3 STROKES BELOW 40 F
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MAGNETOS|BOTH WHEN ENGINE FIRES:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:740|900
+sw_item:OIL PRESSURE|CHECK WITHIN 30 SECONDS
+sw_item:WARM UP|800-1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:780|1220
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:RADIOS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CABIN DOORS|CLOSED AND LATCHED:sim/cockpit2/switches/door_open[1]:0
+sw_item:FLIGHT CONTROLS|CHECK FREEDOM OF MOVEMENT
+sw_item:ELEVATOR TRIM|TAKEOFF SETTING
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:ENGINE INSTRUMENTS|CHECK GREEN
+sw_item:SUCTION GAUGE|4.6-5.4 INHG
+sw_item:MAGNETOS|CHECK - 175 MAX, 50 DIFF
+sw_item:CARBURETOR HEAT|CHECK RPM DROP
+sw_item:OIL PRESSURE|WITHIN LIMITS
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLIGHT INSTRUMENTS|SET
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADIOS|SET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:FUEL SELECTOR|FULLEST TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:ENGINE GAUGES|NORMAL RANGE
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELEVATOR TRIM|SLIGHTLY AFT OF NEUTRAL
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CONTROL WHEEL|LIFT NOSE WHEEL AT 55 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=47
+sw_item:POSITIVE CLIMB|ESTABLISH:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|70-80 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=61
+sw_itemvoid:Short field - flaps 25, rotate 55-60, 74 to obstacle, then 85
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:BEST RATE CLIMB|85 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_item:EN ROUTE CLIMB|100 MPH
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|RICH UNLESS ENGINE IS ROUGH
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|75 PERCENT
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:MIXTURE|LEAN TO MAXIMUM RPM
+sw_item:CARBURETOR HEAT|ONLY FOR ICE
+sw_item:FUEL TANKS|ONE TANK FIRST HOUR, THEN CHANGE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR|FULLEST TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:CARBURETOR HEAT|ONLY IF REQUIRED
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:AIRSPEED|85 MPH FLAPS UP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<90
+sw_item:WING FLAPS|AS DESIRED BELOW 115 MPH:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_itemvoid:Reduce speed about 3 MPH for each notch
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST, 55-65 MPH:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKING|MINIMUM REQUIRED:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:WING FLAPS|FULL UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIOS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRICAL EQUIPMENT|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:WING FLAPS|25 DEG, 2ND NOTCH
+sw_item:AIRSPEED|65 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=56
+sw_item:WING FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:All speeds MPH
+sw_itemvoid:Lift nose wheel 55, VX 74, VY 85, en route climb 100
+sw_itemvoid:Approach 85 flaps up, touchdown 55-65
+sw_itemvoid:VFE 115, VA 129, VNO 140, VNE 171
+sw_itemvoid:Stall clean 63, flaps 54
+sw_itemvoid:Glide 85
+sw_item:SPEEDS|READ

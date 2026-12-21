@@ -1,0 +1,146 @@
+# Airbus H125 / AS350B3e - interactive checklist for Xchecklist
+# Source: AS 350 B3e Normal and Emergency Procedures checklist (Checklist Full, PDF in the aircraft folder)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AS350.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:ROTOR BRAKE|FORWARD, RELEASED
+sw_item:FUEL SHUT-OFF LEVER|FORWARD, SECURED
+sw_item:TWIST GRIP|IDLE
+sw_item:HYDRAULIC SWITCH|ON
+sw_item:ENGINE STARTER, OVERHEAD|OFF
+sw_item:BATTERY|ON
+sw_item:GENERATOR|OFF
+sw_item:GPS|ON
+sw_item:WARNING LIGHTS TEST|PRESS, TRQ 100 PCT
+sw_item:ACCU/HYD TEST|PRESS 2 SECONDS
+sw_item:VEMD|NO MESSAGE, BATTERY ABOVE 22 V
+sw_item:BLEED VALVE|OPEN
+sw_item:CONTROL PEDALS|FREE
+sw_item:CYCLIC|CENTER
+sw_item:COLLECTIVE|DOWN, LOCKED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:HEATING SYSTEM|OFF
+sw_item:COM, NAV, TRANSPONDER|OFF
+sw_item:SWITCHES|ALL OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ROTOR AREA|CLEAR
+sw_item:GOV LIGHT|OFF
+sw_item:FUEL PUMP|ON
+sw_item:STARTER SELECTOR|ON
+sw_item:NG|INCREASING, TOT BELOW LIMITS
+sw_item:ENGINE OIL PRESSURE|CHECK
+sw_item:VEMD ABOVE 60 PCT N1|FLI MODE
+sw_item:GENERATOR ABOVE 67 PCT N1|ON
+sw_item:WARNING LIGHTS|OUT EXCEPT HORN, PITOT, TWT GRIP
+sw_item:PITOT|ON
+sw_item:FUEL PUMP|OFF
+sw_item:STARTER SELECTOR GUARD|CLOSED
+sw_item:AVIONICS AND NECESSARY SYSTEMS|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:RADIOS, TRANSPONDER, GPS|ON, SET
+sw_item:ALTIMETER|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:HYD ACCUMULATOR TEST|CHECKED
+sw_item:HYD ISOLATION TEST|CHECKED
+sw_item:TWIST GRIP|FLIGHT
+sw_item:HORN AT 340 ROTOR RPM|ON, CHECK SOUND
+sw_item:NR|LOWER GREEN ARC
+sw_item:FIRE TEST|GONG AND LIGHT
+sw_item:WARNINGS, VOLTAGE, PRESSURE|CHECK
+sw_item:LANDING LIGHT|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):4 Takeoff (generic)
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):5 Before Landing (generic)
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):6 Landing (generic)
+sw_item:APPROACH to HOVER|CONTROLLED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:CYCLIC|NEUTRAL
+sw_item:COLLECTIVE|FULL DOWN, LOCKED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:HORN|OFF
+sw_item:LANDING LIGHT|OFF
+sw_item:TWIST GRIP|IDLE FOR 30 SECONDS
+sw_item:RADIOS AND TRANSPONDER|OFF
+sw_itemvoid:GPS stays on, otherwise the VEMD shows an error
+sw_item:PITOT HEAT|OFF
+sw_item:AVIONICS AND GYROS|OFF
+sw_item:STARTER SELECTOR, OVERHEAD|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:GENERATOR|OFF
+sw_item:ROTOR BRAKE BELOW 140 RPM|AS REQUIRED
+sw_item:ROTOR|STOPPED
+sw_item:HYD TEST BUTTON|PRESS 1-2 SECONDS
+sw_item:BATTERY|OFF
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:COLLECTIVE|DOWN, AUTOROTATION:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:STEADY AUTOROTATION|ESTABLISHED
+sw_itemvoid:Restart only if altitude permits
+sw_item:STARTER SELECTOR|OFF
+sw_item:GENERATOR|OFF
+sw_item:NORMAL STARTING PROCEDURE|CARRY OUT
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_itemvoid:Land immediately
+sw_item:COLLECTIVE|REDUCE
+sw_item:AIRSPEED|VY 70 KT
+sw_item:AUTOROTATION|APPLY
+sw_item:FUEL SHUT-OFF LEVER|AFT
+sw_item:FUEL PUMP|OFF
+sw_item:STARTER SELECTOR|OFF
+sw_item:BATTERY AFTER LANDING|OFF
+sw_item:ROTOR BRAKE BELOW 170 RPM|APPLY
+sw_item:AIRCRAFT|EVACUATE
+
+sw_checklist:Hydraulic Failure:E Hydraulic Failure
+sw_itemvoid:In hover land normally, lock collective, shut down
+sw_item:AIRSPEED|REDUCE TO 40-60 KT
+sw_item:COLLECTIVE HYD SWITCH BELOW 60 KT|OFF
+sw_item:APPROACH|FLAT
+sw_item:LANDING|RUNNING, 10 KT
+sw_item:COLLECTIVE ON GROUND|LOCK, SHUT DOWN
+
+sw_checklist:Tail Rotor Failure:E Tail Rotor Failure
+sw_itemvoid:Loss of thrust out of ground effect
+sw_item:AUTOROTATION|ENTER, 65 KT
+sw_item:ENGINE|SHUT DOWN
+sw_itemvoid:Loss of thrust in ground effect, reduce collective at once
+sw_itemvoid:Fixed pitch
+sw_item:AIRSPEED|70 KT LEVEL
+sw_item:HYDRAULIC PUSH-BUTTON|PRESS 5 SECONDS
+sw_item:APPROACH|SHALLOW, RUN-ON LANDING
+
+sw_checklist:Governor Failure:E Governor Failure
+sw_itemvoid:Red GOV light, emergency mode engages by itself
+sw_item:FLIGHT PARAMETERS|CHECK
+sw_item:COLLECTIVE|NO ABRUPT CHANGES
+sw_item:NG BELOW 20000 FT|KEEP ABOVE 80 PCT
+sw_item:LANDING|AS SOON AS PRACTICABLE
+sw_item:APPROACH|POWERED, NOT STEEP
+sw_item:COLLECTIVE|DOWN SLOWLY
+
+sw_checklist:Smoke In The Cabin:E Smoke In The Cabin
+sw_item:SOURCE, IF IDENTIFIED|SYSTEM OFF
+sw_item:HEATING AND DEMISTING|OFF
+sw_item:EMER SHED, GENERATOR, AVIONICS|OFF
+sw_item:WHEN SMELL HAS GONE|ALL SWITCHES OFF
+sw_item:BATTERY|ON
+sw_item:GENERATOR|ON, CHECK VOLTAGE
+sw_item:CIRCUITS|ON ONE BY ONE
+sw_item:LANDING|AS SOON AS POSSIBLE

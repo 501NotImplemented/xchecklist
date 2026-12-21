@@ -1,0 +1,119 @@
+# NISUS Gyroplane - interactive checklist for Xchecklist
+# Source: VSKYLABS NISUS Gyroplane POH.pdf (aircraft folder), normal operations
+# Note: Speeds in KIAS. No emergency procedures in this manual
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL Nisus.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL VALVE|OPEN:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:BATTERY MASTER, RED KNOB|ON
+sw_item:MAIN POWER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ROTOR BRAKE PRESSURE|BUILD WITH TRIM HAT, BRAKE MODE
+sw_item:EFIS AND COMBO SWITCHES|ON
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FLIGHT CONTROLS|FREE
+sw_item:ALTIMETER|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:VOLTAGE|13.0-13.7 V
+sw_item:FUEL PUMPS|CHECK EACH, THEN BOTH ON
+sw_item:STROBE|ON
+sw_item:IGNITION 1 AND 2|ON
+sw_item:AREA|CLEAR
+sw_item:KEY SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|MIN 2 BAR
+sw_item:FUEL PUMP 2|OFF
+sw_item:RADIO AND INSTRUMENTS|ON
+sw_continue:Engine Test
+
+sw_checklist:Engine Test:3 Engine Test
+sw_item:WARM UP|2000-2500 RPM
+sw_item:OIL TEMPERATURE AND GAUGES|OPERATING RANGE
+sw_item:IGNITION CHECK AT 4000 RPM|MAX DROP 300 RPM
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FUEL PUMP 2|ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:ROTOR|STOPPED AND BRAKED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:STICK|FULL FORWARD
+sw_item:TAXI SPEED|MAX 10-13 KT
+sw_continue:Pre-rotation
+
+sw_checklist:Pre-rotation:5 Pre-rotation
+sw_item:WIND|CHECK
+sw_item:STICK|FORWARD
+sw_item:TRIM PRESSURE|ZERO
+sw_item:PNEUMATIC VALVE|FLY
+sw_item:WHEEL BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE|1600-1800 RPM
+sw_item:PRE-ROTATE LEVER|ENGAGE, LIGHT ON
+sw_item:ENGINE|GRADUALLY 4200-4400 RPM
+sw_item:ROTOR|210-220 RPM, NEVER ABOVE 240
+sw_item:STICK|SMOOTHLY FULL AFT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:WHEEL BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:ENGINE|GRADUALLY 5500-5800 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_itemvoid:Hold nosewheel 10-15 cm up, ease stick forward
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:SPEED|54 KT BEFORE CLIMB:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=52
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|54 KT
+sw_item:ENGINE GAUGES|MONITOR
+sw_item:FUEL PUMP 2|OFF AT 500 FT AGL
+sw_item:POWER|REDUCE ABOVE 500 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE SPEED|54-70 KT
+sw_item:TRIM|ADJUST
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Approach
+
+sw_checklist:Descent and Approach:9 Descent and Approach
+sw_item:ENGINE POWER|REDUCE
+sw_item:SINK RATE|MAX 500-1000 FPM
+sw_item:ENGINE TEMPERATURES|MONITOR
+sw_item:FUEL PUMP 2|ON
+sw_item:WARNING LIGHTS|NONE
+sw_item:WHEEL BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:APPROACH SPEED|54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|59
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_itemvoid:Hold 54 kt to about 16 ft, then flare close to surface
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:STICK|FORWARD BELOW 150 ROTOR RPM
+sw_item:PNEUMATIC VALVE|BRAKE BELOW 150 ROTOR RPM
+sw_item:ROTOR BRAKE PRESSURE|6-8 BAR WITH TRIM
+sw_item:TAXI|ONLY WITH ROTOR STOPPED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:WHEEL BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL PUMP 2|OFF
+sw_item:RADIO, INSTRUMENTS, LIGHTS|OFF
+sw_item:FUEL PUMP 1|OFF
+sw_item:IGNITION 1 AND 2|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:STROBE|OFF
+sw_item:POWER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:BATTERY DISCONNECT|OFF
+sw_item:FUEL VALVE|CLOSED:sim/cockpit2/fuel/fuel_tank_selector:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Climb and approach 54, best rate 49 kt
+sw_itemvoid:Best range 59, Vne 105 kt
+sw_itemvoid:Minimum level flight 27 kt, gliding 48 kt
+sw_item:SPEEDS|READ

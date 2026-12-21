@@ -1,0 +1,43 @@
+# Corby CJ-1 Starlet - interactive checklist for Xchecklist
+# Source: readme.txt in the aircraft folder (notes by the simulator model's author)
+# Note: Very short source, speeds in mph as shown by the airspeed gauge ; The source has no run-up, after landing or shutdown items
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: starlet.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:MIXTURE|SET
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MAGNETOS|ON
+sw_item:START BUTTON|PRESS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:TAXI SPEED|KEEP LOW
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:2 Takeoff and Climb
+sw_item:ROTATE|45-50 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB|75-80 MPH
+sw_item:ABOVE PATTERN ALTITUDE|90-100 MPH
+sw_itemvoid:Gives a better view over the nose
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:3 Landing
+sw_item:APPROACH|60-70 MPH
+sw_item:LANDING|50-60 MPH BY WEIGHT
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_itemvoid:Sharp stall at about 45 mph
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):4 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

@@ -1,0 +1,88 @@
+# MD 500E (CowanSim) - interactive checklist for Xchecklist
+# Source: CowanSim CHECKLIST-STARTUP-500E.pdf and MANUAL-500E.pdf in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 500E.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|SECURED
+sw_item:ROTOR BRAKE|OFF
+sw_item:BATTERY SWITCH|ON
+sw_item:COCKPIT INTERIOR LIGHTS|AS REQUIRED
+sw_item:CYCLIC PITCH|FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:CYCLIC ROLL|FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:PEDALS|FREE, THEN CENTER:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:THROTTLE|CHECK TRAVEL, THEN FULLY CLOSED
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CLOCK|SET AND RUNNING
+sw_item:CAUTION PANEL TEST|PRESS, CHECK LIGHTS
+sw_item:FUEL VALVE|PUSH IN (OPEN)
+sw_item:START PUMP|ON 5 SECONDS, THEN OFF
+sw_item:GEN SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:ANTI ICE|OFF
+sw_item:PITOT HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:POSITION LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ANTI COLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:POSITION LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:ROTOR BLADES|CLEAR
+sw_item:ROTOR BRAKE|CHECK RELEASED
+sw_item:STARTER BUTTON|PRESS ONCE, CHECK N1 TURNING
+sw_itemvoid:Do not open the throttle before 12 percent N1
+sw_item:THROTTLE AT 12-15 PERCENT N1|IDLE STOP
+sw_itemvoid:MGT max 810 C for 10 seconds, peak 927 C for 1 second
+sw_itemvoid:No start within 15 seconds - close the throttle
+sw_item:ENG OUT LIGHT ABOVE 55 PERCENT N1|OUT:sim/cockpit2/engine/indicators/N1_percent[0]:>=55
+sw_item:ENGINE OIL TEMP AND PRESSURE|NORMAL
+sw_item:GEN SWITCH|ON, CAUTION LIGHT OUT:sim/cockpit2/electrical/generator_on[0]:1
+sw_continue:Engine Run-up
+
+sw_checklist:Engine Run-up:3 Engine Run-up
+sw_item:ALL GAUGES|NORMAL
+sw_item:THROTTLE|SLOWLY FULL OPEN
+sw_item:N2|STABILIZED AT 103 PERCENT
+sw_item:PITOT HEATER BELOW 5 C|ON
+sw_item:ANTI ICE BELOW 5 C|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:DOORS|SECURED
+sw_item:PASSENGER SEAT BELTS|FASTENED
+sw_item:CAUTION AND WARNING LIGHTS|EXTINGUISHED
+sw_item:FUEL QUANTITY|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_itemvoid:N2 103 percent normal, 102 minimum, 104 maximum
+sw_item:INSTRUMENTS|NORMAL RANGES
+sw_item:AREA|CLEAR
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:HOVER POWER|CHECK
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:INSTRUMENTS|NORMAL RANGES
+sw_item:PASSENGER SEAT BELTS|FASTENED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|CENTERED
+sw_item:THROTTLE|IDLE STOP, 64 PERCENT N1 FOR 2 MINUTES
+sw_item:ANTI ICE|OFF
+sw_item:PITOT HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:GEN SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:IDLE STOP RING|POP OUT
+sw_item:THROTTLE|CLOSE
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ROTOR BRAKE BELOW 55 PERCENT NR|APPLY
+sw_item:FUEL VALVE|PULL (CLOSE)
+sw_item:ANTI COLLISION LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:POSITION LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:INTERIOR LIGHTS|OFF
+sw_item:BATTERY SWITCH|OFF

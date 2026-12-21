@@ -1,0 +1,56 @@
+# Wassmer WA 28 Espadon - interactive checklist for Xchecklist
+# Source: CRIS pre-takeoff card and limits placard in the cockpit of the aircraft
+# Note: Only the cockpit card and placard are available, no flight procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: WA26_Espadon.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Takeoff CRIS:1 Before Takeoff CRIS
+sw_item:CONTROLS|FREE, FULL TRAVEL
+sw_item:AIRBRAKES|CHECK OPERATION
+sw_item:TOW RELEASE|CHECK
+sw_item:TRIM|CHECK AND SET
+sw_item:BALANCE|WITHIN LIMITS
+sw_item:RADIO|SET
+sw_item:ELECTRIC VARIOMETER|SET
+sw_item:ALTIMETER|SET QNH OR QFE
+sw_item:AIRSPEED AND VARIOMETER|0
+sw_item:COMPASS|CHECK AGAINST RUNWAY
+sw_item:OXYGEN|OPEN IF NEEDED
+sw_item:RUNWAY|CLEAR
+sw_item:WIND|CHECK DIRECTION AND STRENGTH
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:AIRBRAKES|IN AND LOCKED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CLOCK|START
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):2 Takeoff (generic)
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:RELEASE HEIGHT|REACHED
+sw_item:TOW ROPE|RELEASED
+sw_item:LANDING GEAR|UP:sim/flightmodel2/gear/deploy_ratio[0]:<0.01
+sw_item:TRIM|SET
+sw_item:READY FOR LANDING|CONFIRM
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):3 Before Landing (generic)
+sw_item:ALTIMETER|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING GEAR|DOWN:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_item:APPROACH SPEED|1.3 VS = 48 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:43|63
+sw_item:AIRBRAKES|CHECK, USE AS REQUIRED:sim/cockpit2/controls/speedbrake_ratio:>0.1
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):4 Landing (generic)
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:GLIDER|STOPPED:sim/flightmodel/position/groundspeed:<0.5
+sw_item:AIRBRAKES|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.02
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:AEROTOW MAX 120 KM/H (65 KT)|READ
+sw_item:GEAR DOWN MAX 157 KM/H (85 KT)|READ
+sw_item:MANOEUVRE, ROUGH AIR 157 KM/H (85 KT)|READ
+sw_item:AIRBRAKES MAX 240 KM/H (130 KT)|READ
+sw_item:VNE 240 KM/H (130 KT)|READ

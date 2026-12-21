@@ -1,0 +1,188 @@
+# Piper PA-28-235 Cherokee Charger - interactive checklist for Xchecklist
+# Source: Piper PA-28-235 Cherokee Pathfinder Pilot's Operating Manual 761-557, sections 4 and 7 (https://cdn.sprinkle.com/library/pdfs/fa0f577e-baf7-4bf7-81d7-f72ae2cda393.pdf)
+# Note: Pathfinder is the 1974 successor of the Charger, same PA-28-235 ; All speeds MPH
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: PiperCharger.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIOS, LIGHTS, PITOT HEAT|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:CARBURETOR HEAT|FULL OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:PROPELLER|FULL INCREASE RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FUEL SELECTOR|DESIRED TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|1/4 INCH OPEN (HOT - 1/2 INCH):sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.35
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH (HOT - CUT-OFF UNTIL FIRING)
+sw_item:STARTER|ENGAGE
+sw_itemvoid:No start in 5-10 seconds - prime 1-3 strokes and repeat
+sw_item:ENGINE|RUNNING, MIXTURE RICH:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)
+sw_item:OIL PRESSURE|CHECK WITHIN 30 SECONDS
+sw_item:WARM UP|800-1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:780|1220
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:RADIOS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:FUEL PUMP|OFF, CHECK ENGINE-DRIVEN PUMP:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_continue:Ground Check
+
+sw_checklist:Ground Check:4 Ground Check
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK - 175 MAX, 50 DIFF
+sw_item:VACUUM|5.0 INHG PLUS OR MINUS .1
+sw_item:OIL TEMPERATURE|CHECK
+sw_item:OIL PRESSURE|CHECK
+sw_item:PROPELLER|MOVE THROUGH RANGE (COLD - 3 TIMES)
+sw_item:PROPELLER|FULL INCREASE RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|CHECK
+sw_item:THROTTLE|RETARD:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.3
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FUEL|PROPER TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:ENGINE GAUGES|CHECKED
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:PROPELLER|SET:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE|SET, FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FLAPS|SET
+sw_item:TRIM TABS|SET, SLIGHTLY AFT OF NEUTRAL
+sw_item:CONTROLS|FREE
+sw_item:DOOR|LATCHED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRSPEED|60-70 MPH, THEN EASE BACK:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=52
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:BEST RATE CLIMB|100 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:FLAPS|RETRACT IF USED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Short or soft field - flaps 25, best angle 90 MPH
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:EN ROUTE CLIMB|115 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=90
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|SET - NORMAL 75 PERCENT
+sw_item:MIXTURE|LEAN ABOVE 5000 FT OR BELOW 75 PERCENT
+sw_item:CARBURETOR HEAT|ONLY FOR ICING
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FUEL TANKS|ALTERNATE, PUMP ON WHEN SWITCHING
+sw_itemvoid:One main for first hour, other main, first main, then tips
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach And Landing
+
+sw_checklist:Approach And Landing:9 Approach And Landing
+sw_item:FUEL|PROPER TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|SET:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|OFF UNLESS ICING
+sw_item:TRIM|90 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<96
+sw_item:FLAPS|SET - 115 MPH MAX:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:TOUCHDOWN|60-70 MPH:sim/flightmodel/failures/onground_any:1
+sw_item:FLAPS|RETRACT BEFORE BRAKING:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:RADIOS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:PROPELLER|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|FULL AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:SAFE AIRSPEED|MAINTAIN
+sw_item:FUEL SELECTOR|SWITCH TO TANK CONTAINING FUEL
+sw_item:ELECTRIC FUEL PUMP|CHECK ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|CHECK RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_itemvoid:Not regained - land, shallow turns only, full flaps for touchdown
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|95 MPH MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=81
+sw_item:FUEL SELECTOR|SWITCH TO TANK CONTAINING FUEL
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:ENGINE GAUGES|CHECK FOR CAUSE
+sw_item:PRIMER|CHECK LOCKED
+sw_item:IGNITION SWITCH|L THEN R THEN BOTH
+sw_item:THROTTLE AND MIXTURE|TRY DIFFERENT SETTINGS
+sw_itemvoid:Power restored - carburetor heat off, fuel pump off
+
+sw_checklist:Power Off Landing:E Power Off Landing
+sw_item:TRIM|95 MPH BEST GLIDE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:78|90
+sw_item:SUITABLE FIELD|LOCATE
+sw_item:SPIRAL PATTERN|1000 FT ABOVE FIELD DOWNWIND
+sw_item:AIRSPEED|85 MPH WHEN FIELD EASILY REACHED
+sw_itemvoid:When committed to landing
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+
+sw_checklist:Propeller Overspeed:E Propeller Overspeed
+sw_item:THROTTLE|RETARD
+sw_item:OIL PRESSURE|CHECK
+sw_item:PROPELLER CONTROL|FULL DECREASE, SET IF CONTROL AVAILABLE
+sw_item:AIRSPEED|REDUCE
+sw_item:THROTTLE|AS REQUIRED BELOW 2575 RPM
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:STARTER|TURN ENGINE
+sw_itemvoid:Engine already running - continue operating
+sw_itemvoid:Fire continues - fuel selector off, mixture cut-off, extinguish
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:HEATER AND DEFROSTER|OFF
+sw_item:LAND|IMMEDIATELY IF TERRAIN PERMITS
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:VENTS|OPEN
+sw_item:CABIN HEAT|OFF
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Alternator Failure:E Alternator Failure
+sw_item:ELECTRICAL LOAD|REDUCE
+sw_item:ALT SWITCH|OFF FOR 1 SECOND, THEN ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_itemvoid:No output - ALT switch off, minimum load, land when practical
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RUDDER|FULL OPPOSITE TO ROTATION:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:CONTROL WHEEL|FULL FORWARD
+sw_item:RUDDER|NEUTRAL WHEN ROTATION STOPS
+sw_item:CONTROL WHEEL|SMOOTHLY REGAIN LEVEL FLIGHT
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:All speeds MPH
+sw_itemvoid:VX 90, VY 100, en route climb 115
+sw_itemvoid:Best glide 95
+sw_itemvoid:VFE 115, VA 138, VNO 156, VNE 197
+sw_itemvoid:Stall clean 73, flaps 65
+sw_item:SPEEDS|READ

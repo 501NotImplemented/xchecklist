@@ -1,0 +1,157 @@
+# Cessna 152 - interactive checklist for Xchecklist
+# Source: Just Flight C152 Operations Manual, pages 49-55
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: JF_C152.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CARBURETTOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:AVIONICS|OFF
+sw_item:FUEL SHUT-OFF VALVE|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETTOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:PRIME|AS REQUIRED, UP TO 3 STROKES
+sw_item:THROTTLE|HALF AN INCH OPEN
+sw_item:MASTER SWITCH|ON:(sim/cockpit2/electrical/battery_on[0]:1)&&(sim/cockpit2/electrical/generator_on[0]:1)
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IGNITION SWITCH|BOTH
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:60|90
+sw_itemvoid:Stop the engine if no pressure within 30 seconds
+sw_item:THROTTLE|800-1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:750|1050
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:TAXI AREA|CLEAR
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|APPLY SLOWLY:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STEERING|CHECK
+sw_item:GYRO INSTRUMENTS|CHECK IN TURNS
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:FUEL SHUT-OFF VALVE|ON
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ELEVATOR TRIM|TAKEOFF
+sw_item:THROTTLE|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CHECK, MAX DROP 125 RPM
+sw_item:CARBURETTOR HEAT|CHECK FOR RPM DROP
+sw_item:VACUUM|4.6-5.4 IN HG
+sw_item:OIL TEMPERATURE|CHECK:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:100|245
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:60|90
+sw_item:AMMETER|CHECK
+sw_item:LIGHTS|AS REQUIRED
+sw_item:THROTTLE|RETARD:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:<1300
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FLAPS|0-10 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.4
+sw_item:CARBURETTOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|50 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:CLIMB SPEED|65-75 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|75)
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRSPEED|70-80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|80
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:MIXTURE|RICH BELOW 3000 FT, THEN LEAN
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:POWER|1900-2550 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2550
+sw_itemvoid:No more than 75 percent power
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:MIXTURE|LEAN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETTOR HEAT|ON BEFORE CLOSING THROTTLE:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:AIRSPEED FLAPS UP|60-70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|70
+sw_item:FLAPS|AS REQUIRED BELOW 85 KIAS
+sw_item:AIRSPEED FLAPS DOWN|55-65 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|65
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKING|MINIMUM REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARBURETTOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure Takeoff Run:E Engine Failure Takeoff Run
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|60 KIAS
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SHUT-OFF VALVE|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:FLAPS|AS REQUIRED
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|60 KIAS
+sw_item:CARBURETTOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:PRIMER|IN AND LOCKED
+sw_item:FUEL SHUT-OFF VALVE|ON
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION SWITCH|START, THEN BOTH
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:AIRSPEED|65 KIAS FLAPS UP, 60 KIAS DOWN
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SHUT-OFF VALVE|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:FLAPS|AS REQUIRED
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:BRAKES|APPLY ON TOUCHDOWN
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SHUT-OFF VALVE|OFF
+sw_item:CABIN HEAT|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:AIRSPEED|85 KIAS
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:AVIONICS|OFF
+sw_item:CABIN HEAT|OFF
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 50 KIAS, climb 70-80 KIAS
+sw_itemvoid:Short field takeoff 54 KIAS until obstacle cleared
+sw_itemvoid:Landing 60-70 KIAS flaps up, 55-65 KIAS flaps down
+sw_itemvoid:Flaps below 85 KIAS
+sw_itemvoid:Maximum glide 60 KIAS
+sw_itemvoid:Manoeuvring 104 KIAS at 1670 lb, 93 KIAS at 1350 lb
+sw_item:SPEEDS|READ

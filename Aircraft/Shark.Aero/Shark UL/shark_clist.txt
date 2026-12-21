@@ -1,0 +1,159 @@
+# Shark.Aero Shark UL - interactive checklist for Xchecklist
+# Source: Aerobask Shark UL Normal Operation Checklist, based on the real Shark UL AFM (manuals/Shark UL - Checklist Normal.pdf)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: shark.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:CANOPY|CLOSED, LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:EFIS SWITCH|ON
+sw_item:AVIONICS SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FLAPS|SET 0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:INSTRUMENTS|CHECK VALUES
+sw_item:FUEL TANK VALVE|LEFT TANK:sim/cockpit2/fuel/fuel_tank_selector:1
+sw_item:THROTTLE|IDLE COLD, 1/3 TRAVEL WARM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.4
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:FUEL PUMP|ON WITH LEFT TANK:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:CONTROL STICK|PULLED
+sw_item:BRAKES|ON:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PROPELLER AREA|CLEAR
+sw_item:MAGNETO 1 AND 2|ON
+sw_item:STARTER|PUSH, MAX 10 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IDLE SPEED|SET
+sw_item:OIL PRESSURE|RISING WITHIN 10 SEC
+sw_item:OTHER SWITCHES|ON AS REQUIRED
+sw_continue:Warm-up And Test
+
+sw_checklist:Warm-up And Test:2 Warm-up And Test
+sw_item:WARM-UP 2 MINUTES|IDLE OR 2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1400|2200
+sw_item:THEN|2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2350|2700
+sw_item:OIL TEMPERATURE|50 C REACHED
+sw_item:TEMPERATURES AND PRESSURES|WITHIN LIMITS
+sw_item:MAXIMUM POWER|CHECK, AROUND 5000 RPM
+sw_item:IGNITION CHECK|4000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:3850|4200
+sw_item:MAGNETOS|MAX DROP 300 RPM, MAX DIFF 120
+sw_item:IDLE|1600 RPM, PLUS OR MINUS 100:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1450|1750
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:FUEL TANK VALVE|LEFT, MIN 10 LITRES:sim/cockpit2/fuel/fuel_tank_selector:1
+sw_item:THROTTLE|2500 RPM
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:VENTILATION|OPEN
+sw_item:FLAPS|CHECK 0-1-2-3, THEN POSITION 1:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.41
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:CHARGING LIGHT|OFF
+sw_item:PROPELLER|AUTO TAKE-OFF OR MINIMUM ANGLE
+sw_item:QNH|ADJUST
+sw_item:EMS PRESSURES AND TEMPERATURES|GREEN
+sw_item:RADIO|ON, FREQUENCY SET
+sw_item:TRANSPONDER|ON, ADJUST
+sw_item:MAGNETO 1 AND 2|CHECK ON
+sw_item:EFIS ALARM LED|NO WARNING
+sw_item:BACKUP ALTIMETER|QNH SET
+sw_item:SWITCH BREAKERS|CHECKED
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:LIGHTS|AS REQUIRED
+sw_item:CONTROL STICK|FREE MOVEMENT
+sw_item:TRIM|NEUTRAL
+sw_continue:Holding Line
+
+sw_checklist:Holding Line:4 Holding Line
+sw_item:FUEL SELECTOR|LEFT:sim/cockpit2/fuel/fuel_tank_selector:1
+sw_item:FLAPS|POSITION 1:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.41
+sw_item:PROPELLER|TAKE-OFF
+sw_item:SWITCH BREAKERS|SET AS NEEDED
+sw_item:ENGINE PRESSURE AND TEMPERATURE|CHECK
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:TRIM|NEUTRAL
+sw_item:RADIO|REPORT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:PEDAL BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:NOSE WHEEL|LIFT SLIGHTLY AT 27 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=27
+sw_item:TAKE-OFF|AROUND 50 KT:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB|NOT BEFORE 62 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=62
+sw_item:INITIAL CLIMB SPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:LANDING GEAR|UP ABOVE 150 FT AND 65 KT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP ABOVE 150 FT AT 65 KT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE SPEED|REDUCE TO MAX 5500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:<5550
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:THROTTLE|MAX 5500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:<5550
+sw_item:AIRSPEED|65-98 KT, BEST RATE 97 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:TEMPERATURE|CHECK, REDUCE POWER IF HIGH
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_itemvoid:When both tanks are nearly full always select the left tank
+sw_item:FUEL PUMP|OFF IN LEVEL FLIGHT:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:PROPELLER|4000-5500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:3950|5550
+sw_item:THROTTLE|24 INHG TO FULL AS REQUIRED
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FUEL TANKS|SWITCH WHEN NECESSARY
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:8 Approach
+sw_itemvoid:Avoid prolonged idle in flight, the engine may overcool
+sw_item:DESCENT|THROTTLE AS REQUIRED
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Downwind
+
+sw_checklist:Downwind:9 Downwind
+sw_item:POWER|4000-5000 RPM
+sw_item:AIRSPEED|REDUCE TO 65-70 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<71
+sw_item:FUEL TANK VALVE|LEFT IF ENOUGH FUEL:sim/cockpit2/fuel/fuel_tank_selector:1
+sw_item:FUEL PUMP|ON WITH LEFT TANK:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:APPROACH AREA AND LANDING SITE|CHECK
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_continue:Base And Final
+
+sw_checklist:Base And Final:10 Base And Final
+sw_item:POWER|3000 RPM OR AS NEEDED
+sw_item:AIRSPEED BASE|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<68
+sw_item:FLAPS|POSITION 1:sim/cockpit2/controls/flap_handle_request_ratio:>=0.25
+sw_item:PROPELLER|TAKE-OFF POSITION
+sw_item:FLAPS ON FINAL|POSITION 2 OR 3:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:AIRSPEED FINAL|48-60 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:48|61
+sw_item:AT 30 FT|IDLE, 48-53 KT TO FLARE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|MAIN WHEELS, STICK BACK:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:BRAKES|AS NEEDED
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|NEUTRAL
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:POWER|COOL DOWN AT 2000 RPM IF NEEDED
+sw_item:AVIONICS AND OTHER SWITCHES|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MAGNETO 1 AND 2|OFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL TANK VALVE|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|MAX 5500 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.85
+sw_item:AIRSPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=63
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FLAPS|POSITION 1:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.41
+sw_item:LANDING GEAR|RETRACT, 3 RED:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACT AT 150 FT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=63
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Take-off about 50 kt, initial climb 65 kt
+sw_itemvoid:Best angle 70 kt, best climb 97 kt
+sw_itemvoid:Flaps extend max 75 kt
+sw_itemvoid:Final 48-60 kt, short field 48-53 kt
+sw_item:SPEEDS|READ

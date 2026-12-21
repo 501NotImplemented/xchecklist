@@ -1,0 +1,173 @@
+# American Champion 8KCAB Super Decathlon - interactive checklist for Xchecklist
+# Source: MGA Knight Flight 8KCAB Pilot's Checklist 2025, https://mga.edu/Aviation/knight-flight/aircraft-information-procedures/docs/Super_Decathlon_Checklist.pdf
+# Note: Speeds in mph as in the source
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: decathlon.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL GAUGES|CHECK
+sw_item:SEAT BELTS|CHECK
+sw_item:FUEL SHUT OFF|ON
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ALTERNATE AIR|OFF
+sw_item:ELT|ARMED
+sw_item:FLIGHT CONTROLS, TRIM|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:DOOR|SECURE
+sw_item:PROP|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MIXTURE|RICH
+sw_item:THROTTLE|1/2 INCH
+sw_item:ELECTRIC FUEL PUMP|ON FOR PRESSURE, THEN OFF
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:THROTTLE|OPEN 1/2 TO 1 INCH
+sw_item:MAGNETOS|ON
+sw_item:PROP AREA|CLEAR
+sw_item:STARTER|ENGAGE
+sw_item:MIXTURE|RICH AS IT FIRES:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1000-1200 RPM
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:60|100
+sw_continue:After Start and Taxi
+
+sw_checklist:After Start and Taxi:3 After Start and Taxi
+sw_item:STROBES|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_item:MIXTURE|FULL RICH FOR TAXI:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ELECTRIC FUEL PUMP|OFF
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIO|ON AND SET
+sw_item:FLIGHT INSTRUMENTS|SET
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:INSTRUMENTS|CHECK
+sw_continue:Run Up
+
+sw_checklist:Run Up:4 Run Up
+sw_item:BRAKES|SET
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:FUEL SHUT OFF|ON
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ENGINE GAUGES|CHECK
+sw_item:STICK|FULL AFT
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:MAGNETOS|CHECK
+sw_item:PROP|EXERCISE
+sw_item:ALTERNATE AIR|CHECK
+sw_item:THROTTLE|IDLE CHECK, THEN 1000 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:BELTS AND SEATS|CHECK
+sw_item:INSTRUMENTS|SET
+sw_item:MIXTURE|SET
+sw_item:CONTROLS|FREE
+sw_item:ENGINE GAUGES|CHECK
+sw_item:TAKEOFF BRIEFING|COMPLETE
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:STROBES|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:DOOR AND WINDOW|CLOSED
+sw_item:BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:6 Takeoff and Climb
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:TAIL|UP TO LEVEL ATTITUDE
+sw_item:LIFT OFF|60 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB OUT|90 MPH, SHORT FIELD 80 MPH
+sw_item:CLIMB POWER|25 IN, 2500 RPM
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:ELECTRIC FUEL PUMP|OFF
+sw_item:MIXTURE|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:POWER|SET
+sw_item:TRIM|SET
+sw_item:MIXTURE|LEAN
+sw_itemvoid:Only below 75 pct power and above 5000 ft
+sw_item:ENGINE GAUGES|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Before Landing
+
+sw_checklist:Descent and Before Landing:8 Descent and Before Landing
+sw_item:THROTTLE|REDUCE AS DESIRED
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:ELECTRIC FUEL PUMP|OFF
+sw_item:PROP|2500-2600 RPM
+sw_item:SEATS AND BELTS|CHECK
+sw_item:BRAKES|CHECK FIRM
+sw_itemvoid:3-point for short or soft fields, wheel landing in crosswind
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:STROBES|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:LANDING LIGHT|OFF BY DAY:sim/cockpit2/switches/landing_lights_on:0
+sw_item:AILERONS|SET FOR WIND
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:STROBES, NAV, LANDING LIGHTS|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:THROTTLE|1000 RPM
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF
+sw_item:MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure in Flight:E Engine Failure in Flight
+sw_item:AIRSPEED|80 MPH
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:ALTERNATE AIR|OPEN
+sw_item:MIXTURE|RICH
+sw_item:FUEL VALVE|ON
+sw_item:MAGNETOS|ON
+sw_item:PROP|FULL INCREASE
+sw_itemvoid:If no restart, prepare for forced landing
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:FIELD, BEST GLIDE|75 MPH
+sw_item:BELTS|CHECK
+sw_item:MIXTURE|CUT-OFF
+sw_item:FUEL VALVE|OFF
+sw_item:RADIO|MAYDAY 121.5
+sw_item:MAGNETOS|OFF
+sw_item:MASTER|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|65 MPH
+sw_item:MIXTURE|RICH
+sw_item:FUEL VALVE|ON
+sw_item:MAGNETOS|ON
+sw_item:TURNS|SHALLOW, AVOID OBSTACLES
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:MIXTURE|CUT-OFF
+sw_item:FUEL VALVE|OFF
+sw_item:CABIN HEAT|OFF
+sw_item:MAGNETOS|OFF
+sw_item:ELECTRICAL|OFF
+sw_item:LANDING|FORCED LANDING
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:THROTTLE|IDLE
+sw_item:RUDDER|FULL OPPOSITE
+sw_item:ELEVATOR|SLIGHTLY FORWARD
+sw_item:AILERONS|NEUTRAL
+sw_item:RUDDER AFTER ROTATION STOPS|NEUTRAL
+sw_item:DIVE|RECOVER SMOOTHLY
+
+sw_checklist:Speeds:E Speeds
+sw_item:VR|60 MPH
+sw_item:VX|58 MPH
+sw_item:VY|80 MPH
+sw_item:STALL|54 MPH
+sw_item:VA NORMAL / AEROBATIC|121 / 132 MPH
+sw_item:VNO|160 MPH
+sw_item:VNE|200 MPH

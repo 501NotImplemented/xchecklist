@@ -1,0 +1,194 @@
+# De Havilland Vampire FB Mk 5 - interactive checklist for Xchecklist
+# Source: Pilot's Notes Vampire FB5 and FB9, A.P. 4099E and G, 3rd edition, Parts II to IV, scottbouch.com
+# Note: Pages 32 and 33 (rest of the cockpit check list, start preparation) are missing from the scan; those items are left out
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DH_Vampire.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:UNDERCARRIAGE SELECTOR|FULLY DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:PITCH CONTROL|FULL AND FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL AND FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL AND FREE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:BRAKE PRESSURE|SUFFICIENT, EQUAL AT EACH WHEEL
+sw_item:GROUND STARTER BATTERY|PLUGGED IN AND ON
+sw_item:DROP TANK JETTISON LEVER|FULLY DOWN
+sw_item:GROUND/FLIGHT SWITCH|FLIGHT
+sw_item:L.P. FUEL COCK|ON
+sw_item:BOOSTER PUMP|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:H.P. COCK|OPEN
+sw_item:STARTER BUTTON|PRESS, RELEASE AFTER 2 SECONDS
+sw_item:AUXILIARY STARTING SWITCH AT LIGHT-UP|ON
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IDLING RPM|3000 PLUS OR MINUS 200
+sw_item:JET PIPE TEMPERATURE|600 C MAXIMUM
+sw_item:AUXILIARY STARTING SWITCH|OFF
+sw_item:STARTER MASTER SWITCHES|OFF
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STARTER BATTERY|DISCONNECTED
+sw_itemvoid:If it does not light up, close the H.P. cock and let it stop
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:FIRE WARNING LIGHT|OUT
+sw_item:GENERATOR WARNING LIGHT|OUT
+sw_item:VHF RADIO|AS REQUIRED
+sw_item:FLAPS AND AIR BRAKES|TEST
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:COMPASS|SYNCHRONISED
+sw_item:ARTIFICIAL HORIZON|ERECT
+sw_item:BRAKE PRESSURE|450 LB/SQ IN OR ENOUGH FOR TAXI
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|USE TO TURN, RUDDERS INEFFECTIVE:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:THROTTLE|OPEN SLOWLY AT LOW RPM
+sw_itemvoid:No excessive power while stationary, the jet points downwards
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:TRIM|NEUTRAL
+sw_item:FUEL CONTENTS|CHECK
+sw_item:H.P. AND L.P. COCKS|FULLY ON
+sw_item:BOOSTER PUMP|ON, WARNING LIGHT OUT
+sw_item:FLAPS|UP OR TAKE-OFF POSITION
+sw_item:AIR BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:INSTRUMENTS|CHECK AND SET
+sw_item:PRESSURE HEAD HEATER|ON
+sw_item:OXYGEN|ON
+sw_item:HARNESS|TIGHT AND LOCKED
+sw_item:HOOD|FULLY CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|OPEN SMOOTHLY AND FULLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:NOSEWHEEL OFF THE GROUND|80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:FLY OFF|105 KT, 115 KT AT MAX LOAD:sim/flightmodel/failures/onground_any:0
+sw_item:UNDERCARRIAGE|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:HOOD SEAL AND COCKPIT PRESSURE|ON
+sw_itemvoid:Do not raise the nose too high, the tail may touch the ground
+sw_itemvoid:With drop tanks retract the undercarriage before 130 kt
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB RPM|10200, 10000 FROM 25000 FT
+sw_item:CLIMB SPEED CLEAN, SEA LEVEL|260 KT
+sw_item:JET PIPE TEMPERATURE|WITHIN LIMITS
+sw_item:PRESSURIZATION AT 1000 FT|ON
+sw_item:CRUISE ALTITUDE|REACHED
+sw_itemvoid:Clean 245 kt at 10000, 230 at 20000, 215 at 30000, 190 at 35000 ft
+sw_itemvoid:With two 100 gal drop tanks 240, 225, 210, 195 and 175 kt
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:RPM|9700 MAXIMUM CONTINUOUS
+sw_item:JET PIPE TEMPERATURE|620 C MAXIMUM CONTINUOUS
+sw_item:OIL PRESSURE|40 TO 45 LB/SQ IN AT 9700 RPM
+sw_item:BOOSTER PUMP|ON
+sw_item:TOP OF DESCENT|REACHED
+sw_itemvoid:Avoid prolonged use of 7800-8200 and 8800-9200 rpm
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:CIRCUIT SPEED|160 KT AT ABOUT 7000 RPM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<175
+sw_item:BRAKES|PRESSURE, OPERATION, OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:AIR BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:UNDERCARRIAGE BELOW 175 KT|DOWN, THREE GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FUEL|CONTENTS
+sw_item:FLAPS BELOW 155 KT|AS REQUIRED
+sw_item:COCKPIT PRESSURE AND HOOD SEAL|OFF
+sw_item:HARNESS|TIGHT AND LOCKED
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:TURN ON TO FINAL|130 KT
+sw_item:FLAPS|LOWER WHEN REQUIRED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:RUNWAY THRESHOLD|95 KT AT MAX LANDING WEIGHT
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:NOSEWHEEL|HOLD OFF, THEN LOWER
+sw_item:WHEEL BRAKES|NOSEWHEEL FIRMLY DOWN:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Powered approach, the engine responds slowly
+sw_itemvoid:Marked nose-up trim change as the flaps go down
+sw_continue:After Landing
+
+sw_checklist:Going Round Again:E Going Round Again
+sw_item:THROTTLE|FULLY OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:UNDERCARRIAGE|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|115 KT
+sw_item:FLAPS ABOVE 200 TO 300 FT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:11 After Landing
+sw_item:PNEUMATIC PRESSURE|SUFFICIENT FOR TAXI
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PRESSURE HEAD HEATER|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:ENGINE|IDLE ABOUT 30 SECONDS:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:H.P. COCK|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BOOSTER PUMP|OFF
+sw_item:ALL SWITCHES|OFF
+sw_item:GROUND/FLIGHT SWITCH|GROUND WHEN GEN LIGHT IS ON
+sw_item:OXYGEN|OFF
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+
+sw_checklist:Engine Mechanical Failure:E Engine Mechanical Failure
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:H.P. AND L.P. COCKS|OFF
+sw_item:BOOSTER PUMP|OFF
+sw_item:NON-ESSENTIAL ELECTRICS|OFF
+sw_item:RELIGHT|DO NOT ATTEMPT
+sw_item:FORCED LANDING|CARRY OUT
+
+sw_checklist:Flame-out and Relight:E Flame-out and Relight
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:H.P. COCK|OFF
+sw_item:NON-ESSENTIAL ELECTRICS|OFF
+sw_item:HEIGHT|BELOW 30000 FT
+sw_item:AIRSPEED|150 KT OR MORE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=150
+sw_item:BOOSTER PUMP|ON
+sw_item:IGNITION TIME SWITCH|FULLY CLOCKWISE
+sw_item:H.P. COCK|QUICKLY FULLY OPEN
+sw_item:ENGINE|RELIT WITHIN 20 SECONDS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|OPEN CAREFULLY
+sw_itemvoid:If it does not relight close the H.P. cock, wait 60 seconds, retry
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:L.P. COCK|OFF
+sw_item:BOOSTER PUMP|OFF
+sw_item:AIRSPEED|REDUCE
+sw_item:COCKPIT PRESSURIZATION|OFF
+sw_item:EXTINGUISHER BUTTON|PRESS
+sw_itemvoid:The fire may disable controls and instruments, be ready to leave
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:L.P. AND H.P. COCKS|OFF
+sw_item:BOOSTER PUMP|OFF
+sw_item:NON-ESSENTIAL ELECTRICS|OFF
+sw_item:GLIDE|140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:130|150
+sw_item:DROP TANKS AND STORES|JETTISON
+sw_item:FLAPS UNTIL LANDING IS CERTAIN|HALF AT MOST:sim/cockpit2/controls/flap_handle_request_ratio:<=0.6
+sw_item:THRESHOLD|110 KT
+
+sw_checklist:Flapless Landing:E Flapless Landing
+sw_item:TURN ON TO FINAL|130 KT
+sw_item:APPROACH|VERY FLAT, LITTLE POWER
+sw_item:AIRFIELD BOUNDARY|105 KT
+sw_item:LANDING RUN|EXPECT A LONG ONE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Lift off 105 kt, 115 kt at maximum load
+sw_itemvoid:Climb clean at sea level 260 kt
+sw_itemvoid:Stall clean 90 kt, gear and flaps down 80 kt at 10560 lb
+sw_itemvoid:Undercarriage limit 175 kt, flaps 155 kt, air brakes no limit
+sw_itemvoid:Clean limit 435 kt or M0.76 below 15000 ft, M0.78 above
+sw_itemvoid:Drop tanks limit 390 kt below 5000 ft, M0.65 above
+sw_itemvoid:Final turn 130 kt, threshold 95 kt, glide 140 kt
+sw_item:SPEEDS|READ

@@ -1,0 +1,149 @@
+# Dassault Falcon 2000 - interactive checklist for Xchecklist
+# Source: Built-in MDU checklist of the Falcon 2000 (plugins/SASLFree/data/modules/Custom Module/checklist.lua)
+# Note: The built-in list has no engine start steps, the ENGINES START line only marks the phase
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: f2000_v2.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET, LIGHT ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DOORS|CLOSED, LIGHT OFF
+sw_item:ANTI-COLLISION LIGHT|RED
+sw_item:ENGINES|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):2 Engine Start (generic)
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|RISING:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>35)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:>35)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:BUS TIE|FLIGHT NORMAL, LIGHT OUT
+sw_item:GENERATORS, VOLTS, AMPS|CHECK:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:FUEL BOOST PUMPS|UNLIGHTED
+sw_item:WINDSHIELD HEATS|ON
+sw_item:ANTI-SKID|CHECK
+sw_item:HYDRAULICS|CHECK
+sw_item:STANDBY PUMP|ON
+sw_item:AIRBRAKES AND STALL 1|TEST
+sw_item:SLATS/FLAPS|TAKEOFF POSITION:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:STALL 1 AND 2|TEST
+sw_item:YAW DAMPER|OFF
+sw_item:MACH TRIM|ON
+sw_item:APU AND BLEED AIR|AS DESIRED
+sw_item:WARNING PANEL|CHECKED
+sw_item:TRANSPONDER|ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:BRAKES 1 AND 2|CHECK
+sw_item:THRUST REVERSERS|CHECK, STOWED
+sw_item:ENGINE COMPUTERS|CHECK, ON
+sw_item:ANTI-ICE, APU BLEED OFF|AS REQUIRED
+sw_item:FLIGHT CONTROLS AND HYDRAULICS|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:CREW BRIEFING|COMPLETE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:APU AND APU BLEED AIR|CONFIRM OFF
+sw_item:PARKING BRAKE|IN, LIGHT OUT:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TRANSPONDER, TCAS, RADAR|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:WARNING PANEL|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:YAW DAMPER|ON
+sw_item:SLATS/FLAPS|CLEAN:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:CLIMB POWER|CHECK
+sw_item:CABIN PRESSURE AND TEMPERATURE|CHECK
+sw_item:STANDBY HYDRAULIC PUMP|AUTO
+sw_item:HYDRAULICS|CHECK
+sw_continue:Climb and Cruise
+
+sw_checklist:Climb and Cruise:7 Climb and Cruise
+sw_item:ALTIMETERS AT 18000 FT|29.92, CROSSCHECK
+sw_item:OXYGEN SYSTEM|CHECK
+sw_item:GENERATORS, VOLTS, AMPS|CHECK
+sw_item:FUEL PANEL|CHECK
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:EXTERNAL LIGHTS AND SEAT BELTS|AS REQUIRED
+sw_item:ENGINE PARAMETERS|CHECK
+sw_item:CABIN PRESSURE AND TEMPERATURE|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:CABIN PRESSURE CONTROLS|SET
+sw_item:LANDING COMPUTATIONS|COMPARE
+sw_item:SPEED BUGS|CHECK
+sw_continue:Approach
+
+sw_checklist:Approach:9 Approach
+sw_item:ALTIMETERS BELOW 18000 FT|SET, CROSSCHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FUEL PANEL|CHECK
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:SEAT BELTS AND NO SMOKING|ON
+sw_item:ENGINE PARAMETERS|CHECK
+sw_item:STANDBY HYDRAULIC PUMP|ON
+sw_item:FMS AND AVIONICS|SET
+sw_item:BRIEFING|COMPLETE
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:LANDING GEAR AND ANTI-SKID|DOWN, CHECKED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SLATS/FLAPS|LANDING POSITION:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:LANDING LIGHT|AS DESIRED
+sw_item:WARNING PANEL|CHECK
+sw_item:HYDRAULICS|CHECK
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:BUS TIE|TIED, LIGHT ON
+sw_item:APU|MASTER, START
+sw_item:ENGINE IGNITIONS|GROUND START
+sw_item:ANTI-ICE|WING OFF, ENGINE AS REQUIRED
+sw_item:PITOT AND WINDSHIELD HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:TRIMS|SET
+sw_item:AIRBRAKES|CLEAN
+sw_item:SLATS/FLAPS|CLEAN:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Parking
+
+sw_checklist:Parking:12 Parking
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:ENGINES|CUTOFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BOOST PUMPS|AS REQUIRED
+sw_item:ANTI-COLLISION LIGHT|AS REQUIRED
+sw_item:TRANSPONDER|STBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:STANDBY HYDRAULIC PUMP|OFF
+sw_item:FMS AND AVIONICS|OFF
+sw_item:IRS 1, 2, 3|OFF
+sw_item:BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:SEAT BELTS AND CABIN LIGHTS|OFF
+sw_item:EMERGENCY EXIT LIGHTS|OFF
+sw_item:NAV LIGHTS|OFF
+sw_item:APU|SHUTDOWN
+sw_item:BATTERIES|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

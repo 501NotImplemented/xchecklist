@@ -1,0 +1,173 @@
+# Cessna 182S - interactive checklist for Xchecklist
+# Source: Long Island Aviators C182T Checklist (2025), https://longislandaviators.com/wp-content/uploads/2025/01/LIA-C182T-CHECKLIST.pdf
+# Note: Source is for the normally aspirated 182T, the close successor of the 182S. G1000 items are left out
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Cessna_182S.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:FUEL SHUTOFF|ON
+sw_item:FLIGHT CONTROLS|PROPER OPERATION
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MASTER SWITCH|ON
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|1/4 INCH OPEN
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH 3-5 SEC, THEN IDLE CUT-OFF
+sw_itemvoid:Do not prime for a hot start
+sw_item:PROPELLER AREA|CLEAR
+sw_item:BRAKES|HOLD:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:MAGNETOS|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|ADVANCE:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:OIL PRESSURE|CHECK GREEN:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_item:AMMETER|POSITIVE CHARGE
+sw_item:ANNUNCIATORS|EXTINGUISHED
+sw_item:MIXTURE|LEAN
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIOS|SET
+sw_item:ALTIMETER|SET
+sw_item:FLIGHT PLAN|SET
+sw_item:TRANSPONDER|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:BRAKES|TEST
+sw_item:STEERING|CHECKED
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:BRAKES|HOLD:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:MAGNETOS|CHECK DROP
+sw_item:PROPELLER|CYCLE AND CHECK
+sw_item:OIL TEMPERATURE|CHECK:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:100|245
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_item:AMPS AND VOLTS|CHECK
+sw_item:THROTTLE|IDLE, THEN 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:DEPARTURE BRIEFING|COMPLETE
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:ENGINE INDICATIONS|CHECK
+sw_item:FLAPS|SET:sim/cockpit2/controls/flap_handle_request_ratio:<=0.75
+sw_item:ELEVATOR TRIM|TAKEOFF
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:DOORS AND WINDOWS|LATCHED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:The source has no takeoff page, speeds are from its speed table
+sw_item:ROTATE|55 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:BEST RATE CLIMB|82 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=78)
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:From 1000 ft above ground
+sw_item:THROTTLE|24 IN MP
+sw_item:PROPELLER|2400 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2350|2450
+sw_item:SPEED|85-95 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:85|95
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:THROTTLE|SET PER POWER TABLE
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:COWL FLAPS|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:ALTIMETER|SET
+sw_item:RADIOS AND AVIONICS|CHECKED AND SET
+sw_item:APPROACH|BRIEFED
+sw_item:MIXTURE|ENRICHEN
+sw_item:LIGHTS|AS REQUIRED
+sw_item:PARKING BRAKE|VERIFY OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|PRESS TO CHECK
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MIXTURE|LEAN
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:LIGHTS|AS REQUIRED
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRICAL SWITCHES|OFF EXCEPT BEACON:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/taxi_light_on:0)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MAGNETOS|GROUND CHECK
+sw_item:THROTTLE|1200 RPM
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Power Loss In Flight:E Power Loss In Flight
+sw_item:AIRSPEED|76 KIAS
+sw_item:BEST FIELD|SELECT
+sw_item:FUEL SHUTOFF VALVE|ON
+sw_item:AUX FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR|CHECK BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:MAGNETOS|CHECK ALL, START IF PROP STOPPED
+sw_item:AUX FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:AIRSPEED|76 KIAS
+sw_item:TRANSPONDER|7700
+sw_item:ATC|DECLARE EMERGENCY
+sw_item:FUEL SHUTOFF|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|AS REQUIRED
+sw_item:MASTER AND MAGNETOS|OFF
+sw_item:DOORS|UNLATCHED
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SHUTOFF|OFF
+sw_item:AUX FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:MASTER SWITCH|OFF
+sw_item:CABIN HEAT AND AIR|OFF
+sw_item:AIRSPEED|ABOVE 100 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Electrical Fire In Flight:E Electrical Fire In Flight
+sw_item:ALL ELECTRICAL AND MASTER|OFF
+sw_item:VENTS, HEAT, AIR|CLOSED
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_itemvoid:If the fire is out and power is critical
+sw_item:MASTER SWITCH|ON
+sw_item:ESSENTIAL ELECTRICAL|ON ONE AT A TIME
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VSO 49, VS1 54, VR 55 KIAS
+sw_itemvoid:VX 65, VY 82, best glide 76 KIAS
+sw_itemvoid:VA 90 at 1900 lb, 110 at max gross
+sw_itemvoid:VNO 140, VNE 175 KIAS
+sw_itemvoid:VFE 10 deg 140, 20 deg 120, full 100 KIAS
+sw_item:SPEEDS|READ

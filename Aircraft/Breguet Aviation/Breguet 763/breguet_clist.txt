@@ -1,0 +1,175 @@
+# Breguet 763 Deux-Ponts - interactive checklist for Xchecklist
+# Source: Air France CHECK-LIST BR.763, January 1970 (bre_checklist.JPG in the aircraft Documents folder)
+# Note: V2 by weight is in mph IAS as in the source
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: breguet.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:GENERAL CONTACT, INTERPHONE|ON
+sw_item:INVERTER 1|ON
+sw_item:SHIP BATTERY, GENERATORS|OFF
+sw_item:SMOKE DETECTORS|ON
+sw_item:EMERGENCY GEAR SELECTOR|NEUTRAL
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BRAKE PRESSURE N AND S|CHECKED
+sw_item:HYDRAULIC BYPASS|UP
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FUEL VALVES|OPEN
+sw_item:MIXTURE|CUT OFF
+sw_item:THROTTLES|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROP SYNCHRO|ENGINE 2
+sw_item:PROPS|2800 RPM, LIGHTS ON:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FIRE WARNINGS|TESTED
+sw_item:FIREWALL VALVES|OPEN
+sw_item:OIL RADIATOR FLAPS|SET
+sw_item:COWL FLAPS|OPEN
+sw_item:CARB HEAT|COLD
+sw_item:MAGNETOS|OFF
+sw_item:NO SMOKING SIGN|ON
+sw_item:DOORS|CLOSED, LIGHTS OUT
+sw_item:ANTI-COLLISION LIGHT|ON
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):2 Engine Start (generic)
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|SET FOR START
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 3|START:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:ENGINE 4|START:sim/flightmodel/engine/ENGN_running[3]:1
+sw_item:OIL PRESSURE|RISING:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>1)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:>1)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[2]:>1)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[3]:>1)
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:SHIP BATTERY|ON
+sw_item:GENERATORS|ON
+sw_item:FUEL PUMPS|OFF
+sw_item:SEAT BELTS SIGN|ON
+sw_item:RADAR|STANDBY
+sw_item:WING FLAPS|TESTED
+sw_item:HYDRAULIC PRESSURE|250 HPZ
+sw_item:AUTOPILOT GYRO|ON
+sw_item:AUTOPILOT|DISENGAGED:sim/cockpit2/autopilot/servos_on:0
+sw_item:SUCTION|NORMAL
+sw_item:NOSEWHEEL SELECTOR|STEERING
+sw_item:ALTIMETERS|SET
+sw_item:RADIO ALTIMETER|ON
+sw_item:CHOCKS|REMOVED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:VOR, ADF, MARKER, ATC|ON AND SET
+sw_item:WATER-METHANOL PUMPS|TESTED, OFF
+sw_item:CARB HEAT|TESTED, COLD
+sw_item:WING DEICERS|TESTED, OFF
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:WING DEICERS|OFF
+sw_item:WATER-METHANOL PUMPS|ON
+sw_item:MAGNETOS|BOTH
+sw_item:RADAR|SET
+sw_item:PITOT HEAT|ON
+sw_item:PROP SYNCHRO|ENGINE 2
+sw_item:PROPS|2800 RPM, LIGHTS ON:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE|AUTO RICH
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:TRIM TABS|SET
+sw_item:GENERATOR OUTPUT|CHECKED
+sw_item:COCKPIT HEAT|OFF
+sw_item:PRESSURES, TEMPERATURES|NORMAL
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:BELTS|FASTENED
+sw_item:WEIGHT, V1, V2|ANNOUNCED
+sw_continue:Lined Up
+
+sw_checklist:Lined Up:6 Lined Up
+sw_item:FLIGHT CONTROLS|UNLOCKED AND FREE
+sw_item:ELECTRIC HYDRAULIC PUMP|ON, THEN OFF
+sw_item:EMERGENCY BRAKE SAFETY|REMOVED
+sw_item:GYRO COMPASS|SET
+sw_item:FUEL PUMPS|HIGH
+sw_item:OIL RADIATOR FLAPS|HALF OPEN
+sw_item:COWL FLAPS|HALF OPEN
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:LANDING GEAR|UP:(sim/flightmodel/failures/onground_any:0)&&((sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01))
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:HYDRAULIC BYPASS|DOWN
+sw_item:LANDING LIGHTS|OFF
+sw_item:RADIO ALTIMETER|LARGE SCALE
+sw_item:WATER-METHANOL PUMPS|OFF
+sw_item:FUEL PUMPS|LOW
+sw_item:ENGINE ANALYSER|CHECKED
+sw_item:ALTIMETERS ABOVE TRANSITION|1013.2
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:FUEL PUMPS|OFF
+sw_continue:Before Descent
+
+sw_checklist:Before Descent:8 Before Descent
+sw_item:TOP OF DESCENT|REACHED
+sw_item:RADIO ALTIMETER|4000 FT SCALE
+sw_item:ENGINE ANALYSER|CHECKED
+sw_continue:Approach
+
+sw_checklist:Approach:9 Approach
+sw_item:PASSENGER SIGNS|ON
+sw_item:WING DEICERS|OFF
+sw_item:WINDSHIELD HEAT|OFF
+sw_item:FUEL VALVES|OPEN
+sw_item:FUEL PUMPS|LOW
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:RESIDUAL BRAKE PRESSURE|ZERO
+sw_item:HYDRAULIC BYPASS|UP, 250 HPZ
+sw_item:BATTERY VOLTAGE|CHECKED
+sw_item:AUTOPILOT|DISENGAGED:sim/cockpit2/autopilot/servos_on:0
+sw_item:LANDING WEIGHT|ANNOUNCED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:ALTIMETERS|SET
+sw_item:DECISION HEIGHT|SET
+sw_item:MIXTURE|AUTO RICH
+sw_item:PROP DEICING|OFF
+sw_item:WATER-METHANOL PUMPS|ON
+sw_item:CARB HEAT|COLD
+sw_item:COWL FLAPS|HALF OPEN
+sw_item:FUEL PUMPS|HIGH
+sw_item:COCKPIT AND CABIN HEAT|OFF
+sw_item:FLAPS|15 OR 32 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:LANDING GEAR|DOWN, LIGHTS ON:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:PROPS|2400 RPM
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:PROPS|2800 RPM, LIGHTS ON:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:WATER-METHANOL PUMPS|OFF
+sw_item:COWL FLAPS|OPEN
+sw_item:FUEL PUMPS|OFF
+sw_item:PITOT HEAT|OFF
+sw_item:RADAR|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM TABS|ZERO
+sw_item:FLIGHT CONTROLS|LOCKED
+sw_continue:Parked
+
+sw_checklist:Parked:12 Parked
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:INVERTERS, RADIOS|OFF
+sw_item:MAGNETOS|OFF
+sw_item:GENERATORS, SHIP BATTERY|OFF
+sw_item:PASSENGER SIGNS|OFF
+sw_item:ANTI-COLLISION LIGHT|OFF
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_item:FUEL VALVES|CLOSED
+sw_item:HYDRAULIC BYPASS|DOWN
+
+sw_checklist:Speeds:E Speeds
+sw_item:V2 AT 38 T|110 MPH IAS
+sw_item:V2 AT 43 T|ABOUT 117 MPH IAS
+sw_item:V2 AT 51.6 T|ABOUT 128 MPH IAS

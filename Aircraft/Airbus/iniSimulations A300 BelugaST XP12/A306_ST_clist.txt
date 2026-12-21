@@ -1,0 +1,108 @@
+# Airbus A300-600ST Beluga - interactive checklist for Xchecklist
+# Source: A300-600ST Normal Checklist in the add-on (plugins/SASL/data/modules/Custom Module/ois/checklist page/beluga_checklist.png)
+# Note: The add-on checklist is a challenge list only, it has no taxi, cruise or emergency pages
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A306_ST.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:COCKPIT PREPARATION|COMPLETED
+sw_item:FUEL QUANTITY|CHECK
+sw_item:TAKEOFF DATA|SET, BOTH
+sw_item:LANDING ELEVATION|SET
+sw_item:ALTIMETERS|SET, BOTH
+sw_item:BRAKES AND ANTI SKID|NORM, ON
+sw_item:WINDOWS AND DOORS|CLOSED, BOTH
+sw_item:BEACON|ON
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):2 Engine Start (generic)
+sw_item:FUEL PUMPS|ON
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:PITCH TRIM|SET
+sw_item:RUDDER TRIM|ZERO
+sw_item:SPOILERS|ARMED
+sw_item:SLATS AND FLAPS|SET
+sw_item:ECAM STATUS|CHECKED
+sw_item:ANTI ICE|AS REQUIRED
+sw_item:HAND SIGNAL|RECEIVED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:FLIGHT INSTRUMENTS|CHECKED, BOTH
+sw_item:BRIEFING|CONFIRMED
+sw_item:V1, VR, V2 AND FLEX TEMPERATURE|CHECKED, BOTH
+sw_item:SLATS AND FLAPS|CHECKED, BOTH
+sw_item:TAKEOFF CONFIG|NORMAL FOR TAKEOFF
+sw_item:TRANSPONDER|SET
+sw_item:TCAS|TA/RA
+sw_item:AUTOBRAKE|MAX
+sw_item:IGNITION|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff and Climb
+
+sw_checklist:After Takeoff and Climb:5 After Takeoff and Climb
+sw_item:AIRCRAFT|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP, NEUTRAL:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SLATS AND FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PACKS|ON
+sw_item:ALTIMETERS|SET, BOTH
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:SIGNS|SET
+sw_item:BRIEFING|CONFIRMED
+sw_item:ECAM STATUS|CHECKED
+sw_item:ALTIMETERS|SET, BOTH
+sw_item:MINIMUMS|SET, BOTH
+sw_item:IGNITION|CONT RELIGHT
+sw_item:LANDING ELEVATION|SET
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AUTOBRAKE|AS REQUIRED
+sw_item:ANTI SKID|CHECKED
+sw_item:SLATS AND FLAPS|SET FOR LANDING
+sw_item:SPOILERS|ARMED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:SLATS AND FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:WEATHER RADAR|OFF
+sw_item:SPOILERS|DISARMED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:APU|STARTED
+sw_continue:Parking
+
+sw_checklist:Parking:9 Parking
+sw_item:APU BLEED|AS REQUIRED
+sw_item:ENGINES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:DIFFERENTIAL PRESSURE|CHECK ZERO
+sw_item:LIGHTS AND SIGNS|AS REQUIRED
+sw_item:FUEL PUMPS|OFF
+sw_item:WINDOW AND PROBE HEAT|OFF
+sw_item:PARKING BRAKE AND CHOCKS|AS REQUIRED
+sw_continue:Securing Aircraft
+
+sw_checklist:Securing Aircraft:10 Securing Aircraft
+sw_item:NAV SYSTEMS|OFF
+sw_item:OXYGEN|OFF
+sw_item:APU BLEED|OFF
+sw_item:EMERGENCY EXIT LIGHTS|DISARMED
+sw_item:APU AND BATTERIES|OFF
+

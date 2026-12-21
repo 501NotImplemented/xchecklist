@@ -1,0 +1,80 @@
+# PZL M-18 Dromader - interactive checklist for Xchecklist
+# Source: M-18 Quick Guide supplied with the aircraft, start section and limits
+# Note: The guide covers only the engine start and the limits
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Dromader.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY|ON
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BUS SELECTOR|SET
+sw_item:VOLTAGE|CHECK
+sw_item:FUEL INDICATORS|CHECK
+sw_item:LIGHTS AND RADIOS|AS REQUIRED
+sw_item:EMERGENCY HYDRAULIC PUMP|ON
+sw_item:FUEL VALVE|OPEN, SELECT TANK
+sw_item:HAND FUEL PUMP|ABOVE 0.3 KG/CM2
+sw_item:PRIMER|5 TO 6 STROKES IF CHT BELOW 30 C
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER FUSE|ON
+sw_item:THROTTLE|SLIGHTLY OPEN
+sw_item:MIXTURE|FULL FORWARD
+sw_item:INERTIA STARTER|SPIN, THEN START
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE SPEED|500 TO 1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:500|1200
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:STARTER FUSE|OFF
+sw_item:ENGINE|WARM UP TO ABOUT 100 C
+sw_itemvoid:Max 1200 rpm below 50 C
+sw_item:DOORS|CLOSED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):3 Takeoff (generic)
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.7
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|VY 75 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_item:FLAPS|UP:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):4 Before Landing (generic)
+sw_item:FUEL SELECTOR|ON
+sw_item:MIXTURE|RICH
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:SPEED|BELOW VFE 108 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<108
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:APPROACH SPEED|1.3 VSO = 62 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|77
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):5 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURE|CUTOFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_item:VFE 200 KM/H (108 KT)|READ
+sw_item:VNE 280 KM/H (151 KT)|READ
+sw_item:MAX 2300 RPM FOR 30 SEC|READ
+sw_item:CHT MAX 235 TO 250 C|READ
+sw_item:OIL MAX 100 C|READ

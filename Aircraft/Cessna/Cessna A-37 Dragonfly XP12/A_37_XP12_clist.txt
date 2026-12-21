@@ -1,0 +1,43 @@
+# Cessna A-37 Dragonfly - interactive checklist for Xchecklist
+# Source: A-37_Dragonfly_Manual.pdf in the aircraft folder, pages 6, 8 and 9
+# Note: Short card. The add-on manual covers only engine start, takeoff and flying tips
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A_37_XP12.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON
+sw_item:GENERATORS|ON
+sw_item:AVIONICS|ON
+sw_item:HYDRAULIC PUMP|ON
+sw_item:FUEL TANK SELECTOR|ALL
+sw_item:LEFT ENGINE START|PUSH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT ENGINE START|PUSH:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:YAW DAMPER|ON:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:FLAPS|FIRST POSITION OR FULL:sim/cockpit2/controls/flap_handle_request_ratio:>=0.25
+sw_itemvoid:Page 9 shows first position, page 6 advises full flaps
+sw_item:FUEL PUMPS|BOTH ON
+sw_item:NAV LIGHTS|ON
+sw_item:STROBE LIGHTS|ON
+sw_item:LANDING LIGHT|ON
+sw_item:HYDRAULIC PUMP|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Landing
+
+sw_checklist:Landing:3 Landing
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AIRSPEED|ABOVE 100 KT UNLESS LIGHT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_itemvoid:Stalls around 98 KT. Leave plenty of room to flare
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):4 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

@@ -1,0 +1,92 @@
+# Spectr-Aero SP-30 - interactive checklist for Xchecklist
+# Source: Mad Flight Studio SP-30 manual, chapters III and IV, supplied with the aircraft
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: SP-30.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:FUEL VALVE|OPEN
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BATTERY|ON
+sw_item:CURRENT BREAKER|ON
+sw_item:STARTER|CRANK MAX 10 SEC, OIL 2 BAR
+sw_item:FUEL PUMP|ON TO ABOUT 0.4 BAR
+sw_item:IGNITIONS|BOTH ON
+sw_item:CHOKE|PULL
+sw_item:THROTTLE|ONE QUARTER
+sw_item:STARTER|PRESS
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:OIL PRESSURE|MAX 5 BAR
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:2 Warm-up
+sw_item:ENGINE SPEED|2000 TO 2100 RPM FOR 2 MIN
+sw_item:ENGINE SPEED|2500 RPM
+sw_item:OIL TEMPERATURE|MIN 50 C
+sw_item:CYLINDER HEADS|MIN 50 C
+sw_item:IGNITION|CHECK AT 4000 RPM, MAX DROP 150
+sw_itemvoid:Do not idle for more than 5 minutes
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:RUNWAY|ALIGN, HOLD BRAKES:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:OIL COOLER FLAPS|SET
+sw_item:TRIM|NEUTRAL
+sw_item:FLAPS|7 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:CLOCK|START
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|FULL, RELEASE BRAKES:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:NOSEWHEEL|LIFT AT 40 KM/H (22 KT)
+sw_item:UNSTICK|ABOUT 65 KM/H (35 KT):sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|80-90 KM/H (43-49 KT)
+sw_item:AT 30 M|5000 TO 5200 RPM
+sw_item:AT 100 M AND 100 KM/H (54 KT)|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM AND TEMPERATURES|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:AIRSPEED|100-120 KM/H (54-65 KT)
+sw_item:ENGINE SPEED|4200 TO 5200 RPM
+sw_item:OIL PRESSURE|2 TO 5 BAR
+sw_item:OIL TEMPERATURE|90 TO 110 C
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:DESCENT SPEED|MIN 90 KM/H (49 KT)
+sw_item:FLAPS|7 TO 15 DEG BEFORE FINAL:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:FINAL TURN|100 KM/H (54 KT), MAX 30 DEG BANK
+sw_item:FINAL SPEED|80-90 KM/H (43-49 KT)
+sw_item:ENGINE SPEED|3000 TO 3500 RPM
+sw_item:FLARE|AT 3 TO 5 M
+sw_item:TOUCHDOWN|KEEP NOSE UP:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|AS REQUIRED
+sw_item:CLEAR OF RUNWAY|FLAPS 0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:ENGINE SPEED|2000 RPM TO COOL
+sw_item:ELECTRICAL CONSUMERS|OFF
+sw_item:FUEL PUMP|OFF
+sw_item:THROTTLE|IDLE
+sw_item:IGNITIONS|OFF, OPEN THROTTLE FULLY
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BATTERY|OFF
+sw_item:FUEL VALVE|CLOSED
+sw_item:COWL AND OIL COOLER FLAPS|CLOSED
+
+sw_checklist:Stall Recovery:E Stall Recovery
+sw_item:POWER|UNCHANGED
+sw_item:CONTROLS|NEUTRAL
+sw_item:AIRSPEED|90 KM/H (49 KT), THEN LEVEL
+
+sw_checklist:Speeds:E Speeds
+sw_item:STALL CLEAN 38 KT, FLAPS 15 32 KT|READ
+sw_item:APPROACH 43-49 KT|READ
+sw_item:VNE CLEAN 86 KT, FLAPS 65 KT|READ
+sw_item:WIND MAX 23 KT, CROSSWIND 12 KT|READ

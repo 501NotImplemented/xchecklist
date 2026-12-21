@@ -1,0 +1,132 @@
+# Boeing AH-64 Apache - interactive checklist for Xchecklist
+# Source: TM 1-1520-238-10 Operator's Manual AH-64A, chapters 8 and 9, apachehelicopter.tpub.com
+# Note: AH-64A procedures, pilot station; later versions have a different cockpit
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AH-64 Guardian.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL TRANSFER|OFF
+sw_item:FUEL CROSSFEED|NORM
+sw_item:ENGINE 1 AND 2 FUEL SWITCHES|ON
+sw_item:POWER LEVERS|OFF
+sw_item:ENGINE START SWITCHES|OFF
+sw_item:MASTER IGNITION SWITCH|ON
+sw_item:ROTOR BRAKE|OFF
+sw_item:TAIL WHEEL SWITCH|LOCK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:BATT/EXT PWR SWITCH|BATT
+sw_item:WARNING AND CAUTION LIGHTS|PRESS TO TEST
+sw_item:FIRE DETECTORS|TEST
+sw_item:ENGINE INSTRUMENTS|TEST
+sw_item:UTILITY HYDRAULIC PRESSURE|2600 PSI MINIMUM
+sw_continue:APU Start
+
+sw_checklist:APU Start:2 APU Start
+sw_item:APU SWITCH|RUN, THEN START
+sw_item:APU FAIL LIGHT|OUT WITHIN 5 SECONDS
+sw_item:APU ON LIGHT|ON
+sw_item:GENERATORS 1 AND 2|ON
+sw_item:STANDBY ATTITUDE INDICATOR|UNCAGE
+sw_item:RADAR ALTIMETER|ON
+sw_item:AVIONICS|AS DESIRED
+sw_item:CANOPY DOOR|SECURE
+sw_item:CYCLIC FORE AND AFT|FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:CYCLIC LATERAL|FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:PEDALS|FREE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:STABILATOR|FULL TRAVEL, RESET
+sw_item:HARS|NORM
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:SHAFT DRIVEN COMP LIGHT|OUT
+sw_item:ANTI-COLLISION LIGHT|AS DESIRED
+sw_item:AREA|CLEAR
+sw_item:ROTOR BRAKE|OFF OR LOCK
+sw_item:FIRST ENGINE START SWITCH|START
+sw_item:POWER LEVER WHEN NG RISES, TGT BELOW 150 C|IDLE
+sw_item:OIL PRESSURE, TGT, NG|MONITOR
+sw_item:SECOND ENGINE|START THE SAME WAY
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:ROTOR BRAKE|OFF
+sw_item:POWER LEVERS|FLY, TORQUES RISE TOGETHER
+sw_item:NP AND NR|100 PERCENT
+sw_item:CAUTION AND WARNING LIGHTS|CHECK
+sw_item:ENGINE INLET ANTI-ICE|AS REQUIRED
+sw_item:APU|OFF
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:HARS|OPR
+sw_item:DASE AND ASE PANEL|AS DESIRED
+sw_item:EXTERIOR LIGHTS|AS DESIRED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAIL WHEEL|UNLOCK
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:WHEEL BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Taxi with 20 to 24 percent torque and slight forward cyclic
+sw_item:ENGINE AND ROTOR INSTRUMENTS|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:WEAPONS SYSTEMS|SAFE
+sw_item:TAIL WHEEL|LOCK
+sw_item:PARKING BRAKE|AS DESIRED
+sw_item:FUEL PANEL AND QUANTITY|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CAUTION AND WARNING PANEL|CHECK
+sw_item:POWER LEVERS|FLY
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Hover Power Check
+
+sw_checklist:Hover Power Check:7 Hover Power Check
+sw_item:HOVER|ESTABLISHED:sim/flightmodel/failures/onground_any:0
+sw_item:HOVER TORQUE|COMPARE WITH PREDICTED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:WEAPONS SYSTEMS|SAFE
+sw_item:ATTITUDE/HOVER HOLD|OFF
+sw_item:TAIL WHEEL|LOCK
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:TAIL WHEEL|AS REQUIRED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:AVIONICS|AS REQUIRED
+sw_item:TADS/PNVS ANTI-ICE|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:TAIL WHEEL|LOCK
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:APU|START, APU ON LIGHT ON
+sw_item:WEAPONS SWITCHES|OFF
+sw_item:DASE RELEASE|PRESS
+sw_item:STANDBY ATTITUDE INDICATOR|CAGE
+sw_item:RADAR ALTIMETER|OFF
+sw_item:HARS|OFF
+sw_item:POWER LEVERS|IDLE, COOL FOR 2 MINUTES
+sw_item:POWER LEVERS|OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:TGT|MONITOR
+sw_item:ROTOR BRAKE BELOW 50 PERCENT NR|BRAKE
+sw_item:AVIONICS|OFF
+sw_item:STABILATOR|0
+sw_item:ROTOR BRAKE WHEN STOPPED|OFF
+sw_item:GENERATORS 1 AND 2|OFF
+sw_item:APU|OFF
+sw_item:BATT/EXT PWR SWITCH|OFF
+sw_item:IGNITION KEY|OFF
+
+sw_checklist:Single Engine Failure:E Single Engine Failure
+sw_item:COLLECTIVE|ADJUST TO KEEP NR IN LIMITS
+sw_item:AIRSPEED|ADJUST AS NECESSARY
+sw_item:WING STORES IF FLIGHT NOT POSSIBLE|JETTISON
+sw_item:LANDING SITE|SELECT
+sw_itemvoid:If flight is still not possible, land as soon as possible

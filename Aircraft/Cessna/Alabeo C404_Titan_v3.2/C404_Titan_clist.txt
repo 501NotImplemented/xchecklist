@@ -1,0 +1,193 @@
+# Cessna 404 Titan - interactive checklist for Xchecklist
+# Source: Alabeo C404 Titan Normal Procedures, Emergency Procedures and Limitations PDFs in the aircraft folder (scans)
+# Note: Speeds for takeoff at 8400 lb and landing at 8100 lb
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: C404_Titan.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN DOORS|LATCHED AND SECURE
+sw_item:CONTROL LOCKS|REMOVE
+sw_item:FUEL SELECTORS|MAIN TANKS
+sw_item:LANDING GEAR SWITCH|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:MIXTURES, PROPELLERS, THROTTLES|SET
+sw_item:ALL SWITCHES|SET
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ALTERNATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:GEAR INDICATOR LIGHTS|GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:ANNUNCIATOR PANEL|PRESS TO TEST
+sw_item:LIGHTS|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:PROPELLERS|CLEAR
+sw_item:MAGNETO SWITCHES|ON
+sw_item:ENGINES|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:AUXILIARY FUEL PUMPS|LOW:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:AVIONICS|ON AND SET:sim/cockpit2/switches/avionics_power_on:1
+sw_item:WING FLAPS|LAND, THEN T.O. AND APPR:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_itemvoid:Flaps UP may be better when hot or high
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:THROTTLES|1500 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1400|1600)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1400|1600)
+sw_item:HYD FLOW LIGHTS|OFF
+sw_item:ALTERNATORS|CHECK
+sw_item:VACUUM SYSTEM|CHECK
+sw_item:MAGNETOS|CHECK
+sw_item:PROPELLERS|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:THROTTLES|900 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:800|1000)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:800|1000)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL SELECTORS|MAIN TANKS
+sw_item:EMERGENCY CROSSFEED SHUTOFF|NORMAL
+sw_item:TRIM TABS|SET
+sw_item:WING FLAPS|T.O. AND APPR:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:FLIGHT INSTRUMENTS AND AVIONICS|SET
+sw_item:LIGHTS|AS REQUIRED
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:ANNUNCIATOR PANEL|CLEAR
+sw_item:AUXILIARY FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:POWER|SET FOR TAKEOFF:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:CLIMB TO 50 FT|91 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=88)
+sw_itemvoid:102 KIAS with flaps UP
+sw_item:LANDING GEAR|RETRACT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL FLOWS|CHECK WHITE ARC
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:BEST RATE SPEED|108 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=105
+sw_item:POWER|SET
+sw_item:MIXTURES|ADJUST
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:FUEL SELECTORS|MAIN TANKS
+sw_item:AUXILIARY FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:POWER|AS REQUIRED
+sw_item:MIXTURES|ADJUST
+sw_item:ALTIMETER|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:WING FLAPS|AS REQUIRED
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:MIXTURES|ADJUST
+sw_item:PROPELLERS|FULL FORWARD
+sw_item:APPROACH SPEED|91 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:86|96
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:AUXILIARY FUEL PUMPS|LOW:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:WING FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:PARKING BRAKE|SET IF BRAKES ARE COOL:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ACCESSORY SWITCHES|OFF
+sw_item:AUXILIARY FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:ENGINES|SHUT DOWN:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ALTERNATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:MAGNETO SWITCHES|OFF
+
+sw_checklist:Engine Securing:E Engine Securing
+sw_itemvoid:Affected engine only
+sw_item:THROTTLE|CLOSE
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:PROPELLER|FEATHER
+sw_item:FUEL SELECTOR|OFF
+sw_item:AUXILIARY FUEL PUMP|OFF
+sw_item:MAGNETO SWITCHES|OFF
+sw_item:ALTERNATOR|OFF
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Below 91 KIAS or gear down
+sw_item:THROTTLES|CLOSE IMMEDIATELY:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|AS REQUIRED
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_itemvoid:Above 91 KIAS with gear up or in transit
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLERS|FULL FORWARD
+sw_item:THROTTLES|FULL FORWARD, 40.0 IN HG
+sw_item:LANDING GEAR|CHECK UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:INOPERATIVE THROTTLE|CLOSE
+sw_item:INOPERATIVE MIXTURE|IDLE CUT-OFF
+sw_item:INOPERATIVE PROPELLER|FEATHER
+sw_item:BANK|5 DEG TOWARD OPERATIVE ENGINE
+sw_item:CLIMB TO 50 FT|91 KIAS, 102 KIAS FLAPS UP
+sw_item:CLIMB FLAPS T.O.|102 KIAS
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB FLAPS UP|109 KIAS
+sw_item:TRIM TABS|ADJUST
+sw_item:INOPERATIVE ENGINE|SECURE
+sw_item:LAND|AS SOON AS PRACTICAL
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:INOPERATIVE ENGINE|DETERMINE
+sw_item:OPERATIVE ENGINE|ADJUST AS REQUIRED
+sw_item:FUEL FLOW|CHECK, AUX PUMP ON IF LOW
+sw_item:FUEL SELECTORS|MAIN TANKS
+sw_item:FUEL QUANTITY|CHECK
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:MAGNETO SWITCHES|CHECK ON
+sw_item:MIXTURE|ADJUST
+sw_itemvoid:If the engine does not start
+sw_item:INOPERATIVE ENGINE|SECURE
+sw_item:OPERATIVE ENGINE|ADJUST, AUX PUMP ON
+sw_item:TRIM TABS|ADJUST, 5 DEG BANK
+sw_item:ELECTRICAL LOAD|DECREASE
+sw_item:LAND|AS SOON AS PRACTICAL
+
+sw_checklist:Single Engine Landing:E Single Engine Landing
+sw_item:FUEL SELECTOR|MAIN TANK
+sw_item:AUXILIARY FUEL PUMP|ON, OPERATIVE ENGINE
+sw_item:MIXTURE|FULL RICH
+sw_item:PROPELLER|FULL FORWARD
+sw_item:APPROACH|109 KIAS WITH EXCESS ALTITUDE
+sw_item:LANDING GEAR|DOWN WITHIN GLIDE DISTANCE:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:WING FLAPS|DOWN WHEN LANDING ASSURED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:SPEED|BELOW 109 KIAS ONLY IF ASSURED
+
+sw_checklist:Single Engine Go Around:E Single Engine Go Around
+sw_itemvoid:Only above 109 KIAS, never with flaps beyond T.O. and APPR
+sw_item:THROTTLE|FULL FORWARD, 40.0 IN HG
+sw_item:WING FLAPS|T.O. AND APPR
+sw_item:POSITIVE CLIMB|102 KIAS:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB|109 KIAS
+sw_item:TRIM TABS|ADJUST, 5 DEG BANK
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VMCA 78, single engine best climb 109 KIAS
+sw_itemvoid:Best angle 82 flaps T.O., 96 flaps UP
+sw_itemvoid:Best rate 102 flaps T.O., 108 flaps UP
+sw_itemvoid:VFE 182 T.O. and APPR, 152 LAND. Gear 182 KIAS
+sw_itemvoid:VA 160, VNO 212, VNE 241 KIAS
+sw_itemvoid:Approach 91 KIAS, balked landing 91 KIAS
+sw_itemvoid:Demonstrated crosswind 20 KT
+sw_item:SPEEDS|READ

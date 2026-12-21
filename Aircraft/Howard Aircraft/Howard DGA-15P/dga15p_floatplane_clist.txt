@@ -1,0 +1,84 @@
+# Howard DGA-15P - interactive checklist for Xchecklist
+# Source: DGA-15P Pilot Operating Handbook.pdf in the aircraft folder, pages 13-17 and 22-23
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: dga15p_floatplane.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:FUEL SUPPLY|CHECK
+sw_item:FUEL SELECTOR|MAIN TANK
+sw_item:WOBBLE PUMP|3-5 PSI
+sw_item:PRIME|MIXTURE CUT-OFF, 3-5 THROTTLE STROKES
+sw_item:PROPELLER|HIGH PITCH, FULL OUT:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR AIR|FULL COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN 1/10 INCH
+sw_item:MASTER SWITCH|ON
+sw_item:STARTER BUTTONS|PRESS BOTH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|KEEP ENGINE RUNNING
+sw_continue:Warm Up and Taxi
+
+sw_checklist:Warm Up and Taxi:2 Warm Up and Taxi
+sw_item:OIL PRESSURE|70-90 PSI WITHIN 30 SEC
+sw_item:THROTTLE|900, SLOWLY TO 1200 RPM
+sw_item:PROPELLER|FULL IN, LOW PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|ON FOR TAXI:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_itemvoid:Not needed in dry, hot weather
+sw_item:OIL TEMPERATURE|38-43 C
+sw_item:PROPELLER AT 1600 RPM|CYCLE ONCE
+sw_item:FUEL PRESSURE|3 PSI
+sw_item:CYLINDER HEAD TEMPERATURE|MAX 204 C
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:FUEL QUANTITY ALL TANKS|CHECK
+sw_item:FUEL SELECTOR|MAIN TANK
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CONTROLS|FREE
+sw_item:STABILIZER|1/4 TO 1/2 NOSE DOWN
+sw_item:SAFETY BELT|ON
+sw_item:TAIL WHEEL|STEERABLE
+sw_item:PROPELLER|FULL IN:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CYLINDER HEAD TEMPERATURE|120 C MIN
+sw_item:OIL TEMPERATURE|37 C MIN
+sw_item:OIL PRESSURE|70 PSI MIN
+sw_item:FUEL PRESSURE|3 PSI MIN
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:4 Takeoff and Climb
+sw_item:TAKEOFF POWER|MAX 36.5 IN, 2300 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB POWER|29-30 IN, 2000 RPM
+sw_item:CLIMB SPEED|82 KT, 95 KT ABOVE 5500 FT
+sw_item:CARBURETOR AIR|32 C DESIRED
+sw_itemvoid:If manifold pressure drops, apply carburetor heat
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:FUEL SELECTOR|FRONT, THEN REAR, MAIN LAST
+sw_item:POWER|MAX 27 IN, 1900-2000 RPM
+sw_item:ENGINE|LET COOL BEFORE LEANING
+sw_item:MIXTURE|AUTO LEAN
+sw_item:CYLINDER HEAD TEMPERATURE|204 C, MAX 232 C
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:FUEL SELECTOR|MAIN TANK
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL IN:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:TAIL WHEEL|STEERABLE
+sw_item:STABILIZER|FULL NOSE HIGH
+sw_item:FLAPS BELOW 94 KT|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_itemvoid:No flaps with wind above 26 kt
+sw_item:GLIDE SPEED|78-82 KT
+sw_item:FLARE|FROM 30-40 FT TO 56 KT
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:CYLINDER HEAD TEMPERATURE|BELOW 204 C
+sw_item:PROPELLER|HIGH PITCH, FULL OUT:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:THROTTLE|CLOSE, THEN 700-800 RPM
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05

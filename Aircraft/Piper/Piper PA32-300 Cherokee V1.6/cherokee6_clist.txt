@@ -1,0 +1,170 @@
+# Piper PA-32-300 Cherokee Six - interactive checklist for Xchecklist
+# Source: Piper PA-32-300 Emergency and Normal Procedures Check List (in the aircraft folder)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: cherokee6.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PROPELLER|FULL INCREASE RPM
+sw_item:FUEL SELECTOR|DESIRED TANK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|1/2 INCH OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.4
+sw_item:MASTER SWITCH|ON
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:MIXTURE|PRIME, THEN IDLE CUT-OFF (HOT - CUT-OFF)
+sw_item:STARTER|ENGAGE
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|ADJUST
+sw_item:OIL PRESSURE|CHECK
+sw_item:WARM UP|1000-1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:950|1250
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:TAXI AREA|CLEAR
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|APPLY SLOWLY:sim/flightmodel/position/groundspeed:>1
+sw_item:PROPELLER|HIGH RPM
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STEERING|CHECK
+sw_continue:Ground Check
+
+sw_checklist:Ground Check:4 Ground Check
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PROPELLER|FULL INCREASE
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK - 175 MAX, 50 DIFF
+sw_item:VACUUM|5.0 INHG PLUS OR MINUS .1
+sw_item:OIL TEMPERATURE|CHECK
+sw_item:OIL PRESSURE|CHECK
+sw_item:ANNUNCIATOR PANEL|PRESS TO TEST
+sw_item:PROPELLER|EXERCISE, THEN FULL INCREASE
+sw_item:ALTERNATE AIR|CHECK
+sw_item:ELECTRIC FUEL PUMP|OFF
+sw_item:FUEL PRESSURE|CHECK
+sw_item:THROTTLE|RETARD:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.3
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:MASTER SWITCH|ON
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:FUEL SELECTOR|PROPER TANK
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:ENGINE GAUGES|CHECK
+sw_item:ALTERNATE AIR|CLOSED
+sw_item:MIXTURE|SET
+sw_item:PROPELLER|SET
+sw_item:FLAPS|10 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.15|0.4
+sw_item:TRIM TAB|SET
+sw_item:CONTROLS|FREE
+sw_item:DOORS|LATCHED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:AIRSPEED|55-62 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:CONTROL WHEEL|ROTATE TO CLIMB ATTITUDE:sim/flightmodel/failures/onground_any:0
+sw_item:BEST RATE CLIMB|89 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=84
+sw_item:FLAPS|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Short field - flaps 25, 55-62 KIAS, 79 past obstacle, then 89
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:BEST RATE CLIMB|89 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=84
+sw_item:EN ROUTE CLIMB|100 KIAS
+sw_item:ELECTRIC FUEL PUMP|OFF AT DESIRED ALTITUDE
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|SET - MAX 75 PERCENT
+sw_item:MIXTURE|ADJUST
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach And Landing
+
+sw_checklist:Approach And Landing:9 Approach And Landing
+sw_item:FUEL SELECTOR|PROPER TANK
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:MIXTURE|SET
+sw_item:PROPELLER|SET
+sw_item:FLAPS|DOWN - 109 KIAS MAX:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:TRIM|80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:74|90
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELECTRIC FUEL PUMP|OFF
+sw_item:RADIOS|OFF
+sw_item:PROPELLER|FULL INCREASE
+sw_item:THROTTLE|FULL AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:MAGNETOS|OFF
+sw_item:MASTER SWITCH|OFF
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:STARTER|CRANK ENGINE
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:THROTTLE|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ELECTRIC FUEL PUMP|OFF
+sw_item:FUEL SELECTOR|OFF
+
+sw_checklist:Engine Power Loss In Flight:E Engine Power Loss In Flight
+sw_item:FUEL SELECTOR|SWITCH TO TANK CONTAINING FUEL
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:MIXTURE|RICH
+sw_item:ALTERNATE AIR|OPEN
+sw_item:ENGINE GAUGES|CHECK FOR CAUSE
+sw_itemvoid:Power restored - alternate air closed, fuel pump off
+sw_itemvoid:Not restored
+sw_item:TRIM|87 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:82|95
+
+sw_checklist:Power Off Landing:E Power Off Landing
+sw_item:SUITABLE FIELD|LOCATE
+sw_item:SPIRAL PATTERN|1000 FT ABOVE FIELD DOWNWIND
+sw_item:AIRSPEED|80 KIAS WHEN FIELD EASILY REACHED
+sw_itemvoid:When committed to landing
+sw_item:IGNITION|OFF
+sw_item:MASTER SWITCH|OFF
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_itemvoid:Touch down with full flaps at lowest possible airspeed
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|OFF
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:ELECTRIC FUEL PUMP|CHECK OFF
+sw_item:HEATER AND DEFROSTER|OFF
+sw_item:POWER OFF LANDING|PROCEED
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:MASTER SWITCH|OFF
+sw_item:VENTS|OPEN
+sw_item:CABIN HEAT|OFF
+sw_item:LAND|AS SOON AS PRACTICABLE
+
+sw_checklist:Alternator Failure:E Alternator Failure
+sw_item:FAILURE|VERIFY
+sw_item:ELECTRICAL LOAD|REDUCE AS MUCH AS POSSIBLE
+sw_item:ALT SWITCH|OFF 1 SECOND, THEN ON
+sw_itemvoid:No output - ALT off, reduce load, land as soon as practical
+
+sw_checklist:Propeller Overspeed:E Propeller Overspeed
+sw_item:THROTTLE|RETARD
+sw_item:OIL PRESSURE|CHECK
+sw_item:PROP CONTROL|FULL DECREASE, SET IF CONTROL AVAILABLE
+sw_item:AIRSPEED|REDUCE
+sw_item:THROTTLE|AS REQUIRED BELOW 2700 RPM
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VY 89 KIAS at 3400 lb
+sw_itemvoid:VX 79 KIAS at 3400 lb
+sw_itemvoid:En route climb 100 KIAS
+sw_itemvoid:Flaps 109 KIAS max
+sw_itemvoid:Approach trim 80 KIAS
+sw_itemvoid:Power off glide 87 KIAS
+sw_item:SPEEDS|READ

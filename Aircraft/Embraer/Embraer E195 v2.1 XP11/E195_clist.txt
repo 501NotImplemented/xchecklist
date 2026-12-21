@@ -1,0 +1,101 @@
+# Embraer E195 (v2.1) - interactive checklist for Xchecklist
+# Source: Pilots Abbreviated Checklist E195, cockpit pages 1-8 (Custom Avionics/checklists/*.png in the aircraft folder)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: E195.acf
+
+sw_checklist:Safety and Power On:1 Safety and Power On
+sw_item:BATT 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL DC PUMP AND AC PUMPS|ON
+sw_item:WINDSHIELD WIPERS|OFF
+sw_item:HYD SYS 1 AND 2 PUMPS|ON
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:START/STOP 1 AND 2|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SPEED BRAKE LEVER|CLOSE:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BATT 1 AND 2|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:APU GENERATOR|ON
+sw_item:ELECTRICS AND AIR CONDITIONING|ESTABLISH
+sw_item:ROUTE, CRUISE SPEED AND ALTITUDES|ENTERED
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:FUEL QUANTITY|VERIFY
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:PASSENGER SIGNS|ON
+sw_item:DEPARTURE REVIEW|COMPLETE
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:RED BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:AC POWER|AUTO
+sw_item:TRU 1, 2 AND ESS|AUTO
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:APU|START
+sw_item:BLEED AIR|APU
+sw_item:DISPLAYS|CHECKED
+sw_item:ENGINE 1 AND 2 IGNITION|AUTO
+sw_item:ENGINE 2|START 5 SECONDS:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 1|START 5 SECONDS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:APU|OFF
+sw_item:BLEED AIR|BOTH
+sw_item:AIR CONDITIONING PACKS|ON
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:PITCH TRIM|SET, GREEN
+sw_item:TAKEOFF DATA|VERIFY
+sw_item:EICAS|CHECKED
+sw_item:SHOULDER HARNESS|ON
+sw_item:FLAPS|SET FOR TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:MINIMUM TAKEOFF FUEL|VERIFY
+sw_item:TRANSPONDER|TA/ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:T/O CONFIG|SET
+sw_item:AUTOBRAKE|RTO
+sw_item:SPEEDBRAKES|ARMED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:FASTEN BELTS|ON
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:EICAS|CHECKED
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:FLIGHT ATTENDANTS|NOTIFIED
+sw_item:EICAS|CHECKED
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|SET FOR LANDING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:SPEEDBRAKES|ARMED
+sw_item:AUTOBRAKES|SET
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:APU|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:START/STOP 1 AND 2|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:PASSENGER SIGNS|OFF
+sw_item:RED BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:HYDRAULICS|SET
+sw_item:EXTERNAL LIGHTS|ALL OFF
+sw_item:GPU AND APU|OFF
+sw_item:BATT 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0

@@ -1,0 +1,163 @@
+# Boeing CH-47 Chinook - interactive checklist for Xchecklist
+# Source: CHECK LIST 1.1.pdf in the aircraft folder (T55-GA-714A engine), pages 3-10
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: CH47.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:EAPS ENG 1 AND 2 FAN|OFF
+sw_item:TROOP WARN|OFF
+sw_item:WINDSHIELD WIPER|OFF
+sw_item:ELECT SWITCHES|OFF
+sw_item:XFEED|CLOSE
+sw_item:ALL FUEL PUMPS|OFF
+sw_item:ENG COND LEVERS|STOP
+sw_item:FADEC NR PERCENT|100
+sw_item:FADEC 1 AND 2|PRI
+sw_item:B/U PWR|OFF
+sw_item:LOAD SHARE|TRQ
+sw_item:ANTI-ICE|OFF
+sw_item:CARGO HOOK MASTER|OFF
+sw_item:HYD PWR XFER|OFF
+sw_item:HYD FLT CONTR|BOTH
+sw_item:FIRE PULL HANDLES|IN
+sw_item:XMSN OIL PRESS AND TEMP|SCAN
+sw_item:VGI|NORM
+sw_item:CYCLIC TRIM|AUTO
+sw_item:AFCS SYSTEM SELECT|OFF
+sw_item:SWIVEL|LOCK
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BATTERY SWITCH|ON
+sw_item:CAUTION LIGHT TEST|TEST
+sw_item:APU|RUN 3-5 SEC, START 2 SEC, THEN RUN
+sw_item:APU ON LIGHT|ON
+sw_item:UTIL HYD SYS CAUTION|OUT
+sw_item:APU GEN SWITCH|ON
+sw_item:PWR XFER 1 AND 2|ON, HYD CAUTIONS OUT
+sw_item:AVIONICS|ON
+sw_item:PITOT HEAT|CHECK ON, THEN OFF
+sw_item:WINDSHIELD HEAT|CHECK ON, THEN OFF
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CRUISE GUIDE INDICATOR|TEST
+sw_item:BAROMETRIC ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADAR ALTIMETER|ON AND SET
+sw_item:FIRE DETECTOR|TEST
+sw_item:FUEL QUANTITY|CHECK
+sw_item:CYCLIC TRIM|GND POSITION
+sw_item:AFCS SYSTEM SELECT|CHECK, THEN OFF
+sw_item:CYCLIC PITCH|FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:CYCLIC ROLL|FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:PEDALS|FREE, THEN NEUTRAL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:THRUST LEVER|FULL TRAVEL CHECK
+sw_item:FLT CONTR HYDRAULIC|CHECK 1 AND 2, THEN BOTH
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_itemvoid:Either engine first; left engine shown
+sw_item:L MAIN FUEL PUMPS|ON, L FUEL PRESS LIGHT OUT
+sw_item:XFEED|OPEN, R FUEL PRESS LIGHT OUT
+sw_item:ENG COND LEVER 1|GND
+sw_item:ENG START SWITCH|HOLD TO 10 PERCENT N1
+sw_item:ENGINE 1 GROUND IDLE|N1 50 PERCENT MINIMUM:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 1 OIL PRESSURE|5 PSI MINIMUM
+sw_itemvoid:Ground idle must be reached within 45 seconds
+sw_item:ENGINE 2|START THE SAME WAY:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:TRANSMISSION OIL PRESSURES|7 PSI MINIMUM
+sw_item:ENG COND LEVERS 1 AND 2|GRADUALLY TO FLT
+sw_item:ROTOR NR|85 PERCENT OR ABOVE
+sw_item:GEN 1 AND 2|ON, CAUTIONS OUT
+sw_item:APU GEN SWITCH|OFF
+sw_item:PWR XFER 1 AND 2|OFF
+sw_item:APU SWITCH|OFF
+sw_item:SYSTEMS|CHECK NORMAL
+sw_item:TRANSPONDER|STANDBY
+sw_continue:Ground Operation
+
+sw_checklist:Ground Operation:4 Ground Operation
+sw_item:ALL FUEL PUMPS|ON
+sw_itemvoid:AUX pumps off if their tanks are empty
+sw_item:XFEED|CLOSE
+sw_item:VGI|AS REQUIRED
+sw_item:HSI COMPASS CARDS|SYNCHRONIZED
+sw_item:ATTITUDE INDICATORS|ADJUST
+sw_item:RADAR ALTIMETERS|CHECK AND SET
+sw_item:TRANSPONDER|CHECK AND SET
+sw_item:SWIVEL|AS REQUIRED
+sw_item:AFCS|AS REQUIRED
+sw_item:CYCLIC TRIM INDICATORS|GND POSITION
+sw_item:RAMP AND CABIN DOOR|AS REQUIRED
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK
+sw_item:POWER STEERING|CHECK
+sw_continue:Before Hover
+
+sw_checklist:Before Hover:6 Before Hover
+sw_item:SWIVEL|LOCK
+sw_item:AFCS CONTROL PANEL|SET
+sw_item:ROTOR RPM|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:ROTOR NR|CHECK
+sw_item:TORQUE|CHECK
+sw_item:ENGINES|CHECK
+sw_item:TRANSMISSIONS|CHECK
+sw_item:FUEL|CHECK
+sw_item:CAUTION/ADVISORY PANEL|CHECK
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:AFCS SYSTEM SELECT|AS REQUIRED
+sw_item:CYCLIC TRIM|CHECK
+sw_item:SWIVEL|LOCK
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:CREW, PASSENGERS, MISSION EQUIPMENT|CHECK
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:ROTOR, TORQUE, ENGINES|CHECK
+sw_item:TRANSMISSION, FUEL|CHECK
+sw_item:CAUTION/ADVISORY PANEL|CHECK
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:AFCS HDG, ALT AND SELECTOR|AS REQUIRED
+sw_item:CYCLIC TRIM|AS REQUIRED
+sw_item:CREW, PASSENGERS, MISSION EQUIPMENT|CHECK
+sw_item:SEARCHLIGHT|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:FLIGHT CONTROLS|NEUTRALIZE
+sw_item:CYCLIC TRIM INDICATORS|GND
+sw_item:SWIVEL|AS REQUIRED
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:SEARCHLIGHT|AS REQUIRED
+sw_item:ANTI-ICE|OFF AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:FLIGHT CONTROLS|NEUTRAL, THRUST FULL DOWN
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:HEATING SWITCHES|OFF
+sw_item:SEARCHLIGHT SWITCHES|OFF AND STOW
+sw_item:AFCS SYSTEM SELECT|OFF
+sw_item:APU|START
+sw_item:APU GEN SWITCH|ON
+sw_item:GEN 1 AND 2|OFF
+sw_item:PWR XFER 1 AND 2|ON
+sw_item:CYCLIC TRIM INDICATORS|GND
+sw_item:ENG COND LEVERS|GND, 2 MINUTES COOL DOWN
+sw_item:XFEED|CLOSE
+sw_item:FUEL PUMPS|OFF
+sw_item:ENG COND LEVERS AFTER 2 MINUTES|STOP
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:AVIONICS|OFF
+sw_item:EAPS FANS|OFF
+sw_item:ROTORS|STOPPED
+sw_item:PWR XFER 1 AND 2|OFF
+sw_item:APU GEN SWITCH|OFF
+sw_item:APU SWITCH|OFF
+sw_item:LIGHT SWITCHES|OFF
+sw_item:BATTERY SWITCH|OFF

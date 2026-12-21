@@ -1,0 +1,54 @@
+# Nieuport XVII - interactive checklist for Xchecklist
+# Source: Nieuport XVII XP12 Manual v1.0 supplied with the aircraft
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Nieuport17.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BLOCKTUBE AND FINE ADJUSTMENT|SHUT
+sw_item:FUEL TAP|OFF
+sw_item:MAGNETO|OFF
+sw_item:FUEL TAP|ON
+sw_item:ENGINE|PRIME
+sw_item:FUEL PRESSURE|PUMP, MAX 5 PSI
+sw_item:BLOCKTUBE AND FINE ADJUSTMENT|HALF
+sw_item:ELEVATOR|FULL UP
+sw_item:MAGNETO|ON
+sw_item:PROPELLER|CONTACT, SWING
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE SPEED|LOWEST IDLE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:ENGINE|WARM UP
+sw_item:FULL POWER|TEST, NOTE LEVER POSITIONS
+sw_item:ENGINE|IDLE
+sw_item:CHOCKS|AWAY, USE BLIP SWITCH
+sw_item:FUEL PRESSURE|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Taxi And Takeoff
+
+sw_checklist:Taxi And Takeoff:3 Taxi And Takeoff
+sw_item:TAXI|MINIMUM POWER, ELEVATOR FULL UP
+sw_item:BLIP SWITCH|USE TO CONTROL SPEED
+sw_item:BLOCKTUBE AND FINE ADJUSTMENT|FULL POWER SETTING
+sw_item:ELEVATOR|FULL UP, THEN REDUCE
+sw_item:RUDDER|RIGHT AGAINST LEFT PULL
+sw_item:LIFT OFF|DO NOT PULL EARLY:sim/flightmodel/failures/onground_any:0
+sw_item:FUEL PRESSURE|KEEP ABOVE 1.2 PSI, MAX 5
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:4 Landing
+sw_item:POWER|MINIMUM
+sw_item:FINE ADJUSTMENT|DOWN TO CUT
+sw_item:ENGINE|POWER UP FROM TIME TO TIME
+sw_item:LANDING|THREE-POINT, USE BLIP SWITCH
+sw_item:ELEVATOR|HOLD UP
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:5 Shutdown
+sw_item:FINE ADJUSTMENT|MINIMUM
+sw_item:FUEL TAP|OFF
+sw_item:MAGNETO|OFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0

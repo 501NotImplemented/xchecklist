@@ -1,0 +1,174 @@
+# British Aerospace 146 - interactive checklist for Xchecklist
+# Source: JF12 BAe 146 built-in checklist (manifest.json, list01-list12) and BAe 146 manual, tutorial flight and limits
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: JF_BAe_146_100.acf
+
+sw_checklist:Flight Deck Safety:1 Flight Deck Safety
+sw_item:GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:RADAR|OFF/STBY
+sw_item:TRANSPONDER|STBY
+sw_item:AIRBRAKE|IN
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:NAV LIGHTS|ON
+sw_item:BATTERIES|ON AND CHECKED
+sw_item:BRAKES|YELLOW AND PARK:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ANTI-SKID AND LIFT SPOILERS|ON
+sw_item:BUS-TIES|AUTO
+sw_item:STANDBY INVERTER AND GENERATOR|ARM
+sw_item:GENS 1 AND 4|OFF
+sw_item:APU GEN|ON
+sw_item:FIRE HANDLES|IN
+sw_item:APU OR EXTERNAL AC|ON IF REQUIRED
+sw_item:CABIN EMERGENCY LIGHTS|ARM
+sw_item:THRUST LEVERS|OFF
+sw_item:ENGINE ANTI-ICE|ON
+sw_item:HEATERS, WING AND TAIL ICE PROTECTION|OFF
+sw_item:ENGINE AIR|OFF
+sw_item:YAW DAMPERS|BOTH ON
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BRAKES|YELLOW AND PARK:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THRUST LEVERS|FUEL OFF
+sw_item:HYDRAULICS|ALL OFF
+sw_item:FUEL PANEL|CHECKED AND SET
+sw_item:PRESSURISATION|CHECKED AND SET
+sw_item:ICE DETECT|ON
+sw_item:FASTEN BELTS|ON
+sw_item:FUEL CONTENTS|CHECKED
+sw_item:NAV AIDS|SET
+sw_item:ALTIMETERS|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:BRIEFING|COMPLETE
+sw_item:TMS, N1 AND SPEED BUGS|SET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:APU GEN OR EXTERNAL AC|SET
+sw_item:BEACON|ON
+sw_item:PACKS AND APU AIR|OFF FOR APU START
+sw_item:ENGINE ANTI-ICE|ON
+sw_item:AC PUMPS|ON
+sw_item:FUEL PUMPS|ON
+sw_item:START POWER|NORM
+sw_item:START MASTER|ON
+sw_item:ENGINE 4|SELECT AND START:sim/flightmodel/engine/ENGN_running[3]:1
+sw_item:ENGINE 3|SELECT AND START:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:ENGINE 2|SELECT AND START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 1|SELECT AND START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Fuel on at about 15 pct N2
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:START SELECT AND MASTER|OFF
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_item:GENERATORS|ON
+sw_item:BRAKE FANS|AUTO/ON
+sw_item:HYDRAULICS|ON AND CHECKED
+sw_item:HEATERS|ON
+sw_item:APU, ENGINE AIR AND PACKS|AS REQUIRED
+sw_item:DOORS|CLOSED:sim/cockpit2/switches/door_open[1]:0
+sw_item:GROUND EQUIPMENT|REMOVED
+sw_item:TRANSPONDER|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:BRAKES|YELLOW AND GREEN CHECKED
+sw_item:FLAPS|18 DEG TYPICAL:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:TRIMS|SET AND CHECKED
+sw_item:CONFIG|CHECKED
+sw_item:NAV AIDS AND TRANSPONDER|SET
+sw_item:BRIEFING|REVIEWED
+sw_item:CONT IGN A AND B|AS REQUIRED
+sw_item:CABIN|SECURE
+sw_item:AC PUMP|ON
+sw_item:LIGHTS AND STROBES|ON
+sw_item:TMS|SET
+sw_item:CONTROLS|CHECKED
+sw_item:MWS|CHECKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP, LIGHTS OUT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TMS|AS REQUIRED
+sw_item:ENGINE AIR|ON
+sw_item:APU AIR|OFF
+sw_item:PACKS|ON
+sw_item:PRESSURISATION|CHECKED
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:ALTIMETERS|AS REQUIRED
+sw_item:AC PUMP AND PTU|OFF
+sw_item:BRAKE FANS|AUTO/OFF
+sw_item:APU|STOP
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:LIGHTS AND NOTICES|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:PTU|ON
+sw_item:PRESSURISATION|SET
+sw_item:BRIEFING|COMPLETE
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:LANDING DATA AND BUGS|SET
+sw_continue:Approach
+
+sw_checklist:Approach:9 Approach
+sw_item:ALTIMETERS|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LIGHTS AND NOTICES|AS REQUIRED
+sw_item:APU|AS REQUIRED
+sw_item:BRAKE FANS|AUTO/ON
+sw_item:FUEL PANEL|SET
+sw_item:RADIO ALTIMETER|CROSSCHECK
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:AC PUMP|AUTO/ON
+sw_item:GEAR|DOWN, 3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:BRAKES|YELLOW AND CHECKED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FLAPS|SET FOR LANDING, 33 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:CABIN|SECURED
+sw_item:ENGINE AIR AND PACKS|AS REQUIRED
+sw_item:TMS|DISCONNECT BY 200 FT
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:AIRBRAKE AND SPOILERS|IN
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LIGHTS AND STROBES|AS REQUIRED
+sw_item:TMS|OFF
+sw_item:RADAR|STBY/OFF
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:BRAKES|YELLOW AND PARK:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHTS|OFF
+sw_item:PRESSURISATION|DEPRESSURISED
+sw_item:HYDRAULICS|ALL OFF
+sw_item:GENS 1 AND 4|OFF/RESET
+sw_item:THRUST LEVERS|FUEL OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:FASTEN BELTS|OFF
+sw_item:ENGINE ANTI-ICE|ON
+sw_item:HEATERS AND ICE DETECT|OFF
+sw_item:BEACON|OFF
+sw_item:TRANSPONDER|STBY/OFF
+sw_continue:Leaving Aircraft
+
+sw_checklist:Leaving Aircraft:13 Leaving Aircraft
+sw_item:BRAKE FANS|OFF
+sw_item:ANTI-SKID AND LIFT SPOILERS|OFF
+sw_item:CABIN EMERGENCY LIGHTS|OFF
+sw_item:PACKS AND APU AIR|OFF
+sw_item:APU|STOP
+sw_item:FUEL PUMPS|OFF
+sw_item:LIGHTS|OFF
+sw_item:BATTERIES|OFF

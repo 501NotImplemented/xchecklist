@@ -1,0 +1,306 @@
+# Daher TBM 910 - interactive checklist for Xchecklist
+# Source: OpenTBM checklists tbm910_normal.txt and tbm910_emergency.txt, transcribed from the TBM 910 PIM sections 3 and 4.3
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: OpenTBM_910.acf
+
+sw_checklist:Inside Inspection:1 Inside Inspection
+sw_item:CABIN AND PILOT DOOR|CLOSED AND LOCKED
+sw_item:EXT LIGHTS|ALL OFF
+sw_item:CRASH LEVER|DOWN
+sw_item:STARTER|OFF
+sw_item:IGNITION|AUTO
+sw_item:AUX BP|OFF
+sw_item:FUEL SEL|MAN
+sw_item:AP / TRIMS|OFF
+sw_item:DE ICE SYSTEM|ALL OFF
+sw_item:INERT SEP|OFF
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:LANDING GEAR|DN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:MAN OVRD|FULL BACKWARD
+sw_item:THROTTLE|CUT OFF
+sw_item:FUEL TANK SELECTOR|L OR R
+sw_item:A/C|OFF
+sw_item:BLEED|OFF / RST
+sw_item:DUMP|NORM AND GUARDED
+sw_item:ESS BUS TIE|NORM AND GUARDED
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:CRASH LEVER|UP
+sw_item:SOURCE|BATT OR GPU
+sw_item:GENERATOR|MAIN
+sw_item:TEST|PRESS
+sw_item:LANDING GEAR LIGHTS|TEST, CHECK DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:MFD|INITIALIZE
+sw_item:FUEL ON BOARD|CHECK
+sw_item:RESIDUAL ITT|BELOW 150 C
+sw_item:VOLTS|ABOVE 24.5 V
+sw_item:CAS|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:IGNITION|AUTO
+sw_item:AUX BP|ON
+sw_item:AUX BOOST PMP ON|CHECK ON
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STARTER|ON 2 SECONDS, THEN OFF
+sw_item:THROTTLE|LO-IDLE AT 13 PERCENT NG
+sw_item:ITT, NG, OIL|MONITOR
+sw_itemvoid:ITT max 1000 C for 5 s, 870 C for 20 s
+sw_itemvoid:NG 30 percent before 30 s, 50 percent before 1 min
+sw_item:STARTER|CHECK OFF ABOVE 50 PERCENT NG:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/cockpit2/engine/indicators/N1_percent[0]:>=50)
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:THROTTLE|FLIGHT IDLE
+sw_item:NG|70 PERCENT PLUS OR MINUS 2
+sw_item:OIL TEMPERATURE AND PRESSURE|CHECK
+sw_item:AUX BP|AUTO
+sw_item:FUEL SEL|AUTO
+sw_item:SHIFT|TEST
+sw_item:AP / TRIMS|ON
+sw_item:GENERATOR|MAIN
+sw_item:CAS|CHECK
+sw_item:BLEED|AUTO
+sw_item:A/C|AS REQUIRED
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:5 Before Taxi
+sw_item:STANDBY INSTRUMENTS|CHECK
+sw_item:DE ICE SYSTEM|TEST
+sw_item:INERT SEP|ON
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:TRIMS|TEST
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MFD FLIGHT PLAN AND LFE|SET
+sw_item:THROTTLE|FEATHER TWICE
+sw_item:EIS|CHECK
+sw_item:CAS|CHECK
+sw_item:TAXI LIGHTS|ON
+sw_continue:Before Line Up
+
+sw_checklist:Before Line Up:6 Before Line Up
+sw_item:LDG LIGHTS|ON
+sw_item:NAV|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:IGNITION|AUTO OR ON
+sw_item:AUX BP|AUTO
+sw_item:FUEL SEL|AUTO
+sw_item:DE ICE SYSTEM|AS REQUIRED
+sw_item:PITOT AND STALL HEATERS|ON
+sw_item:INERT SEP|ON
+sw_item:TRIMS|TO
+sw_item:FLAPS|TO:sim/cockpit2/controls/flap_handle_request_ratio:0.2|0.6
+sw_item:BLEED|AUTO
+sw_item:FUEL GAGES|CHECK IMBALANCE
+sw_item:BATT|CHARGE BELOW 50 A
+sw_item:EIS AND CAS|CHECK
+sw_item:ALTIMETERS|SET
+sw_item:ALT SEL|SET
+sw_item:XPDR|SET
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:PROP RPM|GREEN SECTOR
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TRQ|100 PERCENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.5
+sw_item:ROTATION|90 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=89
+sw_item:ATTITUDE|10 DEG UP:sim/flightmodel/failures/onground_any:0
+sw_item:POSITIVE CLIMB|BRAKES APPLY:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP ABOVE 115 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:After Takeoff And Climb
+
+sw_checklist:After Takeoff And Climb:8 After Takeoff And Climb
+sw_item:TRQ|MAX 100 PERCENT
+sw_item:EIS|CHECK
+sw_item:CAS|CHECK
+sw_item:DE ICE SYSTEM|AS REQUIRED
+sw_item:INERT SEP|AS REQUIRED
+sw_item:ALTIMETERS|AS REQUIRED
+sw_item:PRESSURIZATION|CHECK
+sw_item:FUEL GAGES|CHECK
+sw_item:AMPS / VOLTS|CHECK
+sw_item:LDG LIGHTS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:ALTIMETERS|CHECK
+sw_item:TRQ / ITT / NG|CHECK
+sw_item:EIS AND CAS|CHECK
+sw_item:PRESSURIZATION|CHECK
+sw_item:FUEL GAGES|CHECK
+sw_item:DE ICE SYSTEM|AS REQUIRED
+sw_item:INERT SEP|AS REQUIRED
+sw_item:LDG LIGHTS|OFF
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Descent
+
+sw_checklist:Before Descent:10 Before Descent
+sw_item:APPROACH BRIEFING|COMPLETED
+sw_item:ALTIMETERS|CHECK
+sw_item:PRESSURIZATION AND LFE|CHECK
+sw_item:FUEL GAGES|CHECK
+sw_item:AMPS / VOLTS|CHECK
+sw_item:DE ICE SYSTEM|AS REQUIRED
+sw_item:INERT SEP|AS REQUIRED
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:ALTIMETERS|QNH SET
+sw_item:MINIMUMS|SET
+sw_item:COM / NAV / GPS|SET
+sw_item:PRESSURIZATION AND LFE|CHECK
+sw_item:INERT SEP|ON
+sw_item:LDG LIGHTS|ON
+sw_item:LANDING GEAR|DN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|TO:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_continue:Short Final
+
+sw_checklist:Short Final:12 Short Final
+sw_itemvoid:About 500 ft
+sw_item:LANDING GEAR|CHECK DN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|LDG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AP / YD|DISCONNECT:sim/cockpit2/autopilot/servos_on:0
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:Runway Clear
+
+sw_checklist:Runway Clear:13 Runway Clear
+sw_item:TAXI LIGHT|ON
+sw_item:STROBE|AS REQUIRED
+sw_item:DE ICE SYSTEM|AS REQUIRED
+sw_item:TRIMS|RESET TO TO
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:XPDR|CHECK
+sw_item:WX RADAR|CHECK
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:EXT LIGHTS|ALL OFF
+sw_item:FUEL SEL|MAN
+sw_item:AP / TRIMS|OFF
+sw_item:A/C|OFF
+sw_item:BLEED|OFF / RST
+sw_item:THROTTLE|FLIGHT IDLE FOR 2 MIN
+sw_item:THROTTLE|LO-IDLE FOR 15 S
+sw_item:THROTTLE|CUT OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:INERT SEP|OFF
+sw_item:AUX BP|OFF
+sw_item:GENERATOR|OFF
+sw_itemvoid:Wait about 40 s for the inertial separator to retract
+sw_item:SOURCE|OFF
+sw_item:CRASH LEVER|PULL DOWN
+
+sw_checklist:Engine Failure Before Rotation:E Engine Failure Before Rotation
+sw_item:THROTTLE|FLIGHT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|AS REQUIRED
+sw_itemvoid:If the airplane cannot be stopped on the runway
+sw_item:THROTTLE|CUT OFF
+sw_item:FUEL TANK SELECTOR|OFF
+sw_item:CRASH LEVER|PULL DOWN
+
+sw_checklist:Engine Failure After Rotation:E Engine Failure After Rotation
+sw_item:MAN OVRD|FULL FORWARD
+sw_itemvoid:Power recovered - throttle flight idle, fly with MAN OVRD
+sw_itemvoid:Power not recovered
+sw_item:MAN OVRD|FULL BACKWARD
+sw_item:FLAPS|TO
+sw_item:AIRSPEED|ABOVE 100 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:THROTTLE|CUT OFF
+sw_item:FUEL TANK SELECTOR|OFF
+sw_itemvoid:Before touchdown
+sw_item:FLAPS|LDG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:CRASH LEVER|PULL DOWN
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:FUEL TANK SELECTOR|SWITCH TANKS
+sw_item:AUX BP|ON
+sw_item:AUTOPILOT|DISCONNECT:sim/cockpit2/autopilot/servos_on:0
+sw_itemvoid:Power recovered - check fuel, land as soon as possible
+sw_itemvoid:Power not recovered
+sw_item:THROTTLE|CUT OFF
+sw_item:OXYGEN MASKS|USE
+sw_item:AIR START ENVELOPE|CHECK
+
+sw_checklist:Air Start:E Air Start
+sw_item:GENERATOR|MAIN
+sw_item:BLEED|OFF / RST
+sw_item:A/C|OFF
+sw_item:ELECTRIC CONSUMPTION|REDUCE
+sw_item:FUEL TANK SELECTOR|L OR R
+sw_item:AUX BP|ON
+sw_item:IGNITION|AUTO OR ON
+sw_item:THROTTLE|CUT OFF
+sw_item:STARTER|ON - ABORT IF NO START AFTER 5 S
+sw_item:THROTTLE|LO-IDLE AT 13 PERCENT NG
+sw_item:ITT AND NG|MONITOR
+sw_item:STARTER|CHECK OFF ABOVE 50 PERCENT NG
+sw_item:THROTTLE|FLIGHT IDLE, THEN AS REQUIRED
+sw_item:BLEED|AS REQUIRED
+sw_item:AUX BP|AUTO
+sw_itemvoid:Up to 15000 ft at 61-140 KIAS, 20000 ft at 160-235 KIAS
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:THROTTLE|CUT OFF
+sw_item:BLEED|OFF / RST
+sw_item:A/C|OFF
+sw_item:BRAKES|AS REQUIRED
+sw_item:FUEL TANK SELECTOR|OFF
+sw_item:CRASH LEVER|PULL DOWN
+sw_item:EVACUATE|AS SOON AS POSSIBLE
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_itemvoid:No air start attempt after an engine fire
+sw_item:OXYGEN MASKS|USE
+sw_item:THROTTLE|CUT OFF
+sw_item:AUX BP|OFF
+sw_item:FUEL TANK SELECTOR|OFF
+sw_item:BLEED|OFF / RST
+sw_item:A/C|OFF
+sw_item:FORCED LANDING|PERFORM
+
+sw_checklist:Maximum Rate Descent:E Maximum Rate Descent
+sw_item:THROTTLE|FLIGHT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:OXYGEN MASKS|USE
+sw_item:PITCH ATTITUDE|-10 TO -20 DEG
+sw_itemvoid:Smooth air
+sw_item:FLAPS AND LANDING GEAR|UP
+sw_item:AIRSPEED|VMO 266 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<266
+sw_itemvoid:Rough air - below 178 KIAS, flaps UP, landing gear DN
+
+sw_checklist:Maximum Range Descent:E Maximum Range Descent
+sw_item:OXYGEN MASKS|USE
+sw_item:THROTTLE|CUT OFF
+sw_item:FLAPS AND LANDING GEAR|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRSPEED|120 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:114|128
+sw_item:DUMP|ACTUATE
+sw_item:EMERGENCY RAM AIR|PULL
+sw_item:ESS BUS TIE|EMER IN VMC WITHOUT ICING
+sw_item:FORCED LANDING|PREPARE
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:THROTTLE|CUT OFF
+sw_item:FUEL TANK SELECTOR|OFF
+sw_item:AUX BP|OFF
+sw_item:BLEED|OFF / RST
+sw_item:A/C|OFF
+sw_item:DUMP|ACTUATE
+sw_item:GLIDING AIRSPEED|120 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:114|128
+sw_item:ESS BUS TIE|NORM
+sw_item:LANDING GEAR|DN IF SURFACE SUITABLE, ELSE UP
+sw_item:FLAPS|LDG WHEN SURFACE ASSURED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:CRASH LEVER|PULL DOWN
+sw_item:FINAL APPROACH|85 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:80|95
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotation 90 KIAS
+sw_itemvoid:Flaps up above 115 KIAS after takeoff
+sw_itemvoid:Flaps TO 178 KIAS max, LDG 122 KIAS max
+sw_itemvoid:Engine out - flaps UP 105-178, TO 100-178, LDG 85-122 KIAS
+sw_itemvoid:Best glide 120 KIAS, engine-out final 85 KIAS
+sw_itemvoid:VMO 266 KIAS
+sw_itemvoid:Severe windshield misting - flaps LDG above 95 KIAS
+sw_item:SPEEDS|READ

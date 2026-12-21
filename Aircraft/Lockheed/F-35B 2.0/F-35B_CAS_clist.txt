@@ -1,0 +1,73 @@
+# AOA Simulations F-35B - interactive checklist for Xchecklist
+# Source: F-35B 2.0 Flight Manual, sections 1.4, 1.5, 3.4, 3.8-3.9, 4.1-4.5
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-35B_CAS.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FUEL|ON
+sw_item:IPP|START, THEN AUTO
+sw_item:ENGINE START|HOLD UNTIL N1 MOVES:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:GENERATOR|ON AT IDLE:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_itemvoid:All items on the PCD checklist page must show GO
+sw_item:FLIGHT CONTROL SYSTEM|GO
+sw_item:GCAS|ON
+sw_item:HMD|ON
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:IFF|ON
+sw_item:EJECTION SEAT|ARM
+sw_item:PCD CHECKLIST|ALL GO
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:TAKEOFF MODE|CONVENTIONAL OR SHORT
+sw_item:NOZZLE|0 DEG CONVENTIONAL / 60 DEG SHORT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FORWARD:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:ROTATE|ABOUT 150 KT, 10 TO 15 DEG:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=145
+sw_item:GEAR|UP AT ABOUT 200 KT, MAX 300:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|400 KT OR MORE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=390
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:SPEED|250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<260
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FINAL|ABOUT 10 DEG AOA, 1000 FT AT 3 NM
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|AT ABOUT 80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<85
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Short Takeoff:E Short Takeoff
+sw_item:NOZZLE|60 DEG
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|60 KT, MAX 15 DEG PITCH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=60
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Flaps automatic, down at 160 kt, up at 260 kt
+sw_itemvoid:Vector nozzle only below 300 kt and 10,000 ft AGL
+sw_itemvoid:Slow landing touchdown about 100 kt
+sw_itemvoid:Vertical takeoff max 38,000 lb
+sw_itemvoid:Minimum landing fuel 2800 lb
+sw_item:SPEEDS|READ

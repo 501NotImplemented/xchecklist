@@ -1,0 +1,194 @@
+# Boeing 747-8 (FPS) - interactive checklist for Xchecklist
+# Source: FPS 747-8 PRIME EDITION AOM.pdf, Normal Procedures NP.21.6-NP.21.21, volume I pages 38-52
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: FPS_B748-I.acf
+
+sw_checklist:Preflight:1 Preflight
+sw_item:OXYGEN|TESTED, 100 PERCENT
+sw_item:FLIGHT INSTRUMENTS|HEADING AND ALTIMETER SET
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL CONTROL SWITCHES|CUTOFF
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:CDU|TAKEOFF REF PAGE
+sw_item:MCP|V2, HEADING, ALTITUDE SET
+sw_item:LNAV|ARM AS NEEDED
+sw_item:VNAV|ARM
+sw_item:TAXI AND TAKEOFF BRIEFINGS|COMPLETED
+sw_item:EXTERIOR DOORS|CLOSED
+sw_item:FLIGHT DECK DOOR|CLOSED AND LOCKED
+sw_item:PASSENGER SIGNS|SET
+sw_item:HYDRAULIC DEMAND PUMP 4|AUX
+sw_item:HYDRAULIC DEMAND PUMP 1|AUX
+sw_item:HYDRAULIC DEMAND PUMPS 2 AND 3|AUTO
+sw_itemvoid:Pressurize system 4 first
+sw_item:MAIN FUEL PUMPS|ON
+sw_item:CENTER AND STAB FUEL PUMPS|ON IF FUEL IN TANK
+sw_item:BEACON|ON
+sw_item:CANCEL / RECALL|PUSH, CHECK MESSAGES
+sw_item:STABILIZER TRIM|SET, GREEN BAND
+sw_item:AILERON AND RUDDER TRIM|ZERO
+sw_item:TAKEOFF SPEEDS|V1, VR, V2 SET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:TRANSPONDER|STBY OR XPNDR
+sw_item:PARKING BRAKE AFTER PUSHBACK|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SECONDARY ENGINE INDICATIONS|SELECT
+sw_item:PACKS|TWO OR THREE OFF
+sw_itemvoid:One by one, or two at a time on the same side
+sw_item:ENGINE START SWITCH|PULL
+sw_item:FUEL CONTROL SWITCH|RUN
+sw_item:N2 AND AUTOSTART STATUS|CHECK
+sw_item:REMAINING ENGINES|START WHEN STABLE
+sw_item:ALL ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)&&(sim/flightmodel/engine/ENGN_running[3]:1)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:APU|OFF
+sw_item:HYDRAULIC DEMAND PUMPS|AUTO
+sw_item:ENGINE ANTI-ICE|AS NEEDED
+sw_item:PACKS|ON
+sw_item:GROUND EQUIPMENT|CLEAR
+sw_item:FLAPS|TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:PITCH CONTROL|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TRANSPONDER|STBY OR XPNDR
+sw_item:RECALL|CHECKED
+sw_item:AUTOBRAKE|RTO
+sw_item:TAXI LIGHT|ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ENGINE OIL TEMPERATURE|ABOVE MINIMUM
+sw_item:CABIN CREW|NOTIFIED
+sw_item:TAKEOFF BRIEFING|UPDATED
+sw_item:WEATHER RADAR AND TERRAIN|AS REQUIRED
+sw_item:FLAPS|TAKEOFF SETTING
+sw_item:STROBE LIGHT|ON
+sw_item:TRANSPONDER|XPNDR
+sw_item:RUNWAY HEADING|AGREES
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_itemvoid:Set about 45 percent N1, stabilize, then TO/GA
+sw_item:AIRSPEED|80 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_itemvoid:V1; at VR rotate to 15 deg pitch
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Roll mode above 400 ft RA, VNAV active
+sw_item:FLAPS|UP PER SPEED TAPE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AUTOPILOT|ENGAGE AS NEEDED
+sw_item:ENGINE ANTI-ICE|AUTO
+sw_item:PACKS|CHECK
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:LANDING AND WING LIGHTS|OFF
+sw_item:SEAT BELT SIGNS|AS REQUIRED
+sw_item:ALTIMETERS AT TRANSITION ALTITUDE|STANDARD
+sw_item:CENTER PUMPS AT FUEL LOW CTR MESSAGE|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:STAB PUMPS AT FUEL PRES STB MESSAGE|OFF
+sw_item:OVERRIDE PUMPS 2, 3 AT TANK/ENG MESSAGE|OFF
+sw_item:CROSSFEED 1 AND 4 AT TANK/ENG MESSAGE|OFF
+sw_item:ARRIVAL AND APPROACH ROUTE|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:RECALL|CHECKED
+sw_item:NOTES|CHECKED
+sw_item:VREF|ENTERED
+sw_item:RADIO MINIMUMS AND NAV RADIO|SET
+sw_item:AUTOBRAKE|SET
+sw_item:APPROACH BRIEFING|COMPLETED
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:SEAT BELT SIGNS|AS REQUIRED
+sw_item:LANDING AND WING LIGHTS|ON
+sw_item:ALTIMETERS AT TRANSITION LEVEL|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_itemvoid:Flaps 1, 5, 10 and 20 at the speed tape markers
+sw_item:LOC AND G/S POINTERS|SHOWN
+sw_item:APP MODE|ARM
+sw_item:LANDING GEAR AT GLIDE SLOPE ALIVE|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|20
+sw_item:SPEEDBRAKE|ARMED
+sw_item:FLAPS AT GLIDE SLOPE CAPTURE|25 OR 30:sim/cockpit2/controls/flap_handle_request_ratio:>=0.8
+sw_item:SPEED|VREF PLUS WIND ADDITIVES
+sw_item:MISSED APPROACH ALTITUDE|SET
+sw_item:AUTOLAND STATUS AT 500 FT|CHECK
+sw_continue:Landing Roll
+
+sw_checklist:Landing Roll:12 Landing Roll
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THRUST LEVERS|CLOSED
+sw_item:SPEEDBRAKES|UP
+sw_item:AUTOBRAKE|MONITOR
+sw_item:REVERSE THRUST|AS NECESSARY
+sw_item:SPEED|BELOW 60 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<60
+sw_item:REVERSE LEVERS|IDLE, THEN FULLY DOWN
+sw_item:AUTOBRAKE|DISARM
+sw_item:AUTOPILOT|DISENGAGE:sim/cockpit2/autopilot/servos_on:0
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_itemvoid:Run engines at least 3 minutes for cool down
+sw_item:SPEEDBRAKE LEVER|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:APU|START, THEN ON
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_item:STROBE LIGHT|OFF
+sw_item:INBOARD LANDING LIGHTS|OFF
+sw_item:WEATHER RADAR|OFF
+sw_item:AUTOBRAKES|OFF
+sw_item:FLAP LEVER|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STBY OR XPNDR
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRICAL POWER|APU OR EXTERNAL
+sw_item:HYDRAULIC DEMAND PUMP 4|AUX
+sw_item:HYDRAULIC DEMAND PUMPS 1, 2, 3|OFF
+sw_item:FUEL CONTROL SWITCHES|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:SEATBELTS|OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF
+sw_item:FLIGHT DIRECTORS|OFF
+sw_item:STATUS MESSAGES|CHECK
+sw_item:TRANSPONDER|STANDBY
+sw_item:HYDRAULIC DEMAND PUMP 4|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Secure
+
+sw_checklist:Secure:15 Secure
+sw_item:IRS MODE SELECTORS|OFF
+sw_item:YAW DAMPERS|OFF
+sw_item:PACKS|OFF
+sw_item:EMERGENCY LIGHTS|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:TOGA SWITCH|PUSH
+sw_item:FLAPS|20:sim/cockpit2/controls/flap_handle_request_ratio:0.587|0.747
+sw_item:PITCH|GO-AROUND ATTITUDE
+sw_item:THRUST|GO-AROUND
+sw_item:LANDING GEAR AT POSITIVE RATE|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:ROLL MODE ABOVE 400 FT|SELECT
+sw_item:MISSED APPROACH ALTITUDE|SET
+sw_item:FLCH OR VNAV|SELECT
+sw_item:FLAPS|RETRACT ON SCHEDULE
+sw_item:CLIMB THRUST|SET

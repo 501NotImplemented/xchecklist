@@ -1,0 +1,81 @@
+# De Havilland DHC-8-100 - interactive checklist for Xchecklist
+# Source: DHC-8 Q100 to Q300 add-on manual (PDF in the aircraft folder), Starting the aircraft and system notes
+# Note: Start procedure only, the manual has no checklists for the other phases, no shutdown and no speeds
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DHC8-100.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_itemvoid:It is also the avionics master, the displays come on
+sw_item:DC BATTERY SWITCHES|ALL ON
+sw_item:DC AND AC GENERATORS|ALL ON
+sw_item:INVERTERS|ON
+sw_item:DC OR AC EXTERNAL POWER|ON IF USED
+sw_continue:APU Start
+
+sw_checklist:APU Start:2 APU Start
+sw_itemvoid:Skip with ground power, only with both engines stopped
+sw_item:APU PWR BUTTON|PRESS
+sw_item:APU START BUTTON|PRESS WHEN LIT
+sw_itemvoid:The starter drops out above 70 percent
+sw_item:APU GEN BUTTON|PRESS WHEN LIT
+sw_item:APU BLEED|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:IGNITION SWITCHES|NORM
+sw_item:ENGINE SELECT SWITCH|ENGINE 2
+sw_item:PROP 2 LEVER|START AND FEATHER
+sw_item:START BUTTON|PRESS
+sw_itemvoid:The starter drops out above 63 percent NH
+sw_item:PROP 2 RPM RISING|SLOWLY ADVANCE LEVER TO MIN 900
+sw_item:ENGINE 2|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE SELECT SWITCH|ENGINE 1
+sw_item:PROP 1 LEVER|START AND FEATHER
+sw_item:START BUTTON|PRESS
+sw_item:PROP 1 RPM RISING|SLOWLY ADVANCE LEVER TO MIN 900
+sw_item:ENGINE 1|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_itemvoid:AC generators supply power above 400 prop RPM
+sw_item:APU OR GROUND POWER|OFF OR DISCONNECTED
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):5 Takeoff (generic)
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.7
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB SPEED|VY 140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=135
+sw_item:FLAPS|UP:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:YAW DAMPER|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):6 Before Landing (generic)
+sw_item:SPEED|BELOW VLE 180 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<180
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW VFE 200 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<200
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):7 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):8 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMPS|OFF
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

@@ -1,0 +1,132 @@
+# Cessna 140 - interactive checklist for Xchecklist
+# Source: NK Cessna 140 documentation (docs/C140 Documentation.pdf), page 6 ; Emergencies from the Cessna 140 Checklist, https://cessna120140.com/Forum2018/download/file.php?id=3710
+# Note: Normal speeds in MPH. Emergency speeds in KIAS, from a checklist for a 140 with an O-200-A engine
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Cessna140.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY VOLTAGE|CHECK
+sw_item:ELECTRICS AND AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:FLAPS|CHECK UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CONTROLS|CHECK FREE
+sw_item:FUEL VALVE|FULLEST TANK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|1/2 INCH
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PRIMER|IF REQUIRED
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION/MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:PROPELLER|CLEAR
+sw_item:BRAKES|ON:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STARTER|PULL:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:THROTTLE|900-1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1050
+sw_item:MIXTURE|LEAN
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:COM RADIO|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:ALTIMETER|SET
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:BRAKES|ON:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:CARB HEAT|CHECK
+sw_item:THROTTLE|IDLE, 900-1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1050
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:MIXTURE|VERIFY RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT|VERIFY COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:TRIM|TAKEOFF POSITION
+sw_item:FUEL VALVE|FULLEST TANK
+sw_item:DOOR|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:TAILWHEEL|LIFT AT 25-30 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=22
+sw_item:LIFT OFF|50-55 MPH:sim/flightmodel/failures/onground_any:0
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|65-70 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|62
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|2400 RPM, MAX 2575 RPM
+sw_item:TRIM|SET
+sw_item:MIXTURE|LEAN ABOVE 3000 FT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:FUEL, MIXTURE, CARB HEAT|CHECK
+sw_item:POWER|1200-1500 RPM
+sw_item:FLAPS|BELOW 82 MPH
+sw_item:LANDING SPEED|65-70 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|62
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|OFF:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:RADIO|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/beacon_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL VALVE|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+
+sw_checklist:Engine Failure Takeoff Roll:E Engine Failure Takeoff Roll
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY GENTLY
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:BEST GLIDE|60 KIAS
+sw_item:LANDING SITE|SELECT
+sw_item:FUEL|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:BEST GLIDE|60 KIAS
+sw_item:FIELD|SELECT
+sw_item:CARB HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:FUEL|CONFIRM ON:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:MAGNETOS|ON
+sw_item:ENGINE GAUGES|CHECK
+sw_item:PRIMER|IN AND LOCKED
+sw_item:MAGNETOS|LEFT, RIGHT, BOTH
+sw_item:THROTTLE|FULL FORWARD:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:BEST GLIDE|60 KIAS
+sw_item:RADIO|MAYDAY
+sw_item:FUEL|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:DOOR|OPEN
+sw_item:TOUCHDOWN SPEED|50 KIAS
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CABIN HEAT|OFF
+sw_item:AIRSPEED|ABOVE 85 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=85
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Maximum glide or dive 140 MPH, level flight 115 MPH
+sw_itemvoid:Flap extension 82 MPH maximum
+sw_itemvoid:Best rate of climb 73 MPH, normal climb 65-70 MPH
+sw_itemvoid:Lift off 50-55 MPH, landing 65-70 MPH
+sw_item:SPEEDS|READ

@@ -1,0 +1,129 @@
+# Panavia Tornado v4.0 - interactive checklist for Xchecklist
+# Source: Startup and take off checklist.pdf and Manuale 11_1.pdf supplied with the add-on
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Tornado.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON
+sw_item:ANTICOLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:WARNING LIGHTS|TEST, CAUTION RESET
+sw_item:OXYGEN|ON
+sw_item:RADIO|ON
+sw_item:SPILS|ON
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:WINGS|25 DEG
+sw_item:THROTTLES|STOP
+sw_item:X-DRIVE|AUTO
+sw_item:LP COCKS|OPEN
+sw_item:BOOST PUMPS|ON
+sw_item:APU BLEED|CLOSED
+sw_item:IGNITION|ON
+sw_item:T1 PROBES|ON
+sw_item:FLIGHT INSTRUMENTS|ON
+sw_item:LEFT AND RIGHT HYDRAULICS|ON
+sw_item:FUEL DUMP AND CROSS FEED|CLOSED
+sw_item:GENERATORS|ON
+sw_item:TF RADAR|OFF
+sw_item:INTAKES ANTI-ICE|AUTO
+sw_item:CANOPY|CLOSED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:APU|START
+sw_item:HYDRAULICS 2|CHECK
+sw_item:FIRST ENGINE|START
+sw_item:THROTTLE|FROM STOP AT 21 PERCENT NH
+sw_item:APU|STOPS AT 61 PERCENT
+sw_item:SECOND ENGINE|START THE SAME WAY:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:THROTTLES|UP THEN IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:HYDRAULICS|3500 PSI
+sw_item:PFCS|GREEN
+sw_item:X-DRIVE|SHUT
+sw_item:INTAKE RAMPS|OPEN
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:HSI AND TACAN|SET
+sw_item:FLAPS|TEST
+sw_item:AIRBRAKES|TEST:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:TRIM|5 DEG UP
+sw_item:TAXI LIGHT|ON
+sw_item:PARK BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Line Up
+
+sw_checklist:Line Up:4 Line Up
+sw_item:NOZZLE LEVER|LOWER
+sw_item:THRUST REVERSE|OVERRIDE
+sw_item:IFF|ON
+sw_item:PITOT HEAT|ON
+sw_item:WINDSCREEN HEAT|ON
+sw_item:PFCS|GREEN
+sw_item:SPILS|ON
+sw_item:WING SWEEP|25 DEG
+sw_item:FLAPS|MID:sim/cockpit2/controls/flap_handle_request_ratio:0.58|0.74
+sw_item:TRIM|5 DEG UP
+sw_item:ALTIMETER|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADAR ALTIMETER|SET
+sw_item:FUEL|CHECK
+sw_item:WARNINGS|OFF
+sw_item:LANDING LIGHTS|ON
+sw_item:THROTTLES|100 PERCENT DRY, CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:THROTTLES|MAX REHEAT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:PARK BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:REFUEL PROBE|RETRACTED
+sw_item:WINGS|25 DEG
+sw_item:FLAPS|MID OR FULL:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:LANDING LIGHTS|ON
+sw_item:SPEED|BELOW 240 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<240
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:LIFT DUMPERS|ARM
+sw_item:THRUST REVERSE|ARM
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:AOA|8 TO 10 DEG
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLES|IDLE THEN REVERSE
+sw_item:REVERSE|DESELECT BELOW 60 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<60
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:TAXI LIGHT|ON
+sw_item:IFF|STANDBY
+sw_item:LIFT DUMPERS|OFF
+sw_item:TF RADAR|OFF
+sw_item:NOZZLE LEVER|LIFT
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:IFF|OFF
+sw_item:TAXI LIGHT|OFF
+sw_item:PITOT AND WINDSCREEN HEAT|OFF
+sw_item:HUD AND COMPUTER|OFF
+sw_item:THROTTLES|SHUT:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BOOST PUMPS|OFF
+sw_item:FLIGHT INSTRUMENTS|OFF
+sw_item:IGNITION|OFF
+sw_item:CANOPY|OPEN
+sw_item:RADIO|OFF
+sw_item:ANTICOLLISION LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:BATTERY|OFF
+
+sw_checklist:Emergency Gear Extension:E Emergency Gear Extension
+sw_item:GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:EMERGENCY EXTENSION LEVER|OPERATE
+sw_item:GEAR|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)

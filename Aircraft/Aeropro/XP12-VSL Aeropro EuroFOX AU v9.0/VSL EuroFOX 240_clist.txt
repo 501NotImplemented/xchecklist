@@ -1,0 +1,168 @@
+# Aeropro EuroFOX 220 / 240 - interactive checklist for Xchecklist
+# Source: VSKYLABS Aeropro EuroFOX POH.pdf (aircraft folder), sections 4 and 5
+# Note: Speeds in knots. Take-off flaps are half, landing flaps full
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL EuroFOX 240.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONTROL STICK|FREE
+sw_item:TRIM|FREE
+sw_item:WING FLAPS|CHECKED, RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE CONTROLS|FREE
+sw_item:INSTRUMENTS|CHECK AND SET
+sw_item:DOORS|CLOSED, LOCKED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MAIN FUEL VALVE|OPEN
+sw_item:WING TANK VALVES|BOTH OPEN
+sw_item:CHOKE|ON, COLD ENGINE ONLY
+sw_item:THROTTLE|SLIGHTLY OPEN, IDLE IF CHOKE USED:sim/cockpit2/engine/actuators/throttle_ratio_all:<=0.15
+sw_item:PROPELLER AREA|CLEAR
+sw_item:IGNITION SWITCHES|BOTH ON
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Not above 3000 RPM until oil temperature is 90 F
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CHOKE|OFF
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:TAXI SPEED|MAX 8 KT
+sw_item:CONTROL STICK|INTO WIND
+sw_item:BRAKING|SHORT, NOT CONTINUOUS
+sw_continue:Warm Up and Power Check
+
+sw_checklist:Warm Up and Power Check:4 Warm Up and Power Check
+sw_item:BRAKES|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:WARM UP|2500 RPM FOR 2 MIN
+sw_item:THEN|3000 RPM UNTIL OIL TEMP 122 F
+sw_item:TEMPS AND PRESSURES|WITHIN LIMITS
+sw_item:THROTTLE|4000 RPM
+sw_item:IGNITION CHECK|MAX DROP 300, MAX DIFF 115 RPM
+sw_item:IDLE SPEED|1450-1800 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CARBURETOR HEAT|AS NECESSARY
+sw_item:CHOKE|FULLY OFF
+sw_item:TRIM|NEUTRAL
+sw_item:FLAPERONS|TAKEOFF, HALF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:IGNITIONS|BOTH ON
+sw_item:FUEL VALVES|ALL OPEN, QUANTITY CHECKED
+sw_item:STROBES|AS DESIRED
+sw_item:DOORS|CLOSED, LOCKED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:CONTROLS|FREE
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:RUNWAY|CLEAR
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:ROTATE|40 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=40
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:INITIAL CLIMB SPEED|61 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:WING FLAPS|SLOWLY UP ABOVE 150 FT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|65 KT BEST RATE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=60
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:TRIM|SET
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:ENGINE SPEED|4000-5500 RPM
+sw_item:AIRSPEED|60-104 KT
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FUEL LEVELS|CHECK
+sw_item:CARBURETOR HEAT|AS NECESSARY
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Downwind
+
+sw_checklist:Descent and Downwind:9 Descent and Downwind
+sw_item:THROTTLE|JUST ABOVE IDLE OR AS REQUIRED
+sw_item:CARBURETOR HEAT|AS NECESSARY
+sw_item:DOWNWIND POWER|4000-5000 RPM
+sw_item:DOWNWIND SPEED|60-78 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|78
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Base and Final
+
+sw_checklist:Base and Final:10 Base and Final
+sw_item:BASE POWER|3000 RPM
+sw_item:AIRSPEED|56-61 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:54|64
+sw_item:FLAPS ON BASE|HALF:sim/cockpit2/controls/flap_handle_request_ratio:>=0.42
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:CARBURETOR HEAT|AS NECESSARY
+sw_item:FLAPS ON FINAL|FULL, HALF IN CROSSWIND:sim/cockpit2/controls/flap_handle_request_ratio:>=0.42
+sw_item:TRIM|SET
+sw_item:LANDING SITE|CLEAR
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:THROTTLE|IDLE AT 50 FT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_itemvoid:Hold 56-61 kt to the flare, touch down at 35-39 kt
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:BRAKES|AS NECESSARY
+sw_item:WING FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:ENGINE|COOL AT 2000 RPM AS NECESSARY
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:AVIONICS AND SWITCHES|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITION SWITCHES|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:MAIN FUEL VALVE|CLOSED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+
+sw_checklist:Engine Failure On Takeoff Run:E Engine Failure On Takeoff Run
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:IGNITION|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:BRAKES|AS REQUIRED
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|65 KT
+sw_item:LANDING SITE|AHEAD BELOW 150 FT
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITION|OFF
+sw_item:MAIN FUEL VALVE|CLOSED
+sw_item:TANK VALVES|CLOSED
+sw_item:FLAPS|AS NEEDED
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|65 KT
+sw_item:LANDING SITE|SELECT
+sw_item:MAYDAY|121.5, SQUAWK 7700 IF TIME PERMITS
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION|ON
+sw_item:MAIN FUEL VALVE|OPEN
+sw_item:TANK VALVES|TANK WITH MORE FUEL
+sw_item:THROTTLE|1/3 TRAVEL:sim/cockpit2/engine/actuators/throttle_ratio_all:0.25|0.42
+sw_item:STARTER|START ENGINE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Windmill start, if needed, at 70-87 kt. Height loss 500-650 ft
+
+sw_checklist:Carburetor Icing:E Carburetor Icing
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:AIRSPEED|65 KT
+sw_item:THROTTLE|ABOUT 3500 RPM
+sw_item:ICING AREA|LEAVE
+sw_item:POWER|INCREASE AFTER 1-2 MIN
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 40, initial climb 61 kt
+sw_itemvoid:Best angle 60, best rate 65 kt
+sw_itemvoid:Glide 61 kt, about 550 ft/min, ratio 10 to 1
+sw_itemvoid:Final 56-61, touchdown 35-39 kt
+sw_item:SPEEDS|READ

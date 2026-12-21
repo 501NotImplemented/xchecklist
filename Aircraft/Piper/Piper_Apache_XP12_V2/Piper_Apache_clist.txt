@@ -1,0 +1,99 @@
+# Piper PA-23 Apache - interactive checklist for Xchecklist
+# Source: Piper Apache_EN.doc (Documents of the aircraft)
+# Note: The document has no emergency procedures ; The seaplane has its own water handling, not covered by the document
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Piper_Apache.acf
+
+sw_checklist:Power-up:1 Power-up
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:LIGHTS|AS REQUIRED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIO|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL LEVERS|ON, MAIN TANKS
+sw_item:PROPELLERS|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:MAGNETOS|ON
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_item:PRIMERS|3-5 STROKES IF COLD
+sw_item:BEACON AND STROBE|ON
+sw_item:START SELECTOR|LEFT, THEN START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:START SELECTOR|RIGHT, THEN START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ALTERNATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:START SELECTOR|CENTER
+sw_item:EXTERNAL LIGHTS|ON
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:THROTTLES|1800 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1720|1880)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1720|1880)
+sw_item:MAGNETOS|CHECK
+sw_item:PROPELLERS|TEST
+sw_item:CARBURETOR HEAT|TEST
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:GEAR LIGHTS|3 GREEN
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:RADIOS|SET
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:TRIM|UP 1 DOT
+sw_item:PROPELLERS|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLES|2700 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.85
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:ROTATE|70-80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=69
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP:sim/cockpit2/controls/gear_handle_down:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB POWER|2400 RPM, 25 INHG
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:TRIM|SET
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:MIXTURES|MIDDLE RICH
+sw_item:CRUISE POWER|2400 RPM, 20 INHG, 140 KT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:7 Approach
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:MIXTURES|RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_item:PROPELLERS|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:POWER|2000 RPM, 100 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=108
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:GEAR|DOWN, 3 GREEN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FLAPS|UP TO 50 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|80 KT, 12 INHG:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:73|90
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:Secure
+
+sw_checklist:Secure:9 Secure
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:RADIO|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURES|CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:PROPELLERS|FEATHER
+sw_item:MAGNETOS|OFF
+sw_item:FUEL LEVERS|CLOSED
+sw_item:ALTERNATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:LIGHTS|OFF
+sw_item:MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 70-80 kt
+sw_itemvoid:Cruise 140 kt, approach 100 kt, landing 80 kt
+sw_item:SPEEDS|READ

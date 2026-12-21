@@ -1,0 +1,110 @@
+# McDonnell Douglas MD-82 - interactive checklist for Xchecklist
+# Source: X-Plane MD-82 Pilot Operating Manual (Laminar), Checklists, pages 67-90
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MD80.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CARGO AND MAIN DOORS|CLOSED
+sw_item:PARKING BRAKE|CHECK ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ENGINE START PUMP|ON
+sw_item:APU MASTER|START, THEN RUN
+sw_item:APU POWER AVAILABLE LIGHT|WAIT, ILLUMINATED
+sw_item:APU LEFT AND RIGHT BUS|ON
+sw_item:LEFT AND RIGHT GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:APU BLEED AIR|ON
+sw_item:PNEUMATIC CROSS VALVES|OPEN
+sw_item:AUX TRANSFER PUMP|ON
+sw_item:LEFT, CENTER AND RIGHT FUEL PUMPS|ON
+sw_item:ENGINE START SYSTEM|SELECT A OR B
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:RIGHT ENGINE START SWITCH|HOLD FOR 20 PCT N2
+sw_item:RIGHT FUEL CONTROL LEVER|UP (ON):sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:LEFT ENGINE START SWITCH|HOLD FOR 20 PCT N2
+sw_item:LEFT FUEL CONTROL LEVER|UP (ON):sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE START PUMP|OFF
+sw_item:AC BUS X-TIE|AUTO
+sw_item:APU BUS LEFT AND RIGHT|OFF
+sw_item:APU BLEED AIR|OFF
+sw_item:APU MASTER|OFF
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:SEATBELT SIGN|ON
+sw_item:ELEVATOR TRIM|SET FOR TAKEOFF
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS YAW|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_itemvoid:V1 125, VR 130, V2 139, flaps up 150 KIAS
+sw_item:SPEED BUGS|SET
+sw_item:NOSE AND TAXI LIGHTS|ON
+sw_item:TRANSPONDER|STBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:PITOT HEAT|CAPT
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ENGINE START SYSTEM|OVERRIDE
+sw_item:ANNUNCIATOR PANEL|CHECKED
+sw_item:TRANSPONDER|XPDR:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:WING AND LANDING LIGHTS|ON
+sw_item:NOSE AND TAXI LIGHTS|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:5 After Takeoff
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THRUST|SET AS REQUIRED
+sw_item:ENGINE START SYSTEM|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:SEATBELT SIGN|OFF
+sw_item:WING AND LANDING LIGHTS|OFF
+sw_item:ALTIMETER|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:SEATBELT SIGN|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:WING AND LANDING LIGHTS|ON
+sw_item:NAV RADIOS|SET
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:SPEED BRAKES|SET AS REQUIRED
+sw_item:FLAPS|SET AS REQUIRED
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:ENGINE START SYSTEM|OVERRIDE
+sw_item:ANNUNCIATOR PANEL|CHECKED
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FLAPS|15 DEG
+sw_item:SPEED BRAKES|RETRACTED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:WING AND LANDING LIGHTS|OFF
+sw_item:NOSE AND TAXI LIGHTS|ON
+sw_item:TRANSPONDER|STBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SEATBELT SIGN|OFF
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL CONTROL LEVERS|DOWN (OFF):(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:LEFT, CENTER AND RIGHT FUEL PUMPS|OFF
+sw_item:AUX TRANSFER PUMP|OFF
+sw_item:AC BUS X-TIE|OPEN
+sw_item:PNEUMATIC CROSS VALVES|CLOSED
+sw_item:PITOT HEAT|OFF
+sw_item:ENGINE START SYSTEM|OFF
+sw_item:LEFT AND RIGHT GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:BATTERY MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0

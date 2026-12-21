@@ -1,0 +1,199 @@
+# Saab 340 - interactive checklist for Xchecklist
+# Source: Carenado S340 Normal Checklist, Emergency Procedures and Reference PDFs (based on airline and AOM pages)
+# Note: The documents come with another Saab 340 model
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Saab340.acf
+
+sw_checklist:Preparation:1 Preparation
+sw_item:EXTERNAL LIGHTS|OFF
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STANDBY
+sw_item:BATTERIES|ON
+sw_item:EXTERNAL POWER|AS REQUIRED
+sw_item:AVIONICS|SET
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BLEED VALVES|AUTO
+sw_item:OXYGEN|CHECK
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CABIN SIGNS|ON
+sw_item:FUEL|CHECK
+sw_item:HYDRAULICS|CHECK
+sw_item:CABIN PRESSURE|SET
+sw_item:POWER LEVERS|GROUND IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVERS|FUEL OFF
+sw_item:TRIMS|SET
+sw_item:TAKEOFF DATA|SET
+sw_item:BEACON|ON
+sw_item:DOORS|CLOSED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:AVIONICS LEFT AND RIGHT|OFF
+sw_item:IGNITION|OFF
+sw_item:START SWITCH|HOLD
+sw_item:NG STABLE AND ITT BELOW 175 C|CONDITION LEVER START
+sw_item:IGNITION|NORM WITHIN 2 SEC
+sw_item:START SWITCH|RELEASE AT LIGHT-UP
+sw_item:NG, FUEL FLOW, OIL PRESSURE|MONITOR
+sw_itemvoid:If the start fails, condition lever fuel off
+sw_item:GENERATOR|ON
+sw_item:SECOND ENGINE|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:GENERATORS|ON
+sw_item:AVIONICS|ON
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:AUTOCOARSEN|ON
+sw_item:BUS TIE|CHECK
+sw_item:EXTERNAL POWER|OFF
+sw_item:AIR CONDITIONING|SET
+sw_item:EMERGENCY LIGHTS|ARMED
+sw_item:FUEL USED|RESET
+sw_item:CONDITION LEVERS|MAX
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:EFIS|CHECK
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:ALTIMETERS|SET
+sw_item:FLAPS|SET FOR TAKEOFF
+sw_item:FLIGHT INSTRUMENTS AND RADIOS|CHECK
+sw_item:CTOT|SET
+sw_item:TAKEOFF BRIEFING|COMPLETE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:EXTERNAL LIGHTS|ON
+sw_item:AIR CONDITIONING|SET
+sw_item:TRANSPONDER|ON
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:WARNING PANEL|CHECK
+sw_item:TAKEOFF INHIBIT|PUSH
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:LANDING GEAR|UP, MAX 150 KT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:AUTOCOARSEN|OFF
+sw_item:EXTERNAL LIGHTS AND SIGNS|AS REQUIRED
+sw_item:TAKEOFF INHIBIT|OUT
+sw_item:CABIN PRESSURE|CHECK
+sw_item:PROPELLER SYNC|ON
+sw_item:CTOT|OFF
+sw_item:ALTIMETERS|STANDARD
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:CABIN PRESSURE|SET
+sw_item:SPEED BUGS AND CTOT|SET
+sw_continue:Approach
+
+sw_checklist:Approach:9 Approach
+sw_item:ALTIMETERS|SET
+sw_item:EXTERNAL LIGHTS|ON
+sw_item:CABIN SIGNS|ON
+sw_item:ICE SPEED|AS REQUIRED
+sw_item:HP VALVES|SET
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:AUTOCOARSEN|ON
+sw_item:LANDING GEAR|DOWN, THREE GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:HYDRAULICS|CHECK
+sw_item:PROPELLER SYNC|OFF
+sw_item:CONDITION LEVERS|MAX
+sw_item:FLAPS|SET FOR LANDING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:YAW DAMPER|OFF
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:GUST LOCK|ON
+sw_item:ICE PROTECTION|OFF
+sw_item:AUTOCOARSEN|OFF
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:HP VALVES|CLOSED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STANDBY
+sw_continue:Parking
+
+sw_checklist:Parking:12 Parking
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ICE PROTECTION|OFF
+sw_item:EXTERNAL LIGHTS|OFF
+sw_item:AVIONICS|OFF
+sw_item:GENERATORS|OFF
+sw_item:CONDITION LEVERS|FUEL OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEAT BELT SIGN|OFF
+sw_item:AIR CONDITIONING|OFF
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:BATTERIES|OFF
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:POWER LEVER|REDUCE TO 20 TO 30 PCT
+sw_item:CONDITION LEVER|FUEL OFF
+sw_itemvoid:If not feathered, autocoarsen off and manual feather
+sw_item:PROPELLER SYNC|OFF
+sw_item:GENERATOR|OFF
+sw_item:BUS TIE LIGHT|CHECK ON
+sw_item:BLEED AND HP VALVES|CLOSED
+sw_item:LAND|NEAREST SUITABLE AIRPORT
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:POWER LEVER|REDUCE TO 20 TO 30 PCT
+sw_item:CONDITION LEVER|FUEL OFF
+sw_item:FIRE HANDLE|PULL
+sw_item:FIRE EXTINGUISHER|ON
+sw_itemvoid:Still on after 30 sec, discharge the other side
+sw_item:GENERATOR|OFF
+sw_item:BUS TIE LIGHT|CHECK ON
+sw_item:BLEED AND HP VALVES|CLOSED
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Both Engines Flame Out:E Both Engines Flame Out
+sw_item:POWER LEVERS|FLIGHT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVERS|FUEL OFF
+sw_item:AIRSPEED|130 KT
+sw_item:BATTERIES|OVERRIDE
+sw_item:STANDBY FUEL PUMPS|OVERRIDE
+sw_item:AUTOCOARSEN|OFF
+sw_item:LEFT CONDITION LEVER|START
+sw_item:START SWITCH|LEFT
+sw_item:AFTER RESTART|CONDITION LEVER MAX
+sw_item:GENERATOR|RESET, THEN ON
+
+sw_checklist:Electrical Smoke Or Fire:E Electrical Smoke Or Fire
+sw_item:OXYGEN MASKS|ON, 100 PCT
+sw_item:SMOKE GOGGLES|ON
+sw_item:COMMUNICATION|ESTABLISH
+sw_item:RECIRCULATION SWITCHES|OFF
+sw_item:AFFECTED CIRCUIT|ISOLATE
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:OXYGEN MASKS|ON, 100 PCT
+sw_item:COMMUNICATION|ESTABLISH
+sw_item:POWER LEVERS|FLIGHT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVERS|MAX
+sw_item:CABIN SIGNS|ON
+sw_item:DESCENT|10000 FT OR SAFE ALTITUDE
+
+sw_checklist:Speeds:E Speeds
+sw_item:CLIMB LOW 140, MEDIUM 160, HIGH 182 KT|READ
+sw_item:FLAPS 7 AND 15 MAX 175 KT|READ
+sw_item:FLAPS 20 MAX 165 KT|READ
+sw_item:FLAPS 35 MAX 140 KT|READ
+sw_item:GEAR UP MAX 150 KT, DOWN 200 KT|READ
+sw_item:VREF FLAPS 20 FROM 106 TO 122 KT|READ
+sw_item:VREF FLAPS 35 FROM 106 TO 116 KT|READ

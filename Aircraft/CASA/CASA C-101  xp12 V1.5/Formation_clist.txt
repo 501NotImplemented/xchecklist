@@ -1,0 +1,103 @@
+# CASA C-101 Aviojet - interactive checklist for Xchecklist
+# Source: Chuck's Guides DCS C-101CC Guide (simulator guide), parts 4-6, https://assets.chucksguides.com/pdf/DCS%20C-101CC%20Guide.pdf
+# Note: Simulator guide for the CC, speeds for 4800 kg ; The source has no shutdown procedure
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Formation.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY|ON
+sw_item:WARNING AND CAUTION LIGHTS|RESET
+sw_item:VOLTMETER|CHECK, GPU 28 V MIN
+sw_item:DC BUS TIE|ON
+sw_item:AC INVERTER|NORMAL
+sw_item:ENGINE COMPUTER|AUTO
+sw_item:FUEL TRANSFER PUMPS|AUTO
+sw_item:FUEL QUANTITY SELECTOR|FUSELAGE
+sw_item:FUSELAGE BOOST PUMP|ON
+sw_item:FUEL SHUTOFF VALVE|OPEN
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:IGNITION SWITCH|START 2 SEC, RELEASE
+sw_item:IGNITION LIGHT|ON
+sw_item:VOLTAGE|ABOVE 15 V
+sw_item:THROTTLE AT 10 PCT N2|IDLE
+sw_item:N1 BEFORE 20 PCT N2|RISING
+sw_item:OIL PRESSURE, ITT|RISING IN 10 SEC
+sw_item:FUEL FLOW|ABOUT 200 LB/H
+sw_item:HYDRAULIC PRESSURE|3000 PSI
+sw_item:IGNITION LIGHT AT 50 PCT N2|OUT
+sw_item:IDLE N1|29-33 PCT
+sw_item:IDLE N2|58-71 PCT
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:GPU|OFF AND REMOVED
+sw_item:GENERATOR|RESET, THEN ON
+sw_item:VOLTMETER|28 V MIN
+sw_item:STANDBY HORIZON|UNCAGE
+sw_item:IFF|STANDBY
+sw_item:RADIO ALTIMETER|ON
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:STALL WARNING|ON
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:RADIOS|SET
+sw_item:HEADING SYSTEMS|ALIGNED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:ANTI-SKID|ON
+sw_item:BRAKES AT 50 PCT N1|CHECK
+sw_item:THROTTLE IN TURNS|IDLE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:NOSEWHEEL|STRAIGHT
+sw_item:AIRBRAKE|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:AILERON TRIM|ZERO
+sw_item:ELEVATOR TRIM|MINUS 1.5 DEG
+sw_item:IGNITION|CONTINUOUS
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:6 Takeoff and Climb
+sw_item:THROTTLE ON BRAKES|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:BRAKES|RELEASE
+sw_item:DIRECTION|BRAKES TO 40 KT, THEN RUDDER
+sw_item:ROTATE|100-105 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS BEFORE 125 KT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB SPEED|ESTABLISH
+sw_item:IGNITION AT 6000 FT|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:IGNITION|CONTINUOUS
+sw_item:ANTI-SKID|ON
+sw_item:RADIO ALTIMETER|ON
+sw_item:SPEED BRAKE IN TURN|EXTEND
+sw_item:LANDING GEAR BELOW 200 KT|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS BELOW 150 KT|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL APPROACH|115-120 KT
+sw_item:THRESHOLD|110 KT
+sw_item:TOUCHDOWN|95 KT:sim/flightmodel/failures/onground_any:1
+sw_item:NOSEWHEEL|HOLD OFF, THEN BRAKE
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):8 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINES 1 - 4|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:ENGINE 5|STOPPED:sim/flightmodel/engine/ENGN_running[4]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

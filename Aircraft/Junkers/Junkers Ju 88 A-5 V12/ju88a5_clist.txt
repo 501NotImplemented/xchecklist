@@ -1,0 +1,151 @@
+# Junkers Ju 88 A - interactive checklist for Xchecklist
+# Source: Ju 88 Flying Operations manual, English translation (spruemaster.com, allworldwars.com)
+# Note: Covers A-1, A-5 and later types, engine values are for later engines, start not covered
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ju88a5.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CIRCUIT SWITCHES|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:CONTROLS|FREE
+sw_item:ALTIMETER|SET
+sw_item:TRIMS|CENTER MARKS
+sw_item:GEAR AND FLAP LEVERS|0
+sw_item:DIVE BRAKE SWITCH|CLOSED (EIN):sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:PITOT HEAT|ON BELOW 0 C
+sw_item:DE-ICING LEVERS|CLOSED
+sw_item:AIR FILTER|FILTERED
+sw_item:SUPERCHARGER|AUTOMATIC
+sw_item:ENRICHING LEVER|NORMAL
+sw_item:RPM SELECTORS|RPM INCREASES
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):2 Engine Start (generic)
+sw_item:THROTTLE|SET FOR START
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|RISING:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>1)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:>1)
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:RADIATOR FLAPS|FULL OPEN:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:>0.9)
+sw_item:BRAKES|USE SPARINGLY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:ELEVATOR|MIDDLE POSITION
+sw_item:TURN AND BANK INDICATOR|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PITOT HEAT|ON IF MOIST AND BELOW 0 C
+sw_item:FUEL PUMP SELECTORS|P1+P2
+sw_item:TANK PUMPS LEFT AND RIGHT|ON
+sw_item:FLAPS|TAKEOFF, 25 DEG
+sw_item:CONTROLS|FREE
+sw_item:AUTOMATIC STEERING|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:RPM SELECTORS|RPM INCREASES
+sw_item:ENRICHING LEVER|NORMAL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLES|START, MAX 1 MIN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:TAIL|RAISE SMOOTHLY TO LEVEL
+sw_item:LIFT OFF|175-180 KM/H (94-97 KT):sim/flightmodel/failures/onground_any:0
+sw_item:BRAKES|PRESS GENTLY
+sw_item:LANDING GEAR|UP, BELOW 265 KM/H (143 KT):(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AT 30 TO 50 M|CLIMB POWER 2400 RPM, 1.25 ATA
+sw_item:SAFE ALTITUDE|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:CLIMB SPEED|250 KM/H (135 KT)
+sw_itemvoid:240 km/h at 6000 m, never below 230
+sw_item:AFTER 30 MIN|2250 RPM, 1.15 ATA
+sw_item:COOLANT|80 TO 100 C
+sw_item:OIL RETURN|30 TO 105 C
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:ENRICHING LEVER|NORMAL
+sw_item:ENGINES|2250 RPM, 1.15 ATA
+sw_item:FUEL PRESSURE|1.0 TO 2.0 ATA
+sw_item:FUEL TRANSFER|WHEN WING TANKS AT 200 L
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:8 Approach
+sw_item:SUPERCHARGER|AUTOMATIC
+sw_item:ENRICHING LEVER|NORMAL
+sw_item:AIRSPEED|260 KM/H (140 KT)
+sw_item:RADIATOR FLAPS|FULL OPEN:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:>0.9)
+sw_item:FLAPS|25 DEG, MAX 255 KM/H (138 KT)
+sw_item:TRIM|SET
+sw_item:PATTERN SPEED|220 KM/H (119 KT)
+sw_item:LANDING GEAR|DOWN, LOCKED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_itemvoid:Takes 25 to 28 seconds
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:1 TO 2 KM FROM FIELD|FLAPS FULL, 50 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AIRSPEED|210-220 KM/H (113-119 KT)
+sw_item:THROTTLES|SLOWLY TO IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|THREE-POINT, 160 KM/H (86 KT):sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|ONLY IF NECESSARY
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:RADIATOR FLAPS|FULL OPEN:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:>0.9)
+sw_item:ENGINES|1200 TO 1400 RPM TO COOL
+sw_item:COOLANT|BELOW 115 C
+sw_item:ENRICHING LEVER|NORMAL
+sw_item:MAIN FUEL COCKS|CLOSED
+sw_item:IGNITION|OFF
+sw_item:RADIATOR FLAPS|CLOSE:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:<0.1)
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:NETWORK SWITCH|PRESS:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+
+sw_checklist:Go Around:E Go Around
+sw_item:RPM|2250
+sw_item:THROTTLES|SLOWLY TO FULL FROM 220 KM/H
+sw_item:TAIL HEAVINESS|EXPECT STRONG
+sw_item:ABOVE 200 M|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Not possible on one engine with gear down
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:THROTTLE|IDLE
+sw_item:MAIN FUEL COCK|CLOSED
+sw_item:IGNITION|OFF
+sw_item:PROPELLER|FEATHER
+sw_item:RADIATOR FLAPS|CLOSED
+sw_item:FUEL PUMPS|TO THE RUNNING ENGINE
+sw_item:RUNNING ENGINE|2400 RPM, 1.25 ATA
+sw_item:FLAPS AND GEAR|UP
+sw_item:AIRSPEED|250 KM/H (135 KT) OR MORE
+
+sw_checklist:Single Engine Landing:E Single Engine Landing
+sw_item:FIELD|KEEP ON SIDE OF RUNNING ENGINE
+sw_item:ALTITUDE|MIN 300 M, BETTER 500 M
+sw_item:RPM|2250
+sw_item:FLAPS|25 DEG
+sw_item:LANDING GEAR|DOWN, TAKES 40 SEC:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AIRSPEED|210-220 KM/H (113-119 KT)
+sw_item:FLAPS|FULL ONLY IF TOO HIGH
+sw_item:THROTTLE|IDLE JUST BEFORE TOUCHDOWN
+
+sw_checklist:Emergency Gear Extension:E Emergency Gear Extension
+sw_item:AIRSPEED|200 KM/H (108 KT), MAX 265
+sw_item:EMERGENCY SWITCH 1|DOORS, PUMP OPEN
+sw_item:EMERGENCY SWITCH 2|GEAR, PUMP DOWN
+sw_itemvoid:About 3 minutes and 200 strokes
+sw_item:GEAR INDICATOR|LOCKED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:Speeds:E Speeds
+sw_item:LIFT OFF 175-180 KM/H (94-97 KT)|READ
+sw_item:CLIMB 250 KM/H (135 KT)|READ
+sw_item:GEAR MAX 265 KM/H (143 KT)|READ
+sw_item:FLAPS MAX 255 KM/H (138 KT)|READ
+sw_item:APPROACH 210-220 KM/H (113-119 KT)|READ

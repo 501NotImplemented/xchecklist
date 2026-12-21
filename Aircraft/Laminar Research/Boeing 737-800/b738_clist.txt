@@ -1,0 +1,101 @@
+# Boeing 737-800 - interactive checklist for Xchecklist
+# Source: X-Plane B737-800 Pilot's Operating Manual (Laminar), Checklists, pages 63-86
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: b738.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:STANDBY POWER|ON
+sw_item:GROUND POWER|ON
+sw_item:APU|START, RELEASE TO ON
+sw_item:APU BLUE LIGHT|WAIT, ILLUMINATED
+sw_item:APU GENERATORS 1 AND 2|ON
+sw_item:GROUND POWER|OFF
+sw_item:AFT AND FWD FUEL PUMPS 1|ON
+sw_item:AFT AND FWD FUEL PUMPS 2|ON
+sw_item:APU BLEED|ON
+sw_item:HYDRAULIC PUMPS A AND B|ON
+sw_item:ELECTRIC PUMPS A AND B|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENGINE 1 START SWITCH|GRD
+sw_itemvoid:Wait until OIL FILTER BYPASS and LOW OIL PRESSURE extinguish
+sw_item:OIL FILTER AND LOW OIL LIGHTS 1|EXTINGUISHED
+sw_item:ENGINE 1 FUEL CONTROL LEVER|UP (ON):sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2 START SWITCH|GRD
+sw_item:OIL FILTER AND LOW OIL LIGHTS 2|EXTINGUISHED
+sw_item:ENGINE 2 FUEL CONTROL LEVER|UP (ON):sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE GENERATORS 1 AND 2|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:APU GENERATORS 1 AND 2|OFF
+sw_item:APU BLEED|OFF
+sw_item:APU|OFF
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:SEATBELT SIGN|ON
+sw_item:ELEVATOR TRIM|SET FOR TAKEOFF
+sw_item:FLAPS|5 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.295|0.455
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS YAW|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TAXI LIGHTS|ON
+sw_item:TRANSPONDER|ALT OFF
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TRANSPONDER|ALT ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:LANDING LIGHTS|ON
+sw_item:TAXI LIGHTS|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:5 After Takeoff
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THRUST|SET AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:SEATBELT SIGN|OFF
+sw_item:WING AND LANDING LIGHTS|OFF
+sw_item:ALTIMETER|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:SEATBELT SIGN|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:WING AND LANDING LIGHTS|ON
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:SPEED BRAKES|SET AS REQUIRED
+sw_item:FLAPS|SET AS REQUIRED
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED BRAKES|RETRACTED
+sw_item:WING AND LANDING LIGHTS|OFF
+sw_item:TRANSPONDER|ALT OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SEATBELT SIGN|OFF
+sw_item:TRANSPONDER|STBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:ENGINE GENERATORS 1 AND 2|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:FUEL CONTROL LEVERS|DOWN (OFF):(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:HYDRAULIC PUMPS A AND B|OFF
+sw_item:ELECTRIC PUMPS A AND B|OFF
+sw_item:AFT AND FWD FUEL PUMPS 1|OFF
+sw_item:AFT AND FWD FUEL PUMPS 2|OFF
+sw_item:STANDBY POWER|OFF
+sw_item:BATTERY MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0

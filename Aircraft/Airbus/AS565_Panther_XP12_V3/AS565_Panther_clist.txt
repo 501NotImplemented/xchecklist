@@ -1,0 +1,72 @@
+# AS565 Panther - interactive checklist for Xchecklist
+# Source: Panther_XP12_Doc_EN.doc and AS565_Panther XP12 startup.txt in the aircraft folder (B. Juniot, V3)
+# Note: The add-on document has only the cold start and before takeoff procedure, no shutdown or emergency pages
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AS565_Panther.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL LEVERS, OVERHEAD|OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:ENGINE CONTROL LEVERS, OVERHEAD|OFF
+sw_item:BATTERY BUS 1 AND 2|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:HYDRAULIC PUMP SWITCH, RED|NORM
+sw_item:VOLTAGE|26 V CHECK
+sw_item:ELECTRICAL PARAMETERS|CHECK
+sw_item:STROBE LIGHT|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:LANDING AND TAXI LIGHTS|ON
+sw_item:INVERTER|ON
+sw_item:ANNUNCIATOR TEST|CHECK
+sw_item:ROTOR BRAKE|RELEASED, FULL FORWARD:sim/cockpit2/switches/rotor_brake:0
+sw_item:FUEL QUANTITY|CHECK
+sw_item:DC GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Same steps for the second engine
+sw_item:FUEL LEVERS|OPEN, FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:CONTROL LEVER ENGINE 1|GROUND IDLE, FIRST DETENT
+sw_item:STARTER 1|PRESS, RELEASE AT 50 PCT NG:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:CONTROL LEVER ENGINE 2|GROUND IDLE, FIRST DETENT
+sw_item:STARTER 2|PRESS, RELEASE AT 50 PCT NG:(sim/flightmodel/engine/ENGN_running[1]:1)&&((sim/cockpit2/engine/indicators/N1_percent[0]:>=50)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=50))
+sw_item:AC GENERATOR|ON
+sw_item:INVERTER AND AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:NAVIGATION LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:FUEL LEVERS 1 AND 2|FULL OPEN:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:POWER LEVERS 1 AND 2|SET 85 PCT NG:(sim/cockpit2/engine/indicators/N1_percent[0]:>=80)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=80)
+sw_item:ROTOR RPM|400, CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):4 Takeoff (generic)
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):5 Before Landing (generic)
+sw_item:SPEED|BELOW VLE 130 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<130
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):6 Landing (generic)
+sw_item:APPROACH to HOVER|CONTROLLED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):7 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:ROTOR BRAKE|AS REQUIRED
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

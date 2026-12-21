@@ -1,0 +1,159 @@
+# Aero L-29 Delfin - interactive checklist for Xchecklist
+# Source: MLADG L-29 manual.pdf, Checklists and procedures
+# Note: Race version climbs faster, retract gear and flaps early
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 29R_XP11.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:VOLTS AND AMPS|CHECK
+sw_item:EXTERNAL POWER|CONNECT, VERIFY INDICATION
+sw_item:ENG SWITCH|ON
+sw_item:GENERATOR SWITCH|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:CAUTION AND WARNING PANEL|TEST, ALL LIGHTS
+sw_item:FUEL SHUT OFF|OFF POSITION
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:GROUND START BUTTON|PRESS
+sw_item:FUEL SHUT OFF AT 15 PCT RPM|OPEN:sim/cockpit2/engine/indicators/N1_percent[0]:>=15
+sw_item:EGT|WITHIN LIMITS
+sw_item:FUEL AND OIL PRESSURE|RISING
+sw_item:IDLE RPM|WITHIN LIMITS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:EXTERNAL POWER|DISCONNECT
+sw_item:GENERATOR WARNING|NOT INDICATED
+sw_continue:After Start
+
+sw_checklist:After Start:2 After Start
+sw_item:NAV LIGHT|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:STROBE LIGHT|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:INVERTER|ON
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIO EQUIPMENT|ON
+sw_item:CABIN LIGHTS|AS REQUIRED
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:WHEEL BRAKES|SET
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:TRIM|2 DEG AFT
+sw_item:SPEED BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|T/O 15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:FUEL|CHECK
+sw_item:ENGINE INDICATIONS|CHECK
+sw_item:CANOPY|LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:CAUTION AND WARNING PANEL|NO INDICATIONS
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:PRESSURIZATION|ON, OR OFF FOR MAX THRUST
+sw_item:HEADING POINTER|RUNWAY DIRECTION
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:WHEEL BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATE|ABOUT 76 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=76
+sw_item:LIFT OFF|ABOUT 97 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP AT 50 FT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP AT SAFETY ALTITUDE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB SPEED|ABOUT 200 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=190
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:LANDING GEAR|CONFIRM UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|CONFIRM UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RPM|REDUCE TO 97 PCT
+sw_item:ELEVATOR TRIM|SET
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CAUTION AND WARNING PANEL|CHECK
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:ALTIMETER|STANDARD AT TRANSITION ALTITUDE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:6 Descent
+sw_item:FUEL|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CAUTION AND WARNING PANEL|CHECK
+sw_item:THROTTLE|ABOUT 56 PCT
+sw_item:SPEED BRAKES|AS REQUIRED
+sw_item:ALTIMETER|QNH AT TRANSITION LEVEL:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_itemvoid:Keep at least 56 pct RPM, ready for go-around (standard version)
+sw_item:SPEED BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:SPEED|BELOW 150 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<150
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=142
+sw_item:FLAPS|30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FLAP AND GEAR INDICATIONS|CHECK
+sw_item:SPEED|ABOUT 100 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=106
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:TRIM|NEUTRAL
+sw_item:SPEED BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PRESSURIZATION|OFF
+sw_item:LANDING AND TAXI LIGHT|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CANOPY|OPEN
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL|SHUT OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/taxi_light_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)
+sw_item:INVERTER|OFF
+sw_item:ENG SWITCH|OFF
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:SPEED BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS WHEN CLIMBING|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CAUTION AND WARNING PANEL|CHECK
+sw_item:FLAPS AT SAFETY ALTITUDE|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL SHUT OFF|CLOSE
+sw_item:ENG SWITCH|OFF
+sw_item:FIRE EXTINGUISHER|ACTIVATE
+sw_item:ALL ELECTRICAL SWITCHES|OFF
+sw_item:AIRCRAFT|EXIT
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL SHUT OFF|CLOSED
+sw_item:ENG SWITCH|OFF
+sw_item:FIRE EXTINGUISHER|PRESS
+
+sw_checklist:Airstart:E Airstart
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL SHUT OFF|CLOSED
+sw_item:NON ESSENTIAL ELECTRICS|OFF
+sw_item:ALTITUDE|BELOW 20000 FT
+sw_item:AIRSPEED|ABOVE 140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>140
+sw_item:RPM|10-15 PCT MINIMUM
+sw_item:REQUIRED ELECTRICAL SWITCHES|ON
+sw_item:AIRSTART SWITCH|ACTIVATE
+sw_item:FUEL SHUT OFF|OPEN
+sw_item:AIRSTART SWITCH IF RUNNING|OFF
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:SPEED BRAKES|OUT
+sw_item:PITCH ATTITUDE|25 DEG DIVE

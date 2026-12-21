@@ -1,0 +1,207 @@
+# Dassault Mirage F1CT - interactive checklist for Xchecklist
+# Source: DCS Mirage F1 Guide, Chuck's Guides, Parts 5 to 8 and 10, assets.chucksguides.com
+# Note: Simulator guide for the Mirage F1CE (F1C export version, same Atar 9K-50); the modelled F1CT is a rebuilt F1C with other avionics
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MirageF1CT Clean.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON
+sw_item:ALTERNATORS 1 AND 2|ON
+sw_item:AURAL WARNING HORN|ON
+sw_item:MASTER FAILURE WARNING|PRESS TO RESET
+sw_item:OXYGEN|NORMAL
+sw_item:JPT EMERGENCY REGULATION|AUTO
+sw_item:AFTERBURNER FUEL COCK|OPEN
+sw_item:CANOPY SEAL|INFLATED
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:CABIN PRESSURE LIGHT|OUT
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MAIN FUEL COCK|OPEN
+sw_item:LEFT AND RIGHT LP FUEL PUMPS|ON
+sw_item:IGNITION SELECTOR|LEFT OR RIGHT IGNITER
+sw_item:STARTER FUEL PUMP|ON
+sw_item:BP WARNING LIGHT|OUT WITHIN 2 SECONDS
+sw_item:THROTTLE|OFF
+sw_item:START BUTTON|PRESS 1 TO 2 SECONDS
+sw_item:THROTTLE AT 300 TO 600 RPM|IDLE
+sw_item:JET PIPE TEMPERATURE|700 C MAXIMUM
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IDLE RPM|ABOUT 2900
+sw_item:HYDRAULIC, OIL AND ALTERNATOR LIGHTS|OUT
+sw_item:INVERTER|RESET, THEN AUTO
+sw_itemvoid:Moving to idle below 300 rpm risks fire or overtemperature
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:RADIOS|ON AND SET
+sw_item:SERVO RESET BUTTON|PRESS, FAILURE LIGHTS OUT
+sw_item:PITCH, ROLL AND YAW TRIM|NEUTRAL
+sw_item:SLATS AND FLAPS|FULLY DEPLOYED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:HIGH-LIFT DEVICES MODE|NORMAL
+sw_item:COMBAT FLAPS|DISARMED, LIGHT OUT
+sw_item:STANDBY HORIZON|ON, UNCAGED
+sw_item:HEADING REFERENCE SYSTEM|GYROMAGNETIC
+sw_item:CAP LIGHT AFTER 1 TO 2 MINUTES|OUT
+sw_item:BACKUP HYDRAULIC ELECTRO-PUMP|ON
+sw_item:PITOT HEAT|ON
+sw_item:RADAR|STANDBY
+sw_item:AIR CONDITIONING MASTER VALVE|ON
+sw_item:ARTHUR CONTROL SENSITIVITY|AUTO
+sw_item:ANTI-SKID|ON
+sw_item:ENGINE SHOCK CONE|AUTOMATIC
+sw_item:NOSEWHEEL STEERING|ON, HIGH SENSITIVITY
+sw_item:ALTIMETERS|SET
+sw_item:IFF|STANDBY
+sw_item:BRAKE CHUTE LEVER|FORWARD
+sw_item:NAVIGATION LIGHTS|ON
+sw_item:WARNING PANEL|NO LIGHTS
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHT|ON
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|6000 RPM TO START ROLLING
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:SPEED ON STRAIGHTS|20 KT MAXIMUM
+sw_itemvoid:Do not dwell between 5500 and 6000 rpm
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:SLATS AND FLAPS|FULLY DEPLOYED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:RUDDER PEDALS|CENTRED
+sw_item:TRIMS|NEUTRAL
+sw_item:AIRBRAKES|RETRACTED, LIGHT OUT
+sw_item:RADAR|AS REQUIRED
+sw_item:GEAR SAFETY LEVER|OPEN
+sw_item:TAXI LIGHT|OFF
+sw_item:NOSEWHEEL STEERING|LOW SENSITIVITY
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:TOE BRAKES|HOLD
+sw_item:THROTTLE|FULL AFTERBURNER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:INJ LIGHT, THEN GREEN FON LIGHT|ON
+sw_item:BRAKES|RELEASE
+sw_item:TAKEOFF ATTITUDE, 12 DEG INCIDENCE|120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=120
+sw_item:LIFT OFF|150 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SLATS AND FLAPS BEFORE 200 KT|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AFTERBURNER AT 300 KT|OFF, MILITARY POWER
+sw_itemvoid:More than 12 deg incidence may scrape the ventral fin
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB, CLEAN, MILITARY POWER|470 KT, THEN MACH 0.92
+sw_item:CLIMB, CLEAN, AFTERBURNER|500 KT, THEN MACH 0.95
+sw_item:CRUISE ALTITUDE|REACHED
+sw_itemvoid:With two 1200 L tanks or bombs 422 kt, Mach 0.84 without burner
+sw_itemvoid:The same with afterburner 475 kt, Mach 0.92
+sw_itemvoid:Service ceiling limit 50000 ft
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:AIRSPEED|ABOVE 300 TO 350 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=300
+sw_item:ALTERNATOR LIGHTS|OUT
+sw_item:HIGH-LIFT DEVICES MODE|NORMAL
+sw_item:FUEL|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_itemvoid:Slow flight overheats the alternators
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:SIGHT|APPROACH MODE
+sw_item:INITIAL OVER THE RUNWAY|1500 FT, 6500 RPM, 350 KT
+sw_item:AIRBRAKES|AS REQUIRED
+sw_item:BREAK TURN|60 DEG BANK, SLOW TO 215 KT
+sw_item:AIRSPEED|BELOW 215 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<215
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SLATS AND FLAPS|FULLY DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING LIGHT|ON
+sw_item:DOWNWIND|7300 RPM, 160 KT, 1500 FT
+sw_item:INCIDENCE DOWNWIND|8 DEG
+sw_itemvoid:Gear and flaps may jam if extended above 215 kt
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:FINAL TURN AND APPROACH|INCIDENCE 10 DEG, GREEN
+sw_item:VELOCITY VECTOR AT 1 NM|ON THE THRESHOLD
+sw_item:ENGINE|ABOVE 7000 RPM
+sw_item:DESCENT RATE|550 FT/MIN MAXIMUM AT 9000 KG
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:AEROBRAKING|13 DEG INCIDENCE
+sw_item:THROTTLE AT 120 KT|IDLE, NOSE DOWN:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES BELOW 100 KT|APPLY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Brake chute for a short runway, 210 kt maximum
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:BRAKE CHUTE, IF USED|RELEASE
+sw_item:SPEED|20 KT OR LESS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=20
+sw_item:NOSEWHEEL STEERING|HIGH SENSITIVITY
+sw_item:SLATS AND FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:GEAR SAFETY LEVER|CLOSED
+sw_itemvoid:The source has no shutdown procedure
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):12 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Compressor Stall:E Compressor Stall
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:NOSE|DOWN, ABOVE 300 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=300
+sw_item:JET PIPE TEMPERATURE|BACK TO ABOUT 200 C
+sw_item:THROTTLE|ADVANCE SLOWLY
+sw_itemvoid:If the temperature exceeds its limits shut the engine down
+
+sw_checklist:Flameout and Relight:E Flameout and Relight
+sw_item:STANDBY ALTIMETER|USE
+sw_item:DIVE|200 KT OR MORE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=200
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AIR CONDITIONING MASTER VALVE|OFF
+sw_item:IN-FLIGHT RELIGHT SWITCH|ON
+sw_item:RPM AND JET PIPE TEMPERATURE|RISING
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:AIR CONDITIONING MASTER VALVE|ON
+sw_item:THROTTLE|INCREASE GRADUALLY
+sw_itemvoid:If it fails wait 30 seconds and repeat, then eject
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:THROTTLE|CUTOFF
+sw_item:MAIN FUEL COCK|CLOSED
+sw_item:FIRE LIGHT OUT|RELIGHT, FUEL COCK OPEN
+sw_item:FIRE LIGHT STILL ON|EJECT
+
+sw_checklist:Alternator Overheat:E Alternator Overheat
+sw_item:AIRSPEED|ABOVE 350 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=350
+sw_item:ALTITUDE|DESCEND
+sw_item:FAILED ALTERNATOR|OFF
+sw_item:WAIT|A FEW SECONDS
+sw_item:FAILED ALTERNATOR|BACK ON
+sw_item:INVERTER IF SEC LIGHT IS ON|RESET
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:STICK AND RUDDER|RELEASE
+sw_item:POWER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AIRBRAKES|RETRACTED
+sw_item:FLAT SPIN|FULL RUDDER AGAINST ROTATION
+sw_item:ROLL OUT|CONFIRM
+sw_item:PULL OUT|ABOVE 200 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=200
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Takeoff attitude 120 kt, lift off 150 kt, flaps up by 200 kt
+sw_itemvoid:Climb clean 470 kt or M0.92, with afterburner 500 kt or M0.95
+sw_itemvoid:Gear and flaps 215 kt to extend, landing light 240 kt
+sw_itemvoid:Downwind 160 kt, then fly 10 deg incidence, 9 to 11 is green
+sw_itemvoid:Brake chute 210 kt maximum, wheel brakes below 100 kt
+sw_itemvoid:Limit 700 kt below 20000 ft, 750 kt above, Mach 2.1
+sw_itemvoid:Crosswind 25 kt maximum
+sw_item:SPEEDS|READ

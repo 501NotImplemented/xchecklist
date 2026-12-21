@@ -1,0 +1,61 @@
+# Fokker Dr.1 - interactive checklist for Xchecklist
+# Source: Jemma Studios X-Plane 12 Fokker Dr.1 Pilot's Operating Manual v2.0.0, start-up to shutdown procedures
+# Note: Add-on manual, its author says it is not a real-world source; it gives no speeds
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: fokker_dr1 wwi.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:AILERONS, ELEVATORS, RUDDER|MOVE FREELY
+sw_item:WHEEL CHOCKS|IN PLACE
+sw_item:ALTIMETER|SET TO FIELD ELEVATION
+sw_item:MIXTURE|FULL, HANDLE BACK:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MAGNETO SWITCH|POSITION 1
+sw_item:FUEL SWITCH|ON, VERTICAL
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:HAND MAGNETO|CRANK ABOUT 10 TIMES
+sw_item:BLIP BUTTON|NOT PRESSED
+sw_item:PROPELLER, EXTERIOR VIEW|HOLD TO START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:WHEEL CHOCKS|REMOVE
+sw_item:THROTTLE|JUST ENOUGH TO MOVE, THEN IDLE
+sw_item:BLIP BUTTON|CUT FUEL BRIEFLY TO SLOW
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:WIND|TAKE OFF INTO WIND
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:STICK|SLIGHT BACK PRESSURE
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:STICK WHEN TAIL LIFTS|RELEASE PRESSURE
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:MIXTURE|ADJUST FOR MAXIMUM RPM
+sw_item:OIL PULSATOR|MONITOR, LAND IF LOW
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:MIXTURE|FULL:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BLIP BUTTON OVER THRESHOLD|CUT FUEL
+sw_item:TOUCHDOWN|STICK NEUTRAL:sim/flightmodel/failures/onground_any:1
+sw_item:TAIL SKID DOWN|STICK BACK
+sw_item:RUDDER|KEEP STRAIGHT
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:WHEEL CHOCKS|IN PLACE
+sw_item:BLIP BUTTON|CUT OFF
+sw_item:MAGNETO SWITCH|POSITION 0
+sw_item:FUEL SWITCH|OFF, HORIZONTAL
+sw_item:MIXTURE|LEAN, HANDLE IN

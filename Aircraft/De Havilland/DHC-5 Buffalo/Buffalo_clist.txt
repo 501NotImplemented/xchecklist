@@ -1,0 +1,165 @@
+# De Havilland Canada DHC-5 Buffalo - interactive checklist for Xchecklist
+# Source: Normal Procedures Checklist for DHC-5 Buffalo, text file in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Buffalo.acf
+
+sw_checklist:Preflight:1 Preflight
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:OXYGEN SYSTEM|1800 PSI
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRICAL SWITCHES|OFF
+sw_item:NOSEWHEEL STEERING SWITCH|ON
+sw_item:AUTOFEATHER SWITCH|OFF
+sw_item:PROP FEATHER BUTTONS|UNFEATHER BOTH
+sw_item:SYNCHROPHASE SWITCH|OFF
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:APU|START, THEN RUN
+sw_item:APU GENERATOR|ON
+sw_item:GENERATOR SWITCHES|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY SWITCHES 1 AND 2|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:VOLTAGE PANEL|DC 22 V, AC 110 V MINIMUM
+sw_item:LANDING GEAR LIGHTS|4 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:BUS TIE SWITCH|NORMAL
+sw_item:FUEL SYSTEM|CHECK, BALANCE IF NEEDED
+sw_item:FUEL SELECTOR|NORMAL
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:FUEL FLOW LEVERS|BOTH NORMAL
+sw_item:PROPELLER LEVERS|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:DOORS|CLOSED:sim/cockpit2/switches/door_open[0]:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:BLEED AIR SWITCHES|ALL ON
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:RIGHT BOOST PUMP|NORMAL
+sw_item:IGNITION SWITCHES|BOTH ON
+sw_item:RIGHT ENGINE|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:PRESSURES AND RPM|CHECK
+sw_item:RIGHT IGNITION SWITCH|OFF
+sw_item:LEFT BOOST PUMP|NORMAL
+sw_item:LEFT ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:PRESSURES AND RPM|CHECK
+sw_item:LEFT IGNITION SWITCH|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:AVIONICS SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:WEATHER RADAR|CHECK, THEN OFF
+sw_item:SEAT BELT AND NO SMOKE SWITCHES|ON
+sw_item:GENERATORS|CHARGING:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:ALTIMETER|SET
+sw_item:AUTOPILOT|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:SPOILERS|ENGAGE, LIGHT ON, DISENGAGE
+sw_item:BRAKES|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:PROPELLER REVERSING|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:6 Run-up
+sw_item:THROTTLE|800 PROP RPM:(sim/cockpit2/engine/indicators/prop_speed_rpm[0]:750|850)&&(sim/cockpit2/engine/indicators/prop_speed_rpm[1]:750|850)
+sw_item:PROPELLER LEVERS|DECREASE, THEN FULL INCREASE
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:IGNITION SWITCHES|OFF
+sw_item:PROPELLER RPM|IDLE 450 RPM
+sw_item:RADIOS AND NAV EQUIPMENT|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:APU|SHUT DOWN IF BATTERIES CHARGED
+sw_item:AUTOFEATHER SWITCH|ON
+sw_item:FUEL FLOW LEVERS|NORMAL
+sw_item:PROPELLERS|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:FUEL PANEL|CHECK
+sw_item:TRIM|SET
+sw_item:FLAPS|SET AS REQUIRED
+sw_item:WARNING LIGHTS|TEST
+sw_item:ANTI-ICE SWITCHES|AS REQUIRED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:8 Takeoff
+sw_item:THROTTLES|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:LIFT NOSEWHEEL|95 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=95
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:NOSEWHEEL STEERING SWITCH|OFF
+sw_item:CLIMB POWER|SET
+sw_item:AUTOFEATHER|OFF
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:10 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:BOOST PUMPS|NORMAL
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:SYNCHROPHASE SWITCH|ON
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_item:NOSEWHEEL STEERING SWITCH|ON
+sw_item:WINDSHIELD HEAT AND ANTI-ICE|AS REQUIRED
+sw_item:FUEL PANEL|CHECK
+sw_item:SEAT BELT AND NO SMOKE SWITCHES|ON
+sw_item:ALTIMETER|SET
+sw_item:SYNCHROPHASE SWITCH|OFF
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:12 Before Landing
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:FUEL FLOW LEVERS|NORMAL
+sw_item:PROPELLERS|1160 RPM:(sim/cockpit2/engine/indicators/prop_speed_rpm[0]:1110|1210)&&(sim/cockpit2/engine/indicators/prop_speed_rpm[1]:1110|1210)
+sw_item:GEAR|DOWN, 4 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|AS REQUIRED:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:PROPELLERS|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:CLIMB POWER|SET
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LIGHTS|AS REQUIRED
+
+sw_checklist:After Landing:13 After Landing
+sw_item:THROTTLES|ZERO, THEN REVERSE
+sw_item:FLAPS|AS REQUIRED
+sw_item:WINDSHIELD HEAT|OFF
+sw_item:ANTI-ICE AND DE-ICE SWITCHES|OFF
+sw_item:LANDING, TAXI AND NAV LIGHTS|AS REQUIRED
+sw_item:RADIOS|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:APU AND APU GENERATOR|OFF
+sw_item:TRIM TABS|CENTERED
+sw_item:HVAC SWITCHES|OFF
+sw_item:RIGHT FUEL FLOW LEVER|IDLE CUT-OFF:sim/flightmodel/engine/ENGN_running[1]:0
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:LEFT FUEL FLOW LEVER|IDLE CUT-OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:IGNITION SWITCHES|OFF
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LIGHTS|OFF
+sw_item:BUS TIE SWITCH|OPEN
+sw_item:GENERATORS 1 AND 2|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:BATTERY SWITCHES 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0

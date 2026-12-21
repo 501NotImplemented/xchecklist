@@ -1,0 +1,82 @@
+# Eurocopter EC135 - interactive checklist for Xchecklist
+# Source: Checklist Engine Startup (text file in the aircraft folder) and Aerofly FS EC135 tutorial, aerofly.com/de/flugzeug-tutorials/ec135_helicopter
+# Note: Takeoff, landing and shutdown pages come from the EC135 tutorial of another simulator
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ec135.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:OVERHEAD AND INSTRUMENT PANEL SWITCHES|OFF OR NORM
+sw_item:BAT MSTR|ON
+sw_item:CAD|NO INP FAIL MESSAGE
+sw_item:FIRE EW 1 TEST|EXT/WARN, THEN OFF
+sw_item:FIRE EW 2 TEST|EXT/WARN, THEN OFF
+sw_item:WARN UNIT TEST|ALL LIGHTS AND GONG
+sw_item:CPDS TEST|CHECK DISPLAYS
+sw_item:FUEL XFER PUMPS AFT AND FWD|ON, CHECK, THEN OFF
+sw_item:FUEL PRIME PUMPS|BOTH ON
+sw_item:ANTI-COLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:VEMD DC VOLTAGE|MIN 24 V
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FADEC 1, THEN 2|ON
+sw_item:TRAINING, ENG MANUAL, DEGRADE CAUTIONS|CHECK
+sw_item:CYCLIC TRIM RELEASE|PRESS
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ROTOR BRAKE|DISENGAGED
+sw_item:ENG MAIN, FIRST ENGINE|IDLE
+sw_item:N1, TOT, OIL PRESSURE, N2, NR|RISING
+sw_item:N2 GROUND IDLE|74 PCT
+sw_item:CYCLIC|TRIM RELEASE, UNLOCK
+sw_item:HYD TEST|SYS 1, SYS 2, THEN NORM
+sw_item:ENG MAIN, SECOND ENGINE|IDLE
+sw_item:N1, TOT, OIL PRESSURE, N2, NR|RISING
+sw_item:BOTH ENGINES|RUNNING, N2 74 PCT:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:FUEL XFER PUMPS|BOTH ON
+sw_item:FUEL PRIME PUMPS|BOTH OFF
+sw_item:INVERTER|ON
+sw_item:AVIONIC MASTER SWITCHES|ON
+sw_item:INSTRUMENTS|SET AND CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:ENG MAIN, BOTH|FLIGHT
+sw_item:ENG MAIN GUARDS, ROTOR RPM STABLE|CLOSE
+sw_item:NR AND N2|98 PCT
+sw_item:FLI NEEDLES|MATCHED
+sw_item:WARNING UNIT, CAD, VEMD|CHECK
+sw_item:PITOT HEAT 1 AND 2|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:AUTOPILOT AND A TRIM|ON
+sw_item:DOORS|CLOSED:sim/cockpit2/switches/door_open[1]:0
+sw_item:COLLECTIVE|UNLOCK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:4 Takeoff and Climb
+sw_itemvoid:Accelerate to 50 kt below about 50 ft, 65 kt by 100 ft
+sw_item:HOVER|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:AIRSPEED|50 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:CLIMB SPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=62
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:5 Approach and Landing
+sw_itemvoid:Descent below 500 fpm when slower than 40 kt
+sw_item:NAV SOURCE AND FREQUENCY|SET
+sw_item:APPROACH|STANDARD DOWN TO 50 FT
+sw_item:FLARE|REDUCE SPEED TO HOVER
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|NEUTRAL
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:6 Shutdown
+sw_item:ENG MAIN, BOTH|IDLE
+sw_item:INVERTER AND AVIONICS|OFF
+sw_item:FUEL XFER PUMPS|OFF
+sw_item:POSITION LIGHT|OFF
+sw_item:ENG MAIN, BOTH|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ROTOR BRAKE|ONLY IF NECESSARY
+sw_item:ANTI-COLLISION LIGHT, ROTOR STOPPED|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:FADEC, BOTH|OFF
+sw_item:BAT MSTR|OFF

@@ -1,0 +1,182 @@
+# Gulfstream G650 - interactive checklist for Xchecklist
+# Source: AKD Studio GLF650 Normal Procedures checklist (PDF in the aircraft folder), pages 1-2
+# Note: No takeoff page, speeds or emergencies in the source. Its gear and flaps list, headed After Landing, is Before Landing here
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: GLF650ER_AKD.acf
+
+sw_checklist:Cockpit Setup:1 Cockpit Setup
+sw_item:EMERGENCY POWER|CHECK
+sw_item:ELECTRICAL POWER CONTROL PANEL|CHECK
+sw_item:EBHA AND UPS BATTERIES|CHECK
+sw_item:CABIN, GALLEY, 60HZ MASTERS|ON
+sw_item:MFD SWITCHING AND DISPLAY UNITS|NORMAL
+sw_item:CRANK AND START MASTER|OFF
+sw_item:IRS|ON
+sw_item:FIRE DETECTION FAULT TEST|TESTED
+sw_item:L AND R ENGINE FIRE TESTS|TESTED
+sw_item:SYSTEM TEST PANEL|TESTED
+sw_item:FUEL QUANTITY AND BALANCE|CHECK
+sw_item:ANTI-ICE AND WINDSHIELD HEAT|OFF
+sw_item:EVS WINDSHIELD HEAT|OFF
+sw_item:FUEL RETURN|AUTO
+sw_continue:Cockpit Setup 2
+
+sw_checklist:Cockpit Setup 2:2 Cockpit Setup 2
+sw_item:CLOCKS|SET
+sw_item:FLIGHT GUIDANCE PANEL|CHECK
+sw_item:EMERGENCY LANDING GEAR HANDLE|IN, SAFETIED
+sw_item:RAT HANDLE|STOWED, PINNED
+sw_item:FIRE HANDLES|DOWN
+sw_item:SPEED BRAKE|RETRACT DETENT
+sw_item:TERRAIN INHIBIT|OFF
+sw_item:GROUND SPOILERS|OFF
+sw_item:SSPCS|CHECKED, ON
+sw_item:RADIO TUNING|SET
+sw_continue:Before Start
+
+sw_checklist:Before Start:3 Before Start
+sw_item:PREFLIGHT|COMPLETE
+sw_item:PARKING BRAKE|SET, 2000 PSI MIN:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PINS AND COVERS|REMOVED
+sw_item:PTU|ARMED
+sw_item:AUXILIARY PUMP|CHECKED, ARMED
+sw_item:EBHA AND UPS BATTERIES|ON
+sw_item:RAT GENERATOR|ON
+sw_item:EMERGENCY POWER|ARMED
+sw_item:BLEED AIR PANEL|SET
+sw_item:CABIN PRESSURE CONTROL|LANDING, AUTO
+sw_item:COWL AND WING ANTI-ICE|OFF
+sw_item:FUEL SYSTEM PANEL|CHECK
+sw_item:OXYGEN|ON, AUTO
+sw_item:NOSEWHEEL STEERING POWER|OFF
+sw_item:PEDAL STEERING|OUT
+sw_item:LANDING GEAR HANDLE|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FUEL CONTROL SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:FMS AND V SPEEDS|CHECKED
+sw_item:BRIEFINGS|COMPLETE
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:PARKING BRAKE|SET, 2000 PSI MIN:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CHOCKS|REMOVED
+sw_item:SEAT BELT SIGN|ON
+sw_item:POWER AND REVERSER LEVERS|IDLE, DOWN:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BEACON|ON
+sw_item:DOORS|CLOSED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:BLEED AIR|CONFIGURED, 40 PSI MIN
+sw_item:HYDRAULICS|0/0/3000/3000
+sw_item:HYDRAULICS AFTER START|3000/0/0/3000
+sw_item:L AND R TGT|WITHIN 60 C
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:ENGINE INSTRUMENTS|CHECKED:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:START MASTER|OFF
+sw_item:ELECTRICAL POWER CONTROL PANEL|SET
+sw_item:BOOST PUMPS|CHECKED, ALL ON
+sw_item:BLEED AIR PANEL|SET
+sw_item:ANTI-ICE AND WINDSHIELD HEAT|ON
+sw_item:CABIN WINDOW HEAT|ON
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_item:AUTOBRAKES|AS DESIRED
+sw_item:GROUND SPOILERS|CHECKED, OFF
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:SPEED BRAKE|RETRACTED
+sw_item:NOSEWHEEL STEERING POWER|ON
+sw_item:FLIGHT GUIDANCE PANEL|SET
+sw_item:FLIGHT AND NAV INSTRUMENTS|CHECKED, SET
+sw_item:FLAPS|SELECTED AND INDICATED
+sw_item:TRIMS|SET
+sw_item:TRANSPONDER|ON
+sw_item:TCAS|TA/RA
+sw_item:INTERIOR DOORS AND JUMPSEAT|SECURE
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:BRAKES|CHECKED
+sw_item:THRUST REVERSERS|CHECKED
+sw_item:BRIEFINGS|COMPLETE
+sw_item:COWL AND WING ANTI-ICE|AS REQUIRED
+sw_item:CABIN PRESSURE CONTROL|FLIGHT
+sw_item:APU|AS REQUIRED
+sw_item:BLEED AIR PANEL|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:CABIN|SECURE
+sw_item:RADAR|AS REQUIRED
+sw_item:WARNING INHIBIT|INHIBIT
+sw_item:DEPARTURE RUNWAY AND FMS|CONFIRMED
+sw_item:NO SMOKE SIGN|ON
+sw_item:SPOILERS|ARMED
+sw_item:SPEEDS|BOXED
+sw_item:EICAS AND PFD|CHECKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:GROUND SPOILERS|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PRESSURIZATION|CHECKED
+sw_item:NO SMOKE SIGN|AS REQUIRED
+sw_item:ALTIMETERS|SET, CROSS-CHECKED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:SEAT BELT SIGN|AS REQUIRED
+sw_item:FUEL RETURN|AUTO
+sw_item:FMS FUEL QUANTITY|COMPARE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:SEAT BELT SIGN|ON
+sw_item:FMS, LANDING DATA, VREF|SET
+sw_item:CABIN PRESSURE CONTROL|CHECK
+sw_item:AUTOBRAKES|SELECT AS DESIRED
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:ALTIMETERS|SET, CROSS-CHECKED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AUTOBRAKES|CONFIRMED
+sw_item:GROUND SPOILERS|ARMED
+sw_item:WARNING INHIBIT|INHIBIT
+sw_item:FLAPS|SELECTED AND INDICATED
+sw_continue:Parking
+
+sw_checklist:Parking:12 Parking
+sw_item:PARKING BRAKE|SET, 2000 PSI MIN:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL CONTROL SWITCHES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:NOSEWHEEL STEERING POWER|OFF
+sw_item:EXTERIOR LIGHTS, SEAT BELT SIGN|OFF
+sw_item:COWL AND WING ANTI-ICE|CHECK
+sw_item:BOOST PUMPS|AS REQUIRED
+sw_item:BLEED AIR|OFF
+sw_item:CABIN PRESSURE CONTROL, TROV|LANDING, OPEN
+sw_item:HORIZONTAL STABILIZER|0 DEG
+sw_item:TRANSPONDER|STANDBY
+sw_continue:Securing
+
+sw_checklist:Securing:13 Securing
+sw_item:FLAPS FAIL MESSAGE|NOT DISPLAYED
+sw_item:IRS|OFF
+sw_item:PTU AND AUXILIARY PUMP|NOT ARMED
+sw_item:MASTERS|OFF
+sw_item:EBHA AND UPS BATTERIES|OFF
+sw_item:EMERGENCY POWER|OFF
+sw_item:APU|STOP
+sw_item:BLEED AIR|OFF
+sw_item:CABIN PRESSURE CONTROL, TROV|MANUAL, CLOSED
+sw_item:APU MASTER|OFF BELOW 70 PERCENT
+sw_item:BOOST PUMPS|OFF
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:MAIN BATTERIES|OFF
+sw_item:CHOCKS|IN
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1

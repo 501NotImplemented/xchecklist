@@ -1,0 +1,187 @@
+# Tecnam P2002 Sierra - interactive checklist for Xchecklist
+# Source: P2002 checklist (aircraft folder); emergencies from DMAX3D P2002 Sierra JF Flight Manual, pages 53-57
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: P2002.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:MASTER SWITCH|ON
+sw_item:GENERATOR LIGHT|ON
+sw_item:TRIM CONTROL|CENTERED
+sw_item:LANDING LIGHT|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL SELECTOR VALVES|ON
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CHOKE|AS NEEDED
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STROBE LIGHT|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:CHOKE|OFF
+sw_item:ENGINE RPM|2000-2500 RPM
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FUEL PRESSURE|CHECK
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:RADIO AND AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:DIRECTION INDICATOR|SET
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:GENERATOR LIGHT|OFF
+sw_item:THROTTLE|4000 RPM
+sw_item:IGNITION|CHECK - 300 RPM MAX DROP, 120 DIFF
+sw_item:CARBURETOR HEAT|CHECK
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL QUANTITY INDICATORS|CHECK
+sw_item:FUEL SELECTORS|ON
+sw_item:FLAPS|T/O 15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.6
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:TRIM|CENTER
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:COMPASS AND DG|CHECK AND SET
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL, ABOUT 5100 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:ROTATION|48 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=47
+sw_item:CLIMB SPEED|68 KIAS BEST RATE:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=64)
+sw_item:FLAPS|RETRACT ABOVE 300 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|ADJUST
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CRUISE CLIMB|75-80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=72
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:THROTTLE|SET - 5500 RPM MAX
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FUEL BALANCE AND PRESSURE|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:TRAFFIC|CHECK
+sw_item:FLAPS|AS DESIRED
+sw_item:TOUCHDOWN SPEED|40 KIAS FULL FLAPS:sim/flightmodel/failures/onground_any:1
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE|2500 RPM FOR ONE MINUTE
+sw_item:ELECTRICAL EQUIPMENT|OFF EXCEPT STROBE:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITION SWITCHES|OFF
+sw_item:STROBE LIGHT|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:MASTER SWITCH|OFF
+sw_item:FUEL VALVES|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRSPEED|60 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=58
+sw_item:FLAPS|T/O 15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.6
+sw_item:AIRSPEED|65 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=63
+sw_item:TRIM|ADJUST
+sw_item:FLAPS|RETRACT ABOVE 300 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB SPEED|68 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=66
+
+sw_checklist:Engine Failure On Takeoff Run:E Engine Failure On Takeoff Run
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY AS NEEDED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:IGNITION SWITCHES|OFF
+sw_item:MASTER SWITCH|OFF
+sw_item:FUEL SELECTOR VALVES|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|60 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|67
+sw_item:LANDING AREA|AHEAD, WITHIN 45 DEG LEFT OR RIGHT
+sw_item:FLAPS|AS REQUIRED
+sw_item:THROTTLE|AS REQUIRED
+sw_itemvoid:At touchdown
+sw_item:IGNITION SWITCHES|OFF
+sw_item:MASTER SWITCH|OFF
+sw_item:FUEL SELECTOR VALVES|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+
+sw_checklist:In-Flight Restart:E In-Flight Restart
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED|68 KIAS BEST GLIDE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:63|74
+sw_item:ALTITUDE|PREFERABLY BELOW 4000 FT
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL SELECTOR VALVES|BOTH ON
+sw_item:THROTTLE|MIDDLE POSITION:sim/cockpit2/engine/actuators/throttle_ratio_all:0.35|0.65
+sw_item:IGNITION SWITCHES|ON
+sw_item:STARTER|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Restart fails - forced landing
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:SPEED|68 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:63|74
+sw_item:FUEL SELECTOR VALVES|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:IGNITION SWITCHES|OFF
+sw_item:CANOPY|LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:FLAPS|AS NECESSARY
+sw_item:MASTER SWITCH|OFF
+sw_item:TOUCHDOWN|48 KIAS
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:CABIN HEAT|OFF
+sw_item:FUEL SELECTOR VALVES|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:THROTTLE|FULL IN UNTIL ENGINE STOPS:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CABIN VENTS|OPEN
+sw_item:IGNITION SWITCHES|OFF
+sw_item:FORCED LANDING|APPLY, NO RESTART
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:POWER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AILERONS|NEUTRAL, FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RUDDER|FULL OPPOSITE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:ELEVATOR|THROUGH NEUTRAL
+sw_itemvoid:Hold until rotation stops
+sw_item:RUDDER|NEUTRAL
+sw_item:ELEVATOR|RECOVER
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotation about 48 KIAS
+sw_itemvoid:VX 60 KIAS, VY 68 KIAS
+sw_itemvoid:Cruise climb 75-80 KIAS
+sw_itemvoid:Best glide 68 KIAS
+sw_itemvoid:Maneuvering speed 96 KIAS
+sw_itemvoid:Touchdown full flaps 40 KIAS
+sw_item:SPEEDS|READ

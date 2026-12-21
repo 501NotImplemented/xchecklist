@@ -1,0 +1,147 @@
+# Bell 407 - interactive checklist for Xchecklist
+# Source: Bell 407 Rotorcraft Flight Manual BHT-407-FM-1 (17 DEC 2002), sections 2 and 3, PDF in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: b407_22.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|SECURED
+sw_item:THROTTLE|CLOSED
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:BATT AND GEN SWITCHES|OFF
+sw_item:ANTI COLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:HYD SYS|ON
+sw_item:PITOT HEATER, ENG ANTI ICE|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ROTOR BRAKE|UP, OFF
+sw_item:BATT|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:HORN MUTE|PRESS
+sw_item:FLIGHT CONTROLS, PEDALS|CHECK
+sw_item:THROTTLE|CHECK TRAVEL, THEN OFF
+sw_item:FUEL BOOST/XFR LEFT AND RIGHT|ON
+sw_item:FADEC MODE|AUTO
+sw_item:FUEL VALVE|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:BATTERY|24 V MINIMUM
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC AND PEDALS|CENTERED
+sw_item:THROTTLE|IDLE
+sw_item:START SWITCH|PRESS 1 SEC
+sw_item:MGT|MONITOR
+sw_item:ROTOR|TURNING BY 25 PCT NG
+sw_item:START LIGHT|OUT AT 50 PCT NG:sim/cockpit2/engine/indicators/N1_percent[0]:>=50
+sw_item:AUTO RELIGHT LIGHT|OUT AT 60 PCT NG
+sw_item:OIL PRESSURES|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:90|115
+sw_item:NG|IDLE 62-64 PCT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:GEN|ON, 28.5 V:sim/cockpit2/electrical/generator_on[0]:1
+sw_itemvoid:Stay at idle 1 min if shut down over 15 min
+sw_continue:Systems Check
+
+sw_checklist:Systems Check:3 Systems Check
+sw_item:HYD SYS|OFF, LIGHT ON, THEN ON
+sw_item:THROTTLE|FLY
+sw_item:RPM LIGHT|OUT AT 95 PCT NR
+sw_item:NR AND NP|100 PCT
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:ENG ANTI ICE|CHECK
+sw_item:HYDRAULIC SYSTEM|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:ENG ANTI ICE|AS REQUIRED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:RADIOS|SET
+sw_item:CONTROL FRICTIONS|SET
+sw_item:THROTTLE|FLY, 99-100 PCT NR
+sw_item:INSTRUMENTS|WITHIN LIMITS
+sw_item:FUEL QUANTITY|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Cruise
+
+sw_checklist:Takeoff and Cruise:5 Takeoff and Cruise
+sw_item:COLLECTIVE|INCREASE TO HOVER:sim/flightmodel/failures/onground_any:0
+sw_item:CYCLIC|FORWARD TO ACCELERATE
+sw_item:TORQUE|UP TO 5 PCT ABOVE HOVER
+sw_item:PEDAL STOP|ENGAGED ABOVE 50-60 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=60
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:AIRSPEED|BELOW VNE
+sw_item:MOISTURE BELOW 5 C|ANTI ICE, PITOT HEAT ON
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Landing
+
+sw_checklist:Descent and Landing:6 Descent and Landing
+sw_item:CONTROL FRICTIONS|AS DESIRED
+sw_item:THROTTLE|FLY, 99-100 PCT NP
+sw_item:ENG ANTI ICE|AS REQUIRED
+sw_item:LANDING LIGHTS|AS DESIRED
+sw_item:PEDAL STOP LIGHT|OUT BELOW 45-55 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=55
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC AND PEDALS|CENTERED
+sw_item:LANDING LIGHTS|OFF
+sw_item:THROTTLE|IDLE FOR 2 MIN
+sw_item:ENG ANTI ICE|OFF
+sw_item:FUEL BOOST/XFR LEFT|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GEN|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:IDLE RELEASE|PRESS, THROTTLE CLOSED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ROTOR BRAKE BELOW 40 PCT NR|APPLY
+sw_item:FUEL VALVE|OFF
+sw_item:OVERHEAD SWITCHES EXCEPT HYD|OFF
+sw_item:BATT AT ZERO NG|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure in Hover:E Engine Failure in Hover
+sw_item:HEADING AND ATTITUDE|MAINTAIN
+sw_item:COLLECTIVE|CONTROL NR AND DESCENT
+sw_item:COLLECTIVE|CUSHION LANDING
+
+sw_checklist:Engine Failure in Flight:E Engine Failure in Flight
+sw_item:COLLECTIVE|LOWER, NR 85-107 PCT
+sw_item:AUTOROTATION SPEED|55 KT MIN SINK, 80 KT GLIDE
+sw_item:MAX AUTOROTATION SPEED|100 KT
+sw_item:RESTART|IF ALTITUDE PERMITS
+sw_item:FUEL VALVE|OFF
+sw_item:THROTTLE|CLOSED
+sw_item:CYCLIC|FLARE
+sw_item:COLLECTIVE|CUSHION LANDING
+
+sw_checklist:Engine Restart in Flight:E Engine Restart in Flight
+sw_item:COLLECTIVE|NR 85-107 PCT
+sw_item:FUEL VALVE|ON
+sw_item:THROTTLE|CUTOFF
+sw_item:START SWITCH|HOLD
+sw_item:AT 12-50 PCT NG|THROTTLE IDLE
+sw_item:MGT|MONITOR
+sw_item:THROTTLE|FLY
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:AUTOROTATION|ENTER
+sw_item:THROTTLE|CLOSED
+sw_item:FUEL VALVE|OFF
+sw_item:FUEL BOOST/XFR|OFF IF TIME PERMITS
+sw_item:LANDING|AUTOROTATIVE
+sw_item:BATT|OFF
+sw_itemvoid:Do not restart the engine
+
+sw_checklist:Engine Fire on Ground:E Engine Fire on Ground
+sw_item:THROTTLE|CLOSED
+sw_item:FUEL VALVE|OFF
+sw_item:GEN|OFF
+sw_item:BATT|OFF
+sw_item:ROTOR BRAKE|ENGAGE
+
+sw_checklist:Generator Failure:E Generator Failure
+sw_item:GEN SWITCH|RESET, THEN GEN
+sw_item:IF NOT RESTORED|GEN OFF
+sw_item:LANDING|AS SOON AS PRACTICAL
+
+sw_checklist:Cabin Smoke:E Cabin Smoke
+sw_item:DESCENT|START
+sw_item:HEATER|OFF
+sw_item:VENTS AND WINDOWS|OPEN
+sw_item:LANDING|AS SOON AS POSSIBLE

@@ -1,0 +1,70 @@
+# Yakovlev Yak-55M - interactive checklist for Xchecklist
+# Source: ND Art Yak-55M User's Guide supplied with the aircraft
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: YAK-55M.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:PRIMER|4 TO 5 STROKES
+sw_item:FUEL CUT-OFF|OPEN
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MAGNETOS|ON:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:SPARK SWITCH|ON
+sw_item:THROTTLE|OPEN 1/4 INCH
+sw_item:STARTER|ENGAGE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:COWL FLAPS|CLOSED UNTIL WARM:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1
+sw_continue:Run-up
+
+sw_checklist:Run-up:2 Run-up
+sw_item:TAXI|USE S-TURNS
+sw_item:BRAKES|HOLD:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PROPELLER|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:ENGINE SPEED|60 PCT
+sw_item:MAGNETOS|CHECK, MAX DROP 3 PCT
+sw_item:PROPELLER|CYCLE 70 TO 53 PCT AND BACK
+sw_item:COWL FLAPS|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:THROTTLE|TAKEOFF OR NOMINAL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:RUDDER|LEFT
+sw_item:TAIL|UP GENTLY
+sw_item:LIFT OFF|ABOVE 100 KM/H (54 KT):sim/flightmodel/failures/onground_any:0
+sw_item:POWER|REDUCE
+sw_item:COWL FLAPS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Power Settings
+
+sw_checklist:Power Settings:4 Power Settings
+sw_item:TAKEOFF|82 PCT, 830 MMHG
+sw_item:NOMINAL I|70 PCT, 810 MMHG
+sw_item:NOMINAL II|64 PCT, 735 MMHG
+sw_item:CRUISE|59 PCT, 670 MMHG
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:PATTERN SPEED|200 KM/H (108 KT)
+sw_item:FINAL SPEED|150 KM/H (81 KT)
+sw_item:THRESHOLD|THROTTLE IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|100-110 KM/H (54-59 KT):sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:STALL 54 KT|READ
+sw_item:PATTERN 108 KT|READ
+sw_item:FINAL 81 KT|READ
+sw_item:VNE 240 KT|READ
+sw_item:LOAD +9 TO -6 G|READ

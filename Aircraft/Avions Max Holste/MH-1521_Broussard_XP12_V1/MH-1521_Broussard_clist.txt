@@ -1,0 +1,83 @@
+# Max Holste MH-1521 Broussard - interactive checklist for Xchecklist
+# Source: Restauravia Broussard_XP12_ENG.pdf and _FRA.pdf, Startup and References pages
+# Note: Manifold pressure in pz, speeds in knots. Source has no shutdown list
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MH-1521_Broussard.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:FUEL AND OIL LEVERS|OPEN (UP)
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|4 TO 5 CM FORWARD
+sw_item:PROPELLER|HIGH PITCH (LEVER BACK)
+sw_item:FUEL TANK SELECTOR|ALL (WHEEL CENTERED):sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:MAGNETOS|M1-M2
+sw_item:ELECTRIC PUMP|ON, PRESSURE IN WHITE ZONE:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:PRIMER|1-2 SHOTS WARM, 2-4 COLD
+sw_item:STARTER|PRESS UNTIL RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:PROPELLER|FORWARD, LOW PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:ENGINE RPM|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1100|1300
+sw_item:OIL TEMPERATURE|MONITOR RISE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:COWL FLAPS|SET, CHT BELOW 230 C
+sw_item:OIL TEMPERATURE|ABOVE 50 C
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:LIFT OFF|56-64 KT BY WEIGHT:sim/flightmodel/failures/onground_any:0
+sw_item:LEVEL OFF|ACCELERATE TO 80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_continue:Climb
+
+sw_checklist:Climb:4 Climb
+sw_item:POWER|117 PZ, 2200 RPM
+sw_item:CYLINDER HEAD TEMPERATURE|160-260 C
+sw_item:OIL TEMPERATURE|GREEN
+sw_item:CARBURETOR TEMPERATURE|32 C
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:POWER|88 PZ, 1900 RPM
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:SPEED|100 KT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:6 Descent
+sw_item:POWER|60 PZ, 1700 RPM
+sw_item:SPEED|100 KT
+sw_continue:Downwind
+
+sw_checklist:Downwind:7 Downwind
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL LOW PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.15
+sw_item:POWER|86 PZ FOR 80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=86
+sw_continue:Final
+
+sw_checklist:Final:8 Final
+sw_item:FLAPS|AS REQUIRED
+sw_item:SPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=70
+sw_item:POWER|70 TO 80 PZ
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):9 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

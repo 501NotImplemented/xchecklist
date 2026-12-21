@@ -1,0 +1,168 @@
+# Socata MS893A Rallye Commodore - interactive checklist for Xchecklist
+# Source: z-Checklist_MS880.pdf (French, in the aircraft folder), lists 1-13
+# Note: Written for the MS880 - speeds and RPM are those of the sibling ; Speeds are km/h indicated; no emergency procedures in source
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MS893A.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CANOPY|CLOSED
+sw_item:BATTERY|ON
+sw_item:ELECTRIC PUMP|OFF
+sw_item:ALTERNATOR|OFF
+sw_item:NAVIGATION LIGHTS|OFF
+sw_item:ANTI-COLLISION|ON
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETER|SET
+sw_item:TRANSPONDER|OFF
+sw_item:RADIOS|OFF
+sw_item:FUEL GAUGES|CHECK ENDURANCE
+sw_item:CARBURETTOR HEAT|COLD
+sw_item:MIXTURE|FULL RICH
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL|OPEN, FULLEST TANK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BRAKES|APPLIED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRIC PUMP|ON
+sw_item:FUEL PRESSURE|CHECK
+sw_item:PRIMER|4-5 STROKES COLD, 1 HOT
+sw_item:AREA|CLEAR
+sw_item:MAGNETOS 1+2, STARTER|15 SECONDS MAX:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1120|1280
+sw_item:OIL PRESSURE|GREEN
+sw_item:ELECTRIC PUMP|OFF
+sw_item:FUEL PRESSURE|GREEN
+sw_item:ALTERNATOR|ON
+sw_item:CHARGE|CHECK
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:NAVIGATION LIGHTS|ON
+sw_item:HEADING INDICATOR|SET
+sw_item:ALTIMETER|SET
+sw_item:TRANSPONDER|STANDBY
+sw_item:RADIOS|ON AND SET
+sw_item:THROTTLE|1400 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1320|1480
+sw_item:OIL AND FUEL INDICATIONS|GREEN
+sw_item:MAGNETOS|1+2
+sw_item:FLAPS|TESTED, RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|TESTED, NEUTRAL
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHT|ON
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:GYRO INSTRUMENTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:BRAKES|APPLIED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL TANK|FULLEST
+sw_item:OIL TEMPERATURE|GREEN
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|LEFT THEN RIGHT - 175 MAX, 50 DIFF
+sw_item:CARBURETTOR HEAT|TEST
+sw_item:VACUUM|5
+sw_item:IDLE|600-800 RPM
+sw_item:THROTTLE|1400 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1320|1480
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:CANOPY|LOCKED
+sw_item:CONTROLS|TEST
+sw_item:BATTERY|CHECK ON
+sw_item:ALTERNATOR|CHECK ON
+sw_item:ALTIMETER|SET
+sw_item:RADIO|SET
+sw_item:ENGINE INSTRUMENTS|ALL GREEN
+sw_item:FUEL QUANTITY|NOTED
+sw_item:CARBURETTOR HEAT|COLD
+sw_item:MIXTURE|FULL RICH
+sw_item:FLAPS|TAKEOFF, 1ST NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:0.3|0.7
+sw_item:TRIM|NEUTRAL
+sw_item:FUEL TANK|FULLEST
+sw_item:ELECTRIC PUMP|ON
+sw_item:HEADING INDICATOR|RUNWAY HEADING
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|MAXIMUM TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ENGINE INSTRUMENTS|ALL GREEN
+sw_item:AIRSPEED INDICATOR|ALIVE
+sw_item:ROTATION|90 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=47
+sw_item:CLIMB SPEED|110 KM/H:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=58)
+sw_item:FLAPS|RETRACT AT 300 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELECTRIC PUMP|OFF AT 400 FT AGL
+sw_item:FUEL PRESSURE|GREEN
+sw_item:LANDING LIGHTS|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:ENGINE INSTRUMENTS|ALL GREEN
+sw_item:FUEL TANK|SELECTED
+sw_item:ENDURANCE|CHECK
+sw_item:HEADING INDICATOR|RESET
+sw_item:ALTIMETER|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Descent
+
+sw_checklist:Before Descent:9 Before Descent
+sw_item:ARRIVAL BRIEFING|COMPLETE
+sw_item:MIXTURE|FULL RICH
+sw_item:ENGINE INSTRUMENTS|ALL GREEN
+sw_item:CARBURETTOR TEMPERATURE|CHECK
+sw_item:FUEL TANK|SELECTED
+sw_item:HEADING INDICATOR|RESET
+sw_item:ALTIMETER|SET
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:FUEL TANK|FULLEST
+sw_item:CARBURETTOR HEAT|IF NECESSARY
+sw_item:MIXTURE|FULL RICH
+sw_item:POWER|2000 RPM
+sw_item:SPEED|BELOW 140 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<76
+sw_item:FLAPS|1ST NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:POWER|2200 RPM
+sw_item:ELECTRIC PUMP|ON
+sw_item:LANDING LIGHT|ON
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:ELECTRIC PUMP|OFF
+sw_item:LANDING LIGHT|OFF
+sw_item:TAXI LIGHT|ON
+sw_item:TRANSPONDER|OFF
+sw_item:CARBURETTOR HEAT|COLD
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Parking
+
+sw_checklist:Parking:12 Parking
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAXI LIGHT|OFF
+sw_item:RADIOS|OFF
+sw_item:ALTERNATOR|OFF
+sw_item:THROTTLE|BELOW 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:<1000
+sw_item:MAGNETO CUT-OFF TEST|DONE
+sw_item:THROTTLE|1800 RPM FOR 15 SECONDS:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1720|1880
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1120|1280
+sw_item:MIXTURE|FULL LEAN
+sw_item:MAGNETOS|OFF
+sw_item:NAVIGATION LIGHTS|OFF
+sw_item:ANTI-COLLISION|OFF
+sw_item:BATTERY|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotation 90 km/h (49 KIAS)
+sw_itemvoid:Flaps up at 300 ft AGL and 110 km/h (59 KIAS)
+sw_itemvoid:Flaps 1st notch below 140 km/h (76 KIAS)
+sw_item:SPEEDS|READ

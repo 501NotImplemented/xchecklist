@@ -1,0 +1,108 @@
+# Northrop YF-23A - interactive checklist for Xchecklist
+# Source: NTM 1F-23(Y)A-1 Utility Flight Manual, 1 Jun 1990 (usaf-sig.org), Section II
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Red Tag Northrop-MDD YF-23.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:THROTTLES|OFF
+sw_item:SPEEDBRAKE|CLOSED
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:ECS|AUTO
+sw_item:PITOT HEAT|AUTO
+sw_item:BATTERIES|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AVIONICS|ON
+sw_item:MPCD AND HUD|ON
+sw_item:RADIOS, IFF, TACAN|SET
+sw_item:INS|ALIGN
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:INS|NAV
+sw_item:FIRE DETECTION|TEST
+sw_item:BLEED AIR|BOTH
+sw_item:RIGHT ENGINE|CRANK
+sw_item:RIGHT THROTTLE|IDLE AT CORRECT RPM:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:RIGHT ENGINE INDICATIONS|CHECK
+sw_item:LEFT ENGINE|CRANK
+sw_item:LEFT THROTTLE|IDLE AT CORRECT RPM:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:LEFT ENGINE INDICATIONS|CHECK
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:GENERATORS|BOTH ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:CANOPY|AS REQUIRED
+sw_item:CONTROLS AND TRIM|CHECK:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:TAKEOFF TRIM|SET
+sw_item:WEAPONS BAY|CLOSED
+sw_item:FLAPS|NORM
+sw_item:CHOCKS|REMOVE
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|TEST:sim/flightmodel/position/groundspeed:>1
+sw_item:NOSE WHEEL STEERING|CHECK
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:TAKEOFF TRIM|SET, LIGHT ON
+sw_item:EPU|AUTO
+sw_item:ENGINE MODE|CONV
+sw_item:EJECTION SEAT|ARMED
+sw_item:WARNINGS AND CAUTIONS|OUT
+sw_item:IFF|AS REQUIRED
+sw_item:THROTTLES|MIL, CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:THROTTLES|AS REQUIRED:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:ROTATE|ABOUT 10 DEG PITCH:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:THROTTLES|AS REQUIRED
+sw_item:CABIN PRESSURE|CHECK AT 8000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:CABIN PRESSURE|CHECK
+sw_item:FUEL|CHECK
+sw_item:OXYGEN|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:WEAPONS BAY|CLOSED
+sw_item:MASTER ARM|SAFE
+sw_item:ALTIMETER|SET
+sw_item:FUEL|CHECK
+sw_item:DEFOG|AS REQUIRED
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_itemvoid:Glide slope 2.5 to 3.5 deg, tail strikes above 12.5 deg AOA
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FINAL|10 DEG AOA
+sw_item:FLARE|8 TO 10 DEG AOA
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:NOSE WHEEL|LOWER, THEN AFT STICK
+sw_item:BRAKES|APPLY
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:EJECTION SEAT|SAFE
+sw_item:EPU|OFF
+sw_item:IFF|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:INS|OFF
+sw_item:HUD|OFF
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:EPU|SAFE
+sw_item:CANOPY|OPEN
+sw_item:LEFT THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:RIGHT THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[1]:0
+sw_item:BATTERIES|OFF:sim/cockpit2/electrical/battery_on[0]:0

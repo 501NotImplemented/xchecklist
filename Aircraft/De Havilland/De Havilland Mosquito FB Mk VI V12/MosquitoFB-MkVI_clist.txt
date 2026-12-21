@@ -1,0 +1,189 @@
+# De Havilland Mosquito FB Mk VI - interactive checklist for Xchecklist
+# Source: DCS DH 98 Mosquito FB VI Flight Manual EN, Eagle Dynamics, pages 100 to 112, digitalcombatsimulator.com
+# Note: Flight simulator manual for the same mark (Merlin 25), not an RAF document
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MosquitoFB-MkVI.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRICAL SERVICES SWITCH|ON
+sw_item:VOLTMETER|24 V
+sw_item:BOMB DOORS|SHUT, SELECTOR NEUTRAL
+sw_item:UNDERCARRIAGE SELECTOR|NEUTRAL, CATCH ENGAGED
+sw_item:PNEUMATIC PRESSURE|200 LB/SQ IN
+sw_item:MAIN FUEL COCKS|OUTER TANKS
+sw_item:THROTTLES|OPEN 1/2 INCH
+sw_item:RPM LEVERS|MAXIMUM
+sw_item:SUPERCHARGERS|MOD (LOW GEAR)
+sw_item:RADIATOR SHUTTERS|CLOSED
+sw_item:PRESSURE VENTING COCK|OPEN
+sw_item:IMMERSED FUEL PUMP|OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:GROUND STARTER BATTERY|PLUGGED IN IF USED
+sw_item:FIRST ENGINE IGNITION|ON
+sw_item:STARTER AND BOOSTER COIL|PRESS
+sw_item:FIRST ENGINE|RUNNING
+sw_item:RPM|SLOWLY TO 1200
+sw_item:SECOND ENGINE|START THE SAME WAY
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:GENERATOR WARNING LIGHT|OUT
+sw_itemvoid:Turn the engine 20 seconds at most, then wait 30 seconds
+sw_itemvoid:Alternate the engine starting order on each flight
+sw_continue:Warm Up
+
+sw_checklist:Warm Up:3 Warm Up
+sw_item:RADIATOR FLAPS WHEN WARM|OPEN
+sw_item:RADIO|TEST
+sw_item:ALTIMETER|SET
+sw_item:VACUUM SYSTEM|CHECK
+sw_item:R.I. COMPASS|ON
+sw_item:DIRECTION INDICATOR|SET, UNCAGED
+sw_item:OIL TEMPERATURE|15 C MINIMUM
+sw_item:COOLANT TEMPERATURE|40 C MINIMUM
+sw_item:MAGNETOS AT WARM-UP RPM|TEST EACH
+sw_item:SUPERCHARGER CHANGE AT ZERO BOOST|CHECK, THEN MOD
+sw_item:PROPELLERS AT ZERO BOOST|EXERCISE TWICE, THEN MAXIMUM
+sw_item:MAGNETOS AT ZERO BOOST|DROP 150 RPM MAXIMUM
+sw_item:RPM|1200
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:DIRECTION INDICATOR|CORRECT IN TURNS
+sw_item:ARTIFICIAL HORIZON|CORRECT
+sw_item:R.I. COMPASS|CORRECT IN TURNS
+sw_item:PITOT HEAT|ON AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ELEVATOR TRIM|1 TO 1.5 FORWARD, NOSE DOWN
+sw_item:RUDDER TRIM|SLIGHTLY RIGHT
+sw_item:AILERON TRIM|NEUTRAL
+sw_item:AIR INTAKES|AS REQUIRED
+sw_item:PROPELLER LEVERS|FULL FINE
+sw_item:FUEL LEVEL AND SELECTORS|CHECKED
+sw_item:FLAPS|UP OR 15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.42
+sw_item:BLOWER|MOD
+sw_item:RADIATOR FLAPS|OPEN
+sw_item:HEADING INDICATOR|SYNCED TO COMPASS
+sw_item:HATCHES|CLOSED
+sw_item:SEAT BELTS|SECURED
+sw_item:COOLANT AND OIL|60 C AND 15 C MINIMUM
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:TAILWHEEL|STRAIGHT
+sw_item:THROTTLES|OPEN SLOWLY, STOP ANY SWING:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:UNDERCARRIAGE|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SAFETY SPEED AT 9 PSI BOOST|155 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=155
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Safety speed at 18 psi boost 170 kt
+sw_itemvoid:Trim slightly tail heavy before raising the flaps
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|150 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:140|165
+sw_item:CLIMB POWER|2850 RPM, 9 PSI BOOST
+sw_item:BLOWER WHEN BOOST FALLS TO 7 PSI|AUTO
+sw_item:CRUISE ALTITUDE|REACHED
+sw_itemvoid:Above 18000 ft reduce the speed 2 kt per 1000 ft
+sw_itemvoid:Range climb 2650 rpm and 7 psi, blower to AUTO at 4 psi
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|7 PSI BOOST OR LESS, 2650 RPM MAXIMUM
+sw_item:RPM|LOWEST PRACTICABLE
+sw_item:RANGE SPEED|170 KT, ABOUT 200 KT BELOW 10000 FT
+sw_item:BLOWER|MOD, AUTO IF MORE POWER IS NEEDED
+sw_item:TOP OF DESCENT|REACHED
+sw_itemvoid:At low rpm clear the engines every 30 min, 12 psi 2850 rpm 30 sec
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:BRAKE PRESSURE|200 PSI MINIMUM
+sw_item:BLOWERS|MOD
+sw_item:RADIATOR FLAPS|OPEN
+sw_item:SPEED|155 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=155
+sw_item:UNDERCARRIAGE|DOWN AND LOCKED, GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:PROPELLER SPEED CONTROLS|FULLY FORWARD
+sw_item:FUEL COCKS|FULLEST TANKS
+sw_item:FLAPS BELOW 130 KT|FULLY DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_itemvoid:Considerable nose-down trim is needed with flaps down
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:APPROACH WITH POWER|109 KT AT 17000 LB
+sw_item:APPROACH IN GLIDE|122 KT AT 17000 LB
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_itemvoid:At full load add about 9 kt
+sw_itemvoid:High rate of descent with gear and flaps down, use power early
+sw_continue:After Landing
+
+sw_checklist:Balked Landing:E Balked Landing
+sw_item:THROTTLES|9 PSI BOOST:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:UNDERCARRIAGE|UP IMMEDIATELY:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|122 KT
+sw_item:FLAPS AT SAFE HEIGHT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:11 After Landing
+sw_item:FLAPS|UP, LEVER NEUTRAL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PROPELLER LEVERS|FULL FINE
+sw_item:PITOT HEAT|OFF
+sw_item:BRAKE PRESSURE|CHECK
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:ENGINES|IDLE AT 1000 RPM
+sw_item:SLOW-RUNNING CUT-OUTS|PULL UNTIL STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:IGNITION|OFF
+sw_item:RADIATOR FLAPS|CLOSED
+sw_item:ELECTRICAL SYSTEMS|ALL OFF
+sw_item:MAIN BATTERY|OFF
+sw_item:FUEL VALVES|CLOSED
+sw_item:DIRECTION INDICATOR|CAGED
+
+sw_checklist:Engine Failure in Takeoff:E Engine Failure in Takeoff
+sw_item:SAFETY SPEED|155 KT AT 9 PSI, 170 KT AT 18 PSI
+sw_item:FAILED PROPELLER|FEATHER AT ONCE
+sw_item:FAILED ENGINE RADIATOR|CLOSED
+sw_item:UNDERCARRIAGE|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|FULLY UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB|135 TO 140 KT
+
+sw_checklist:Feathering:E Feathering
+sw_item:THROTTLE|CLOSED
+sw_item:FEATHERING BUTTON|PRESS UNTIL IT STAYS IN
+sw_item:FUEL COCK|OFF
+sw_item:IGNITION WHEN STOPPED|OFF
+sw_item:RADIATOR SHUTTER|CLOSED
+sw_item:LIVE ENGINE RADIATOR|OPEN, WATCH TEMPERATURE
+sw_itemvoid:At full load height holds up to 12000 ft at about 150 kt
+
+sw_checklist:Single Engine Landing:E Single Engine Landing
+sw_item:CIRCUIT SPEED, FLAPS AND GEAR UP|140 TO 150 KT MINIMUM
+sw_item:UNDERCARRIAGE|DOWN EARLY, TAKES 30 SECONDS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS ACROSS WIND|15 DEG
+sw_item:SPEED UNTIL FIELD IS IN EASY REACH|135 KT MINIMUM
+sw_item:FLAPS|FURTHER DOWN AS REQUIRED
+sw_item:BOUNDARY|109 KT AT 17000 LB
+sw_itemvoid:Go-around only with height in hand and 15 deg flap at most
+
+sw_checklist:Flapless Landing:E Flapless Landing
+sw_item:FINAL APPROACH|115 KT, 110 KT WHEN LIGHT
+sw_item:APPROACH|VERY FLAT
+sw_item:LANDING RUN|LONGER THAN NORMAL
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Climb 150 kt, safety speed 155 kt at 9 psi and 170 kt at 18 psi
+sw_itemvoid:Stall 105 kt clean, 95 to 100 kt gear and flaps down
+sw_itemvoid:Gear limit 155 kt, flaps 25 deg 175 kt, full flaps 130 kt
+sw_itemvoid:Limit without stores 370 kt to 10000 ft, 350 kt to 15000 ft
+sw_itemvoid:Approach with flaps 109 kt, flaps up 122 kt, with power
+sw_itemvoid:Takeoff 3000 rpm 18 psi, climb 2850 and 9, continuous 2650 and 7
+sw_itemvoid:Coolant 125 C climb, 105 C continuous, oil 90 C, 30 psi minimum
+sw_item:SPEEDS|READ

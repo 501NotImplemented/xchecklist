@@ -1,0 +1,76 @@
+# Hawker Hunter FGA.9 - interactive checklist for Xchecklist
+# Source: Hawker Hunter FGA.9 XP12 User Manual, pages 20-24
+# Note: The manual has no after landing or shutdown procedure
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Hunter.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:CANOPY|OPEN
+sw_item:HP COCK|CUT OFF
+sw_item:LP COCK|OFF
+sw_item:ANNUNCIATOR|CHECK
+sw_item:TAILPLANE, AILERON, ELEVATOR POWER|ON
+sw_item:TOP TEMPERATURE CONTROL|ON
+sw_item:IGNITERS|TEST THEN OFF
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:GENERATORS|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:ENGINE MASTER|ON
+sw_item:LP COCK|ON
+sw_item:HP COCK|ON, IDLE
+sw_item:IGNITERS|ON
+sw_item:STARTER COVER|OPEN
+sw_item:STARTER|PRESS 5 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:STARTER COVER|CLOSE
+sw_item:IGNITERS|OFF
+sw_item:IDLE|ABOUT 2500 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_itemvoid:With stores use flaps 35 deg and stabiliser trim 1 deg
+sw_item:HOOD|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TRIMS|NEUTRAL
+sw_item:FLAPS AND STABILISER TRIM|0 WITH INTERNAL FUEL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|ADVANCE:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:NOSE UP|120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=120
+sw_item:LIFT-OFF|ABOUT 150 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB|FULL THROTTLE TO M0.8, 7600 RPM
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:SPEED|BELOW 250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_itemvoid:Airbrake retracts with the gear
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH|150 KT, ABOUT 4500 RPM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<160
+sw_item:THRESHOLD|135 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<142
+sw_item:TOUCHDOWN|125 TO 135 KT:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Best glide 210 kt
+sw_itemvoid:Gear and full flaps 250 kt, first flap notch 450 kt
+sw_itemvoid:8000 RPM 685 C 10 min, 7800 RPM 660 C 30 min
+sw_itemvoid:7600 RPM 630 C continuous
+sw_item:SPEEDS|READ

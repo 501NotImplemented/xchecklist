@@ -1,0 +1,207 @@
+# Boeing B-29A Superfortress (Virtavia) - interactive checklist for Xchecklist
+# Source: Virtavia B29 Checklist.pdf in the aircraft folder; CHT and take-off data from B-29 Addendum.pdf pages 15-18
+# Note: Airspeeds in the source are MPH (airspeed indicator in MPH)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: B-29.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:INSTRUMENTS L AND R|CHECKED
+sw_item:LANDING GEAR SWITCH|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:TURBOS|OFF
+sw_item:EMERGENCY ALARM BELL|TEST
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BATTERY MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AUXILIARY POWER UNIT|START
+sw_item:GENERATOR 1A|ON, MONITOR AMPS
+sw_item:PROPELLER SWITCHES|HIGH RPM
+sw_item:TURRETS|STOWED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FLAPS|15 DEG, THEN ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RADIOS|ON
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:CONTROL PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:CONTROL ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:MIXTURE LEVERS|RICH AND LOCKED
+sw_item:FUEL VALVE SWITCHES|OPEN
+sw_item:FUEL BOOST SWITCHES AND SCREWS|ON
+sw_item:MASTER IGNITION|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Start order 3, 4, 2, 1 - repeat the items for each engine
+sw_item:MAGNETO SWITCH|BOTH
+sw_item:COWL FLAPS|FULL OPEN:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[2]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[3]:>0.9)
+sw_item:FUEL BOOST PUMP|ON
+sw_item:PRIMER SWITCH|HOLD 2 SECONDS
+sw_item:STARTER SWITCH|HOLD 2 SECONDS
+sw_item:ENGINE 3|RUNNING:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:NOSE OIL PRESSURE|30-50 PSI
+sw_item:REAR OIL PRESSURE|60-80 PSI
+sw_item:ENGINE RPM|1200 RPM
+sw_item:ENGINE 4|RUNNING:sim/flightmodel/engine/ENGN_running[3]:1
+sw_item:ENGINE 2|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 1|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:GENERATOR SWITCHES|ON
+sw_item:CREW|READY TO TAXI
+sw_item:LANDING LIGHTS|ON
+sw_item:BOMB DOORS|CLOSED
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|CHECKED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:VACUUM|CHECKED
+sw_item:MAGNETIC COMPASS L AND R|CHECKED
+sw_item:NEEDLE AND BALL L AND R|CHECKED
+sw_continue:Engine Run-up
+
+sw_checklist:Engine Run-up:5 Engine Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AREA TO THE REAR|CLEAR
+sw_item:RADIO COMPASS AND NAVAIDS|TUNED
+sw_item:DE-ICER BOOTS|AS REQUIRED
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:PROPELLER RPM SWITCH|HIGH RPM
+sw_item:TURBOS|POSITION 8
+sw_item:ENGINE 1|SET 2000 RPM
+sw_item:ENGINE 1 MAGNETOS|CHECK
+sw_item:PROPELLER RPM|DOWN 200 RPM, THEN HIGH RPM
+sw_item:ENGINE 1 THROTTLE|FULL, 47 IN AND 2600 RPM
+sw_item:TURBOS|ZERO, LOOK FOR MANIFOLD PRESSURE DROP
+sw_item:ENGINE 1 THROTTLE|IDLE, THEN 1200 RPM
+sw_item:ENGINES 2, 3, 4|REPEAT MAGNETO CHECKS
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:FLAPS|25 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:TURBOS|POSITION 8
+sw_item:PROPELLERS|HIGH RPM
+sw_item:ALTIMETERS L AND R|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:WINDOWS AND HATCHES|SECURE
+sw_item:ENGINE TEMPERATURES AND PRESSURES|IN LIMITS
+sw_itemvoid:Oil 40 C minimum, CHT 260 C maximum
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:LANDING LIGHTS|ON
+sw_item:COWL FLAPS|BELOW 15 DEG
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:TOE BRAKES|HOLD
+sw_item:THROTTLES|SMOOTHLY TO 40 IN
+sw_item:TOE BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLES|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_itemvoid:Take-off at 115-130 MPH, 47.5 in, 2600 RPM
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:TOE BRAKES|APPLY
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:GEAR WARNING LAMP|OFF
+sw_item:FLAPS AT 160 MPH AND 500 FT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:MANIFOLD PRESSURE|43 IN
+sw_item:ENGINE RPM|2400 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2300|2500)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:2300|2500)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[2]:2300|2500)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[3]:2300|2500)
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETERS L AND R|STANDARD
+sw_item:AUXILIARY POWER UNIT|OFF
+sw_item:CLIMB SPEED|195 MPH
+sw_item:COWL FLAPS|CLOSE AS CHT PERMITS
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:MIXTURE LEVERS|LEAN AND LOCKED
+sw_item:THROTTLES|35 IN
+sw_item:PROPELLERS|2200 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2100|2300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:2100|2300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[2]:2100|2300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[3]:2100|2300)
+sw_item:AUTOPILOT|ON
+sw_item:AIRSPEED|220 MPH
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:CREW|PREPARE TO LAND
+sw_item:ALTIMETERS L AND R|SET QFE
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:TURRETS|STOWED
+sw_item:HYDRAULIC PRESSURE|900-1000 PSI
+sw_item:MIXTURE LEVERS|RICH AND LOCKED
+sw_item:PROPELLERS|2400 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2300|2500)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:2300|2500)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[2]:2300|2500)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[3]:2300|2500)
+sw_item:LANDING LIGHTS|ON
+sw_itemvoid:Gear extension below 180 MPH
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_itemvoid:Flaps 25 below 220 MPH, full below 180 MPH
+sw_item:FLAPS|25 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:TURBOS|POSITION 8
+sw_itemvoid:Enter downwind at 150 MPH
+sw_item:DOWNWIND|ENTERED
+sw_continue:Final Approach
+
+sw_checklist:Final Approach:11 Final Approach
+sw_itemvoid:Keep 30 MPH above stall speed
+sw_item:LANDING GEAR|DOWN, 3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:APPROACH SPEED|130 MPH
+sw_item:FLAPS|FULL DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING SPEED|100-120 MPH
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF
+sw_item:PROPELLER SWITCHES|HIGH RPM
+sw_item:TURBOS|OFF
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:HYDRAULIC PRESSURE|900-1000 PSI
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BOMB DOORS|OPEN
+sw_item:MIXTURE LEVERS|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:PITOT HEAT AND ANTI-ICE|OFF
+sw_item:RADIOS AND LIGHTS|OFF
+sw_item:FLIGHT CONTROLS|LOCKED
+sw_item:ALL SWITCHES|OFF
+sw_item:BATTERY MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_itemvoid:Affected engine only
+sw_item:THROTTLE|IDLE
+sw_item:PROPELLER|FEATHER
+sw_item:MIXTURE LEVER|CUTOFF
+sw_item:FUEL SHUT-OFF SWITCH|OFF
+sw_item:BOOSTER PUMP SWITCH|OFF
+sw_item:COWL FLAPS|10 DEG
+sw_item:MAGNETO SWITCH|OFF
+sw_item:FIRE EXTINGUISHER|DEPLOY
+sw_item:CREW|PREPARE TO LAND
+sw_item:AIRCRAFT|LAND
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:ALL THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE LEVERS ALL ENGINES|CUTOFF
+sw_item:FUEL SHUT-OFF SWITCHES|ALL OFF
+sw_item:BOOSTER PUMP SWITCHES|ALL OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[2]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[3]:0)
+sw_item:COWL FLAPS|10 DEG
+sw_item:MAGNETO SWITCHES|ALL OFF:(sim/cockpit2/engine/actuators/ignition_key[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[1]:0)&&(sim/cockpit2/engine/actuators/ignition_key[2]:0)&&(sim/cockpit2/engine/actuators/ignition_key[3]:0)
+sw_item:FIRE EXTINGUISHER, AFFECTED ENGINE|DEPLOY
+sw_item:ALL SWITCHES|OFF
+sw_item:BATTERY MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:CREW|EVACUATE
+sw_item:TOWER|REQUEST ASSISTANCE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Stall, flaps up, sea level 105 MPH
+sw_itemvoid:Gear extension max 180 MPH
+sw_itemvoid:Flaps 25 max 220 MPH, full flaps max 180 MPH
+sw_itemvoid:Climb 195 MPH, downwind 150 MPH, approach 130 MPH
+sw_itemvoid:Maximum speed 357 MPH
+sw_item:SPEEDS|READ

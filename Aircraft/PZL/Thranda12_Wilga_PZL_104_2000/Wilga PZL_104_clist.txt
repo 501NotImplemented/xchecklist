@@ -1,0 +1,201 @@
+# PZL-104 Wilga 2000 - interactive checklist for Xchecklist
+# Source: Thranda Wilga PZL-104 2000 checklist (objects/ThrandaPad/Apps/CHKLST/checklist.txt)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Wilga PZL_104.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:DOORS|CLOSED AND LOCKED
+sw_item:ENGINE COOLING SHUTTER|AS REQUIRED
+sw_item:EMERGENCY AIR INTAKE|CLOSED
+sw_item:RADIO EQUIPMENT SWITCH|OFF
+sw_item:BATTERY SWITCH|ON
+sw_item:ANTI-COLLISION STROBE|ON
+sw_item:PROPELLER|MAX RPM
+sw_item:FUEL SELECTOR|L, L+R OR R
+sw_item:THROTTLE|1/4 TRAVEL:sim/cockpit2/engine/actuators/throttle_ratio_all:0.15|0.35
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:ENGINE PRIMING|EXECUTE
+sw_item:PROPELLER AREA|FREE
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IGNITION SWITCH|L+R
+sw_item:MIXTURE|SLOWLY RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1200
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:38|63
+sw_item:FUEL PRESSURE|CHECK
+sw_item:GENERATOR|ON
+sw_item:RADIO EQUIPMENT SWITCH|ON
+sw_continue:Warm-up And Power Check
+
+sw_checklist:Warm-up And Power Check:2 Warm-up And Power Check
+sw_item:ENGINE COOLING SHUTTER|AS REQUIRED
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|MAX RPM
+sw_item:THROTTLE|1000 TO 1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:950|1250
+sw_item:WARM UP|OIL 59 C AND CHT 65 C
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:THROTTLE|1000 TO 1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:950|1250
+sw_item:MANIFOLD PRESSURE|LOWEST GIVING 2575 RPM
+sw_item:PROPELLER|MIN RPM, VERIFY DROP
+sw_item:PROPELLER|MAX RPM
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION SWITCH|L, CHECK RPM DROP
+sw_item:IGNITION SWITCH|R, CHECK RPM DROP
+sw_item:IGNITION SWITCH|L+R
+sw_item:GENERATOR LAMP|OUT
+sw_item:VOLTAGE|ABOUT 27.5 V
+sw_item:VACUUM|4.5 TO 5.5 IN HG
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:DOOR LOCKS|CHECK
+sw_item:ANTI-COLLISION STROBE|ON
+sw_item:LIGHTING|AS REQUIRED
+sw_item:TAXI AREA|CHECK
+sw_item:RADIOS|SET AS REQUIRED
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:BRAKES|CHECK
+sw_item:CONTROL STICK|FULL AFT DURING TAXI
+sw_item:STEERING|RUDDER, THEN BRAKES
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:ELEVATOR TRIM|WITHIN WHITE SECTOR
+sw_item:FLAPS|TAKEOFF 21 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:ENGINE COOLING SHUTTER|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:MAGNETOS|L+R
+sw_item:PROPELLER|MAX RPM
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR AND QUANTITY|SET, CHECK
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:LANDING LIGHTS|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|SMOOTHLY MAX POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:30 KT|STICK FORWARD, RAISE TAIL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=30
+sw_item:50 KT|LIFT OFF:sim/flightmodel/failures/onground_any:0
+sw_item:68 KT|FLAPS RETRACT:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=66)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:BEST RATE OF CLIMB|73 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:69|85
+sw_item:ENGINE TEMPERATURES|MONITOR
+sw_item:AUXILIARY FUEL PUMP|OFF AT SAFE ALTITUDE
+sw_item:LANDING LIGHTS|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:ENGINE POWER|SET
+sw_item:ENGINE PARAMETERS|MONITOR
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:MIXTURE|LEAN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:ENGINE POWER|REDUCE
+sw_item:COOLING SHUTTER|KEEP CHT ABOVE 65 C
+sw_item:MIXTURE|ENRICHEN
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR|L+R OR FULLEST TANK
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:LANDING LIGHTS|ON
+sw_item:APPROACH SPEED|70 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<75
+sw_item:FLAPS|LANDING 44 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FINAL APPROACH SPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|69
+sw_item:PROPELLER|FULL FORWARD
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_item:THROTTLE BELOW 50 FT|REDUCE
+sw_item:TOUCHDOWN|3 POINT, 54 KT:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONTROL STICK|FULL AFT
+sw_item:DIRECTION|MAINTAIN
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE COOLING SHUTTER|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:LANDING LIGHTS|OFF
+sw_item:ANTI-COLLISION STROBES|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:ENGINE COOLING SHUTTER|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:PROPELLER|FULL FORWARD
+sw_item:THROTTLE|IDLE UNTIL CHT DROPS:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AUXILIARY FUEL PUMP|OFF
+sw_item:RADIO EQUIPMENT SWITCH|OFF
+sw_item:MIXTURE|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:IGNITION SWITCH|OFF
+sw_item:FUEL SELECTOR|OFF
+sw_item:ELECTRIC SWITCHES|OFF
+sw_item:GENERATOR AND BATTERY|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:SPEED|65 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=64
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE POWER|SET TO CLIMB
+
+sw_checklist:Power Loss After Lift-off:E Power Loss After Lift-off
+sw_item:LAND|STRAIGHT AHEAD, AVOID OBSTACLES
+sw_item:FUEL SELECTOR|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:GENERATOR AND BATTERY|OFF
+
+sw_checklist:Power Loss In Flight:E Power Loss In Flight
+sw_item:BEST GLIDE|73 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:69|78
+sw_item:FUEL PRESSURE|CHECK
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETO SWITCH|CHECK
+sw_item:IF INOPERATIVE|LAND IN SAFE TERRAIN
+
+sw_checklist:Engine Start In Flight:E Engine Start In Flight
+sw_item:BEST GLIDE|73 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:69|78
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:THROTTLE|1/4 OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.15|0.35
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETO SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|AS REQUIRED
+sw_item:FUEL AND OIL PRESSURE|CHECK
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:HEATING AND VENTILATION|OFF
+sw_item:MIXTURE|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETO SWITCH|OFF
+sw_item:GENERATOR AND BATTERY|OFF
+sw_item:FIRE EXTINGUISHER|USE IF NECESSARY
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Lift-off 50 kt, flaps up 68 kt
+sw_itemvoid:Best rate 73 kt, best angle 63 kt
+sw_itemvoid:Approach 70 kt, final 65 kt, touchdown 54 kt
+sw_itemvoid:Best glide 73 kt
+sw_item:SPEEDS|READ

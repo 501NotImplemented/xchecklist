@@ -1,0 +1,165 @@
+# Blackburn Beverley C.1 - interactive checklist for Xchecklist
+# Source: Beverley Pilot's Notes AP 4512A (1960-61), Parts III and IV, Limitations_Normal_Chklst.pdf in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: BeverleyCMk1.acf
+
+sw_checklist:Pre-Starting:1 Pre-Starting
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:NO 2 TANK COCKS|OPEN
+sw_item:NO 1, 3, 4 TANK COCKS|SHUT
+sw_item:CROSS-FEED COCK|SHUT
+sw_item:FUEL CUT-OFF SWITCHES|STOP
+sw_item:MASTER FUEL COCKS|ON
+sw_item:OIL COOLER SHUTTERS|SET FOR STARTING
+sw_item:AIR INTAKE SHUTTERS|AS REQUIRED
+sw_item:RPM LEVERS|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLES|OPEN 1.5 INCH
+sw_item:NO 2 TANK BOOSTER PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[2]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[3]:!0)
+sw_item:FLIGHT INSTRUMENT SWITCH|ON
+sw_item:IGNITION SWITCHES|ON
+sw_continue:Engine Start 4 3 2 1
+
+sw_checklist:Engine Start 4 3 2 1:2 Engine Start 4 3 2 1
+sw_item:ENGINE PRIMING SWITCH|SELECT AND PRIME
+sw_item:STARTER|PRESS
+sw_item:BOOSTER COIL AFTER 1 REV|PRESS
+sw_item:FUEL CUT-OFF AT 400-500 RPM|RUN
+sw_item:OIL PRESSURE|RISING
+sw_item:ALL ENGINES|1200 RPM:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)&&(sim/flightmodel/engine/ENGN_running[3]:1)
+sw_continue:After Starting
+
+sw_checklist:After Starting:3 After Starting
+sw_item:OIL PRESSURES|NORMAL:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:80|110)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:80|110)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[2]:80|110)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[3]:80|110)
+sw_item:PRIMING SELECTOR|OFF
+sw_item:HYDRAULIC INDICATORS|BLACK
+sw_item:EXTERNAL POWER|REMOVED
+sw_item:MAIN INVERTER INDICATOR|BLACK
+sw_item:BRAKE PRESSURE|CHECK
+sw_item:FLYING CONTROLS|UNLOCK, FULL MOVEMENT
+sw_item:AUTOPILOT|FUNCTIONAL CHECK
+sw_item:CROSS-FEED, FUEL PRESSURE|CHECK
+sw_continue:Pre-Taxy
+
+sw_checklist:Pre-Taxy:4 Pre-Taxy
+sw_item:TAXY CLEARANCE|OBTAINED
+sw_item:ALTIMETERS|SYNCHRONISED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:DOORS AND STEPS|CLOSED, IN
+sw_item:COMPASS|SYNCHRONISED
+sw_item:BRAKE PRESSURE|CHECK
+sw_item:TILLER|UNSTOWED
+sw_item:PROP INTERRUPTORS|LANDING
+sw_item:NAV LIGHTS|ON, FLASH:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:CHOCKS|REMOVED
+sw_item:BRAKES, STEERING WHILE TAXYING|CHECK
+sw_item:INSTRUMENTS WHILE TAXYING|CHECK
+sw_continue:Engine Run Up
+
+sw_checklist:Engine Run Up:5 Engine Run Up
+sw_item:RPM|1200, CHECK REVERSE PITCH
+sw_item:RPM|1850, EXERCISE RPM CONTROL
+sw_item:FEATHERING|CHECK
+sw_item:POWER|PLUS 10 PSI, 2400 RPM
+sw_item:MAGNETOS|MAX DROP 35 PSI TORQUE
+sw_item:SLOW RUNNING|CHECK
+sw_item:RPM|1200
+sw_continue:Pre-Takeoff
+
+sw_checklist:Pre-Takeoff:6 Pre-Takeoff
+sw_item:TRIMS|SET
+sw_item:TEMPERATURES|NORMAL
+sw_item:IGNITION SWITCHES|ON
+sw_item:WATER METHANOL|ON
+sw_item:RPM LEVERS|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:PROP INTERRUPTORS|TAKEOFF
+sw_item:OIL AND BRAKE PRESSURES|NORMAL
+sw_item:PRESSURE HEAD HEATER|AS REQUIRED
+sw_item:FUEL CONTENTS, COCKS, PUMPS|CHECK
+sw_item:FLAPS|MAX LIFT:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:COMPASS|SYNCHRONISED
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:OIL COOLER SHUTTERS|TAKEOFF
+sw_item:GENERATORS|ON AND CHARGING:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)&&(sim/cockpit2/electrical/generator_on[2]:1)&&(sim/cockpit2/electrical/generator_on[3]:1)
+sw_item:CONTROLS|UNLOCKED AND CHECKED
+sw_item:HATCHES, HARNESSES|CLOSED, SECURE
+sw_item:ANTI-COLLISION LIGHTS|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLES|TAKEOFF BOOST:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:DIRECTION|NOSEWHEEL TO 50 KT, THEN RUDDER
+sw_item:UNSTICK|95-105 KT BY WEIGHT:sim/flightmodel/failures/onground_any:0
+sw_item:SAFETY SPEED, MAX LIFT FLAP|95 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=95
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:8 After Takeoff
+sw_item:CLIMB POWER|PLUS 10 PSI, 2500 RPM
+sw_item:WATER METHANOL|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TEMPERATURES, PRESSURES|NORMAL
+sw_item:CABIN SIGNS|OFF
+sw_item:CLIMB SPEED|115-125 KT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:CRUISE POWER|2100 RPM ECONOMICAL
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Airfield Approach
+
+sw_checklist:Airfield Approach:9 Airfield Approach
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:COMPASS|MAGNETIC
+sw_item:PROP DE-ICER ALTERNATOR|OFF
+sw_item:FUEL CONTENTS, COCKS, PUMPS|CHECK
+sw_item:WEIGHT, THRESHOLD SPEED|CHECK
+sw_item:HARNESSES|SECURE
+sw_item:CABIN SIGNS|ON
+sw_continue:Pre-Landing
+
+sw_checklist:Pre-Landing:10 Pre-Landing
+sw_item:TILLER|OUT AND CENTRAL
+sw_item:AIR INTAKE SHUTTERS|AS REQUIRED
+sw_item:RPM LEVERS|2400 RPM
+sw_item:FUEL|CHECKED
+sw_item:FLAPS|MAX LIFT:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:OIL COOLER SHUTTERS|SET
+sw_item:BRAKES|OFF, PRESSURE CHECKED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FINAL TURN|125 KT
+sw_item:FLAPS|DOWN AS REQUIRED
+sw_item:THRESHOLD 105000 LB / 135000 LB|95 / 110 KT
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:TRIMS|NEUTRAL
+sw_item:RPM LEVERS|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:PROP INTERRUPTORS|LANDING
+sw_item:FLAPS|AS REQUIRED
+sw_item:PRESSURE HEAD HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:NO 2 BOOSTER PUMPS|ON
+sw_item:OIL COOLER SHUTTERS|SET
+sw_item:ANTI-COLLISION LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:BRAKE PRESSURE|CHECK
+sw_continue:Dispersal
+
+sw_checklist:Dispersal:12 Dispersal
+sw_item:NOSE WHEEL|STRAIGHT
+sw_item:NAV LIGHTS|STEADY
+sw_item:CONTROLS|LOCKED
+sw_item:RADIO AND RADAR|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:FUEL CUT-OFF, ENGINES|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:IGNITION SWITCHES|OFF:(sim/cockpit2/engine/actuators/ignition_key[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[1]:0)&&(sim/cockpit2/engine/actuators/ignition_key[2]:0)&&(sim/cockpit2/engine/actuators/ignition_key[3]:0)
+sw_item:BOOSTER PUMPS, TANK COCKS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[2]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[3]:0)
+sw_item:FLIGHT INSTRUMENT SWITCH|OFF
+sw_item:CHOCKS|IN POSITION
+sw_item:ELECTRICAL SERVICES|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:FEATHERING BUTTON|PRESS
+sw_item:FUEL CUT-OFF|STOP
+sw_item:ENGINE MASTER FUEL COCK|OFF
+sw_item:FEATHERING BUTTON|CHECK OUT
+sw_item:OIL COOLER SHUTTER|SHUT
+sw_item:PROP DE-ICING ISOLATION|OFF
+sw_item:THROTTLE|AS REQUIRED
+sw_itemvoid:If prop still turns, rpm lever feather, ignition off

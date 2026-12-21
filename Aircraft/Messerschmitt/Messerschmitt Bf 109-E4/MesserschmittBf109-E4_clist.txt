@@ -1,0 +1,128 @@
+# Messerschmitt Bf 109 E-4 - interactive checklist for Xchecklist
+# Source: Original German operating manual Me 109 with DB 601, pp 2-10, plus the XP12 manual of the aircraft
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MesserschmittBf109-E4.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:GEAR SWITCH|NEUTRAL
+sw_item:ELECTRICS|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL COCK|OPEN
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL PUMP|MIN 0.5 ATU
+sw_item:PRIMER|2 TO 3 STROKES
+sw_itemvoid:Cold engine 4 to 5, warm engine 1 to 2
+sw_item:IGNITION|M1+2:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER|ENGAGE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|6 TO 8 ATU WITHIN 5 SEC OR STOP
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:2 Warm-up
+sw_item:RADIATOR FLAPS|AS REQUIRED
+sw_item:OIL COOLER|CLOSED IF COLD
+sw_item:ENGINE SPEED|MAX 1000 RPM AT FIRST
+sw_item:OIL PRESSURE|5 TO 6 ATU
+sw_item:IGNITION|CHECK
+sw_item:AT 1400 RPM|CHECK FUEL PUMPS P1 AND P2
+sw_item:AT 1900 RPM|CHECK ELECTRICS
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:TRIM|TAIL HEAVY
+sw_item:PROPELLER PITCH|12 O CLOCK
+sw_item:RADIATORS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:OIL TEMPERATURE|MIN 30 C
+sw_item:COOLANT|MAX 80 C
+sw_item:BRAKES|HOLD, STICK BACK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:THROTTLE|2200 TO 2250 RPM, 1.35 ATA
+sw_item:OIL PRESSURE|2.5 TO 6 ATU
+sw_item:FUEL PRESSURE|1.1 TO 1.5 ATU
+sw_item:MAGNETOS|CHECK, MAX DROP 50 RPM
+sw_item:COOLANT|MAX 94 C
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:CANOPY|CLOSED AND LATCHED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:FUEL COCK|OPEN
+sw_item:RADIATORS AND OIL COOLER|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:ELECTRICS|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GAUGES|CHECK
+sw_item:PROPELLER PITCH|12 O CLOCK
+sw_item:GEAR LAMPS|GREEN
+sw_item:STABILIZER|0 TO +1 DEG
+sw_item:PITOT HEAT|ON IF HUMID OR BELOW 0 C
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.85
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:ACCELERATE|250 KM/H (135 KT)
+sw_item:LANDING GEAR|UP, MAX 220 KM/H (119 KT):(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+sw_item:FLAPS|FULLY UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|SET
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:CLIMB SPEED|250 KM/H (135 KT) AT SEA LEVEL
+sw_itemvoid:236 km/h at 2000 m, 222 at 4000 m, 208 at 6000 m
+sw_item:RADIATORS|AS REQUIRED
+sw_item:COOLANT|60 TO 100 C
+sw_item:OIL INLET|30 TO 75 C
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:RADIATORS|HALF CLOSED
+sw_item:COOLANT AND OIL|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:AIRSPEED|220 KM/H (119 KT)
+sw_item:PROPELLER PITCH|12 O CLOCK
+sw_item:LANDING GEAR|DOWN, GREEN LAMPS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+sw_item:FLAPS|FULL, 40 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:TRIM|SET
+sw_item:GEAR HORN|SILENT
+sw_item:APPROACH SPEED|150 KM/H (81 KT)
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.85
+sw_item:AIRSPEED|MAX 250 KM/H (135 KT)
+sw_item:FLAPS|RAISE SLOWLY AT HEIGHT
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:THROTTLE|IDLE ABOUT 3 MIN:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:COOLANT|80 C OR LESS
+sw_item:MAGNETOS|M2, M1, THEN 0:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL COCK|CLOSED
+sw_item:ELECTRICS|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Emergency Gear Extension:E Emergency Gear Extension
+sw_item:GEAR SWITCH|DOWN (AUS)
+sw_item:EMERGENCY HANDLE|PULL
+sw_item:SIDESLIP|LEFT AND RIGHT TO LOCK
+sw_item:GEAR LAMPS|GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+
+sw_checklist:Landing With Engine Out:E Landing With Engine Out
+sw_item:AIRSPEED|200 KM/H (108 KT)
+sw_item:PROPELLER|FEATHER
+sw_item:FLAPS|FULL BELOW 1000 M
+sw_item:LANDING GEAR|EMERGENCY DOWN, UP ON BAD GROUND
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL COCK|CLOSED
+sw_item:ELECTRICS|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:GEAR OPERATION MAX 119 KT|READ
+sw_item:GEAR DOWN MAX 189 KT|READ
+sw_item:FLAPS MAX 135 KT|READ
+sw_item:CLIMB 135 KT|READ
+sw_item:APPROACH 81 KT|READ
+sw_item:DIVE MAX 405 KT|READ

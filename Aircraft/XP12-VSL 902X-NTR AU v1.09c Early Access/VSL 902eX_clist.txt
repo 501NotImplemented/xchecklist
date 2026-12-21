@@ -1,0 +1,98 @@
+# VSKYLABS 902X-NTR (MD 902 class) - interactive checklist for Xchecklist
+# Source: VSKYLABS 902X-NTR POH.pdf (aircraft folder), abbreviated checklist (MD902 reference)
+# Note: The manual is marked work in progress and has no emergency procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL 902eX.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|CHECK:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:ROTOR BRAKE|STOWED:sim/cockpit2/switches/rotor_brake:0
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:TWISTGRIPS|ALIGNED WITH INDEX
+sw_item:LANDING / HOVER LIGHTS|OFF
+sw_item:KEY SWITCH|ON
+sw_item:UTILITY PANEL SWITCHES|OFF EXCEPT VSCS ON
+sw_item:LEFT AND RIGHT GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:POWER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:LEFT AND RIGHT BOOST|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:FUEL SHUTOFFS|ON, COVERS CLOSED
+sw_item:ENGINE SWITCHES|BOTH OFF
+sw_item:EXTENDED TANKS PRESS|OFF, 902EX ONLY
+sw_continue:Power On
+
+sw_checklist:Power On:2 Power On
+sw_item:POWER|BAT ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ANNUNCIATORS|CHECK BIT
+sw_item:FUEL QUANTITY|CHECK
+sw_item:DISPLAY BY EXCEPTION|AS DESIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:LEFT BOOST|ON, CHECK IIDS:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:EEC MAN INDICATORS|OFF
+sw_item:LEFT ENGINE|IDLE, STABILIZED:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:LEFT ENGINE|FLY AS REQUIRED
+sw_item:IIDS|NORMAL INDICATIONS
+sw_item:RIGHT BOOST|ON, CHECK IIDS:sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0
+sw_item:RIGHT ENGINE|IDLE, STABILIZED:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:IIDS|NORMAL INDICATIONS
+sw_itemvoid:Either engine may be started first
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:LEFT AND RIGHT ENGINE|FLY
+sw_item:EXTENDED TANKS PRESS|BOTH ON, 902EX ONLY
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CYCLIC|CHECK RESPONSE
+sw_item:COLLECTIVE FRICTION|AS DESIRED
+sw_item:IIDS DISPLAYS|CHECK ADVISORIES
+sw_item:UTILITY PANEL SWITCHES|AS REQUIRED
+sw_item:HOVER AREA AND TAKEOFF PATH|CLEAR
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:HOVER|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:HOVER TORQUE|NOTED
+sw_item:TAKEOFF POWER|MAX 10 PERCENT ABOVE HOVER
+sw_itemvoid:Best rate of climb 65-75 kt
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:IPS SWITCH|OFF IF CONDITIONS PERMIT
+sw_item:AIRSPEED|MAX CRUISE ABOUT 131 KT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:8 Approach and Landing
+sw_itemvoid:NACA doors close automatically at 47 KIAS and below
+sw_item:NOSE ATTITUDE|BELOW 9 DEG 40 MIN NOSE UP
+sw_item:TOUCHDOWN|RUNNING LANDING MAX 30 KT:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|LOWER SLOWLY:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|TRIM NEUTRAL
+sw_item:PEDALS|NEUTRAL
+sw_item:LEFT AND RIGHT ENGINE|IDLE
+sw_item:EXTENDED TANKS PRESS|OFF, 902EX ONLY
+sw_item:UNNECESSARY ELECTRICS|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:IPS|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:LEFT AND RIGHT ENGINE|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:IIDS|NORMAL INDICATIONS
+sw_item:ROTOR BRAKE|APPLY BELOW 70 PERCENT NR:sim/cockpit2/switches/rotor_brake:1
+sw_item:POWER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Best rate 65-75 kt, max cruise about 131 kt
+sw_itemvoid:Max dash about 135 kt, Vne about 140 kt
+sw_item:SPEEDS|READ

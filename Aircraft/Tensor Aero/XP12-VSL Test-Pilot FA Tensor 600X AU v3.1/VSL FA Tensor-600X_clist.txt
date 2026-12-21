@@ -1,0 +1,145 @@
+# FA Tensor 600X - interactive checklist for Xchecklist
+# Source: VSKYLABS FA Tensor 600X POH.pdf (aircraft folder), emergency and normal procedures
+# Note: Gyroplane. Speeds in km/h as in the source; 60 km/h is about 32 kt, 90 km/h about 49 kt
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL FA Tensor-600X.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|CLOSED, LOCKED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:PARKING BRAKE|PULLED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ROTOR BRAKE|OFF
+sw_item:PEDALS AND CONTROLS|FREE
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:THROTTLE|FREE, IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ALL SWITCHES|OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL TANK SELECTOR|ON
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:IGNITERS|BOTH ON
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STARTER|ENGAGE, MAX 10 SECONDS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:OIL PRESSURE|BUILDS UP
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:PARKING BRAKE|APPLY:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:WARM UP|2000-2500 RPM
+sw_item:ENGINE INDICATIONS|WITHIN LIMITS
+sw_item:IGNITERS AT 4000 RPM|MAX DROP 300, MAX DIFF 115
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:WARNING LIGHTS|MONITOR
+sw_item:FUEL BOOST PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:DOORS|CLOSED, LOCKED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:WIND|CHECK
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ROTOR BRAKE|OFF
+sw_item:CONTROLS|FREE, NEUTRAL
+sw_item:PRE-ROTATOR|ENGAGE
+sw_item:THROTTLE|GRADUALLY TO 1500 RPM
+sw_item:ROTOR RPM|ABOVE MID YELLOW / GREEN
+sw_item:PRE-ROTATOR|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|GRADUALLY FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:STICK|GRADUALLY BACK
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:SPEED BEFORE CLIMB|60 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=32
+sw_item:GEAR|UP WITH POSITIVE CLIMB:sim/flightmodel2/gear/deploy_ratio[0]:<0.01
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:POWER|MAXIMUM TAKEOFF POWER
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CLIMB SPEED|90 KM/H AT SAFE ALTITUDE
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:POWER|MAX CONTINUOUS OR LESS
+sw_item:TRIM|ADJUST
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Approach
+
+sw_checklist:Descent and Approach:8 Descent and Approach
+sw_item:POWER|REDUCE
+sw_item:SPEED|ABOVE 60 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>32
+sw_item:FUEL BOOST PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:WARNING LIGHTS|CHECK
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:GEAR|DOWN BEFORE FINAL:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:GEAR|CONFIRM DOWN:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_itemvoid:Start initial flare at about 20 ft AGL
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:STICK|HOLD AFT WHILE SLOWING
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:ROTOR DISC|LEVEL
+sw_item:ROTOR RPM|BELOW YELLOW ARC
+sw_item:TAXI|WALKING SPEED
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:ROTOR BRAKE|ON WHEN BLADES ARE VISIBLE
+sw_item:FUEL BOOST PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:COOL DOWN|2000 RPM FOR 2 MIN
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:IGNITERS|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL TANK SELECTOR|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:CLIMB SPEED|ABOVE 60 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=32
+
+sw_checklist:Engine Failure Below 150 Ft:E Engine Failure Below 150 Ft
+sw_item:NOSE|LOWER IMMEDIATELY TO GLIDE
+sw_item:LANDING|STRAIGHT AHEAD, NO TURN BACK
+sw_item:AIRSPEED|MAINTAIN UNTIL FLARE
+
+sw_checklist:Engine Failure Above 150 Ft:E Engine Failure Above 150 Ft
+sw_item:GLIDE SPEED|39 KT, ABOUT 75 KM/H
+sw_item:LANDING SITE|SELECT, INTO WIND
+sw_item:AIR RESTART|IF TIME ALLOWS
+sw_item:AIRSPEED|ABOVE 60 KM/H FOR FLARE
+sw_item:MASTER SWITCH|OFF BEFORE TOUCHDOWN:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Air Restart:E Air Restart
+sw_item:FUEL TANK SELECTOR|OPEN
+sw_item:FUEL BOOST PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:IGNITERS|BOTH ON
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:WARM UP|BEFORE FULL POWER IF POSSIBLE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Min climb and approach 60 km/h, climb 90 km/h
+sw_itemvoid:Glide 39 kt, about 75 km/h, ratio up to 1 to 4.5
+sw_item:SPEEDS|READ

@@ -1,0 +1,172 @@
+# Piper PA-22 Tri-Pacer - interactive checklist for Xchecklist
+# Source: Alabeo PA-22 Tri-Pacer Normal Procedures, Emergency Procedures and performance PDFs (aircraft folder)
+# Note: Speeds knots, MPH in brackets
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: PA_22_Tri_Pacer.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:AVIONICS|OFF
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PRIMER|3-5 STROKES BELOW 40 F
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|SLIGHTLY OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.35
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MAGNETOS|LEFT OR BOTH
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LIGHTS|AS REQUIRED
+sw_item:AVIONICS|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Taxi
+
+sw_checklist:Taxi:2 Taxi
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:GYRO INSTRUMENTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|PROPER TANK
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:INSTRUMENTS|SET
+sw_item:MIXTURE|BEST POWER
+sw_item:PRIMER|LOCKED
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK
+sw_item:CARBURETOR HEAT|TEST
+sw_item:GYROS AND AMMETER|CHECK
+sw_item:OIL PRESSURE AND TEMPERATURE|GREEN
+sw_item:THROTTLE|IDLE CHECK:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FLAPS|AS REQUIRED
+sw_item:MIXTURE|BEST POWER
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:HEADING INDICATOR|SET
+sw_item:DOORS|LATCHED
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL, 2700 RPM MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:OIL PRESSURE|CHECK
+sw_item:ROTATE|48 KT (55 MPH):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=47
+sw_item:BEST RATE CLIMB|73 KT (84 MPH):(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=69)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:CLIMB SPEED|87 KT (100 MPH):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:TAXI AND LANDING LIGHTS|OFF:(sim/cockpit2/switches/taxi_light_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:POWER|SET
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:HEADING INDICATOR|RESET
+sw_item:FUEL SELECTOR|PROPER TANK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:MIXTURE|RICHEN
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:HEADING INDICATOR|RESET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:MIXTURE|BEST POWER
+sw_item:FUEL SELECTOR|PROPER TANK
+sw_item:FLAPS|AS REQUIRED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|65 KT (75 MPH):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:58|72
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:STROBES|OFF
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TRIM|TAKEOFF
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF
+sw_item:MIXTURE|FULL LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:LIGHTS|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:POSITIVE RATE|CONFIRM:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:FLAPS|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:MASTER AND MAGNETOS|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[0]:0)
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|BEST GLIDE
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:LANDING SITE|SELECT
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR|SWITCH TANKS
+sw_item:PRIMER|LOCKED
+sw_item:MAGNETOS|CHECK
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_itemvoid:No restart
+sw_item:TRANSPONDER|7700
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|AS REQUIRED
+sw_item:MASTER AND MAGNETOS|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[0]:0)
+sw_item:DOOR|UNLATCH
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:STARTER|CONTINUE CRANKING
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MASTER AND MAGNETOS|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[0]:0)
+sw_item:AIRCRAFT|EVACUATE
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:ELECTRICAL SWITCHES|ALL OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:MAGNETOS|ON
+
+sw_checklist:Icing:E Icing
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:CABIN HEAT|MAXIMUM
+sw_item:COURSE|TURN BACK 180 DEG
+sw_item:ENGINE RPM|INCREASE
+sw_item:LANDING|NO FLAPS, FASTER THAN NORMAL
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Knots (MPH)
+sw_itemvoid:Rotate 48 (55), best rate 73 (84), best angle 61 (70)
+sw_itemvoid:Cruise climb 87 (100), final 65 (75)
+sw_itemvoid:Stall with flaps 49 MPH
+sw_item:SPEEDS|READ

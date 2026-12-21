@@ -1,0 +1,101 @@
+# Boeing Stearman PT-17 (Continental R-670) - interactive checklist for Xchecklist
+# Source: T.O. No. 01-70A-1 Pilot's Flight Operating Instructions PT-17, pages 13-14, scan in the aircraft folder
+# Note: Speeds are in mph
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Stearman_75.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:IGNITION SWITCH|OFF
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|FULL LEAN
+sw_item:CARBURETOR AIR|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL|ON
+sw_item:CARBURETOR AIR|FULL COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|1/2 INCH OPEN
+sw_item:PRIMER|2 TO 4 STROKES
+sw_item:STARTER|ENERGIZE
+sw_item:IGNITION SWITCH|BOTH
+sw_item:STARTER|ENGAGE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:3 Warm-up
+sw_item:THROTTLE|700 RPM
+sw_item:OIL PRESSURE WITHIN 30 SECONDS|REGISTERING
+sw_item:CARBURETOR AIR|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:OIL TEMPERATURE FOR TAXI|20-40 C
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:OIL TEMPERATURE|40-90 C
+sw_item:THROTTLE|1200-1500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1200|1500
+sw_item:MAGNETOS|DROP MAX 50 RPM
+sw_itemvoid:Not more than 15 seconds on either magneto
+sw_item:IGNITION SWITCH|BOTH
+sw_item:OIL PRESSURE|60-90 PSI
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PITCH CONTROL|UNLOCKED, FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FREE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:ELEVATOR TRIM TAB|NEUTRAL
+sw_item:MIXTURE|FULL RICH
+sw_item:CARBURETOR AIR|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ALTIMETER, CLOCK, AIRSPEED|CHECK
+sw_item:OIL PRESSURE|60-90 PSI
+sw_item:OIL TEMPERATURE|40-90 C, DESIRED 70 C
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_itemvoid:Ground rpm about 1650; avoid 1500-1750 rpm
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Initial rate of climb 850 fpm at sea level
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):7 Before Landing (generic)
+sw_item:APPROACH SPEED|1.3 VSO = 62 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:55|77
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):8 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:THROTTLE|IDLE ABOUT 500 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL|OFF
+sw_item:IGNITION SWITCH|OFF
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|LOCKED
+
+sw_checklist:Engine Failure on Takeoff:E Engine Failure on Takeoff
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:GLIDE|75 MPH
+sw_item:LAND|STRAIGHT AHEAD
+
+sw_checklist:Engine Failure in Flight:E Engine Failure in Flight
+sw_item:GLIDE|75 MPH
+sw_item:LANDING AREA|SELECT, INTO THE WIND
+sw_item:IGNITION SWITCH|OFF
+sw_item:FUEL|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Stall 55 mph, glide 75 mph, never exceed 186 mph
+sw_itemvoid:Snap rolls max 106 mph, slow rolls max 124 mph
+sw_itemvoid:No inverted flight, inverted spins or outside loops
+sw_item:SPEEDS|READ

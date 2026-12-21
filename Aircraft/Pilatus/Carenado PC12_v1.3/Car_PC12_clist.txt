@@ -1,0 +1,216 @@
+# Pilatus PC-12 - interactive checklist for Xchecklist
+# Source: Carenado PC-12 Normal Procedures pp 6-25 and Emergency Procedures pp 2-9
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Car_PC12.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:EXTERNAL POWER|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:GENERATORS|OFF
+sw_item:AVIONICS BUS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:STANDBY BUS|ON
+sw_item:EXTERNAL LIGHTS|OFF
+sw_item:FUEL PUMPS AND IGNITION|AUTO
+sw_item:DE-ICING AND INERTIAL SEPARATOR|OFF
+sw_item:ECS|OFF
+sw_item:CABIN PRESSURE|AUTO
+sw_item:CABIN CONTROLLER|CRUISE ALTITUDE + 500 FT
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:TRIM AND FLAP INTERRUPT|NORM
+sw_item:MANUAL OVERRIDE|OFF
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT-OFF/FEATHER
+sw_item:FLAPS|0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BATTERIES|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:VOLTAGE|24 V OR MORE
+sw_item:LANDING GEAR|3 GREENS
+sw_item:FUEL QUANTITY|CHECK, LEFT EQUALS RIGHT
+sw_item:FUEL PUMPS|ON, CHECK, THEN AUTO
+sw_item:OXYGEN|ON
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:ENGINE, FIRE AND LAMP TESTS|COMPLETE
+sw_item:PROPELLER AREA|CLEAR
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:STARTER|PUSH 2 SEC
+sw_item:OIL PRESSURE|RISING
+sw_item:NG|STABLE 13 TO 20 PCT
+sw_item:CONDITION LEVER|GROUND IDLE
+sw_item:ITT|MAX 1000 C FOR 5 SEC
+sw_item:NG|ABOVE 50 PCT:sim/cockpit2/engine/indicators/N1_percent[0]:>=50
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:GENERATORS 1 AND 2|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:EXTERNAL POWER|OFF
+sw_item:AVIONICS BUS 1 AND 2|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:STANDBY BUS|OFF
+sw_item:RADIOS|SET
+sw_item:ECS|AUTO
+sw_item:INERTIAL SEPARATOR|OPEN ON UNPAVED SURFACE
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.41
+sw_item:AUTOPILOT AND PUSHER|TEST
+sw_item:WARNING PANEL|NO RED
+sw_item:PROBE HEAT|ON
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:CABIN SIGNS|ON
+sw_item:PROPELLER|AVOID 350 TO 950 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:TAKEOFF POWER|CALCULATE
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FRICTION|SET
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:TRIMS|GREEN RANGE
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.41
+sw_item:CONTROLS|FREE
+sw_item:WARNING PANEL|CHECK
+sw_item:RADIOS|SET
+sw_item:PROBE HEAT|ON
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:TRANSPONDER|ALT
+sw_item:CONDITION LEVER|FLIGHT IDLE
+sw_item:ECS|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:POWER LEVER|SET:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:BRAKES|PRESS
+sw_item:POSITIVE CLIMB|GEAR UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:ABOVE 100 KT|FLAPS 0:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:YAW DAMPER|ON:sim/cockpit2/switches/yaw_damper_on:1
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:AUTOPILOT|AS REQUIRED
+sw_item:CLIMB POWER|SET
+sw_item:ECS|AUTO
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:ALTIMETERS|1013
+sw_item:CABIN DIFFERENTIAL|MAX 5.75 PSI
+sw_item:CRUISE POWER|SET
+sw_item:ENGINE INSTRUMENTS|MONITOR
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:POWER LEVER|AS REQUIRED
+sw_item:CABIN CONTROLLER|FIELD ELEVATION + 500 FT
+sw_item:WINDSHIELD HEAT|AS REQUIRED
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FUEL|CHECK
+sw_item:BELOW 177 KT|GEAR DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:FLAPS|15 DEG, MAX 163 KT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.25
+sw_item:INERTIAL SEPARATOR|AS REQUIRED
+sw_continue:Final
+
+sw_checklist:Final:12 Final
+sw_item:LANDING GEAR|3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:BELOW 130 KT|FLAPS 40 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:CABIN DIFFERENTIAL|ZERO
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:YAW DAMPER|OFF:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVER|GROUND IDLE
+sw_item:BRAKES|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:GO AROUND SWITCH|PRESS
+sw_item:POWER LEVER|SET:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:AIRSPEED|84 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:FLAPS|15 DEG
+sw_item:AIRSPEED|95 KT
+sw_item:POSITIVE CLIMB|GEAR UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|0 ABOVE 100 KT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:DE-ICING|OFF
+sw_item:TRANSPONDER|STANDBY
+sw_item:WEATHER RADAR|STANDBY
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:POWER LEVER|IDLE FOR 2 MIN:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ECS|OFF
+sw_item:EXTERNAL LIGHTS|OFF
+sw_item:DE-ICING|OFF
+sw_item:CABIN SIGNS|OFF
+sw_item:STANDBY BUS|ON
+sw_item:AVIONICS BUS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GENERATORS|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:CONDITION LEVER|CUT-OFF/FEATHER
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:OXYGEN|OFF
+sw_item:BATTERIES|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:STANDBY BUS|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|40 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AIRSPEED|ABOVE 98 KT FLAPS 15, 84 KT FLAPS 40
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT-OFF/FEATHER
+sw_item:EMERGENCY FUEL SHUTOFF|PULL
+sw_item:MASTER POWER SWITCH|OPERATE AFTER TOUCHDOWN
+sw_itemvoid:Applies with the gear already retracted
+
+sw_checklist:Power Loss:E Power Loss
+sw_item:POWER LEVER|FULL FORWARD
+sw_item:MANUAL OVERRIDE|SLOWLY FORWARD
+sw_item:NG|ABOVE 80 PCT
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:POWER LEVER|MINIMUM REQUIRED
+sw_item:ECS EMERGENCY SHUTOFF|PULL
+sw_item:OXYGEN MASKS|ON
+sw_item:FIRE|CONFIRM
+sw_item:EMERGENCY FUEL SHUTOFF|PULL
+sw_item:CONDITION LEVER|CUT-OFF/FEATHER
+sw_item:EMERGENCY DESCENT|START
+
+sw_checklist:Cockpit Smoke:E Cockpit Smoke
+sw_item:OXYGEN MASKS|ON, 100 PCT
+sw_item:PASSENGER OXYGEN|ON
+sw_item:DESCENT|BELOW 12500 FT
+sw_item:FIRE|EXTINGUISH
+sw_item:ECS EMERGENCY SHUTOFF|PULL
+sw_item:CABIN PRESSURE|DUMP
+
+sw_checklist:Propeller Overspeed:E Propeller Overspeed
+sw_item:ABOVE 1870 RPM|REDUCE POWER
+sw_item:AIRSPEED|120 KT OR LESS
+
+sw_checklist:Speeds:E Speeds
+sw_item:GEAR EXTENSION MAX 177 KT|READ
+sw_item:FLAPS 15 MAX 163 KT|READ
+sw_item:FLAPS 40 MAX 130 KT|READ
+sw_item:GO AROUND 84 THEN 95 KT|READ
+sw_item:FLAPS 0 ABOVE 100 KT|READ

@@ -1,0 +1,309 @@
+# VSKYLABS Aeroprakt A22-LS - interactive checklist for Xchecklist 1.52
+#
+# Source: AEROPRAKT-22LS Pilot Operating Handbook A22LS-XXX-POH-01, sections 6 and 7.
+# After Landing and Engine Shutdown are not in the POH; they follow the VSKYLABS cockpit card.
+# [SIM] marks items that exist only in the simulated aircraft.
+# Outside inspection (POH 7.2.1 - 7.2.8) is left out because the simulator has nothing to check.
+#
+# Custom switches of this model (plugins/xlua/scripts), sim/cockpit2/switches/custom_slider_on
+#  [0] key 0 OFF 1 ON 2 START   [2] inst lights   [3] autopilot   [4] avionics   [5] battery master
+#  [6] parachute pin 1 removed  [7] yoke pin 1 removed  [10] parking brake valve 0 CLOSED (brake held)
+#  [11] choke 1 forward  [12] IGN A  [13] IGN B  [15] carb heat  [20] fuel valve L  [21] fuel valve R
+
+sw_checklist:Cockpit Preflight:1 Cockpit Preflight
+sw_itemvoid:POH 7.2.9
+sw_item:DOORS|CLOSED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:STARTER KEY|OFF:sim/cockpit2/switches/custom_slider_on[0]:0
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:ALL ELECTRIC SWITCHES|OFF:(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/custom_slider_on[4]:0)&&(sim/cockpit2/switches/custom_slider_on[3]:0)&&(sim/cockpit2/switches/custom_slider_on[2]:0)
+sw_item:FLIGHT INSTRUMENTS|CHECK READINGS
+sw_item:YOKE LOCK PIN [SIM]|REMOVED:sim/cockpit2/switches/custom_slider_on[7]:1
+sw_item:YOKE PITCH|FREE and FULL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:YOKE ROLL|FREE and FULL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER PEDALS|FREE and FULL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:YOKE and PEDALS|NEUTRAL:(sim/cockpit2/controls/yoke_pitch_ratio:-0.1|0.1)&&(sim/cockpit2/controls/yoke_roll_ratio:-0.1|0.1)&&(sim/cockpit2/controls/yoke_heading_ratio:-0.1|0.1)
+sw_item:ELEVATOR TRIM|NEUTRAL:sim/flightmodel2/controls/elevator_trim:-0.1|0.1
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.1
+sw_item:PARKING BRAKE|ON:(sim/cockpit2/switches/custom_slider_on[10]:0)&&(sim/cockpit2/controls/parking_brake_ratio:>0.9)
+sw_item:PARACHUTE SAFETY PIN|REMOVED:sim/cockpit2/switches/custom_slider_on[6]:1
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_itemvoid:POH 7.3 items 1 - 5
+sw_item:BATTERY MASTER under seat [SIM]|ON:sim/cockpit2/switches/custom_slider_on[5]:1
+sw_item:STARTER KEY|ON:sim/cockpit2/switches/custom_slider_on[0]:1
+sw_item:FUEL LEVEL L and R|CHECK
+sw_item:FUEL VALVES|OPEN, TANK WITH FUEL:((sim/cockpit2/switches/custom_slider_on[20]:1)||(sim/cockpit2/switches/custom_slider_on[21]:1))&&((sim/cockpit2/switches/custom_slider_on[20]:0)||(sim/cockpit2/fuel/fuel_quantity[0]:>1))&&((sim/cockpit2/switches/custom_slider_on[21]:0)||(sim/cockpit2/fuel/fuel_quantity[1]:>1))
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:DOORS|CLOSED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_continue:Warm Engine Start:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:>=50
+sw_continue:Cold Engine Start
+
+sw_checklist:Cold Engine Start:3a Cold Engine Start
+sw_itemvoid:POH 7.3 items 6 - 14
+sw_item:CARB HEAT|ON:sim/cockpit2/switches/custom_slider_on[15]:1
+sw_item:CHOKE|FULLY FORWARD:sim/cockpit2/switches/custom_slider_on[11]:1
+sw_item:PROPELLER|CLEAR
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:STARTER KEY, IGNITION OFF|START 5 SEC:sim/cockpit2/switches/custom_slider_on[0]:2
+sw_item:IGNITION A and B|ON:(sim/cockpit2/switches/custom_slider_on[12]:1)&&(sim/cockpit2/switches/custom_slider_on[13]:1)
+sw_item:STARTER KEY|START, MAX 10 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1600 - 1700 RPM:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1500|1800)
+sw_item:CHOKE|FULLY BACK, GRADUALLY:sim/cockpit2/switches/custom_slider_on[11]:0
+sw_item:CARB HEAT|OFF:sim/cockpit2/switches/custom_slider_on[15]:0
+sw_continue:Warm Up
+
+sw_checklist:Warm Engine Start:3b Warm Engine Start
+sw_itemvoid:POH 7.3 items 8 - 14, no choke, no carb heat
+sw_item:CHOKE|FULLY BACK:sim/cockpit2/switches/custom_slider_on[11]:0
+sw_item:PROPELLER|CLEAR
+sw_item:IGNITION A and B|ON:(sim/cockpit2/switches/custom_slider_on[12]:1)&&(sim/cockpit2/switches/custom_slider_on[13]:1)
+sw_item:STARTER KEY|START, MAX 10 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1600 - 1700 RPM:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1500|1800)
+sw_item:CARB HEAT|OFF:sim/cockpit2/switches/custom_slider_on[15]:0
+sw_continue:Warm Up
+
+sw_checklist:Warm Up:4 Warm Up and Ignition Test
+sw_itemvoid:POH 7.3 items 15 - 18
+sw_item:THROTTLE, WARM UP|2000 - 2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2000|2500
+sw_item:AVIONICS|ON:sim/cockpit2/switches/custom_slider_on[4]:1
+sw_item:LIGHTS, RADIO, TRANSPONDER|AS REQUIRED
+sw_item:OIL TEMPERATURE|MIN 50 C:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:>=50
+sw_item:BRAKES|HOLD:(sim/cockpit2/controls/parking_brake_ratio:>0.5)||(sim/cockpit2/controls/left_brake_ratio:>0.5)
+sw_item:THROTTLE|4000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:3900|4150
+sw_item:IGNITION A|OFF, MAX DROP 300 RPM:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:1)
+sw_item:IGNITION A and B|ON:(sim/cockpit2/switches/custom_slider_on[12]:1)&&(sim/cockpit2/switches/custom_slider_on[13]:1)
+sw_item:IGNITION B|OFF, MAX DROP 300 RPM:(sim/cockpit2/switches/custom_slider_on[12]:1)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:IGNITION A and B|ON:(sim/cockpit2/switches/custom_slider_on[12]:1)&&(sim/cockpit2/switches/custom_slider_on[13]:1)
+sw_item:OIL PRESSURE above 3500 RPM|29 - 73 PSI:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:>3500)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:29|73)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_continue:Taxiing
+
+sw_checklist:Taxiing:5 Taxiing
+sw_itemvoid:POH 7.4
+sw_itemvoid:YOKE|ELEVATOR NEUTRAL, AILERONS INTO WIND
+sw_itemvoid:TO STOP IMMEDIATELY|IGNITION OFF, BRAKES
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:PARKING BRAKE|OFF:(sim/cockpit2/switches/custom_slider_on[10]:1)&&(sim/cockpit2/controls/parking_brake_ratio:<0.1)
+sw_item:COOLANT and OIL TEMPERATURE|CHECK:(sim/cockpit2/engine/indicators/CHT_deg_C[0]:<135)&&(sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:<130)
+sw_item:TAXIWAY|CLEAR
+sw_item:THROTTLE|SET TAXI SPEED:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES, THROTTLE IDLE|AS REQUIRED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_itemvoid:POH 7.5
+sw_item:HOLDING POSITION|OCCUPIED
+sw_item:BRAKES|ENGAGED:(sim/cockpit2/controls/parking_brake_ratio:>0.5)||(sim/cockpit2/controls/left_brake_ratio:>0.5)
+sw_item:COOLANT TEMPERATURE (CHT)|MIN 60 C:sim/cockpit2/engine/indicators/CHT_deg_C[0]:>=60
+sw_item:OIL TEMPERATURE|MIN 50 C:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:>=50
+sw_item:FUEL LEVEL|CHECK
+sw_item:FUEL VALVES|OPEN, TANK WITH FUEL:((sim/cockpit2/switches/custom_slider_on[20]:1)||(sim/cockpit2/switches/custom_slider_on[21]:1))&&((sim/cockpit2/switches/custom_slider_on[20]:0)||(sim/cockpit2/fuel/fuel_quantity[0]:>1))&&((sim/cockpit2/switches/custom_slider_on[21]:0)||(sim/cockpit2/fuel/fuel_quantity[1]:>1))
+sw_itemvoid:Flaps UP if wind is above 16 KT, FULL for short field
+sw_item:FLAPS|POSITION 1:(sim/cockpit2/controls/flap_handle_request_ratio:>0.4)||((sim/cockpit2/controls/flap_handle_request_ratio:<0.1)&&(sim/cockpit2/gauges/indicators/wind_speed_kts:>16))
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Short Field Takeoff:sim/cockpit2/controls/flap_handle_request_ratio:>0.9
+sw_continue:Normal Takeoff
+
+sw_checklist:Normal Takeoff:7a Normal Takeoff
+sw_itemvoid:POH 7.6
+sw_itemvoid:YOKE|ELEVATOR NEUTRAL, AILERONS INTO WIND
+sw_item:RUNWAY|LINED UP
+sw_item:RUDDER PEDALS|NEUTRAL:sim/cockpit2/controls/yoke_heading_ratio:-0.15|0.15
+sw_item:BRAKES|RELEASED:(sim/cockpit2/controls/parking_brake_ratio:<0.1)&&(sim/cockpit2/controls/left_brake_ratio:<0.1)
+sw_item:THROTTLE|FULL, GRADUALLY:sim/cockpit2/engine/actuators/throttle_ratio[0]:>0.95
+sw_item:YOKE, LIFT NOSE WHEEL|40 KPH / 22 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=22
+sw_item:LIFTOFF|80 KPH / 44 KT:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=40)
+sw_item:ACCELERATE at 1 - 2 M|100 KPH / 54 KT:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=54)
+sw_continue:Climb
+
+sw_checklist:Short Field Takeoff:7b Short Field Takeoff
+sw_itemvoid:POH 7.7
+sw_itemvoid:YOKE|ELEVATOR NEUTRAL, AILERONS INTO WIND
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.9
+sw_item:RUNWAY|LINED UP
+sw_item:TAKEOFF DISTANCE|SUFFICIENT
+sw_item:RUDDER PEDALS|NEUTRAL:sim/cockpit2/controls/yoke_heading_ratio:-0.15|0.15
+sw_item:THROTTLE|FULL, GRADUALLY:sim/cockpit2/engine/actuators/throttle_ratio[0]:>0.95
+sw_item:BRAKES|RELEASED:(sim/cockpit2/controls/parking_brake_ratio:<0.1)&&(sim/cockpit2/controls/left_brake_ratio:<0.1)
+sw_item:YOKE, LIFT NOSE WHEEL|40 KPH / 22 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=22
+sw_item:LIFTOFF|65 KPH / 35 KT:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=32)
+sw_item:ACCELERATE at 1 - 2 M, VX|90 KPH / 49 KT:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=49)
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_itemvoid:POH 7.8
+sw_itemvoid:VX 90 KPH / 49 KT, VY 100 KPH / 54 KT
+sw_itemvoid:STRONG TURBULENCE|+10 KPH / +5 KT
+sw_item:SPEED|VX or VY:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:47|62)
+sw_item:FLAPS at safe altitude|RETRACT SLOWLY:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.1)
+sw_item:CHT|MAX 135 C:sim/cockpit2/engine/indicators/CHT_deg_C[0]:<=135
+sw_item:OIL PRESSURE|MAX 73 PSI:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:<=73
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_itemvoid:POH 7.9
+sw_itemvoid:STRONG TURBULENCE|54 - 99 KT, MIN 300 FT
+sw_itemvoid:TURNS in turbulence or low|WITH CAUTION
+sw_item:CRUISE SPEED|SET:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:54|99
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:FUEL VALVES|OPEN WITH FUEL, CLOSE EMPTY:((sim/cockpit2/switches/custom_slider_on[20]:1)||(sim/cockpit2/switches/custom_slider_on[21]:1))&&((sim/cockpit2/switches/custom_slider_on[20]:0)||(sim/cockpit2/fuel/fuel_quantity[0]:>1))&&((sim/cockpit2/switches/custom_slider_on[21]:0)||(sim/cockpit2/fuel/fuel_quantity[1]:>1))
+sw_item:FUEL LEVEL|MONITOR
+sw_item:READY FOR APPROACH|CONFIRM
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_itemvoid:POH 7.10
+sw_itemvoid:TOO HIGH on final|REDUCE RPM, SLIP
+sw_itemvoid:TOO LOW on final|INCREASE RPM, KEEP FLAPS
+sw_item:SPEED|54 - 80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:54|80
+sw_itemvoid:Flaps UP if wind is above 16 KT, FULL for short field
+sw_item:FLAPS|POSITION 1:(sim/cockpit2/controls/flap_handle_request_ratio:>0.4)||((sim/cockpit2/controls/flap_handle_request_ratio:<0.1)&&(sim/cockpit2/gauges/indicators/wind_speed_kts:>16))
+sw_item:ELEVATOR TRIM|ADJUST
+sw_itemvoid:RAIN or STRONG TURBULENCE|+10 KPH / +5 KT
+sw_item:ON FINAL|CONFIRM
+sw_continue:Short Field Landing:sim/cockpit2/controls/flap_handle_request_ratio:>0.9
+sw_continue:Normal Landing
+
+sw_checklist:Normal Landing:11a Normal Landing
+sw_itemvoid:POH 7.11
+sw_itemvoid:DIRECTION|ALIGN WITH RUDDER
+sw_itemvoid:SIDE DRIFT|BANK AGAINST DRIFT
+sw_itemvoid:FLARE|FROM 15 FT, LEVEL OFF AT 1 FT
+sw_item:SPEED ON FINAL|100 KPH / 54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:51|62
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:TOUCHDOWN, TAIL CLEAR|MINIMUM SPEED:sim/flightmodel/failures/onground_any:1
+sw_itemvoid:YOKE|HOLD, LOWER NOSE GENTLY
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.1
+sw_item:BRAKES, NOSE WHEEL DOWN|AS REQUIRED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)||(sim/flightmodel/position/groundspeed:<3)
+sw_continue:After Landing
+
+sw_checklist:Short Field Landing:11b Short Field Landing
+sw_itemvoid:POH 7.12
+sw_itemvoid:APPROACH DISTANCE|REDUCE BY SIDE SLIP
+sw_itemvoid:DIRECTION|ALIGN WITH RUDDER
+sw_itemvoid:SIDE DRIFT|BANK AGAINST DRIFT
+sw_itemvoid:FLARE|FROM 15 FT, LEVEL OFF AT 1 FT
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.9
+sw_item:SPEED ON FINAL|90 KPH / 49 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:46|57
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:TOUCHDOWN, TAIL CLEAR|MINIMUM SPEED:sim/flightmodel/failures/onground_any:1
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.1
+sw_itemvoid:YOKE|HOLD, LOWER NOSE GENTLY
+sw_item:BRAKES, NOSE WHEEL DOWN|AS REQUIRED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)||(sim/flightmodel/position/groundspeed:<3)
+sw_continue:After Landing
+
+sw_checklist:Balked Landing:11c Balked Landing
+sw_itemvoid:POH 7.13
+sw_item:THROTTLE|FULL, GRADUALLY:sim/cockpit2/engine/actuators/throttle_ratio[0]:>0.95
+sw_itemvoid:DESCENT|DISCONTINUE
+sw_item:SPEED, LEVEL FLIGHT|100 KPH / 54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=54
+sw_itemvoid:CLIMB|100 KPH / 54 KT
+sw_item:FLAPS at safe altitude|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.1
+sw_continue:Climb
+
+sw_checklist:After Landing:12 After Landing
+sw_itemvoid:VSKYLABS cockpit card
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:CARB HEAT|OFF:sim/cockpit2/switches/custom_slider_on[15]:0
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.1
+sw_item:PARKING POSITION|OCCUPIED
+sw_continue:Engine Shutdown
+
+sw_checklist:Engine Shutdown:13 Engine Shutdown
+sw_itemvoid:VSKYLABS cockpit card
+sw_item:PARKING BRAKE|ON:(sim/cockpit2/switches/custom_slider_on[10]:0)&&(sim/cockpit2/controls/parking_brake_ratio:>0.9)
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/custom_slider_on[4]:0
+sw_item:ELECTRICAL EQUIPMENT|OFF:(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/custom_slider_on[4]:0)&&(sim/cockpit2/switches/custom_slider_on[3]:0)&&(sim/cockpit2/switches/custom_slider_on[2]:0)
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:STARTER KEY|OFF:sim/cockpit2/switches/custom_slider_on[0]:0
+sw_item:BATTERY MASTER under seat [SIM]|OFF:sim/cockpit2/switches/custom_slider_on[5]:0
+sw_item:PARACHUTE SAFETY PIN|INSERTED:sim/cockpit2/switches/custom_slider_on[6]:0
+
+# ---------------- EMERGENCY, POH section 6 ----------------
+
+sw_checklist:EMER Engine Failure Takeoff Roll:E1 Engine Failure - Takeoff Roll
+sw_itemvoid:POH 6.2.1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:BRAKES|APPLY AS NECESSARY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+
+sw_checklist:EMER Engine Failure After Takeoff:E2 Engine Failure - After Takeoff
+sw_itemvoid:POH 6.2.2
+sw_itemvoid:DIRECTION|DO NOT TURN BACK
+sw_itemvoid:LANDING|STRAIGHT AHEAD
+sw_item:BEST GLIDE|100 KPH / 54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|60
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/switches/custom_slider_on[0]:0
+sw_item:FUEL VALVES|CLOSED:(sim/cockpit2/switches/custom_slider_on[20]:0)&&(sim/cockpit2/switches/custom_slider_on[21]:0)
+
+sw_checklist:EMER Engine Failure Climb:E3 Engine Failure - Climb
+sw_itemvoid:POH 6.2.3
+sw_itemvoid:DIRECTION|TO AIRFIELD IF ALTITUDE PERMITS
+sw_itemvoid:LANDING|STRAIGHT AHEAD
+sw_item:BEST GLIDE|100 KPH / 54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|60
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:FUEL VALVES|CLOSED:(sim/cockpit2/switches/custom_slider_on[20]:0)&&(sim/cockpit2/switches/custom_slider_on[21]:0)
+
+sw_checklist:EMER Engine Failure In Flight:E4 Engine Failure - In Flight, Restart
+sw_itemvoid:POH 6.2.4, 6.3, 6.4
+sw_itemvoid:GLIDE|FLAPS UP 54 KT, FLAPS DOWN 49 KT
+sw_itemvoid:NO RESTART|GO TO E5 EMERGENCY LANDING
+sw_item:BEST GLIDE|100 KPH / 54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|60
+sw_item:LANDING AREA|SELECT
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:FUEL VALVES|OPEN, TANK WITH FUEL:((sim/cockpit2/switches/custom_slider_on[20]:1)||(sim/cockpit2/switches/custom_slider_on[21]:1))&&((sim/cockpit2/switches/custom_slider_on[20]:0)||(sim/cockpit2/fuel/fuel_quantity[0]:>1))&&((sim/cockpit2/switches/custom_slider_on[21]:0)||(sim/cockpit2/fuel/fuel_quantity[1]:>1))
+sw_item:FUEL LEVEL|CHECK
+sw_item:IGNITION A and B|ON:(sim/cockpit2/switches/custom_slider_on[12]:1)&&(sim/cockpit2/switches/custom_slider_on[13]:1)
+sw_item:STARTER KEY|START:sim/flightmodel/engine/ENGN_running[0]:1
+
+sw_checklist:EMER Emergency Landing:E5 Emergency Landing
+sw_itemvoid:POH 6.5
+sw_itemvoid:NO SUITABLE PLACE|USE PARACHUTE
+sw_item:GLIDE SPEED|100 KPH / 54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|60
+sw_item:FLAPS|POSITION 1:sim/cockpit2/controls/flap_handle_request_ratio:0.4|0.6
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:FUEL VALVES|CLOSED:(sim/cockpit2/switches/custom_slider_on[20]:0)&&(sim/cockpit2/switches/custom_slider_on[21]:0)
+sw_item:LANDING AREA|SELECT
+sw_item:EMERGENCY CALL|121.5 MHZ
+sw_item:FLAPS on final|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.9
+sw_item:TOUCHDOWN|MINIMUM SPEED:sim/flightmodel/failures/onground_any:1
+
+sw_checklist:EMER Fire On Ground:E6 Fire - On Ground
+sw_itemvoid:POH 6.6.1
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:FUEL VALVES|CLOSED:(sim/cockpit2/switches/custom_slider_on[20]:0)&&(sim/cockpit2/switches/custom_slider_on[21]:0)
+sw_item:COCKPIT|ABANDON
+
+sw_checklist:EMER Fire During Takeoff:E7 Fire - During Takeoff
+sw_itemvoid:POH 6.6.2
+sw_itemvoid:BEFORE LIFTOFF|STOP, USE BRAKES
+sw_itemvoid:AFTER LIFTOFF|LAND STRAIGHT AHEAD
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio[0]:<0.05
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:FUEL VALVES|CLOSED:(sim/cockpit2/switches/custom_slider_on[20]:0)&&(sim/cockpit2/switches/custom_slider_on[21]:0)
+sw_item:STOPPED|CHECK:(sim/flightmodel/failures/onground_any:1)&&(sim/flightmodel/position/groundspeed:<0.5)
+sw_item:COCKPIT|ABANDON
+
+sw_checklist:EMER Fire In Flight:E8 Fire - In Flight
+sw_itemvoid:POH 6.6.3
+sw_item:IGNITION A and B|OFF:(sim/cockpit2/switches/custom_slider_on[12]:0)&&(sim/cockpit2/switches/custom_slider_on[13]:0)
+sw_item:FUEL VALVES|CLOSED:(sim/cockpit2/switches/custom_slider_on[20]:0)&&(sim/cockpit2/switches/custom_slider_on[21]:0)
+sw_itemvoid:YOKE|PUSH TO DESCEND
+sw_item:SPEED|BELOW 222 KPH / 120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<120
+sw_item:LANDING AREA|SELECT
+sw_item:LANDED and STOPPED|CHECK:(sim/flightmodel/failures/onground_any:1)&&(sim/flightmodel/position/groundspeed:<0.5)
+sw_item:COCKPIT|ABANDON
+
+sw_checklist:EMER Stall and Spin Recovery:E9 Stall and Spin Recovery
+sw_itemvoid:POH 6.7
+sw_itemvoid:RUDDER PEDALS|FULLY AGAINST ROTATION
+sw_itemvoid:YOKE|PUSH TO STOPS
+sw_itemvoid:ROTATION STOPPED|PEDALS NEUTRAL
+sw_itemvoid:AT 100 KPH / 54 KT|PULL GENTLY
+sw_itemvoid:LIMITS|+4 G, 222 KPH / 120 KT
+sw_item:RECOVERED|CONFIRM

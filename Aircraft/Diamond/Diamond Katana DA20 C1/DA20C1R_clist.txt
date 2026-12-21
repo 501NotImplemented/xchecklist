@@ -1,0 +1,213 @@
+# Diamond DA20-C1 - interactive checklist for Xchecklist
+# Source: DA20-C1 Flight Manual DA202-C1 rev 26, section 4.4, pages 4-11 to 4-24 (PDF in the aircraft folder) ; Aerobask DA20 SV Normal Procedures ; Emergencies from DA20-C1 Flight Manual chapter 3, https://cdn.sprinkle.com/library/pdfs/7ab75f19-8e57-4d5c-9488-20fa2dd40580.pdf
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DA20C1R.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|FREE
+sw_item:FUEL SHUT-OFF VALVE|OPEN:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GEN/BAT MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATOR WARNING LIGHT|ILLUMINATED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:CANOPY|CLOSED AND SECURE
+sw_item:CANOPY WARNING LIGHT|OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|FULL RICH
+sw_item:TOE BRAKES|HOLD:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PROPELLER AREA|CLEAR
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL PRIME|ON
+sw_item:THROTTLE|FULL 5-10 SEC TO PRIME
+sw_item:THROTTLE|IDLE TO 1/4 INCH OPEN
+sw_item:IGNITION SWITCH|START, MAX 10 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:950|1050
+sw_item:FUEL PRIME|OFF
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_itemvoid:Shut down if oil pressure stays below 10 PSI
+sw_item:STARTER WARNING LIGHT|CHECK OFF
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FLIGHT INSTRUMENTS AND AVIONICS|SET
+sw_item:ENGINE GAUGES|CHECK
+sw_item:VOLTMETER|GREEN ARC
+sw_item:FUEL PRIME|CHECK OFF
+sw_item:FUEL PUMP|CHECK ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:MIXTURE AND THROTTLE|AS REQUIRED
+sw_item:DIRECTION CONTROL|CHECK
+sw_item:FLIGHT INSTRUMENTS AND COMPASS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:BRAKES|APPLY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:FUEL PRESSURE|CHECK
+sw_item:FUEL SHUT-OFF VALVE|CHECK OPEN:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL PRIME|OFF
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:TRIM|NEUTRAL
+sw_item:FLIGHT CONTROLS|FREE
+sw_item:OIL TEMPERATURE|75 F MINIMUM
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CYCLE L, BOTH, R, BOTH
+sw_itemvoid:Drop 25-150 RPM, max difference 50 RPM
+sw_item:ALTERNATOR LOAD|CHECK
+sw_item:OIL PRESSURE|30-60 PSI
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CHECK TOWARD LEAN, THEN FULL RICH
+sw_item:WING FLAPS|T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:FUEL PRIME|CHECK OFF
+sw_item:FUEL PUMP|CHECK ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|CHECK FULL RICH
+sw_item:GEN/BAT MASTER|CHECK ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION SWITCH|CHECK BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:WING FLAPS|CHECK T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:TRIM|NEUTRAL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:RPM|MINIMUM 2000:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:>=2000
+sw_item:ROTATE|44 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=44
+sw_item:CLIMB SPEED|58 KIAS TO CLEAR OBSTACLES:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=58)
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ENGINE GAUGES|GREEN RANGE
+sw_item:WING FLAPS|CRUISE AT 400 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRSPEED|75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|80
+sw_item:TRIM|ADJUST
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:THROTTLE|AS REQUIRED
+sw_item:MIXTURE|LEAN TO 25 F RICH OF PEAK
+sw_item:WING FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|AS REQUIRED
+sw_item:ENGINE GAUGES|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:FLIGHT INSTRUMENTS AND AVIONICS|ADJUST
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH
+sw_item:THROTTLE|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:LIGHTS|AS REQUIRED
+sw_item:GEN/BAT MASTER|CHECK ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION SWITCH|CHECK BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:FUEL PUMP|CHECK ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH
+sw_item:AIRSPEED|MAX 78 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=78
+sw_item:WING FLAPS|T/O:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:TRIM|AS REQUIRED
+sw_item:WING FLAPS|LDG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH SPEED|55 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:52|60
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:THROTTLE AND MIXTURE|AS REQUIRED
+sw_item:WING FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AVIONICS AND LIGHTS|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRIC CONSUMERS|OFF
+sw_item:MAGNETOS|GROUNDING CHECK
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:GEN/BAT MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:MIXTURE|FULL RICH
+sw_item:WING FLAPS|T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AIRSPEED|58 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=58
+
+sw_checklist:Engine Failure Takeoff Run:E Engine Failure Takeoff Run
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|AS REQUIRED
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:GEN/BAT MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|58 KIAS
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|FULL RICH
+sw_item:ALTERNATE AIR|OPEN
+sw_item:FUEL SHUT-OFF VALVE|OPEN:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:IGNITION SWITCH|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_itemvoid:If power is not restored, land straight ahead
+sw_item:MIXTURE|IDLE CUT-OFF BEFORE LANDING
+sw_item:FUEL SHUT-OFF VALVE|CLOSED BEFORE LANDING
+
+sw_checklist:Engine Restart Windmilling:E Engine Restart Windmilling
+sw_item:AIRSPEED|73 KIAS
+sw_item:MIXTURE|FULL RICH
+sw_item:FUEL SHUT-OFF VALVE|OPEN:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:IGNITION SWITCH|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL PRIME|ON
+sw_item:THROTTLE|3/4 INCH FORWARD
+sw_itemvoid:After a successful restart
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:FUEL PRIME|OFF
+
+sw_checklist:Emergency Landing:E Emergency Landing
+sw_item:AIRSPEED|58 T/O, 52 LDG, 62 KIAS CRUISE FLAPS
+sw_item:FUEL SHUT-OFF VALVE|CLOSED:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:RADIO|TRANSMIT ON 121.5
+sw_item:FLAPS|AS REQUIRED
+sw_item:GEN/BAT MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:BRAKES|APPLY AFTER TOUCHDOWN
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SHUT-OFF VALVE|CLOSED:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:CABIN HEAT|CLOSED
+sw_item:AIRSPEED|73 KIAS
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:EMERGENCY LANDING|EXECUTE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 44, climb over obstacle 58, climb 75 KIAS
+sw_itemvoid:Approach max 78 KIAS, final 55 KIAS with LDG flaps
+sw_itemvoid:Best glide 73 KIAS, flaps cruise, glide ratio 11 to 1
+sw_itemvoid:Maneuvering 106 KIAS
+sw_itemvoid:Engine off landing 58 T/O, 52 LDG, 62 KIAS cruise flaps
+sw_item:SPEEDS|READ

@@ -1,0 +1,159 @@
+# Sikorsky UH-60M Black Hawk - interactive checklist for Xchecklist
+# Source: TM 1-1520-280-CL UH-60M Operator's Checklist (docs/UH60M-Checklist.pdf), pages N-3 to N-12 and E-1 to E-13
+# Note: Mission equipment items are left out
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: uh60m.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATT NO.1 AND NO.2|ON
+sw_item:FUEL PUMP SWITCH|APU BOOST
+sw_item:APU CONT SWITCH|ON
+sw_item:GENERATORS APU SWITCH|ON
+sw_item:STBY INST SWITCH|ARMED
+sw_item:EXT PWR SWITCH|OFF
+sw_item:MFDS|ON
+sw_item:EGI 1 AND EGI 2|ON
+sw_item:MASTER WARNING PANEL|CHECK
+sw_item:LAMPS TEST|PRESS AND CHECK
+sw_item:FIRE DETECTION|TEST, THEN OPER
+sw_item:SAS1, SAS2, TRIM, FPS|ON
+sw_item:FCC FAILURE RESET|PRESS
+sw_item:FMS INITIALIZATION|CHECK
+sw_item:LIGHTING|SET
+sw_item:BACKUP HYD PUMP|OFF
+sw_item:STABILATOR|CHECK
+sw_item:BAROMETRIC ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:AVIONICS|CHECK AND SET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENG FUEL SYS SELECTORS|AS REQUIRED, XFD FIRST START
+sw_item:ENGINE IGNITION|ON
+sw_item:GUST LOCK CAUTION|OFF
+sw_item:ROTOR BLADES|CLEAR
+sw_item:ENGINES|START BOTH:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:ROTOR BRAKE|OFF
+sw_item:CYCLIC|REDUCE DROOP STOP POUNDING
+sw_item:SYSTEMS|CHECK
+sw_item:BACKUP HYD PUMP|AUTO
+sw_continue:Engine Run-up
+
+sw_checklist:Engine Run-up:3 Engine Run-up
+sw_item:FLIGHT CONTROLS|HOLD
+sw_item:ENG POWER CONT LEVERS|FLY
+sw_item:DROOP STOPS|OUT AT 70-75 PERCENT NR
+sw_item:GEN 1 AND 2 FAIL CAUTIONS|OUT ABOVE 95 PERCENT NR
+sw_item:TORQUE 1 AND 2|MATCHED WITHIN 5 PERCENT
+sw_item:FUEL PUMP SWITCH|OFF
+sw_item:APU CONT SWITCH|OFF
+sw_item:AIR SCE HT/START|AS REQUIRED
+sw_item:ENG FUEL SYS SELECTORS|DIRECT
+sw_item:FUEL BOOST PUMPS|AS REQUIRED
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:FMS|CHECK STATUS
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:CHOCKS|REMOVED
+sw_item:DOORS|SECURE
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAIL WHEEL SWITCH|AS REQUIRED
+sw_item:WHEEL BRAKES|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ENG POWER CONT LEVERS|FLY
+sw_item:SYSTEMS|CHECK
+sw_item:AVIONICS|AS REQUIRED
+sw_item:CREW AND PASSENGERS|SECURE
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Hover Check
+
+sw_checklist:Hover Check:6 Hover Check
+sw_item:HOVER|ESTABLISHED:sim/flightmodel/failures/onground_any:0
+sw_item:SYSTEMS|CHECK CAUTIONS AND MFDS
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:POWER|COMPARE HOVER TORQUE WITH CHART
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:TAIL WHEEL SWITCH|AS REQUIRED
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:CREW AND PASSENGERS|SECURE
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:TAIL WHEEL SWITCH|AS REQUIRED
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:AVIONICS|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:TAIL WHEEL SWITCH|AS REQUIRED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:DEICE, PITOT, ANTI-ICE, HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:FUEL PUMP SWITCH|APU BOOST
+sw_item:APU CONT SWITCH|ON
+sw_item:GENERATORS NO.1 AND NO.2|OFF
+sw_item:FLIGHT CONTROLS|HOLD
+sw_item:ENG POWER CONT LEVERS|IDLE
+sw_item:ENGINE IGNITION|OFF
+sw_item:DROOP STOPS|IN AT ABOUT 50 PERCENT NR
+sw_item:BACKUP HYD PUMP|OFF
+sw_item:ENG POWER CONT LEVERS|OFF AFTER 2 MINUTES:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ENG FUEL SYS SELECTORS|OFF
+sw_item:ROTOR BRAKE|AS REQUIRED BELOW 40 PERCENT NR
+sw_item:TGT|MONITOR
+sw_continue:Secure
+
+sw_checklist:Secure:10 Secure
+sw_item:OVERHEAD SWITCHES|AS REQUIRED
+sw_item:EGI 1 AND EGI 2|OFF
+sw_item:MFDS|OFF
+sw_item:STBY INST|OFF
+sw_item:GENERATORS APU SWITCH|OFF
+sw_item:FUEL PUMP SWITCH|OFF
+sw_item:APU CONT SWITCH|OFF
+sw_item:BATT SWITCHES|OFF
+
+sw_checklist:Compressor Stall:E Compressor Stall
+sw_item:COLLECTIVE|REDUCE
+sw_itemvoid:If the condition persists
+sw_item:AFFECTED ENG POWER CONT LEVER|RETARD, TGT DECREASES
+sw_item:AFFECTED ENG POWER CONT LEVER|FLY
+sw_itemvoid:If the stall recurs
+sw_item:SINGLE ENGINE AIRSPEED|ESTABLISH
+sw_item:AFFECTED ENGINE|EMERGENCY SHUTDOWN
+
+sw_checklist:Loss Of Tail Rotor Thrust:E Loss Of Tail Rotor Thrust
+sw_item:AUTOROTATE|ENTER
+sw_item:ENG POWER CONT LEVERS|OFF WHEN LANDING ASSURED
+sw_itemvoid:At low airspeed or hover
+sw_item:COLLECTIVE|REDUCE
+sw_item:ENG POWER CONT LEVERS|OFF 5-10 FT ABOVE TOUCHDOWN
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:SINGLE ENGINE AIRSPEED|ESTABLISH
+sw_item:AFFECTED ENG POWER CONT LEVER|OFF
+sw_item:ENG EMER OFF HANDLE|PULL
+sw_item:FIRE EXTGH SWITCH|MAIN OR RESERVE
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Electrical Fire In Flight:E Electrical Fire In Flight
+sw_item:BATT AND GENERATORS|OFF
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Main Transmission Oil:E Main Transmission Oil
+sw_itemvoid:MAIN XMSN PRESS or MAIN XMSN OIL HOT caution
+sw_item:LAND|AS SOON AS POSSIBLE
+sw_item:SPEED|SLOW TO 80 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<83
+sw_item:APU|EMERGENCY START
+sw_item:GENERATORS NO.1 AND NO.2|OFF
+
+sw_checklist:Smoke And Fumes:E Smoke And Fumes
+sw_item:AIRSPEED|80 KT OR LESS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<81
+sw_item:CABIN DOORS AND WINDOWS|OPEN
+sw_item:HELICOPTER|PLACE OUT OF TRIM
+sw_item:LAND|AS SOON AS PRACTICABLE

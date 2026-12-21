@@ -1,0 +1,130 @@
+# GENERIC interactive checklist for Xchecklist. Generated, NOT taken from a POH.
+# Built from the aircraft .acf data and the switches found in its 3D cockpit.
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: PIPISTREL_AT_fixed.acf
+# Type: PISTON, engines: 1
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PREFLIGHT INSPECTION|COMPLETE
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|SET FOR START
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|RISING:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>15
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:ALTIMETER|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FLIGHT INSTRUMENTS, RADIOS|SET
+sw_item:FLAPS|CHECK
+sw_item:OIL PRESSURE|GREEN 22 - 95 PSI:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:22|95
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI SPEED|MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:HOLDING POINT|REACHED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CONTROLS PITCH|FREE and FULL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:CONTROLS ROLL|FREE and FULL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:CARB HEAT|CHECK, THEN OFF
+sw_item:OIL PRESSURE|GREEN 22 - 95 PSI:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:22|95
+sw_item:OIL TEMPERATURE|GREEN 90 - 125:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:90|125
+sw_item:FLAPS|SET FOR TAKEOFF
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:SPEEDBRAKE|RETRACTED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:STROBE LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.7
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|VY 62 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:FLAPS|UP:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise and Descent
+sw_itemvoid:SMOOTH AIR ONLY ABOVE|VNO 108 KT
+sw_item:CRUISE POWER|SET
+sw_item:OIL PRESSURE|GREEN 22 - 95 PSI:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:22|95
+sw_item:OIL TEMPERATURE|GREEN 90 - 125:sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:90|125
+sw_item:FUEL|MONITOR
+sw_item:DESCENT|STARTED
+sw_item:ALTIMETER|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CARB HEAT|AS REQUIRED
+sw_item:READY FOR APPROACH|CONFIRM
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:SPEED|BELOW VFE 70 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<70
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:APPROACH SPEED|1.3 VSO = 48 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:43|59
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEEDBRAKE|RETRACTED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:PARKING POSITION|REACHED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:12 Go Around
+sw_item:THROTTLE|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.9
+sw_item:SPEEDBRAKE|RETRACTED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CLIMB|POSITIVE:(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100)&&(sim/flightmodel/failures/onground_any:0)
+sw_item:FLAPS|RETRACT IN STEPS:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:NEXT APPROACH|CONFIRM
+sw_continue:Before Landing
+
+sw_checklist:Reference Data:Reference Data
+sw_itemvoid:Values from the aircraft .acf file, not from a POH
+sw_itemvoid:VS clean|43 KT
+sw_itemvoid:VSO landing configuration|37 KT
+sw_itemvoid:VY best rate|62 KT
+sw_itemvoid:VFE first flap setting|70 KT
+sw_itemvoid:VFE full flaps|60 KT
+sw_itemvoid:VNO|108 KT
+sw_itemvoid:VNE|135 KT
+sw_itemvoid:OIL PRESSURE green|22 - 95 PSI
+sw_itemvoid:OIL TEMPERATURE green|90 - 125
+sw_itemvoid:ENGINE RPM redline|5801
+sw_item:REFERENCE DATA|READ

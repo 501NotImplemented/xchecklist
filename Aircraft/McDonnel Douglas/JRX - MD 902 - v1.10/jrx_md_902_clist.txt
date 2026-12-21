@@ -1,0 +1,113 @@
+# MD Helicopters MD 902 (JRX) - interactive checklist for Xchecklist
+# Source: MD902-PILOT-HAND BOOK.pdf in the aircraft folder, RFM CSP-902RFM206E-1, pages 3-3 to 3-19, 4-22 to 4-30
+# Note: 902 configuration with PW 206E engines
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: jrx_md_902.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN DOORS|CLOSED
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:LDG/HVR LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:KEY SWITCH|ON
+sw_item:CAB HEAT, AC/VENT|OFF
+sw_item:PITOT HEAT|OFF
+sw_item:VSCS L AND R|ON
+sw_item:L AND R GENERATORS|ON
+sw_itemvoid:Generators stay off for a ground power start
+sw_item:L AND R BOOST|OFF
+sw_item:L AND R FUEL SHUTOFF|ON, COVERS CLOSED
+sw_item:L AND R ENGINE SWITCHES|OFF
+sw_item:POWER SWITCH|BAT/EXT
+sw_item:IIDS BUILT-IN TEST|MONITOR
+sw_item:FIRE WARNING TEST|2 SECONDS, CHECK IIDS
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Either engine may be started first
+sw_item:FUEL BOOST, FIRST ENGINE|ON, CHECK IIDS
+sw_item:EEC MAN INDICATORS|OFF
+sw_item:CYCLIC AND PEDALS|CENTERED
+sw_item:FIRST ENGINE SWITCH|IDLE OR FLY
+sw_itemvoid:Abort if EGT rises above 700 C or no light-off in 10 s
+sw_item:IIDS|NORMAL INDICATIONS
+sw_item:ROTOR RPM BEFORE SECOND START|AT LEAST 60 PERCENT
+sw_item:SECOND ENGINE|START THE SAME WAY
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_continue:Run-up and Before Takeoff
+
+sw_checklist:Run-up and Before Takeoff:3 Run-up and Before Takeoff
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:L AND R ENGINE SWITCHES|FLY
+sw_item:CYCLIC RESPONSE|CHECK ROTOR TIP MOVEMENT
+sw_item:COLLECTIVE FRICTION|AS DESIRED
+sw_item:IIDS DISPLAYS|CHECK ADVISORIES
+sw_item:PITOT HEAT|AS REQUIRED
+sw_itemvoid:Pitot heat on in visible moisture at 5 C and below
+sw_item:CAB HEAT|AS DESIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:HOVER AREA AND TAKEOFF PATH|CLEAR
+sw_item:HOVER|NOTE TORQUE:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Take off with up to 10 percent above hover power
+sw_item:TAKEOFF|COMPLETE
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_itemvoid:Running landing max 30 kts ground contact, slope max 12 deg
+sw_itemvoid:Nose up over 9 deg 40 min touches the tail skid
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:6 Shutdown
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|TRIM TO NEUTRAL
+sw_item:PEDALS|NEUTRAL
+sw_item:L AND R ENGINE SWITCHES|IDLE
+sw_item:UNNECESSARY ELECTRICAL EQUIPMENT|OFF
+sw_item:HEAT, AC|OFF
+sw_item:PITOT HEAT|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:L AND R GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:L AND R BOOST|OFF
+sw_item:L AND R ENGINE SWITCHES|OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ROTOR BRAKE|APPLY BELOW 70 PERCENT NR:sim/cockpit2/switches/rotor_brake:1
+sw_item:IIDS|CHECK MESSAGES
+sw_item:POWER SWITCH AT 0 PERCENT NG|OFF
+sw_item:KEY SWITCH|AS DESIRED
+
+sw_checklist:Single Engine Failure in Flight:E Single Engine Failure in Flight
+sw_item:OPERATING ENGINE|WITHIN OEI LIMITS
+sw_item:AIRSPEED|100 KIAS OR LESS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=100
+sw_item:FAILED ENGINE|IDENTIFY BY TORQUE, NP, NG
+sw_item:ENGINE SWITCH, FAILED ENGINE|OFF
+sw_item:BOOST PUMP, FAILED ENGINE|OFF
+sw_item:FUEL SHUTOFF, FAILED ENGINE|OFF
+sw_item:LAND|AS SOON AS PRACTICAL
+
+sw_checklist:Second Engine Failure:E Second Engine Failure
+sw_item:COLLECTIVE|LOWER, KEEP ROTOR SPEED IN LIMITS
+sw_item:AUTOROTATION|TO SUITABLE AREA
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:FIRE|CONFIRM
+sw_item:ENGINE SWITCH, AFFECTED ENGINE|OFF
+sw_item:FUEL SHUTOFF, AFFECTED ENGINE|OFF
+sw_item:AIRSPEED|OEI VNE OR LESS
+sw_item:BOOST PUMP, AFFECTED ENGINE|OFF
+sw_item:FIRE BOTTLE SWITCH|PRI, ALT IF NECESSARY
+sw_item:FIRE WARNING OUT|LAND AS SOON AS PRACTICAL
+sw_item:FIRE WARNING STILL ON|LAND IMMEDIATELY
+
+sw_checklist:Engine Fire on Ground:E Engine Fire on Ground
+sw_item:BOTH ENGINE SWITCHES|OFF
+sw_item:ROTOR BRAKE|APPLY:sim/cockpit2/switches/rotor_brake:1
+sw_item:FUEL SHUTOFF, AFFECTED ENGINE|OFF
+sw_item:BOOST PUMPS|OFF
+sw_item:FIRE BOTTLE SWITCH|PRI, ALT IF NECESSARY
+sw_item:POWER SWITCH|OFF
+sw_item:EVACUATE|COMPLETE

@@ -1,0 +1,230 @@
+# Douglas A-4 Skyhawk - interactive checklist for Xchecklist
+# Source: NATOPS Flight Manual A-4E/F, NAVAIR 01-40AVC-1, changed 15 November 1970, Sections I, III, IV and V, archive.org NATOPSA4EFGManual
+# Note: Manual covers the A-4E and A-4F (J52-P-6 and P-8); the A-4N has a more powerful J52-P-408 and other avionics, so it is a close sibling only
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A-4N.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:OXYGEN|CHECK FLOW, THEN OFF
+sw_item:AFCS STANDBY SWITCH|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:EMERGENCY FUEL TRANSFER|OFF
+sw_item:DROP TANKS SWITCH|OFF
+sw_item:ENGINE STARTER SWITCH|PULLED UP
+sw_item:FUEL CONTROL SWITCH|PRIMARY
+sw_item:MANUAL FUEL SHUTOFF LEVER|NORMAL, GUARD DOWN
+sw_item:THROTTLE|OFF
+sw_item:SPEEDBRAKE SWITCH|CLOSE
+sw_item:EXTERIOR LIGHTS MASTER|OFF
+sw_item:FLAP HANDLE|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPOILER SWITCH|OFF
+sw_item:RADAR ALTIMETER|OFF
+sw_item:ARMAMENT SWITCHES|ALL OFF
+sw_item:EMERGENCY HANDLES|STOWED
+sw_item:ARRESTING HOOK HANDLE|UP
+sw_item:UHF, TACAN AND IFF|OFF
+sw_item:RAIN REMOVAL AND ENGINE ANTI-ICING|OFF
+sw_item:CABIN PRESSURIZATION|NORMAL
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:AREA FORE AND AFT|CLEAR
+sw_item:EXTERNAL POWER AND STARTER AIR|CONNECTED
+sw_item:THROTTLE|OFF
+sw_item:ENGINE STARTER SWITCH|DEPRESS
+sw_item:THROTTLE AT 5 PERCENT RPM|IGN
+sw_item:THROTTLE AT 15 PERCENT RPM|IDLE
+sw_item:LIGHT-OFF WITHIN 15 SECONDS|EGT RISING
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IDLE RPM|50 TO 60.2 PERCENT
+sw_item:EGT AT IDLE|200 TO 340 C
+sw_item:FUEL BOOST LIGHT|OUT
+sw_item:OIL PRESSURE|35 TO 50 PSI
+sw_item:OIL QUANTITY LIGHT|OUT
+sw_itemvoid:No light-off in 15 seconds, throttle off and pull starter switch
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:UHF|TR AND G
+sw_item:IFF|STANDBY
+sw_item:TACAN|REC, 3 MINUTES BEFORE T/R
+sw_item:AFCS|STANDBY
+sw_item:FUEL CONTROL LIGHT|OFF
+sw_item:MASTER TEST SWITCH|PRESS, CHECK WARNING LIGHTS
+sw_item:OXYGEN AND FUEL QUANTITY|CHECK
+sw_item:ATTITUDE GYRO OFF FLAG|GONE WITHIN 70 TO 80 SECONDS
+sw_item:COMPASS|SET
+sw_item:STANDBY GYRO|ERECT
+sw_item:AFCS AFTER CHECKS|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:ALTIMETER|SET
+sw_item:CLOCKS|SET, RUNNING
+sw_item:PRESSURE RATIO|SET FOR TEMPERATURE
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:THROTTLE|ABOUT 70 PERCENT BEFORE BRAKE RELEASE
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE AT TAXI SPEED|IDLE
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STANDBY COMPASS AND TURN INDICATOR|CHECK
+sw_itemvoid:Canopy open, 60 kt relative wind at most
+sw_itemvoid:Nosewheel steering may be used on the A-4F
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:THROTTLE|85 PERCENT RPM
+sw_item:FUEL CONTROL|MANUAL, LIGHT ON
+sw_item:FUEL CONTROL|PRIMARY, LIGHT OFF
+sw_item:AILERON AND RUDDER TRIM|NEUTRAL
+sw_item:ELEVATOR TRIM|8 DEG UP
+sw_item:HARNESS|LOCKED
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:FLAPS|1/2:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:SPEEDBRAKES|CLOSED
+sw_item:SPOILERS|ARMED
+sw_item:ARMAMENT SWITCHES|ALL OFF
+sw_item:EJECTION SEAT SAFETY HANDLE|UP
+sw_item:NOSEWHEEL STEERING|ENGAGE BEFORE BRAKE RELEASE
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|MILITARY:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:BRAKES AT 90 PERCENT RPM|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:PRESSURE RATIO, EGT, RPM|CHECK
+sw_item:RUDDER EFFECTIVE|ABOUT 70 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_item:NOSE UP AT 17000 LB|123 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=123
+sw_item:LIFT OFF AT 17000 LB|133 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS AT 170 KT OR ABOVE|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPOILER SWITCH|OFF
+sw_itemvoid:Crosswind limit 25 kt, 15 kt without spoilers
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|BEFORE 1000 FT
+sw_item:THROTTLE|MILITARY
+sw_item:CLIMB|310 KT, THEN MACH 0.72
+sw_item:EGT|650 C MAXIMUM
+sw_item:CRUISE ALTITUDE|REACHED
+sw_itemvoid:240 kt minimum at higher altitudes
+sw_itemvoid:Military power for 30 minutes at most
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:FUEL FLOW|CHECK AGAINST PLAN
+sw_item:EXTERNAL TANKS|TRANSFER
+sw_item:OIL PRESSURE|40 TO 50 PSI
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:AIR CONDITIONING|HOT
+sw_item:WINDSHIELD DEFROST|INCREASE
+sw_item:ALTIMETER|SET
+sw_item:SHOULDER HARNESS|LOCKED
+sw_item:ENGINE ANTI-ICING AND PITOT HEAT|AS REQUIRED
+sw_item:PENETRATION|250 KT, SPEEDBRAKES OUT, 80 PERCENT
+sw_itemvoid:Descent rate 4000 to 6000 ft/min, level off 1500 ft early
+sw_itemvoid:Below 225 kt keep at least 65 percent rpm
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:BREAK|250 TO 300 KT
+sw_item:SPEEDBRAKES|EXTEND
+sw_item:THROTTLE|70 PERCENT
+sw_item:AIRSPEED|225 KT OR LESS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=225
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:ARMAMENT|OFF
+sw_item:SPOILERS|ARMED
+sw_item:HARNESS|LOCKED
+sw_item:HOOK|UP FOR FIELD LANDING
+sw_item:WHEEL BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:ABEAM POSITION AT 14000 LB|ABOUT 125 KT
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:ANGLE OF ATTACK|17.5 UNITS
+sw_item:APPROACH SPEED AT 14000 LB|125 KT
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STICK|FULL FORWARD, INTO WIND
+sw_item:BRAKES|AS NECESSARY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:NOSEWHEEL STEERING BELOW 60 KT|AS REQUIRED
+sw_itemvoid:Add about 5 kt for each 1000 lb above 14000 lb
+sw_continue:Shutdown
+
+sw_checklist:Waveoff:E Waveoff
+sw_item:THROTTLE|MILITARY:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:SPEEDBRAKES|CLOSED
+sw_item:CLIMB|300 FT AND 150 KT STRAIGHT AHEAD
+sw_item:LANDING GEAR IF LEAVING PATTERN|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS AT 170 KT MINIMUM|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEEDBRAKES|IN
+sw_item:SPOILERS|CLOSED
+sw_item:STABILIZER TRIM|ZERO
+sw_item:DROP TANK SWITCH|OFF
+sw_item:RADIOS AND ELECTRICAL EQUIPMENT|OFF
+sw_item:ENGINE|IDLE 30 SECONDS:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:OXYGEN|OFF
+
+sw_checklist:Engine Failure and Airstart:E Engine Failure and Airstart
+sw_item:THROTTLE|OFF
+sw_item:EMERGENCY GENERATOR|EXTEND
+sw_item:FIRE INDICATIONS|IF ANY, DO NOT RESTART
+sw_item:FUEL CONTROL|PRIMARY OR MANUAL
+sw_item:ALTITUDE|30000 FT OR BELOW
+sw_item:GLIDE|250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:240|260
+sw_item:THROTTLE|IGN, THEN IDLE
+sw_item:RPM AND EGT|MONITOR
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:No relight in 30 to 45 seconds, throttle to IGN and IDLE again
+sw_itemvoid:Best glide range 200 kt up to 14000 lb
+
+sw_checklist:Low Altitude Flameout:E Low Altitude Flameout
+sw_item:ZOOM CLIMB|START
+sw_item:FUEL CONTROL|MANUAL
+sw_item:THROTTLE|IGNITERS, THEN IDLE
+sw_item:THROTTLE|ADVANCE CAUTIOUSLY
+sw_item:NO THRUST, APEX BELOW 5000 FT|EJECT
+
+sw_checklist:Fire Light with Other Signs:E Fire Light with Other Signs
+sw_item:THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MANUAL FUEL SHUTOFF LEVER|EMERG OFF
+sw_item:EMERGENCY GENERATOR|EXTEND
+sw_item:FIRE OUT|DO NOT RESTART
+sw_item:FIRE CONTINUES|EJECT
+
+sw_checklist:Fire Light Only:E Fire Light Only
+sw_item:THROTTLE|MINIMUM FOR FLIGHT
+sw_item:OTHER SIGNS OF FIRE|CHECK FOR SMOKE
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Flameout Approach:E Flameout Approach
+sw_item:OVER TOUCHDOWN POINT|7000 FT, 180 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:170|200
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TURN|20 TO 30 DEG BANK
+sw_item:180 DEG POINT|4500 FT, 1.5 MILES ABEAM
+sw_item:SPOILERS|ARMED
+sw_item:90 DEG POINT|3000 FT
+sw_item:FINAL|1000 FT, 180 KT
+sw_item:FLARE|200 FT
+sw_item:TOUCHDOWN|140 TO 150 KT
+sw_itemvoid:Speeds for 14000 lb, add 5 kt for each 1000 lb more
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Nosewheel off 123 kt, lift off 133 kt at 17000 lb
+sw_itemvoid:Flaps up at 170 kt or above
+sw_itemvoid:Gear and flaps 225 kt without yaw, 170 kt with any yaw
+sw_itemvoid:Climb 310 kt to Mach 0.72, penetration 250 kt
+sw_itemvoid:Approach 125 kt at 14000 lb, 17.5 units
+sw_itemvoid:Best glide 200 kt, airstart glide 250 kt
+sw_itemvoid:With 300 gal tanks 575 kt or Mach 0.90
+sw_itemvoid:Max takeoff 24500 lb, field landing 14500 lb
+sw_item:SPEEDS|READ

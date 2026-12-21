@@ -1,0 +1,75 @@
+# Antonov An-225 Mriya - interactive checklist for Xchecklist
+# Source: COLD and DARK Start Up.txt in the aircraft folders
+# Note: The source covers only the start; no public An-225 or An-124 flight checklist was found
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: An225-11.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Power Up:1 Power Up
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:BATTERY VOLTMETER|24 VOLTS
+sw_item:CABIN FLOOD LIGHT|ADJUST
+sw_item:APU SWITCH|ON, THEN START
+sw_itemvoid:APU light turns green after 12-15 seconds
+sw_item:APU GENERATOR|ON
+sw_item:BLEED AIR|ON
+sw_item:FUEL PUMPS|ON, GREEN LIGHTS ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:One engine at a time, hold each START for about 5 seconds
+sw_item:ENGINE 1|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 3|RUNNING:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:ENGINE 4|RUNNING:sim/flightmodel/engine/ENGN_running[3]:1
+sw_item:ENGINE 5|RUNNING:sim/flightmodel/engine/ENGN_running[4]:1
+sw_item:ENGINE 6|RUNNING:sim/flightmodel/engine/ENGN_running[5]:1
+sw_item:N1, EGT, OIL TEMPERATURE AND PRESSURE|NORMAL
+sw_item:THROTTLE RESPONSE, ALL ENGINES|CHECK
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ALL 6 GENERATORS|ON
+sw_item:BLEED AIR|CONFIRM ON
+sw_item:APU GENERATOR|OFF
+sw_item:APU|OFF, GREEN LIGHT OUT
+sw_item:INVERTERS|ON
+sw_item:AVIONICS|ON
+sw_item:NAVIGATION LIGHTS|ON
+sw_item:BEACONS|ON
+sw_item:ANNUNCIATOR LIGHTS|TEST
+sw_item:PITOT HEAT|ON, WARNING OUT
+sw_item:TAXI LIGHTS|ON
+sw_item:DE-ICE WHEN MOVING|ON
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):4 Takeoff (generic)
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.7
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):5 Before Landing (generic)
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW VFE 280 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<280
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):6 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):7 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINES 1 - 4|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:ENGINES 5 - 6|STOPPED:(sim/flightmodel/engine/ENGN_running[4]:0)&&(sim/flightmodel/engine/ENGN_running[5]:0)
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

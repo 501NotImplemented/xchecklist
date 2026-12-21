@@ -1,0 +1,190 @@
+# Aquila A210 / A211G - interactive checklist for Xchecklist
+# Source: Picus X Aquila Normal Procedures and Emergency Procedures PDFs in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Picus-X-Aquila-A211G.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:SEATS|ADJUSTED
+sw_item:SEAT BELTS AND HARNESSES|FASTENED
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|LEFT OR RIGHT
+sw_item:CARBURETOR HEAT|OFF (PUSH):sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|START POSITION:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ALT1/BAT SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ALT1 AND FUEL WARNING LIGHTS|ILLUMINATED
+sw_item:ACL SWITCH|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL WARNING LIGHT|OFF
+sw_item:THROTTLE|COLD IDLE, HOT 2 CM OPEN
+sw_item:CHOKE|COLD PULL AND HOLD, HOT RELEASE
+sw_item:BRAKES|PRESS BOTH PEDALS:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PROPELLER AREA|CLEAR
+sw_item:IGNITION SWITCH|START, THEN BOTH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK WITHIN 10 SEC:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:29|72
+sw_item:ALT1 WARNING LIGHT|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:AVIONICS SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:AVIONICS AND FLIGHT INSTRUMENTS|SET
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:VOLTMETER|GREEN RANGE
+sw_item:TRIM SWITCH AND INDICATION|FUNCTIONAL CHECK
+sw_item:FLAP SWITCH AND INDICATION|FUNCTIONAL CHECK
+sw_item:ALL SWITCHES|AS REQUIRED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK
+sw_item:NOSE WHEEL STEERING|FREE MOVEMENT
+sw_item:FLIGHT INSTRUMENTS AND AVIONICS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_itemvoid:Magneto drop max 120 RPM, difference L/R max 50 RPM
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:COMPASS AND GYRO INSTRUMENTS|CHECK SETTING
+sw_item:FUEL SELECTOR|FULLER TANK
+sw_item:FUEL WARNING LIGHT|OFF (OTHERWISE NO TAKEOFF)
+sw_item:ENGINE INSTRUMENTS|GREEN RANGE
+sw_item:THROTTLE|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CHECK L-BOTH-R-BOTH
+sw_item:CARBURETOR HEAT|ON, DROP 20-50 RPM
+sw_item:PROPELLER LEVER|CYCLE 3 TIMES, DROP 150-250 RPM
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FLAPS|T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:TRIM|WHITE MARKING
+sw_item:CONTROLS|FREE MOVEMENT
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|WIDE OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ENGINE SPEED|2300-2385 RPM
+sw_item:AIRSPEED|ALIVE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>20
+sw_item:ROTATE|50 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:AIRBORNE|CLIMB 57 KIAS (VX 52):sim/flightmodel/failures/onground_any:0
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_itemvoid:From 500 ft AGL
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLE|REDUCE 1 IN MANIFOLD
+sw_item:PROPELLER LEVER|2260 RPM
+sw_item:CLIMB SPEED|65 KIAS (VY):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:61|70
+sw_item:TRIM|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_itemvoid:Change tank every hour, pump on before, off 10 sec after
+sw_item:THROTTLE AND PROPELLER|AS REQUIRED
+sw_itemvoid:65 to 55 pct power is 24 IN and 2000 RPM
+sw_item:TRIM|AS REQUIRED
+sw_item:FUEL SELECTOR|CHANGE EVERY 1 HOUR
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:THROTTLE AND PROPELLER|AS REQUIRED
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:AIRSPEED|90 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=92
+sw_item:FLAPS|T/O:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:AIRSPEED|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=73
+sw_item:FLAPS|LDG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH SPEED|60 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=64
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARBURETOR HEAT|OFF (PUSH):sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|LDG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITION SWITCH|OFF:(sim/cockpit2/engine/actuators/ignition_key[0]:0)&&(sim/flightmodel/engine/ENGN_running[0]:0)
+sw_item:ELECTRICAL EQUIPMENT|OFF
+sw_item:ALT1/BAT SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|WIDE OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|OFF (PUSH):sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FLAPS|T/O:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AIRSPEED|65 KIAS (VY):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=62
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|70 KIAS
+sw_itemvoid:Turn back only with adequate altitude, else land ahead
+sw_item:FUEL SELECTOR|SWITCH TO FULLEST TANK
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:IGNITION SWITCH|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|WIDE OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CHOKE|OFF (PUSH)
+sw_item:CARBURETOR HEAT|ON (PULL):sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:BEFORE LANDING|FUEL, IGNITION, ALT1/BAT OFF
+
+sw_checklist:Engine Restart Windmilling:E Engine Restart Windmilling
+sw_item:AIRSPEED|78 KIAS
+sw_item:ALT1/BAT|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL SELECTOR|FULLEST OR OTHER TANK
+sw_item:IGNITION SWITCH|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|COLD IDLE, HOT 2 CM OPEN
+sw_item:CHOKE|COLD PULL AND HOLD, HOT RELEASE
+sw_item:OIL PRESSURE|CHECK WITHIN 10 SEC
+sw_item:OIL TEMPERATURE|CHECK
+
+sw_checklist:Loss of Fuel Pressure:E Loss of Fuel Pressure
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL SELECTOR|FULLEST OR OTHER TANK
+sw_item:FUEL PUMP|OFF WHEN FUEL LIGHT GOES OUT
+sw_item:IF FUEL LIGHT STAYS ON|LAND AT NEAREST AIRFIELD
+
+sw_checklist:Emergency Landing:E Emergency Landing
+sw_itemvoid:60 KIAS flaps LDG, 65 flaps T/O, 70 flaps UP
+sw_item:AIRSPEED|MAINTAIN
+sw_item:FUEL SELECTOR|OFF
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:SEAT BELTS|TIGHT
+sw_item:COM|REPORT LOCATION AND INTENTION
+sw_item:ALT1/BAT SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Icing Conditions:E Icing Conditions
+sw_item:CARBURETOR HEAT|ON (PULL):sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:ICING AREA|LEAVE, TURN BACK OR CHANGE LEVEL
+sw_item:PROPELLER LEVER|START:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CABIN HEAT|ON (PULL)
+sw_item:CONTROL SURFACES|MOVE PERIODICALLY
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:RUDDER|FULL OPPOSITE TO ROTATION
+sw_item:ELEVATOR|NEUTRAL OR SLIGHTLY FORWARD
+sw_item:AILERON|NEUTRAL
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RUDDER|NEUTRAL WHEN ROTATION STOPS
+sw_item:DIVE|RECOVER SMOOTHLY, BELOW VNE

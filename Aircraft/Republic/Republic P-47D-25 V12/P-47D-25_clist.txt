@@ -1,0 +1,144 @@
+# Republic P-47 Thunderbolt - interactive checklist for Xchecklist
+# Source: DCS P-47D Flight Manual EN (Eagle Dynamics), pages 117-155
+# Note: P-47D procedures, sibling for the P-47N. Speeds in mph IAS
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: P-47D-25.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:TURBO|OFF
+sw_item:THROTTLE|AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER|INCREASE, AUTO
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:IGNITION|OFF
+sw_item:CONTROLS|FREE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:ALTIMETER|SET
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:BATTERY|ON
+sw_item:WARNING LIGHTS|CHECK
+sw_item:FUEL AND OXYGEN|CHECK
+sw_item:OIL COOLER AND INTERCOOLER|NEUTRAL
+sw_item:BOOST PUMP RHEOSTAT|START AND ALTITUDE
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL SELECTOR|MAIN
+sw_item:THROTTLE|1 IN OPEN
+sw_item:PRIME|4 TO 6 STROKES
+sw_item:IGNITION|BOTH
+sw_item:STARTER|ENERGIZE 15 TO 20 SEC
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:OIL PRESSURE|25 PSI WITHIN 30 SEC:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:46|92
+sw_item:THROTTLE|800 TO 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:750|1050
+sw_item:OIL TEMPERATURE|WARM TO 40 C
+sw_item:VACUUM|3.85 TO 4.15 IN
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:TAIL WHEEL|UNLOCKED
+sw_item:CANOPY|OPEN
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:RUDDER TRIM|TAKEOFF
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FLAPS|UP, HALF FOR SHORT FIELD
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:GENERATOR|CHECK AT 1400 RPM
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TAIL WHEEL|LOCKED
+sw_item:THROTTLE|30 IN ON BRAKES
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:THROTTLE|52 IN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT-OFF|110 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AT 500 FT|42 IN
+sw_item:FLAPS|UP ABOVE 145 MPH:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=126)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:AMMETER AND HYDRAULICS|CHECK, 1000 PSI
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:SPEED|150 TO 165 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=125
+sw_item:COWL FLAPS|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:CYLINDER HEADS|BELOW 260 C
+sw_item:OIL TEMPERATURE|ABOUT 95 C
+sw_item:FUEL SELECTOR|AUXILIARY AT SAFE ALTITUDE
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|AUTO RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|AUTO, 2550 RPM
+sw_item:COWL FLAPS|CLOSED:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1
+sw_item:PATTERN ENTRY|200 MPH, 1500 FT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<185
+sw_item:SPEED|160 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<145
+sw_item:LANDING GEAR|DOWN BELOW 190 MPH:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:TRIM|SET
+sw_item:TAIL WHEEL|LOCKED
+sw_item:FLAPS|DOWN BELOW 160 MPH:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:PATTERN|150 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<134
+sw_item:FINAL|115 TO 120 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<108
+sw_item:TOUCHDOWN|ABOUT 90 MPH:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:IGNITION|OFF
+sw_item:FUEL SELECTOR|OFF
+sw_item:SWITCHES|OFF
+
+sw_checklist:Engine Failure On Takeoff Run:E Engine Failure On Takeoff Run
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY
+sw_item:IGNITION|OFF IF OVERRUN LIKELY
+sw_item:FUEL SHUTOFF|OFF
+sw_item:GEAR HANDLE|UP IF RUNWAY TOO SHORT
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:NOSE|LOWER
+sw_item:EXTERNAL STORES|RELEASE
+sw_item:LANDING GEAR|UP IF LANDING IN DOUBT
+sw_item:FLAPS|DOWN IF TIME PERMITS
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION|OFF
+sw_item:FUEL SHUTOFF|OFF
+sw_item:BATTERY|OFF
+sw_item:LAND|STRAIGHT AHEAD
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:NOSE|LOWER, KEEP WELL ABOVE STALL
+sw_item:FUEL BOOSTER PUMP|ON, WAIT FOR RPM
+sw_itemvoid:No restart, prepare to land
+sw_item:IGNITION|OFF
+sw_item:EXTERNAL STORES|RELEASE
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING GEAR|DOWN ONLY FOR LONG RUNWAY
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_itemvoid:Keep the canopy closed and the gear up
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SHUTOFF|OFF
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:IGNITION|OFF
+sw_item:BATTERY|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Climb 150-165, pattern 150, final 115-120 mph
+sw_itemvoid:Gear 190 mph, flaps 160 mph
+sw_item:SPEEDS|READ

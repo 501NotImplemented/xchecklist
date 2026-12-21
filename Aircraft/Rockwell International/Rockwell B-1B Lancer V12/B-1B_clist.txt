@@ -1,0 +1,60 @@
+# Rockwell B-1B Lancer - interactive checklist for Xchecklist
+# Source: Quick Flight List.pdf supplied with the add-on
+# Note: Short source, it has no after landing or shutdown items
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: B-1B.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[2]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[3]:!0)
+sw_item:TANK PUMPS|ON
+sw_item:STARTERS 1 TO 4|ENGAGE:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)&&(sim/flightmodel/engine/ENGN_running[3]:1)
+sw_item:CREW HATCH|CLOSED
+sw_item:BOMB DOORS|CLOSED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:WING SWEEP|15 DEG
+sw_item:FLAPS|HALF:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:THROTTLES|TAKEOFF THRUST:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|170 KT AT 477,000 LB:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=168
+sw_item:LANDING GEAR|UP BEFORE 300 KT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP BEFORE 300 KT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:WING SWEEP|25 DEG
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:4 Cruise
+sw_itemvoid:Supersonic at 50,000 ft and above, sweep 67 deg, M1.2 or more
+sw_item:WING SWEEP|25 DEG AT M0.95
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_itemvoid:Maximum landing weight 360,000 lb
+sw_item:WING SWEEP|15 DEG
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:CIRCUIT|190 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<200
+sw_item:FINAL|170 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<178
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES 1 - 4|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

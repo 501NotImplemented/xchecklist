@@ -1,0 +1,168 @@
+# Socata TB30 Epsilon - interactive checklist for Xchecklist
+# Source: TB30 Epsilon standard procedure checklist (French htm in the aircraft folder)
+# Note: The document has no emergency procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: TB30_Epsilon.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:CONTROLS|FREE
+sw_item:BRAKES|CHECKED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ATTITUDE INDICATOR|UNCAGED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:BATTERY VOLTAGE|22-24 V
+sw_item:GEAR LIGHTS|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:WARNING LIGHTS|FUEL, ALTERNATOR, OIL, MAGNETO ON
+sw_item:FIREWALL FUEL LEVER|OPEN
+sw_item:TANK SELECTOR|CENTERED L+R
+sw_item:FUEL QUANTITY|SUFFICIENT
+sw_item:FUEL PUMP|ON, YELLOW LIGHT ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:PROPELLER AREA|CLEAR
+sw_item:PROPELLER|FINE PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|MAXIMUM, THEN 1 CM:sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.35
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ANTI-COLLISION|ON
+sw_item:MAGNETOS|1+2
+sw_item:STARTER|PULL, 30 SECONDS MAX:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ALTERNATOR|ON, WARNING LIGHT OUT:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:OIL PRESSURE|CHECK, WARNING LIGHT OUT
+sw_item:FUEL PRESSURE|CHECK
+sw_item:ENGINE INSTRUMENTS|YELLOW OR GREEN ARC
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1120|1280
+sw_item:NAVIGATION LIGHTS|AS REQUIRED
+sw_item:GYRO, BALL, HORIZON SWITCHES|ON
+sw_item:RADIO FREQUENCIES|SET
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:4 Warm-up
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1120|1280
+sw_item:FLAPS|TESTED
+sw_item:TANK SELECTION|TESTED
+sw_item:TRIM|TESTED
+sw_item:PITOT HEAT|TESTED
+sw_item:COMPASS|CHECK
+sw_item:HEADING INDICATOR|ALIGNED
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:VOLTMETER|28 V
+sw_item:MAGNETOS L AND R|TESTED
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ELECTRIC PUMP|OFF THEN ON TO TEST MECHANICAL PUMP
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE PARAMETERS|GREEN ARC
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FINE PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK L AND R - 50 RPM MAX DIFF
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:INSTRUMENTS|CHECK
+sw_continue:Holding Point
+
+sw_checklist:Holding Point:7 Holding Point
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1120|1280
+sw_item:MAGNETOS|1+2:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:CONTROLS|FREE
+sw_item:ALTERNATOR EXCITATION|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:TRIM|TAKEOFF
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FINE PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:TANK SELECTOR|L+R
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL PRESSURE|CHECK
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.4|0.75
+sw_item:HORIZON AND GYROCOMPASS|SET
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:ALTIMETER|CHECK
+sw_item:CANOPY|LOCKED
+sw_item:WARNING LIGHTS|TESTED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff And Climb
+
+sw_checklist:Takeoff And Climb:8 Takeoff And Climb
+sw_item:PROPELLER AND MIXTURE|FULL FORWARD:(sim/cockpit2/engine/actuators/prop_ratio_all:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAKEOFF|ABOUT 90 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=87
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|RETRACT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:PROPELLER|2700 RPM
+sw_item:CLIMB|110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=105
+sw_item:GEAR LIGHTS|OUT
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FUEL PRESSURE AND LEVELS|CHECK
+sw_item:PROPELLER|2450 RPM
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:INSTRUMENTS|CHECK
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:MANIFOLD PRESSURE|REDUCE AS REQUIRED
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_continue:Downwind
+
+sw_checklist:Downwind:11 Downwind
+sw_item:ELECTRIC PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MANIFOLD PRESSURE|REDUCE FOR 110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<120
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FINE PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:MANIFOLD PRESSURE|650 MBAR
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:TANK SELECTOR|L+R
+sw_item:FUEL PRESSURE|CHECK
+sw_continue:Final
+
+sw_checklist:Final:12 Final
+sw_item:GEAR|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|25 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:MANIFOLD PRESSURE|400 MBAR
+sw_item:LANDING SPEED|90 KT (80 KT MIN):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:80|95
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|NEUTRAL
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_continue:Parking
+
+sw_checklist:Parking:14 Parking
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MAGNETOS|CUT-OFF TEST
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FIREWALL FUEL LEVER|PULL
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:ATTITUDE INDICATOR|CAGED
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Takeoff about 90 kt, climb 110 kt
+sw_itemvoid:Downwind 110 kt
+sw_itemvoid:Landing 90 kt, 80 kt minimum
+sw_item:SPEEDS|READ

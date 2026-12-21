@@ -1,0 +1,137 @@
+# Pipistrel Virus SW 912 - interactive checklist for Xchecklist
+# Source: Pipistrel Virus SW 912 flight manual (French, in the aircraft folder), pages 23-39
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: virus_pilote.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL VALVES|BOTH OPEN
+sw_item:PROPELLER|MINIMUM PITCH
+sw_item:CHOKE|AS REQUIRED IF COLD
+sw_item:MASTER SWITCH|ON
+sw_item:MAGNETOS|BOTH ON
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2300|2700
+sw_item:CHOKE|CLOSE GRADUALLY
+sw_continue:Warm-up And Run-up
+
+sw_checklist:Warm-up And Run-up:2 Warm-up And Run-up
+sw_item:THROTTLE|2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2300|2700
+sw_item:THROTTLE|4000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:3800|4200
+sw_item:MAGNETOS|CHECK EACH - 300 RPM MAX DROP
+sw_item:THROTTLE|FULL, 5300-5500 RPM
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Holding Point
+
+sw_checklist:Holding Point:3 Holding Point
+sw_item:ENGINE TEMPERATURES|WITHIN LIMITS
+sw_item:DOORS|CLOSED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:AIRBRAKES|RETRACTED AND LOCKED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FUEL VALVES|OPEN
+sw_item:ELEVATOR TRIM|NEUTRAL
+sw_item:FLAPS|POSITION 2:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:PROPELLER|MINIMUM PITCH
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL, AT LEAST 5300 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATE|35-40 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=35
+sw_item:WHEELS|BRAKE BRIEFLY WHEN AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:FLAPS|POSITION 1 AT 60 KT AND 165 FT:sim/cockpit2/controls/flap_handle_request_ratio:0.3|0.7
+sw_item:FLAPS|POSITION 0 AT 70 KT AND 330 FT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:POWER|REDUCE 10 PERCENT
+sw_item:BEST CLIMB|76 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:CRUISE CLIMB|100 KT
+sw_item:ENGINE TEMPERATURES|MONITOR
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:FUEL QUANTITY|CHECK
+sw_item:TRIM|NEUTRAL
+sw_item:FLAPS|NEGATIVE ABOVE 80 KT, 0 BELOW
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach And Landing
+
+sw_checklist:Approach And Landing:8 Approach And Landing
+sw_item:AIRSPEED|70 KT OR LESS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=71
+sw_item:PROPELLER|MINIMUM PITCH
+sw_item:FLAPS|POSITION 1 ON BASE:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:FLAPS|POSITION 2 ON FINAL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:THROTTLE|IDLE
+sw_item:FINAL|48 KT, AIRBRAKES AS REQUIRED
+sw_item:FLARE|40 KT (42 KT IN ROUGH AIR)
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:Parking
+
+sw_checklist:Parking:9 Parking
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MAGNETOS|CHECK
+sw_item:THROTTLE|IDLE FOR 1 MINUTE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MASTER AND MAGNETOS|OFF
+sw_item:PROPELLER|MINIMUM PITCH
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_item:AIRSPEED|MAINTAIN
+sw_item:LANDING|STRAIGHT AHEAD
+sw_item:FUEL VALVES|BOTH CLOSED
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|MAINTAIN
+sw_item:LANDING FIELD|SELECT
+sw_item:MASTER SWITCH|ON
+sw_item:MAGNETOS|BOTH ON
+sw_item:FUEL VALVES|OPEN
+sw_item:RESTART|ATTEMPT
+
+sw_checklist:In-Flight Restart:E In-Flight Restart
+sw_item:AIRSPEED|60 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:54|66
+sw_item:MASTER SWITCH|ON
+sw_item:MAGNETOS|BOTH ON
+sw_item:PROPELLER|MINIMUM PITCH
+sw_item:CHOKE|IF ENGINE IS COLD
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:FUEL VALVES|BOTH CLOSED
+sw_item:MASTER SWITCH|OFF
+sw_item:APPROACH|NORMAL
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL VALVES|BOTH CLOSED
+sw_item:MAGNETOS|OFF
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:BATTERY|DISCONNECT
+sw_item:FORCED LANDING|PROCEED
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:FUEL VALVES|BOTH CLOSED
+sw_item:STARTER|ENGAGE
+sw_item:PROPELLER|MINIMUM PITCH
+sw_item:BATTERY|DISCONNECT
+sw_item:MASTER SWITCH|OFF
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RUDDER|FULL OPPOSITE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:STICK|FORWARD
+sw_item:RUDDER|CENTER WHEN ROTATION STOPS
+sw_item:RECOVERY|LEVEL OFF GENTLY
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 35-40 kt, best climb 76 kt
+sw_itemvoid:Cruise climb 100 kt
+sw_itemvoid:Final 48 kt, flare 40 kt
+sw_itemvoid:Flaps position 1 max 70 kt, position 2 max 59 kt
+sw_itemvoid:VNE 163 kt, maximum crosswind 18 kt
+sw_item:SPEEDS|READ

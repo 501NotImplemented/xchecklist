@@ -1,0 +1,204 @@
+# Boeing 757 - interactive checklist for Xchecklist
+# Source: 752 Checklist v1.1 Full Page.pdf in the aircraft folder, Normal Procedures and Checklists, pages 3-19
+# Note: Single-pilot procedures based on the 757-200 FCOM; also used for the -300, C-32 and RF in this folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 757-300_xp12.acf
+
+sw_checklist:Power Up:1 Power Up
+sw_item:HYDRAULIC PANEL|OFF, EXCEPT L AND R ENGINE PUMPS
+sw_item:BATTERY SWITCH|ON
+sw_item:STANDBY POWER|AUTO
+sw_item:BUS TIES|AUTO
+sw_item:UTILITY BUSES|ON
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:EXTERNAL POWER OR APU|ON
+sw_item:IRS MODE SELECTORS|NAV
+sw_itemvoid:IRS alignment takes 10 minutes
+sw_continue:Cockpit Preparation
+
+sw_checklist:Cockpit Preparation:2 Cockpit Preparation
+sw_item:ELECTRONIC ENGINE CONTROLS|ON
+sw_item:YAW DAMPERS L AND R|ON
+sw_item:POSITION LIGHTS|ON
+sw_item:ENGINE AND WING ANTI-ICE|OFF
+sw_item:WINDOW HEAT|ON
+sw_item:EMERGENCY LIGHTS|ARMED
+sw_item:SEATBELT SIGNS|ON
+sw_item:TRIM AIR|ON
+sw_item:PACKS|AUTO
+sw_item:AUTOBRAKE|OFF
+sw_item:ALTIMETERS|SET
+sw_item:FUEL CONTROL SWITCHES|CUTOFF
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_continue:Before Start
+
+sw_checklist:Before Start:3 Before Start
+sw_item:FMC, MCP V2, HEADING, ALTITUDE|SET
+sw_item:SPEED BUGS|SET
+sw_item:RED ANTI-COLLISION LIGHT|ON
+sw_item:ELECTRIC HYDRAULIC PUMP RIGHT|ON
+sw_item:ELECTRIC HYDRAULIC PUMPS C1 AND C2|ON
+sw_item:ELECTRIC HYDRAULIC PUMP LEFT|ON
+sw_item:FUEL PUMPS|ON
+sw_item:CENTER PUMPS|ON IF CENTER TANK HAS FUEL
+sw_item:PACKS|OFF
+sw_item:APU BLEED AIR|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:DUCT PRESSURE|ABOVE 30 PSI
+sw_item:ENGINE START SELECTOR|GND
+sw_item:FUEL CONTROL RR ABOVE 25, PW ABOVE 18 PERCENT N3|RUN
+sw_item:EGT|RISE WITHIN 20 SECONDS
+sw_item:START SELECTOR AT 50-52 PERCENT N3|AUTO
+sw_item:FIRST ENGINE|STABLE AT 60-62 PERCENT N3
+sw_item:OTHER ENGINE|START THE SAME WAY
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE BLEED AIR|ON
+sw_item:PACKS|AUTO
+sw_item:BLEED ISOLATION|OFF
+sw_item:APU BLEED AND APU|OFF
+sw_item:TRIMS|SET
+sw_item:FLAPS|TAKEOFF SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:PITCH CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL TRAVEL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:RECALL|CHECKED
+sw_item:AUTOBRAKE|RTO
+sw_item:ENGINE START SELECTORS|CONT
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:TAXI LIGHT|ON
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|TESTED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Max 25 kts straight, 10 kts in turns over 45 degrees
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:FLAPS|TAKEOFF SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:SPEEDBRAKE|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:BLEED ISOLATION|OFF
+sw_item:FUEL CONTROL SWITCHES|RUN
+sw_item:TRIM|SET
+sw_item:FMC, RADIOS, MCP|SET
+sw_item:ENGINE OIL TEMPERATURE|ABOVE 50 C
+sw_item:WHITE ANTI-COLLISION LIGHTS|ON
+sw_item:AUTOTHROTTLE ARM|ON
+sw_item:TRANSPONDER|TA/RA
+sw_item:LANDING LIGHTS|ON
+sw_item:RUNWAY TURNOFF LIGHTS|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:8 Takeoff
+sw_itemvoid:Stabilize at 1.10 EPR, then push the thrust mode switch
+sw_item:AIRSPEED|80 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_itemvoid:V1, VR rotate
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Roll mode above 400 ft, accelerate at 800-1000 ft
+sw_itemvoid:Flaps 5 at VREF30+20, 1 at VREF30+40, up at VREF30+60
+sw_item:FLAPS|UP ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE START SELECTORS|AUTO OR OFF
+sw_item:LANDING GEAR LEVER|OFF
+sw_item:PACKS AND BLEEDS|ON
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_item:THRUST MODE|CLB
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETERS AT TRANSITION ALTITUDE|STANDARD
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:LANDING ALTITUDE|SET
+sw_item:RECALL|CHECKED
+sw_item:VREF AND BUGS|VREF, VREF30+40, VREF30+80
+sw_item:MINIMUMS|SET
+sw_item:AUTOBRAKE|SET
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:SEATBELT SIGNS|ON
+sw_item:LANDING LIGHTS BELOW 10000 FT|ON
+sw_item:ALTIMETERS|SET QNH
+sw_item:ENGINE START SELECTORS|CONT
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_itemvoid:Flaps 1 at VREF30+80, 5 at +60, 20 at +40, 25 or 30 at +20
+sw_item:FLAPS NEAR THE GLIDE PATH|20:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEEDBRAKE|ARMED
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.75
+sw_item:MISSED APPROACH ALTITUDE|SET
+sw_continue:Landing Roll
+
+sw_checklist:Landing Roll:13 Landing Roll
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THRUST LEVERS|CLOSED
+sw_item:SPEEDBRAKE|UP
+sw_item:REVERSE THRUST|IDLE BY 60 KNOTS
+sw_item:AUTOBRAKE|OFF
+sw_item:AUTOPILOT AND AUTOTHROTTLE|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Taxi In
+
+sw_checklist:Taxi In:14 Taxi In
+sw_item:LANDING LIGHTS|OFF
+sw_item:WHITE ANTI-COLLISION LIGHTS|OFF
+sw_item:TAXI LIGHT|ON
+sw_item:APU|START
+sw_item:AUTOBRAKE|OFF
+sw_item:SPEEDBRAKE|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ANTI-ICE|OFF
+sw_item:WEATHER RADAR|OFF
+sw_item:FLIGHT DIRECTORS|OFF
+sw_item:STABILIZER TRIM|4 UNITS
+sw_itemvoid:Engine cooldown PW 3 minutes, RR 1 minute
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:15 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SEATBELT SIGNS|OFF
+sw_item:TRANSPONDER|STANDBY
+sw_item:BLEED ISOLATION|ON
+sw_item:APU BLEED AND GENERATOR|ON
+sw_item:ENGINE ANTI-ICE AND ENGINE BLEED|OFF
+sw_item:FUEL CONTROL SWITCHES|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ELECTRIC HYDRAULIC PUMPS|OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:RED ANTI-COLLISION LIGHT|OFF
+sw_continue:Secure
+
+sw_checklist:Secure:16 Secure
+sw_item:ENGINE START SELECTORS|OFF
+sw_item:IRS MODE SELECTORS|OFF
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:WINDOW HEAT|OFF
+sw_item:PACKS AND RECIRCULATION FANS|OFF
+sw_item:APU BLEED AND APU|OFF
+sw_itemvoid:Allow 2 minutes for APU cooldown
+sw_item:STANDBY POWER|OFF
+sw_item:BATTERY SWITCH|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:GO-AROUND SWITCH|PUSH
+sw_item:FLAPS|20:sim/cockpit2/controls/flap_handle_request_ratio:0.59|0.75
+sw_item:PITCH|ABOUT 15 DEGREES
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:ROLL MODE ABOVE 400 FT|SELECT
+sw_item:CLIMB THRUST AT 1000-1500 FT|SET
+sw_item:FLAPS|UP ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05

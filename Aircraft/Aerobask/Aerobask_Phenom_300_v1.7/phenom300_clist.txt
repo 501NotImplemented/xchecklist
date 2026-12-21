@@ -1,0 +1,209 @@
+# Embraer Phenom 300 (Aerobask) - interactive checklist for Xchecklist
+# Source: Aerobask Phenom 300 - Normal, Emergency and Abnormal Procedures PDF, pages 5-20
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: phenom300.acf
+
+sw_checklist:Cockpit Safety Inspection:1 Cockpit Safety Inspection
+sw_item:OXYGEN BOTTLE VALVE HANDLE|PUSH TO RESTORE
+sw_item:SUPPLY CONTROL KNOB|PAX AUTO
+sw_item:BATT 1 AND 2|OFF
+sw_item:BUS TIE, GEN 1 AND 2|AUTO
+sw_item:BLEED 1 AND 2, XBLEED|AUTO
+sw_item:TEST PANEL|OFF
+sw_item:FUEL PUMP 1 AND 2|AUTO
+sw_item:XFEED KNOB|OFF
+sw_item:HYD PUMP SOV 1 AND 2|OPEN
+sw_item:ELT SWITCH|ARMED
+sw_item:PUSHER CUTOUT BUTTON|PUSHED OUT
+sw_item:WSHLD 1 AND 2|OFF
+sw_item:ADS PROBES|AUTO
+sw_item:ICE PROTECTION PANEL|ALL OFF
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:PRESSURIZATION MODE|AUTO
+sw_item:ECS KNOB|BOTH
+sw_item:DUMP BUTTON|PUSHED OUT
+sw_item:AIR CONDITIONING PANEL|AS REQUIRED
+sw_item:FIRE SHUTOFF 1 AND 2|PUSHED OUT
+sw_item:FIRE BOTTLE SWITCH|OFF
+sw_item:START/STOP KNOBS|STOP
+sw_item:FLAP LEVER|ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED BRAKE SWITCH|CLOSE
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_continue:Power Up and Before Start
+
+sw_checklist:Power Up and Before Start:2 Power Up and Before Start
+sw_item:BATT 1 AND 2|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:BATTERY VOLTAGE|ABOVE 27 V
+sw_item:GPU BUTTON|AS REQUIRED
+sw_item:TRANSPONDER/TCAS|CHECK
+sw_item:OXYGEN MASK FLOW|CHECK
+sw_item:TEST PANEL|FIRE, SMOKE, ANNUNCIATOR
+sw_item:SIGNS/OUTLET SWITCH|BELTS/ON
+sw_item:EXTERNAL LIGHTS|NAV:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:EMER LIGHT SWITCH|ARM
+sw_item:FUEL QUANTITY AND BALANCE|CHECK
+sw_item:OXYGEN PRESSURE|ABOVE 1700 PSI
+sw_item:ENG IGNITION SWITCHES|AUTO
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DOORS|CLOSED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_itemvoid:Engine 2 is usually started first
+sw_item:OIL TEMPERATURE|ABOVE -40 C
+sw_item:BATTERY VOLTAGES|ABOVE 24 V
+sw_item:FIRST START/STOP KNOB|START, THEN RUN
+sw_item:N2, ITT, N1, OIL|MONITOR WITHIN LIMITS
+sw_item:SECOND START/STOP KNOB|START, THEN RUN
+sw_item:N2, ITT, N1, OIL|MONITOR WITHIN LIMITS
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:GPU|DISCONNECT
+sw_item:ELEC EMER BUTTON|PUSH IN
+sw_item:BATTERY 1 AND 2 VOLTAGE|AT LEAST 23.5 V
+sw_item:ELEC EMER BUTTON|PUSHED OUT
+sw_item:STALL PROTECTION SYSTEM|TEST, YOKE FULL AFT
+sw_item:AFCS CONTROL UNIT|AS REQUIRED
+sw_item:ENGINE TAKEOFF DATA|SET
+sw_item:TAKEOFF SPEEDS V1 VR V2 VFS|SET
+sw_item:TRANSPONDER|SET, AT LEAST STBY
+sw_item:ALTIMETERS|SET AND CROSS-CHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:TRIMS|CHECK AND SET, PITCH IN GREEN BAND
+sw_item:FLAPS|AS REQUIRED FOR TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:TAKEOFF CONFIG|PRESS, TAKEOFF OK
+sw_item:CAS MESSAGES|CHECK
+sw_item:SIGNS/OUTLET|PED-BELTS/OFF
+sw_item:YAW DAMPER|OFF:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:PASSENGERS|ADVISE
+sw_item:STROBE AND LANDING LIGHTS|ON BEFORE ENTERING RUNWAY
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_itemvoid:Pitch 10.5 deg with flaps 1, 8 deg with flaps 2
+sw_item:THRUST LEVERS|TO/GA:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:AIRBORNE|ROTATE AT VR:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|POSITIVE RATE, UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AIRSPEED|V2+10 KIAS MINIMUM
+sw_continue:After Takeoff and Climb
+
+sw_checklist:After Takeoff and Climb:7 After Takeoff and Climb
+sw_itemvoid:Climb 230 KIAS until 0.63 M, then hold 0.63 M
+sw_item:LANDING GEAR LEVER|CHECK UP:sim/cockpit2/controls/gear_handle_down:0
+sw_item:FLAPS|ZERO AT VFS OR ABOVE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THRUST LEVERS|CON/CLB
+sw_item:YAW DAMPER|ON ABOVE 600 FT AGL:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:ICING CONDITIONS|VERIFY
+sw_item:SIGNS AND LIGHTS ABOVE 10000 FT|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:TOP OF DESCENT|REACHED
+sw_item:WINDSHIELD HEATING|ON
+sw_item:PRESSURIZATION|CHECK LFE
+sw_item:VREF, VAC, VFS, MINIMUMS|SET
+sw_item:ICING CONDITIONS|VERIFY
+sw_item:SIGNS/OUTLET BELOW 10000 FT|PED-BELTS/OFF
+sw_continue:Approach
+
+sw_checklist:Approach:9 Approach
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_item:PASSENGERS|ADVISE
+sw_item:XFEED KNOB|OFF
+sw_item:ALTIMETERS|SET AND CROSS-CHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ICING CONDITIONS|VERIFY
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_itemvoid:Complete above 1000 ft AGL in IMC, 300 ft AGL in VMC
+sw_item:YAW DAMPER|OFF:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|AS REQUIRED FOR LANDING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:AIRSPEED|VREF
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:THRUST LEVERS|IDLE NEAR 50 FT AGL:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|APPLY
+sw_item:SPOILERS|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:FLAPS|ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:STROBE AND LANDING LIGHTS|OFF CLEAR OF RUNWAY
+sw_item:TRANSPONDER|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_itemvoid:Keep idle for at least 2 minutes before shutdown
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARKING BRAKE|APPLY:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:WSHLD 1 AND 2|OFF
+sw_item:ADS PROBES|AUTO
+sw_item:ICE PROTECTION PANEL|ALL OFF
+sw_item:START/STOP KNOBS|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:MFD EIS|OFF SHOWN FOR BOTH ENGINES
+sw_item:SIGNS/OUTLET SWITCH|OFF/ON
+sw_item:OXYGEN BOTTLE VALVE HANDLE|PULL TO CUTOUT
+sw_item:EMER LIGHT SWITCH|OFF
+sw_item:LIGHTS|OFF
+sw_item:BATT 1 AND 2|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_itemvoid:Pitch 8 deg with flaps 3, 6 deg with flaps full
+sw_item:TO/GA BUTTON|PRESS
+sw_item:THRUST LEVERS|TO/GA:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:FLAPS|FROM 3 TO 1, FROM FULL TO 2
+sw_item:LANDING GEAR|POSITIVE RATE, UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AIRSPEED|VAC MINIMUM
+
+sw_checklist:Rejected Takeoff:E Rejected Takeoff
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY MAXIMUM
+sw_item:DIRECTIONAL CONTROL|MAINTAIN
+sw_item:AFTER STOP|SHUTDOWN OR FIRE PROCEDURE
+
+sw_checklist:Engine Failure After V1:E Engine Failure After V1
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:BOTH THRUST LEVERS|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRSPEED|V2 TO ACCELERATION ALTITUDE
+sw_item:FLAPS|RETRACT, FROM 2 VIA 1:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRSPEED|ACCELERATE TO VFS
+sw_item:THRUST RATING|CON
+
+sw_checklist:Engine Fire or Severe Damage:E Engine Fire or Severe Damage
+sw_item:THRUST LEVER AFFECTED ENGINE|IDLE
+sw_item:START/STOP KNOB AFFECTED ENGINE|STOP
+sw_item:FIRE SHUTOFF BUTTON AFFECTED ENGINE|PUSH IN
+sw_item:LAND|AS SOON AS POSSIBLE
+sw_item:BOTTLE SWITCH IF FIRE AFTER 30 SEC|DISCH
+sw_item:ALTITUDE|36000 FT MAXIMUM
+sw_item:ECS KNOB|UNAFFECTED SIDE
+sw_item:OPERATIVE THRUST LEVER|AS REQUIRED
+sw_item:AIRSPEED IF HIGH VIBRATION|REDUCE, MIN 140 KIAS
+
+sw_checklist:Abnormal Gear Extension:E Abnormal Gear Extension
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FREE FALL HANDLE|PULL
+sw_item:GEAR NOT LOCKED|140 KIAS MIN, SLIP THE AIRPLANE
+sw_item:LANDING GEAR|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:Assisted Engine Airstart:E Assisted Engine Airstart
+sw_item:OPERATIVE ENGINE N2|72 PCT MINIMUM
+sw_item:THRUST LEVER AFFECTED ENGINE|IDLE
+sw_item:START/STOP KNOB|STOP
+sw_item:ASSOCIATED FUEL PUMP|ON
+sw_item:START/STOP KNOB|START, THEN RUN
+sw_item:THRUST LEVERS|AS REQUIRED
+sw_item:FUEL PUMP|AUTO

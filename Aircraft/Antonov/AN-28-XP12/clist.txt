@@ -1,0 +1,140 @@
+# Xchecklist for the An-28 (X-Plane 12 port).
+# Source: An-28 Flight Manual (RLE), 4.14 "Check card" (sections 1-9, pages 4-34...37) and 4.6 "Taxiing to the stand".
+# "Cockpit preparation" and "Engine start" are added for this model (cold & dark start), see docs/TESTING.md.
+# Items with a dataref are checked automatically; the others are confirmed by hand.
+# CPT = captain, FO = first officer (who reports, as in the card).
+# Parking brake items use the lever (an28/xap/park_brake_lever), not parking_brake_ratio: the brake force is
+# lever x min(1, P/120), so with low hydraulic pressure a set lever reads 0.5 (seen 2026-12-03, cold start).
+# an28/xap/Hy_Press is not kgf/cm2: the author's gauge uses 110 + 0.6 * P, so 110...150 kgf/cm2 = 176...200.
+
+sw_checklist:Cockpit preparation (model):An-28 Cockpit preparation
+sw_item:Battery 1|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:Battery 2|ON:sim/cockpit2/electrical/battery_on[1]:1
+sw_item:Breaker ENGINE START (right strip)|ON:an28/xap/panel_rs_sw_10:1
+sw_item:Breaker FLAPS (right strip)|ON:an28/xap/panel_rs_sw_12:1
+sw_item:Breaker SPOILERS ROLL (right strip)|ON:an28/xap/panel_rs_sw_13:1
+sw_item:Breaker SPOILERS GLIDE PATH (right strip)|ON:an28/xap/panel_rs_sw_14:1
+sw_item:Fire shut-off valve, left|OPEN:an28/xap/firewall_lft_avail:1
+sw_item:Fire shut-off valve, right|OPEN:an28/xap/firewall_rgt_avail:1
+sw_item:Warning lights test (hold KONTR SIGN)|CHECKED:sim/cockpit/warnings/annunciator_test_pressed:1
+sw_continue
+
+sw_checklist:Before engine start:An-28 Before engine start
+sw_item:Flight data recorder|POWER ON, CHECKED (CPT)
+sw_item:Covers, plugs, control locks|REMOVED, ON BOARD (FO)
+sw_item:Hatches|CLOSED, CHECKED (FO)
+sw_item:Controls|FREE, CHECKED (CPT, FO)
+sw_item:Trims (elevator, rudder, aileron)|NEUTRAL (CPT, FO)
+sw_item:Fire protection system|ON (CPT)
+sw_item:Fuel quantity|ON BOARD ... KG, AS PLANNED (FO)
+sw_item:Fuel pumps, left|ON, VALVES OPEN (FO):sim/cockpit2/fuel/fuel_tank_pump_on[0]:1
+sw_item:Fuel pumps, right|ON:sim/cockpit2/fuel/fuel_tank_pump_on[3]:1
+sw_item:Take-off data|MASS, CG, V1, VR, V2 (FO)
+sw_item:Parking brake|SET (CPT):an28/xap/park_brake_lever:1
+sw_continue
+
+sw_checklist:Engine start (model):An-28 Engine start
+sw_item:Throttles|IDLE
+sw_item:Stop levers|RUN
+sw_item:Propeller brakes|RELEASED
+sw_item:Start mode switch|START
+sw_item:Left engine|START, N1 STABLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:Right engine|START, N1 STABLE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:Generators|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:Generator 2|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_continue
+
+sw_checklist:Before taxi:An-28 Before taxi
+sw_item:Engine anti-ice|AUTO (MANUAL) (FO)
+sw_item:Electrical system|CHECKED, NORMAL (FO)
+sw_item:Navigation lights|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:Anti-collision beacons|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:Hydraulic pressure|110...150 KGF/CM2 (CPT):an28/xap/Hy_Press:176|200
+sw_item:Attitude indicators|ON, PITCH ZERO (CPT, FO)
+sw_item:Marker receiver|ON (CPT):an28/xap/mrp_sw:1
+sw_item:Identification (transponder)|ON, WORKING (CPT)
+sw_item:ADF|CH 1 OUTER, CH 2 INNER, IDENT CHECKED (FO)
+sw_item:Course system|ON, ALIGNED (FO)
+sw_item:Flight data recorder data|ENTERED (CPT)
+sw_item:Transponder|STANDBY (CPT):sim/cockpit2/radios/actuators/transponder_mode:1
+sw_item:Warning lights|OFF (FO, CPT)
+sw_continue
+
+sw_checklist:Taxi:An-28 Taxi
+sw_item:Brakes|CHECKED (CPT)
+sw_item:Parking brake|RELEASED:an28/xap/park_brake_lever:0
+sw_item:Nose wheel steering|CHECKED (CPT):sim/cockpit2/controls/nosewheel_steer_on:1
+sw_item:Attitude indicators, DA-30, course system|INDICATIONS CORRECT (FO, CPT)
+sw_continue
+
+sw_checklist:Holding point:An-28 Holding point
+sw_item:Altimeters, radio altimeter|ZERO, QFE ... MM, RA ON (FO, CPT):an28/xap/rv1_sw:1
+sw_item:Flaps|15 DEG (FO):sim/flightmodel2/wing/flap1_deg[0]:13|17
+sw_item:Controls, trims|FREE, TRIMS NEUTRAL (CPT)
+sw_item:Spoilers|RETRACTED, AUTO, GUARDS CLOSED (CPT):sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:Roll spoilers (engine failure)|ON:an28/xap/kren_inter_sw:1
+sw_item:Bleed air|WING ANTI-ICE OFF, CABIN HEAT OFF (ON) (FO)
+sw_item:Pitot heat, captain|ON (CPT):sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:Pitot heat, first officer|ON:sim/cockpit2/ice/ice_pitot_heat_on_copilot:1
+sw_item:Attitude indicators|SAME, PITCH ZERO (CPT, FO)
+sw_continue
+
+sw_checklist:Line-up:An-28 Line-up
+sw_item:Course system|ALIGNED, RUNWAY HEADING, GYRO MODE (FO, CPT)
+sw_item:Transponder|ON (ALT) (CPT):sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:Warning and caution lights|OFF (CPT, FO)
+sw_item:Antiskid|ON:an28/xap/antiskid:1
+sw_item:Ready for take-off|READY (FO, CPT)
+sw_continue
+
+sw_checklist:Before descent:An-28 Before descent
+sw_item:Approach chart|REVIEWED (FO, CPT)
+sw_item:ADF|CH 1 OUTER, CH 2 INNER (FO)
+sw_item:Landing data|FUEL ... KG, MASS ... KG, CG ... % (FO)
+sw_continue
+
+sw_checklist:Transition (QFE set):An-28 Transition
+sw_item:Altimeters|QFE SET, HEIGHT ... M (FO, CPT)
+sw_item:Radio altimeter|ON, DECISION HEIGHT ... M SET (CPT):an28/xap/rv1_sw:1
+sw_item:Course system|ALIGNED, HSI SET TO LANDING COURSE (FO)
+sw_continue
+
+sw_checklist:Before third turn:An-28 Before third turn
+sw_item:Radio altimeter|DECISION HEIGHT ... M SET (CPT)
+sw_item:Ice on wing and tail|NONE (PRESENT) (FO, CPT)
+sw_item:Parking brake|OFF (CPT):an28/xap/park_brake_lever:0
+sw_item:Brake system|CHECKED, ACCUMULATOR ... KGF/CM2, ANTISKID ON (OFF) (CPT)
+sw_continue
+
+sw_checklist:Before glide slope:An-28 Before glide slope
+sw_item:Flaps|40 DEG (25 DEG) (FO):sim/flightmodel2/wing/flap1_deg[0]:>=24
+sw_item:Spoiler lock with flaps|ON (OFF) (CPT):an28/xap/block_inter_sw:1
+sw_continue
+
+sw_checklist:Before taxi to the stand:An-28 Taxi to the stand
+sw_item:Hydraulic pressure|110...150 KGF/CM2, BRAKES NORMAL (CPT):an28/xap/Hy_Press:176|200
+sw_item:Unused electrical consumers|OFF (CPT, FO)
+sw_continue
+
+sw_checklist:On the stand:An-28 On the stand
+sw_item:Nose wheel steering|OFF (CPT):sim/cockpit2/controls/nosewheel_steer_on:0
+sw_item:Parking brake|SET (CPT):an28/xap/park_brake_lever:1
+sw_item:Fuel valves, group 1|CLOSED (CPT, FO)
+sw_item:Generators|OFF, ON BATTERIES (CPT, FO):sim/cockpit2/electrical/generator_on[0]:0
+sw_item:Generator 2|OFF:sim/cockpit2/electrical/generator_on[1]:0
+sw_item:Engines|STOP (CPT):sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:Right engine|STOPPED:sim/flightmodel/engine/ENGN_running[1]:0
+sw_remark:Do not switch the batteries off before the propellers have stopped.
+sw_continue
+
+sw_checklist:Shutdown:An-28 Shutdown
+sw_item:Fire shut-off valves, left|CLOSED (CPT, FO):an28/xap/firewall_lft_avail:0
+sw_item:Fire shut-off valves, right|CLOSED:an28/xap/firewall_rgt_avail:0
+sw_item:Fuel pumps, left|OFF (CPT, FO):sim/cockpit2/fuel/fuel_tank_pump_on[0]:0
+sw_item:Fuel pumps, right|OFF:sim/cockpit2/fuel/fuel_tank_pump_on[3]:0
+sw_item:Propeller brakes|ON (CPT)
+sw_item:Fire protection system|OFF (CPT)
+sw_item:Oil cooler flaps|CLOSED (CPT)
+sw_item:Controls|LOCKED (CPT)
+sw_item:Batteries|OFF (CPT, FO):sim/cockpit2/electrical/battery_on[0]:0
+sw_item:Battery 2|OFF:sim/cockpit2/electrical/battery_on[1]:0

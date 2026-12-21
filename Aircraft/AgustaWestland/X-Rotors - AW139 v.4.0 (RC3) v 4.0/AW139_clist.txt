@@ -1,0 +1,101 @@
+# AgustaWestland AW139 (X-Rotors v4) - interactive checklist for Xchecklist
+# Source: X-Rotors AW139 User Guide 4.00 (2018, PDF in the aircraft folder), pages 8-9
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AW139.acf
+
+sw_checklist:Pre-Flight:1 Pre-Flight
+sw_item:GENERATORS 1 AND 2|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:MASTER SWITCH|ON
+sw_item:MAIN AND AUX BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:EXTERNAL POWER|OFF
+sw_item:POWER LEVERS|FLIGHT
+sw_item:ANTI-COLLISION LIGHTS|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:UTILITY LIGHTS|OFF
+sw_item:ROTOR BRAKE|OFF:sim/cockpit2/switches/rotor_brake:0
+sw_item:FUEL PUMPS 1 AND 2|ON
+sw_item:FUEL FEED|CLOSED
+sw_item:FUEL VALVES 1 AND 2|ON
+sw_item:HYDRAULIC PUMP|ON
+sw_item:SEAT BELT AND NO SMOKING SIGNS|ON
+sw_item:CYCLIC STICK|CENTERED
+sw_item:COLLECTIVE|FULLY LOWERED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:COLLECTIVE GOV 1 AND 2|ON
+sw_item:PARKING BRAKE|APPLIED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ALL DOORS|CLOSED
+sw_item:ROTOR BLADES AREA|FREE
+sw_continue:Start-up
+
+sw_checklist:Start-up:2 Start-up
+sw_item:PMS 1|OFF TO IDLE
+sw_item:ENGINE 1|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:PMS 2|OFF TO IDLE
+sw_item:ENGINE 2|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:STROBE LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:IDLE|3 MINUTES BEFORE TAXI
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_itemvoid:Max speed 12 KT
+sw_item:PMS 1|IDLE TO FLT
+sw_item:PMS 2|IDLE TO FLT
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:COLLECTIVE|GENTLY UP, 20 PCT TQ
+sw_item:CYCLIC|GENTLY FORWARD
+sw_item:STEERING|PEDALS
+sw_item:TAXI|COMPLETED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:LANDING LIGHTS|AS REQUIRED
+sw_item:ROTOR 102 PCT SWITCH|ON
+sw_item:PARKING BRAKE|APPLIED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Clear Area Takeoff
+
+sw_checklist:Clear Area Takeoff:5 Clear Area Takeoff
+sw_itemvoid:Nose -5 deg, then add 18 pct N1, TDP 30 ft, VTOSS 50 KIAS
+sw_itemvoid:VY 80 KIAS below 10000 ft, 70 KIAS above
+sw_item:HOVER|5 FT, CONTROLS CHECKED:sim/flightmodel/failures/onground_any:0
+sw_item:VTOSS|50 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:CLIMB|5 DEG NOSE UP TO 200 FT:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100
+sw_item:VY|80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=75
+sw_item:LANDING GEAR ABOVE 200 FT|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_itemvoid:Pass 200 ft at max 500 fpm, decision point 50 ft at 20 KIAS
+sw_itemvoid:Below 350 fpm at the decision point, touchdown max 5 KT
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:ALTIMETER|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_itemvoid:The guide does not mention the gear here, check that it is down
+sw_item:ROTOR 102 PCT SWITCH|ON
+sw_item:PARKING BRAKE|APPLIED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:PMS 1|IDLE, THEN PRESS OFF
+sw_item:PMS 2|IDLE, THEN PRESS OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:POWER LEVERS|OFF
+sw_item:EXTERNAL POWER|ON
+sw_item:COLLECTIVE|FULLY LOWERED:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:PARKING BRAKE|APPLIED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ROTOR BRAKE|ON:sim/cockpit2/switches/rotor_brake:1
+sw_item:MAIN BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Helipad Takeoff With Obstacles:E Helipad Takeoff With Obstacles
+sw_itemvoid:Climb backwards to TDP, 85 to 400 ft depending on the obstacle
+sw_itemvoid:At TDP nose -10 deg for 1 second, then 0 deg
+sw_item:ROTOR 102 PCT SWITCH|ON
+sw_item:HOVER|5 FT, CONTROLS CHECKED:sim/flightmodel/failures/onground_any:0
+sw_item:TDP|REACHED, NOSE DOWN
+sw_item:VTOSS|40 KIAS, PITCH 5 DEG UP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=40
+sw_item:VY|80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=75
+sw_item:LANDING GEAR ABOVE 200 FT|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)

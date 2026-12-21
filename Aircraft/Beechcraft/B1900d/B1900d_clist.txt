@@ -1,0 +1,158 @@
+# Beechcraft 1900D Airliner - interactive checklist for Xchecklist
+# Source: Fly UK B1900D Normal Operating Checklist, https://flyuk.aero/assets/downloads/resources/checklists/UKV_B1900D_NOC.pdf, pages 1-2
+# Note: Source has no engine start sequence, speeds or emergencies
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: B1900d.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL PANEL TEST|PERFORMED
+sw_item:OXYGEN SYSTEM|ARMED
+sw_item:BATTERY|ON
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:ENGINE ANTI-ICE|ON
+sw_item:LANDING GEAR|DOWN CHECKED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:MASTER PANEL ANNUNCIATORS|CHECKED
+sw_item:RADAR|OFF
+sw_item:POWER LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CONDITION LEVERS|CUT OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:TRIMMERS|CHECKED AND SET
+sw_item:STALL WARNING|CHECKED
+sw_item:BATTERY|OFF
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BATTERY|ON
+sw_item:CABIN SIGNS|SET
+sw_item:PRESSURISATION|SET
+sw_item:BLEED AIR VALVES|OPEN
+sw_item:ALTIMETERS|SET AND CROSS-CHECKED
+sw_item:TAKEOFF DATA|CHECKED
+sw_item:DEPARTURE BRIEFING|PERFORMED
+sw_item:DOORS|CLOSED
+sw_item:START CLEARANCE|OBTAIN
+sw_item:BEACON|ON, AREA CLEAR:sim/cockpit2/switches/beacon_on:1
+sw_item:BOTH ENGINES|STARTED:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):3 Engine Start (generic)
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|RISING:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>12)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:>12)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:INVERTERS|CHECKED
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADAR AND GPS|STANDBY AND ON
+sw_item:STANDBY HORIZON|ON AND UNCAGED
+sw_item:NAV AIDS AND COURSE|SET
+sw_item:ENVIRONMENTAL MODE|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ENGINE AND FLIGHT INSTRUMENTS|CHECKED, NO FLAGS
+sw_item:AUTOFEATHER|ARMED
+sw_item:MANUAL FEATHERING|PERFORMED
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:FLAPS|SET
+sw_item:TRIMMERS|CHECKED AND SET
+sw_item:EGPWS TEST|PERFORMED
+sw_item:TAKEOFF DATA|REVIEW
+sw_item:FLIGHT DIRECTOR|AS REQUIRED
+sw_continue:Line Up
+
+sw_checklist:Line Up:6 Line Up
+sw_item:AUTOIGNITION|ARMED
+sw_item:ENGINE ANTI-ICE|OFF
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:PROPELLER LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:TRANSPONDER AND TCAS|CODE AND SET:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:BLEED AIR VALVES|ENVIRONMENTAL OFF
+sw_item:ANNUNCIATORS|CONSIDERED
+sw_item:EXTERIOR LIGHTS|ON:(sim/cockpit2/switches/strobe_lights_on:1)&&(sim/cockpit2/switches/navigation_lights_on:1)
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:YAW DAMPER|ENGAGED:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BLEED AIR VALVES|OPEN
+sw_item:ENVIRONMENTAL MODE|AS REQUIRED
+sw_item:CABIN PRESSURE|CHECKED
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:ALTIMETERS|STANDARD AND CROSS-CHECKED
+sw_item:LANDING AND TAIL LIGHTS|OFF
+sw_item:PRESSURISATION|CHECKED
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:CABIN SIGNS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:AUTOFEATHER|OFF
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:APPROACH BRIEFING|COMPLETED
+sw_item:LANDING DATA|CONFIRMED
+sw_item:PRESSURISATION|SET AND CHECKED
+sw_item:CABIN SIGNS|ON
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:ALTIMETERS|QNH AND CROSS-CHECKED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING AND TAIL LIGHTS|ON
+sw_item:NAV AIDS|SET
+sw_item:AUTOFEATHER|ARMED
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:FLAPS|LANDING:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:PROPELLER LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:YAW DAMPER|OFF:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:ENVIRONMENTAL MODE|OFF
+sw_item:GO AROUND DATA|SET
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIMMERS|NEUTRAL
+sw_item:TRANSPONDER AND TCAS|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:RADAR|STANDBY OR OFF
+sw_item:ENGINE ANTI-ICE|ON
+sw_item:AUTOIGNITION|OFF
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:EXTERIOR LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:DECISION HEIGHT|SET ZERO
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:GPS AND RADAR|OFF
+sw_item:STANDBY HORIZON|CAGED AND OFF
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:INVERTER|OFF
+sw_item:AUTOFEATHER|OFF
+sw_item:LIGHTS|AS REQUIRED
+sw_item:ITT|STABILISED
+sw_item:CONDITION LEVERS|CUT OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:PROPELLER LEVERS|FEATHER
+sw_item:OVERHEAD PANEL SWITCHES|OFF
+sw_item:BATTERY AND GENERATORS|OFF BELOW 15 PERCENT
+sw_item:OXYGEN SYSTEM|OFF
+

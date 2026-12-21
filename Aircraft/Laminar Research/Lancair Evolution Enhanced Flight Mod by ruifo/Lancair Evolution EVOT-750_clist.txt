@@ -1,0 +1,99 @@
+# Lancair Evolution - interactive checklist for Xchecklist
+# Source: X-Plane Lancair Evolution Pilot's Operating Manual (Laminar), Checklists, pages 44-63
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Lancair Evolution EVOT-750.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FLIGHT CONTROLS|CHECK MOVEMENT
+sw_item:CABIN DOOR|CLOSED
+sw_item:CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BATTERY 1|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:STROBES|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:IGNITION|ON
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:ENGINE START|PRESS AND HOLD
+sw_item:OIL PRESSURE|MOVES OFF ZERO
+sw_item:NG|13 PCT OR GREATER:sim/cockpit2/engine/indicators/N1_percent[0]:>=13
+sw_item:CONDITION LEVER|LOW IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE START|RELEASE WHEN RUNNING
+sw_item:IGNITION|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:STROBE LIGHTS|AS REQUIRED
+sw_item:CABIN DUMP|CHECK OFF
+sw_item:DOOR SEALS|ON
+sw_item:BLEED AIR|ON
+sw_item:CONDITION LEVER|FULL FORWARD (HIGH IDLE):sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:DC POWER|ON
+sw_item:PROPELLER LEVER|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:ELEVATOR TRIM|TAKEOFF
+sw_item:FLIGHT CONTROLS PITCH|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS YAW|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:LANDING LIGHTS|ON
+sw_item:TRANSPONDER|ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FLAPS|25 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:ALTIMETER|SET
+sw_item:TRANSPONDER|ALT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:5 After Takeoff
+sw_itemvoid:Rotate 77 KIAS, best rate 105 KIAS
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:POWER|SET AS REQUIRED
+sw_item:PROPELLER RPM|SET AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETER|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:ALTIMETER|SET
+sw_item:LANDING LIGHTS|ON
+sw_item:PROPELLER LEVER|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:FLAPS|50 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|ON
+sw_item:CONDITION LEVER|LOW IDLE
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DC POWER|OFF
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BLEED AIR|OFF
+sw_item:CONDITION LEVER|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:LANDING LIGHTS|OFF
+sw_item:STROBES|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:TRANSPONDER|STBY
+sw_item:DOOR SEALS|OFF
+sw_item:BATTERY 1|OFF:sim/cockpit2/electrical/battery_on[0]:0

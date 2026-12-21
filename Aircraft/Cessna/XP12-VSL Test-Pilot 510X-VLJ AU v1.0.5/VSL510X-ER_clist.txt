@@ -1,0 +1,196 @@
+# VSKYLABS 510X-VLJ (Citation Mustang class) - interactive checklist for Xchecklist
+# Source: VSKYLABS 510X Abbreviated Checklist (510x.vskylabs.com); Cessna 510 abbreviated checklist 510CLNP-07 / 510CLEAP-07 (cdn.sprinkle.com)
+# Note: Takeoff, descent, landing, go-around and emergencies are from the Cessna 510 checklist. Training use only
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL510X-ER.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:SWITCHES|OFF OR NORM
+sw_item:ANTISKID|ON
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FLAPS AND TRIM|SET
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:STANDBY INSTRUMENTS|TEST AND SET
+sw_item:OXYGEN|1600-1800 PSI, ON
+sw_item:ROTARY SYSTEM TEST|TEST
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:WEIGHT AND FUEL|CHECK
+sw_item:FLIGHT PLAN|ENTER
+sw_item:BRIEFING|COMPLETE
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:CONTROL LOCK|OFF
+sw_item:STANDBY INSTRUMENT SWITCH|ON
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:GENERATOR SWITCHES|GEN:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:BOOST PUMPS|NORM
+sw_item:AIR CONDITIONING|OFF
+sw_item:FUEL|CHECK
+sw_item:EICAS|CHECK
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:AVIONICS|OFF, ON WITH GPU:sim/cockpit2/switches/avionics_power_on:0
+sw_item:BATTERY VOLTAGE|CHECK 24 V
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Abort if no ITT rise in 10 s or ITT nears 830 C
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:BATTERY AMPS|BELOW 100
+sw_item:OPERATING ENGINE N2|60 PERCENT
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:AMPS AND VOLTS|CHECK
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:TRIM|CHECKED, SET FOR TAKEOFF
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TAKEOFF DATA|SET AND CONFIRMED
+sw_item:FMS AND AVIONICS|SET
+sw_item:TRANSPONDER|SET
+sw_item:PASSENGER ADVISORY LIGHT|AS REQUIRED
+sw_item:WINDSHIELD HEAT|ON
+sw_item:OXYGEN SUPPLY|ON
+sw_item:BRAKES|CHECKED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLAPS|SET FOR TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:TRIMS|SET FOR TAKEOFF
+sw_item:SPEED BRAKES|RETRACTED
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:ANTI-COLLISION AND LANDING LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:OIL TEMPERATURE|ABOVE 22 C
+sw_item:ENGINE INDICATIONS AND CAS|CHECK
+sw_item:PITOT STATIC HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLES|TO DETENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_itemvoid:At 8645 lb V1 89, VR 97, V2 107 KIAS
+sw_item:ROTATE|VR, PITCH 10 DEG:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=84
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP AT V2 PLUS 12:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:THROTTLES|CLB DETENT
+sw_item:YAW DAMPER|ON ABOVE FL300
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:PRESSURIZATION|CHECK
+sw_item:ALTIMETERS|STD AT TRANSITION ALTITUDE
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:THROTTLES|CRU DETENT
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:PRESSURIZATION|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Approach
+
+sw_checklist:Descent and Approach:9 Descent and Approach
+sw_item:CABIN ALTITUDE|SET AND CHECKED
+sw_item:EICAS|RECHECK
+sw_item:ANTI-ICE SYSTEMS|AS REQUIRED
+sw_item:LANDING DATA AND SPEED BUGS|SET
+sw_item:EXTERIOR LIGHTS|ON
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FLAPS|TAKEOFF / APPROACH:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED BRAKES|RETRACTED
+sw_item:FLAPS|LAND, 15 IN ICING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.42
+sw_item:PRESSURIZATION|DIFFERENTIAL ZERO
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:YAW DAMPER|OFF:sim/cockpit2/switches/yaw_damper_on:0
+sw_item:AIRSPEED|VREF
+sw_itemvoid:VREF at 8000 lb 94, at 7000 lb 88, at 6000 lb 82 KIAS
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|APPLY AFTER NOSEWHEEL TOUCHDOWN
+sw_item:SPEED BRAKES|EXTEND AFTER NOSEWHEEL TOUCHDOWN
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:SPEED BRAKES|RETRACT
+sw_item:FLAPS|TAKEOFF / APPROACH:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:ANTI-COLLISION AND LANDING LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:RADAR|STANDBY
+sw_item:PITOT STATIC HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:WINDSHIELD HEAT|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:STANDBY INSTRUMENT SWITCH|OFF
+sw_item:ANTI-ICE|OFF
+sw_item:FANS AND AIR CONDITIONING|OFF
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES|CUTOFF AFTER 2 MIN AT IDLE:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/beacon_on:0)&&(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)
+sw_item:OXYGEN SUPPLY|CUTOFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLES|TO DETENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:PITCH|8 DEG NOSE UP
+sw_item:FLAPS|TAKEOFF / APPROACH:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:CLIMB SPEED|VAPP MINIMUM
+sw_item:GEAR|UP WITH POSITIVE RATE:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLES|CLB DETENT
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:THROTTLE AFFECTED ENGINE|IDLE
+sw_item:IF LIGHT STAYS ON 15 S|ENGINE FIRE SWITCH PUSH
+sw_item:THROTTLE AFFECTED ENGINE|CUTOFF
+sw_item:FUEL BOOST AFFECTED SIDE|OFF THEN NORM
+sw_item:IF LIGHT STAYS ON 30 S|BOTTLE ARMED PUSH
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Emergency Restart Both Engines:E Emergency Restart Both Engines
+sw_itemvoid:Starter assist, 20000 ft or lower
+sw_item:BATTERY|BATT:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:THROTTLES|CUTOFF
+sw_item:START BUTTON, ONE ENGINE|PRESS
+sw_item:THROTTLE, SAME ENGINE|IDLE
+sw_item:ENGINE ANTI-ICE|OFF
+sw_item:AIR CONDITIONING|OFF
+sw_item:OTHER ENGINE|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_itemvoid:Windmill start needs 225 KIAS min and 15000 ft or lower
+
+sw_checklist:Maximum Glide:E Maximum Glide
+sw_itemvoid:145 KIAS at 8645 lb, 130 at 7000 lb, 120 at 6000 lb
+sw_item:AIRSPEED|MAXIMUM GLIDE FOR WEIGHT
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED BRAKES|RETRACTED
+sw_item:GEAR|UP IF DESIRED
+sw_item:TRANSPONDER|EMERGENCY
+sw_item:ATC|ADVISE
+sw_item:THROTTLES|CUTOFF
+sw_item:RESTART|ATTEMPT BELOW FL200
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VX 114, VY 150, clean 126 KIAS
+sw_itemvoid:Turbulence and icing 160 KIAS
+sw_itemvoid:8645 lb V1 89, VR 97, V2 107
+sw_itemvoid:7000 lb V1 81, VR 84, V2 93
+sw_itemvoid:Approach at 15 deg 101 at 8000 lb, 95 at 7000 lb
+sw_item:SPEEDS|READ

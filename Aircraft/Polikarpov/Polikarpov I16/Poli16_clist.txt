@@ -1,0 +1,67 @@
+# Polikarpov I-16 - interactive checklist for Xchecklist
+# Source: I-16 manual supplied with the aircraft (Polokarpov I16 Manual.pdf)
+# Note: Speeds are in mph in the source, short document without a shutdown part
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Poli16.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MAGNETOS|ON:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:COWL SHUTTERS|CLOSED:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1
+sw_item:PROPELLER|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STARTER|ENGAGE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:AFTER 2 MINUTES|OPEN SHUTTERS PARTLY
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:PROPELLER|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:COWL SHUTTERS|HALF OPEN
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PITOT AND CARB HEAT|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:ELEVATOR|UP AT THE START OF THE ROLL
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:NOSE|DO NOT LET IT DROP
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:THROTTLE|REDUCE
+sw_item:LANDING GEAR|UP IN A GENTLE CLIMB:(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:The gear is cranked by hand and is slow
+sw_item:CLIMB SPEED|130 MPH (113 KT)
+sw_item:OXYGEN|ABOVE 12000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:4 Cruise
+sw_item:ENGINE SPEED|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:COWL SHUTTERS|HALF OPEN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:TAILWHEEL LOCK|ON
+sw_item:APPROACH SPEED|130 MPH (113 KT)
+sw_item:FLAPS|DOWN ON FINAL ONLY:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:TOUCHDOWN|90 MPH (78 KT) ON MAIN WHEELS:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:CLIMB 113 KT|READ
+sw_item:APPROACH 113 KT|READ
+sw_item:TOUCHDOWN 78 KT|READ

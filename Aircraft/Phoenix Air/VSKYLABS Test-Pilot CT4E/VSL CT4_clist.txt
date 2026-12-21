@@ -1,0 +1,163 @@
+# PAC CT/4E Airtrainer - interactive checklist for Xchecklist
+# Source: VSKYLABS CT4E POH.pdf (aircraft folder), normal procedures
+# Note: Speeds in KIAS
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL CT4.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|ON
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:ANTI-COLLISION LIGHTS|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:NAV LIGHTS|ON AT NIGHT
+sw_item:THROTTLE|1/4 TRAVEL:sim/cockpit2/engine/actuators/throttle_ratio_all:0.15|0.35
+sw_item:PROPELLER|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE|FULL LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL GAUGE|CHECK
+sw_item:TRIM INDICATORS|NEUTRAL
+sw_item:VOLTMETER|MIN 22 V
+sw_item:ANNUNCIATOR LIGHTS|TEST
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL BOOST PUMP|ON
+sw_item:MIXTURE|RICH 3-5 S UNTIL FUEL PRESSURE
+sw_item:MIXTURE|FULL LEAN
+sw_item:IGNITION|START, THEN BOTH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|IDLE
+sw_itemvoid:Over primed, mixture lean, throttle full, pump off, start
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1000|1250
+sw_itemvoid:Max 1200 RPM until CHT is 100 C
+sw_item:OIL PRESSURE|WITHIN 30 SECONDS
+sw_item:FUEL BOOST PUMP|OFF
+sw_item:ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TRIM|CHECK, NEUTRAL
+sw_item:FLAPS|CHECKED, UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:ALTIMETER|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK
+sw_item:RUDDER|FREE
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:AREA|CLEAR
+sw_item:THROTTLE|2100 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2000|2200
+sw_item:MAGNETOS|MAX DROP 150, MAX DIFF 50 RPM
+sw_item:PROPELLER|EXERCISE TWICE, MAX DROP 300 RPM
+sw_item:PITOT HEAT|CHECK, THEN OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:ELEVATOR TRIM|10 O'CLOCK
+sw_item:RUDDER TRIM|2 O'CLOCK
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FUEL SELECTOR|ON
+sw_item:FUEL BOOST PUMP|ON
+sw_item:FUEL CONTENTS|SUFFICIENT AND BALANCED
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS, CHT MIN 100 C
+sw_item:ALTIMETER|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING LIGHT|ON
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:CANOPY|LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:AILERON AND ELEVATOR|FULL AND FREE
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|SLOWLY FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:LIFT NOSEWHEEL|55-60 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:ROTATE|65 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:SPEED FOR FLAPS UP|ABOVE 80 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:FLAPS|UP AT 300 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB SPEED|95 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=90
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:LANDING LIGHT|OFF
+sw_item:FUEL BOOST PUMP|OFF
+sw_item:TRIM|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:THROTTLE|23 IN HG
+sw_item:PROPELLER|2500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2450|2550
+sw_item:MIXTURE|FULL RICH UNLESS ABOVE 5000 FT
+sw_item:TRIM|SET
+sw_item:ENGINE INSTRUMENTS|MONITOR
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL INCREASE:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FUEL CONTENTS|CHECKED, BALANCED
+sw_item:FUEL PUMP|ON
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_itemvoid:Flap limits 101 KIAS half, 86 KIAS full
+sw_item:FINAL SPEED|75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|80
+sw_item:THRESHOLD SPEED|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=72
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:NOSEWHEEL|LOWER GENTLY
+sw_item:BRAKING|MINIMUM REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:FLAPS|FULL UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIMS|NEUTRAL
+sw_item:NON-ESSENTIAL ELECTRICS|OFF
+sw_item:FUEL BOOST PUMP|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|1200 RPM
+sw_item:MAGNETOS|LIVE CHECK, BOTH-OFF-BOTH
+sw_item:MIXTURE|FULL LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION|OFF AFTER ENGINE STOPS
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ANTI-COLLISION LIGHTS|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|SMOOTHLY FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:TRIM|AS NECESSARY
+sw_item:SPEED|68 KIAS WITH FULL FLAPS
+sw_item:FLAPS|RAISE GRADUALLY AT 300 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED|NORMAL CLIMB
+
+sw_checklist:Spiral Dive Recovery:E Spiral Dive Recovery
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONTROLS|CENTER
+sw_item:WHEN SPIRAL STOPS|LEVEL WINGS, RECOVER
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Best rate 95 at sea level, 92 at 5000 ft
+sw_itemvoid:Best angle 82, initial climb flaps half 70
+sw_itemvoid:Glide approach min 72 flaps up, 67 flaps full
+sw_itemvoid:Vne 209, Vno 149, Va 148
+sw_item:SPEEDS|READ

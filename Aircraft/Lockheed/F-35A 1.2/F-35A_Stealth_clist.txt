@@ -1,0 +1,74 @@
+# AOA Simulations F-35A - interactive checklist for Xchecklist
+# Source: F-35A User Guide v1.1, pages 8-22
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-35A_Stealth.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON
+sw_item:IPP|HOLD START, THEN AUTO
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FUEL|ON
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:ENGINE START|HOLD UNTIL RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:DEICE|ON
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_item:CANOPY|CLOSE
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:STATUS PAGE|CHECK
+sw_item:RADIOS AND GPS|SET
+sw_item:PARK BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:IFF|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:EJECTION SEAT|ARM
+sw_item:AFTERBURNER|USE ABOVE 42,000 LB
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_itemvoid:Rotate 100-120 kt light, 140 kt heavy
+sw_item:THROTTLE|ADVANCE:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:ROTATE|100 TO 140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP BEFORE 210 KT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|300 TO 350 KT, 10 TO 20 DEG:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=290
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_itemvoid:M0.80 at 20,000-30,000 ft, M0.95 above
+sw_item:CRUISE SPEED|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:DOWNWIND|250 TO 300 KT, 2000 FT AGL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<305
+sw_item:BASE|200 KT, 1000 FT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<210
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FINAL|150 KT, 500 FPM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<160
+sw_item:FLARE|AT 50 FT
+sw_item:TOUCHDOWN|135 TO 140 KT, ABOUT 13 DEG AOA:sim/flightmodel/failures/onground_any:1
+sw_item:NOSE WHEEL|LOWER AT ABOUT 100 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<105
+sw_item:BRAKES|APPLY
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):7 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Gear max 300 kt
+sw_itemvoid:Gear comes up at 210 kt by itself, 170 kt with afterburner
+sw_item:SPEEDS|READ

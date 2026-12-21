@@ -1,0 +1,54 @@
+# SEPECAT Jaguar GR1A (Norrin) - interactive checklist for Xchecklist
+# Source: Norrin Jaguar Readme v0.45, pages 7-8, and Upload Notes.docx
+# Note: The add-on documents cover only engine start, shutdown and flap positions
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Jaguar_GR1_Granby.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:ELECTRIC HYDRAULIC PUMP|ON
+sw_item:SPEEDBRAKES|OPEN
+sw_item:APU|ON, AMBER LIGHT
+sw_item:ELECTRIC FUEL PUMP|ON
+sw_item:LEFT IGNITION|HOLD UNTIL RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT IGNITION|HOLD UNTIL RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:SPEEDBRAKES|CLOSE:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):2 Takeoff (generic)
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.7
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB SPEED|VY 300 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=295
+sw_item:FLAPS|UP:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):3 Before Landing (generic)
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW VFE 250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:TAIL HOOK|AS REQUIRED
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):4 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:5 Shutdown
+sw_item:ENGINE SWITCH GUARDS|OPEN
+sw_item:ENGINE SWITCHES|DOWN:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+
+sw_checklist:Flap Positions:E Flap Positions
+sw_itemvoid:Detent 1 slats, detent 2 combat, detent 3 loaded takeoff
+sw_itemvoid:Full flaps for landing
+sw_item:FLAP POSITIONS|READ

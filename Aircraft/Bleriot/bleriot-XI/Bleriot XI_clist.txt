@@ -1,0 +1,57 @@
+# Bleriot XI - interactive checklist for Xchecklist
+# Source: Bleriot XI Manual.pdf in the aircraft folder
+# Note: The source has no separate shutdown list
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Bleriot XI.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:MIXTURE|FULL LEAN
+sw_item:OIL|ON
+sw_item:FUEL|ON
+sw_item:GROUND CREW|PRIME
+sw_item:MIXTURE|ABOUT 90 PCT
+sw_item:THROTTLE|ABOVE 35 PCT
+sw_item:FUEL PRESSURE|2.5 PSI WITH HAND PUMP
+sw_itemvoid:Keep 2.5 to 5 psi, never above 8
+sw_item:MAGNETO|ON
+sw_item:PROPELLER|SWING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|BACK, NOT FULLY
+sw_item:MIXTURE|RICHEN UNTIL CUT, THEN REDUCE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:FUEL PRESSURE|2.5-5 PSI
+sw_item:CHOCKS|RELEASE
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:3 Takeoff and Climb
+sw_item:THROTTLE|UP UNTIL CUT, THEN BACK SLIGHTLY
+sw_item:RUDDER|KEEP STRAIGHT, NO OTHER INPUT
+sw_item:LIFT OFF|LET IT FLY OFF:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB|FULL THROTTLE, SLIGHT DOWN ELEVATOR
+sw_item:MIXTURE|DO NOT ALTER
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:4 Cruise
+sw_item:THROTTLE|BACK SLIGHTLY
+sw_item:FUEL PRESSURE|2.5-5 PSI, PUMP AS NEEDED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:POWER|REDUCE ONLY ENOUGH TO DESCEND
+sw_item:TOUCHDOWN|ALL THREE WHEELS:sim/flightmodel/failures/onground_any:1
+sw_item:MIXTURE|CUT:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

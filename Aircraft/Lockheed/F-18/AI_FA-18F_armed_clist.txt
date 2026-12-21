@@ -1,0 +1,71 @@
+# COLIMATA F/A-18F - interactive checklist for Xchecklist
+# Source: COLIMATA FA-18F manual v1.51, pages 59-63 and 70
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AI_FA-18F_armed.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:BLEED AIR|AUTO
+sw_item:APU|START, WAIT FOR GREEN LIGHT
+sw_item:RIGHT ENGINE STARTER|HOLD TO 20 PERCENT
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:RIGHT GENERATOR|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:FLIGHT CONTROLS|RESET, ABOUT 10 SEC
+sw_item:LEFT ENGINE STARTER|HOLD TO 20 PERCENT
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:LEFT GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:GENERATOR CROSS TIE|CHECK
+sw_item:APU|OFF
+sw_item:COM AND NAV|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:BRAKES|APPLY
+sw_item:INSTRUMENTS|CHECK
+sw_item:FLAPS|ONE NOTCH IF NEEDED
+sw_item:THROTTLES|MIL
+sw_item:ENGINE VALUES|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:THROTTLES|MIL, AFTERBURNER IF NEEDED:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:ROTATE|ABOUT 130 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=125
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLES|MIL
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:4 Landing
+sw_item:SPEED|230 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<240
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|180 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<190
+sw_item:FLAPS|DOWN STEP BY STEP:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:AOA|7.4 TO 8.8 DEG
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|APPLY
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Check landing speed on the FDATA page
+sw_continue:Shutdown
+
+sw_checklist:Carrier Landing:E Carrier Landing
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:HOOK|DOWN:sim/cockpit2/switches/tailhook_deploy:1
+sw_item:AOA|7.4 TO 8.8 DEG
+sw_item:AT TOUCHDOWN|FULL AFTERBURNER:sim/flightmodel/failures/onground_any:1
+sw_item:WHEN STOPPED SAFELY|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+
+sw_checklist:Shutdown:5 Shutdown
+sw_item:BLEED AIR|OFF
+sw_item:GENERATOR CROSS TIE|OPEN
+sw_item:LEFT GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:RIGHT GENERATOR|OFF:sim/cockpit2/electrical/generator_on[1]:0
+sw_item:APU|OFF
+sw_item:RIGHT ENGINE|OFF:sim/flightmodel/engine/ENGN_running[1]:0
+sw_item:LEFT ENGINE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0

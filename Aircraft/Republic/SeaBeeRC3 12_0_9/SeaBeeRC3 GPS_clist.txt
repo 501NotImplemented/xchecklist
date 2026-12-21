@@ -1,0 +1,69 @@
+# Republic RC-3 Seabee - interactive checklist for Xchecklist
+# Source: XP12 SeaBeeManual.pdf pages 16-19; seabee.info/seabee_ops_sea.htm (water landing)
+# Note: Speeds in mph as in the manual
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: SeaBeeRC3 GPS.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FORWARD
+sw_item:IGNITION|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER|ENGAGE 1 TO 2 SEC:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:PROPELLER REVERSE|OFF
+sw_item:PROPELLER|FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:HYDRAULIC PUMP|ON
+sw_item:FLAPS|UP ON LAND, HALF SHORT, FULL WATER
+sw_item:GEAR|UP FOR WATER TAKEOFF
+sw_item:PARK BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_itemvoid:Water, lift off at 60 mph
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:LIFT-OFF|70 TO 80 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP ABOVE 80 MPH:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing On Runway
+
+sw_checklist:Landing On Runway:4 Landing On Runway
+sw_item:SPEED|BELOW 105 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<91
+sw_item:GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|70 TO 80 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<75
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):5 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Landing On Water:E Landing On Water
+sw_itemvoid:Rough or glassy water, 65 mph power on from 50 to 100 ft
+sw_item:GEAR|UP, CHECK VISUALLY TWICE:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SPEED|BELOW 105 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<91
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|65 TO 75 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<68
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Vne 148, manoeuvring 133, flaps 105 mph
+sw_itemvoid:Best climb 75 mph
+sw_itemvoid:Stall 66 mph clean, 58 mph flaps down
+sw_item:SPEEDS|READ

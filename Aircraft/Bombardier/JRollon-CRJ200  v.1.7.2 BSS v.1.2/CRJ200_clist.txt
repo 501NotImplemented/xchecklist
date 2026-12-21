@@ -1,0 +1,193 @@
+# Bombardier CRJ200 - interactive checklist for Xchecklist
+# Source: JRollon CRJ-200 Pilot Handbook 1.0.1 (PDF in the aircraft folder), pages 2-3
+# Note: The source gives no takeoff page or emergencies. V speeds are in weight tables from page 7
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: CRJ200.acf
+
+sw_checklist:Safety Check:1 Safety Check
+sw_item:NOSEWHEEL STEERING|OFF
+sw_item:HYDRAULIC PUMPS|ALL OFF
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:SPOILERS LEVER|RETRACTED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS LEVER|SET ACTUAL POSITION
+sw_item:RADAR|OFF
+sw_item:ADG MANUAL RELEASE|IN, STOWED
+sw_item:BATTERY MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:APU AND AC ELECTRICS|ESTABLISHED
+sw_item:IRS BOTH|NAV
+sw_item:HYDRAULIC 3A|ON
+sw_item:FMS INITIALIZATION|COMPLETE
+sw_continue:Originating
+
+sw_checklist:Originating:2 Originating
+sw_item:AUDIO WARNING PANEL|NORMAL
+sw_item:FIRE DETECTION TEST|COMPLETE
+sw_item:LIGHTS|CHECKED
+sw_item:FUEL AND BLEED AIR PANELS|CHECKED
+sw_item:APU AND START PANEL|CHECKED
+sw_item:HYDRAULICS|CHECKED
+sw_item:PRESSURIZATION, AIR-CONDITIONING|CHECKED
+sw_item:ICE DETECTION TEST|CHECKED
+sw_item:WINDSHIELD HEAT|LOW
+sw_item:EMERGENCY LIGHTS|ARM
+sw_item:STANDBY COMPASS|CHECKED
+sw_item:STALL AND GPWS TESTS|COMPLETE
+sw_item:NOSEWHEEL STEERING|OFF
+sw_item:CLOCKS|SET
+sw_item:EFIS AND INSTRUMENT PANELS|CHECKED
+sw_item:MLG BAY OVERHEAT TEST|COMPLETE
+sw_item:PEDESTAL AND THRUST LEVERS|CHECKED
+sw_item:AVIONICS|CHECKED:sim/cockpit2/switches/avionics_power_on:1
+sw_item:APR|ARM
+sw_item:ENGINE SPEED|ON
+sw_item:TRIMS|CHECKED
+sw_item:YAW DAMPER|ENGAGED
+sw_continue:Before Start
+
+sw_checklist:Before Start:3 Before Start
+sw_item:PASSENGER SIGNS|ON
+sw_item:PRESSURIZATION|SET
+sw_item:ALTIMETER|SET
+sw_item:ANTI-SKID TEST|COMPLETE
+sw_item:FMS AND IRS|SET
+sw_item:RADIOS AND NAV AIDS|SET FOR DEPARTURE
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TAKEOFF BRIEFING|COMPLETE
+sw_continue:Cleared To Start
+
+sw_checklist:Cleared To Start:4 Cleared To Start
+sw_item:APU AND AC ELECTRICS|ON, CHECKED
+sw_item:TAKEOFF DATA|SET
+sw_item:DOORS|CLOSED
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:FUEL PUMPS, GRAVITY XFLOW|ON, CHECK QTY
+sw_item:HYDRAULIC PUMPS|AUTO, ON
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:PACKS|SET FOR START, OFF
+sw_item:IGNITION A OR B|ARM
+sw_item:ENGINES|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:FUEL FEED CHECK VALVE TEST|COMPLETE
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:GEN 1 AND GEN 2|ON
+sw_item:IGNITION A OR B|OFF
+sw_item:PACKS L AND R|ON, AUTO
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:PROBES|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:APR|TESTED, ARMED
+sw_item:ELECTRICS|CHECKED
+sw_item:RUDDER|CHECKED
+sw_item:NOSEWHEEL STEERING|ARMED
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:FLAPS|AS REQUIRED
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:TRIMS AND STABILIZER|GREEN AND SET
+sw_item:THRUST REVERSERS|ARMED
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_item:FMS|AUTOTUNE
+sw_item:BRAKE TEMPERATURE|CHECKED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:LIGHTS AND STROBES|AS REQUIRED
+sw_item:FUEL CROSSFLOW|OFF
+sw_item:IGNITION AND ANTI-ICE|AS REQUIRED
+sw_item:FLIGHT ATTENDANT|ADVISED
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:TCAS|AS REQUIRED
+sw_item:RADAR|AS REQUIRED
+sw_item:CAS|CHECKED AND CLEARED
+sw_item:SPEED BUGS|REVIEW
+sw_item:AIR AND PACKS|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL CROSSFLOW|AUTO
+sw_item:APU AND BLEEDS|SET
+sw_item:LIGHTS AND PASSENGER SIGNS|AS REQUIRED
+sw_item:THRUST REVERSERS|OFF
+sw_item:CAS|CHECKED AND CLEARED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:In Range
+
+sw_checklist:In Range:9 In Range
+sw_item:PRESSURIZATION|SET
+sw_item:FUEL|CHECKED
+sw_item:ALTIMETERS|SET
+sw_item:TCAS|AS REQUIRED
+sw_item:RADAR|AS REQUIRED
+sw_item:CAS|CHECKED AND CLEARED
+sw_item:LANDING DATA|SET
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_continue:10000 Feet
+
+sw_checklist:10000 Feet:10 10000 Feet
+sw_item:APU AND BLEEDS|SET
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:LIGHTS AND PASSENGER SIGNS|AS REQUIRED
+sw_item:ALTIMETER|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:FLIGHT ATTENDANT|ADVISED
+sw_item:PASSENGER SIGNS|ON
+sw_item:THRUST REVERSERS|ARMED
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:APU|AS REQUIRED
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:RADAR|OFF
+sw_item:FLAPS|0 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LIGHTS AND STROBES|AS REQUIRED
+sw_item:PROBES|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:BLEEDS|SET
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:CHOCKS AND BRAKES|AS REQUIRED
+sw_item:ELECTRICS|SET
+sw_item:FUEL FEED CHECK VALVE TEST|COMPLETE
+sw_item:THRUST LEVERS|SHUT OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEAT BELT SIGN|OFF
+sw_item:ANTI-ICE|ALL OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:HYDRAULIC 3A|AS REQUIRED
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NOSEWHEEL STEERING|OFF
+sw_continue:Terminating
+
+sw_checklist:Terminating:14 Terminating
+sw_item:CHOCKS AND BRAKES|IN, OFF
+sw_item:IRS|OFF
+sw_item:THRUST REVERSERS|OFF
+sw_item:NOSEWHEEL STEERING|OFF
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:WINDSHIELD HEAT|OFF
+sw_item:CARGO|OFF
+sw_item:PACKS AND BLEEDS|ALL OFF
+sw_item:HYDRAULIC PUMPS|ALL OFF
+sw_item:EXTERNAL LIGHTS|ALL OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/beacon_on:0)
+sw_item:APU GENERATOR|OFF
+sw_item:APU START/STOP|OFF
+sw_item:APU POWER FUEL|OFF
+sw_item:DC SERVICE|OFF
+sw_item:BATTERY MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:SPEED BUGS|SET
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_item:EICAS|CHECKED
+sw_item:FLIGHT ATTENDANT|ADVISED

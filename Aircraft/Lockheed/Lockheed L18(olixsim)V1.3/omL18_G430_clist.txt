@@ -1,0 +1,76 @@
+# Lockheed L-18 Lodestar (olixsim) - interactive checklist for Xchecklist
+# Source: omL18_Starting Engines.pdf and omL18_Engine Fire.pdf supplied with the add-on
+# Note: The add-on documents cover only engine start and engine fire
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: omL18_G430.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BATTERY|ON
+sw_item:AVIONICS|ON
+sw_item:COMM 1|ON
+sw_item:BEACON|ON
+sw_item:WARNING LIGHTS|RED, GEAR GREEN
+sw_item:SUPERCHARGERS|OFF
+sw_item:CARB HEAT|CLOSED:(sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/carb_heat_ratio[1]:<0.05)
+sw_item:PROPELLERS|FULL OPEN:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURES|RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:FUEL SELECTORS|BOTH ON
+sw_item:IGNITION|BOTH
+sw_item:THROTTLES|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RIGHT ENGINE STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:LEFT ENGINE STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:GENERATORS|ON
+sw_item:WARNING LIGHTS|OFF
+sw_item:RADIOS|SET
+sw_item:PITOT HEAT|ON
+sw_item:DIRECTIONAL GYRO|SYNCED
+sw_continue:Takeoff (generic)
+
+sw_checklist:Takeoff (generic):2 Takeoff (generic)
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.7
+sw_item:LIFTOFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB SPEED|VY 120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=115
+sw_item:FLAPS|UP:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):3 Before Landing (generic)
+sw_item:FUEL SELECTOR|ON
+sw_item:MIXTURE|RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.9)
+sw_item:SPEED|BELOW VLE 145 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<145
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW VFE 135 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<135
+sw_item:FLAPS|LANDING SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>0.45
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:APPROACH SPEED|1.3 VSO = 75 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:67|93
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):4 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):5 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF
+sw_item:MIXTURE|CUTOFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BEACON|OFF
+sw_item:BATTERY|OFF
+
+sw_checklist:Right Engine Fire:E Right Engine Fire
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:RIGHT FUEL SELECTOR|OFF
+sw_item:LEFT FUEL SELECTOR|LEFT TANK
+sw_item:RIGHT IGNITION|OFF
+sw_item:RIGHT MIXTURE|CLOSED
+sw_item:RIGHT PROPELLER|CLOSED
+sw_item:RIGHT THROTTLE|CLOSED
+sw_item:RIGHT EXTINGUISHER|PUSH
+sw_item:LEFT MIXTURE|FULL OPEN

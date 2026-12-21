@@ -1,0 +1,160 @@
+# Piper PA-38-112 Tomahawk - interactive checklist for Xchecklist
+# Source: PA-38-112 Tomahawk for X-Plane Aircraft Reference Guide, pages 18-26
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: PA-38.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN DOORS|CLOSED AND LATCHED
+sw_item:OVERHEAD LATCH|ENGAGED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CARBURETOR HEAT|FULL OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|DESIRED TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Cold engine - hot engine needs no prime, throttle cracked
+sw_item:PRIMER|AS REQUIRED
+sw_item:THROTTLE|OPEN 1/2 INCH:sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.4
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:PRIMER|PUSH IN SLOWLY
+sw_item:THROTTLE|ADVANCE SLIGHTLY
+sw_item:OIL PRESSURE|CHECK
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FUEL PRESSURE|CHECK
+sw_item:PRIMER|LOCKED
+sw_item:WARM UP|800-1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:780|1220
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:RADIOS|ON
+sw_item:TAXI AREA|CLEAR
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STEERING|CHECK
+sw_continue:Ground Check
+
+sw_checklist:Ground Check:4 Ground Check
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1720|1880
+sw_item:MAGNETOS|CHECK - 175 MAX, 50 DIFF
+sw_item:VACUUM|5.0 INHG PLUS OR MINUS .1
+sw_item:OIL TEMPERATURE|CHECK
+sw_item:OIL PRESSURE|CHECK
+sw_item:CARBURETOR HEAT|CHECK
+sw_item:THROTTLE|RETARD:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.3
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:FUEL SELECTOR|PROPER TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:MIXTURE|SET
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ENGINE GAUGES|CHECK
+sw_item:STATIC SOURCE|NORMAL
+sw_item:FLAPS|SET
+sw_item:TRIM TAB|SET
+sw_item:CONTROLS|FREE
+sw_item:DOORS|CLOSED AND LATCHED
+sw_item:TRANSPONDER|ON ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:AIRSPEED|ACCELERATE TO 53 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=52
+sw_item:CONTROL WHEEL|ROTATE TO CLIMB:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:FLAPS|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Short field - flaps 21, rotate 53, 61 KIAS to obstacle, then 70
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:BEST RATE CLIMB|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|SET - MAX 75 PERCENT
+sw_item:MIXTURE|ADJUST
+sw_item:FUEL SELECTOR|SWITCH AS NEEDED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach And Landing
+
+sw_checklist:Approach And Landing:9 Approach And Landing
+sw_item:FUEL SELECTOR|PROPER TANK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|SET
+sw_item:TRIM|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<89
+sw_item:FLAPS|SET - 89 KIAS MAX:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:FINAL APPROACH SPEED|67 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:62|74
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:RADIOS|OFF
+sw_item:MAGNETOS|CHECK GROUND
+sw_item:THROTTLE|FULL AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+
+sw_checklist:Power Loss On Takeoff Run:E Power Loss On Takeoff Run
+sw_item:THROTTLE|FULL AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:If runway is insufficient
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:CABIN DOORS|UNLATCHED
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|70 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|80
+sw_item:FUEL SELECTOR|CHANGE TANK
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:PRIMER|PUSH IN
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:IGNITION|LEFT, RIGHT, BOTH, START
+sw_item:FORCED LANDING|PLAN IF NO START
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:STARTER|ENGAGE
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|FULL FORWARD:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:AIRCRAFT|LEAVE
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|FULL AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ELECTRIC FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FORCED LANDING|PLAN WITHOUT POWER
+
+sw_checklist:Smoke In Cockpit:E Smoke In Cockpit
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:THROTTLE|FULL AFT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VX best angle 61 KIAS
+sw_itemvoid:VY best rate 70 KIAS
+sw_itemvoid:Rotate 53 KIAS
+sw_itemvoid:VFE flaps 89 KIAS
+sw_itemvoid:Final approach 67 KIAS
+sw_item:SPEEDS|READ

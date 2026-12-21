@@ -1,0 +1,62 @@
+# Let L-13 Blanik - interactive checklist for Xchecklist
+# Source: Pilot's Notes for the Blanik L-13 Sailplane, 2nd revised edition 1967, https://www.pas.rochester.edu/~cline/FLSC/BlanikL13Manual.pdf
+# Note: Glider versions only, the folder's jet conversions are not covered
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: L13_XP11.acf
+
+sw_checklist:Before Takeoff:1 Before Takeoff
+sw_item:CONTROLS|FULL AND FREE
+sw_item:FLAPS, AIR BRAKES|CHECK, RETRACTED
+sw_item:TRIM|SLIGHTLY FORWARD OF NEUTRAL
+sw_item:SAFETY HARNESS|FASTENED
+sw_item:COCKPIT HOOD|CLOSED AND LOCKED
+sw_item:ARTIFICIAL HORIZON, IF FITTED|ON, CAGED
+sw_item:PARTIAL FLAP|IF REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Aerotow
+
+sw_checklist:Aerotow:2 Aerotow
+sw_item:FLAP LEVER|HOLD UNTIL FLYING SPEED
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:FLAPS BEFORE 60 KT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|RESET AS REQUIRED
+sw_item:TOW SPEED|MAX 76 KT (140 KM/H)
+sw_item:RELEASE|PULL
+sw_continue:Soaring
+
+sw_checklist:Winch Launch:E Winch Launch
+sw_item:LAUNCH SPEED|43-54 KT (80-100 KM/H)
+sw_item:MAX SPEED, FLAPS EXTENDED|54 KT
+sw_item:MAX SPEED, FLAPS UP|65 KT
+sw_item:CLIMB|NOT TOO STEEP AT LOW SPEED
+sw_item:RELEASE HANDLE|PULL FULLY
+
+sw_checklist:Soaring:3 Soaring
+sw_item:WEAK THERMALS|PARTIAL FLAP
+sw_item:FLAPS|UP ABOVE 60 KT
+sw_item:NEVER EXCEED|136 KT (253 KM/H)
+sw_continue:Landing
+
+sw_checklist:Landing:4 Landing
+sw_item:LANDING WHEEL|DOWN AND LOCKED:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_item:FLAPS BELOW 60 KT|DOWN
+sw_item:APPROACH, AIR BRAKES IN|40-45 KT (75-85 KM/H)
+sw_item:APPROACH, AIR BRAKES OUT|43-51 KT (80-95 KM/H)
+sw_itemvoid:Crosswind limit 10 kt
+
+sw_checklist:Stall and Spin Check:E Stall and Spin Check
+sw_item:HEIGHT|SUFFICIENT
+sw_item:LOOKOUT|CLEAR
+sw_item:TRIM|NEUTRAL
+sw_item:AIR BRAKES AND FLAPS|RETRACTED
+sw_item:COCKPIT HOOD|LOCKED
+sw_item:HARNESS|TIGHT
+sw_item:LOOSE OBJECTS|SECURED
+
+sw_checklist:Speeds:E Speeds
+sw_item:NEVER EXCEED|136 KT
+sw_item:AEROTOW MAX|76 KT
+sw_item:WINCH MAX|65 KT
+sw_item:FLAPS EXTENDED MAX|60 KT
+sw_item:MANOEUVRING|78 KT
+sw_item:STALL FLAPS DOWN / UP|30 / 32 KT

@@ -1,0 +1,212 @@
+# Fokker F27 Friendship - interactive checklist for Xchecklist
+# Source: FS2004 Manual and Checklist Fokker F27 Mk200, Werner Schott, November 2005, simviation.com file Fs9fo27.zip
+# Note: Freeware flight simulator checklist for the F27 Mk200, not an airline or manufacturer document; the Mk500 is a longer sibling
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Fokker F27_mk500.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LANDING GEAR LEVER|CHECK DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:HP COCK LEVERS|SHUT
+sw_item:BATTERY SWITCH|EXT POWER
+sw_item:DC POWER MASTER SWITCHES|ALL ON
+sw_item:INVERTERS|ON
+sw_item:GENERATORS|ON
+sw_item:ALTERNATORS|START, RUN
+sw_item:FUEL TRIMMERS|SET FOR START, 100 PERCENT
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL QUANTITY|CHECK
+sw_item:PITCH CONTROL|FREE AND CORRECT:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FREE AND CORRECT:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FREE AND CORRECT:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TRIMS|ZERO
+sw_item:RADIOS AND AVIONICS MASTER|ON
+sw_item:PASSENGER SIGNS|ON
+sw_item:WEATHER|CHECK
+sw_item:PRESSURE CONTROLLER|SET CRUISE ALTITUDE
+sw_item:DE-ICING EQUIPMENT|TEST
+sw_item:TRANSPONDER|STANDBY
+sw_item:ANTI COLLISION LIGHTS|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENGINE AND PROPELLER AREA|CLEAR
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:SPILL VALVES|BOTH OPEN
+sw_item:PROP SYNCH|OFF
+sw_item:HP COCK LEVERS|SHUT
+sw_item:FUEL BOOSTER PUMPS|ALL ON
+sw_item:FUEL PRESSURE LAMPS|OUT
+sw_item:START MASTER SWITCH|START
+sw_item:ENGINE SELECTOR|STBD
+sw_item:RIGHT STARTER BUTTON|PRESS, LAMP ON
+sw_item:RIGHT HP COCK AT 1500 TO 1800 RPM|OPEN
+sw_item:OIL PRESSURE, RPM AND TGT|MONITOR
+sw_item:RIGHT HP COCK|LOCK OUT
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE SELECTOR|PORT
+sw_item:LEFT ENGINE|START THE SAME WAY:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:LOADMETER AND VOLTMETER|CHECK FOR CHARGE
+sw_item:AC AND DC SUPPLIES|CHECK ALL ON
+sw_item:TEMPERATURES AND PRESSURES|CHECK
+sw_item:START MASTER|OFF
+sw_item:ENGINE SELECTOR|STBD
+sw_item:DE-ICING GENERATORS|ON
+sw_item:DE-ICING EQUIPMENT|AS REQUIRED
+sw_item:BATTERY SWITCH|ON
+sw_item:NAV LIGHTS|ON
+sw_item:TAXI LIGHTS|ON
+sw_item:HEADING INDICATOR|SET
+sw_item:ALTIMETER|SET
+sw_item:FUEL TRIMMERS|SET FOR TAKEOFF
+sw_item:CROSSFEED|OFF
+sw_item:SPILL VALVES|1 OPEN, 2 CLOSED
+sw_item:RADIOS AND AVIONICS|CHECKED AND SET
+sw_item:AUTOPILOT|SET AND OFF:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI SPEED|20 KT MAXIMUM
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:DIRECTIONAL GYRO|CORRECT IN TURNS
+sw_item:TURN COORDINATOR|CORRECT IN TURNS
+sw_item:ARTIFICIAL HORIZON|ERECT IN TURNS
+sw_item:WATER-METHANOL|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL QUANTITY|CHECK
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TRIMS|ZERO
+sw_item:FLAPS|16 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:ENGINE AND FLIGHT INSTRUMENTS|CHECK
+sw_item:RADIOS AND AVIONICS|SET
+sw_item:LANDING LIGHTS|ON
+sw_item:TAXI LIGHTS|OFF
+sw_item:PITOT HEAT|ON
+sw_item:DE-ICING EQUIPMENT|AS REQUIRED
+sw_item:ANNUNCIATOR LIGHTS|CHECK
+sw_item:TRANSPONDER|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLES|15000 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:V1|90 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=90
+sw_item:ROTATE, PITCH 10 DEG|100 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:AIRBORNE, V2|110 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR AT POSITIVE CLIMB|RETRACT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS AT 120 KT|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB POWER|14200 RPM
+sw_item:CLIMB SPEED|160 KT, 1000 FT/MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:145|180
+sw_item:WATER-METHANOL|OFF
+sw_item:SPILL VALVES|CLOSE NO 1
+sw_item:PROP SYNCH|ON
+sw_item:FUEL TRIM|SET
+sw_item:ENGINE INSTRUMENTS|MONITOR
+sw_item:DE-ICING EQUIPMENT|AS REQUIRED
+sw_item:PASSENGER SIGNS|OFF
+sw_item:LANDING LIGHTS|OFF
+sw_item:ALTIMETER AT TRANSITION ALTITUDE|STANDARD
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|14200 RPM
+sw_item:CRUISE SPEED|225 KT AT 6000 FT
+sw_item:FUEL TRIM|FULL DECREASE
+sw_item:HP COCK LEVERS|OPEN
+sw_item:DE-ICING EQUIPMENT|AS REQUIRED
+sw_item:ENGINES AND INSTRUMENTS|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_itemvoid:215 kt at 12000 ft, 205 kt at 24000 ft, service ceiling 25000 ft
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:AIRPORT INFORMATION|CHECK
+sw_item:RADIOS AND AVIONICS|SET
+sw_item:DESCENT|200 KT, 1000 FT/MIN
+sw_item:DE-ICING EQUIPMENT|AS REQUIRED
+sw_item:FLAPS AND LANDING GEAR|CHECK UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PROP SYNCH|OFF
+sw_item:ALTIMETER AT TRANSITION LEVEL|LOCAL
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:PASSENGER SIGNS|ON
+sw_item:WATER-METHANOL|AS REQUIRED
+sw_item:HP COCK LEVERS|LOCK OUT
+sw_item:FUEL TRIMMERS|SET TO AIRFIELD TEMP, PRESSURE
+sw_item:LANDING LIGHTS|ON
+sw_item:SPEED|180 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=180
+sw_item:FLAPS|11 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:SPEED|160 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=160
+sw_item:FLAPS|16 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.45
+sw_item:SPEED|140 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=140
+sw_item:FLAPS TURNING TO THE RUNWAY|26 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.7
+sw_item:SPEED|130 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=130
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:SPILL VALVES|OPEN NO 1
+sw_item:FINAL|120 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=125
+sw_item:PARKING BRAKE|VERIFY OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_itemvoid:Respect the placarded flap speeds of the model if they are lower
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:LANDING GEAR|CHECK DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:LANDING SPEED|110 TO 115 KT
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:NOSE WHEEL|LOWER
+sw_item:BRAKES|APPLY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:WATER-METHANOL|OFF
+sw_item:SPILL VALVES|BOTH OPEN
+sw_item:TAXI LIGHTS|ON
+sw_item:LANDING LIGHTS|OFF
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:DE-ICING EQUIPMENT AND GENERATORS|OFF
+sw_item:TRIMS|ZERO
+sw_item:TAXI SPEED|20 KT MAXIMUM
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PASSENGER SIGNS|OFF
+sw_item:PITOT HEAT|OFF
+sw_item:RADIOS AND AVIONICS MASTER|OFF
+sw_item:TAXI AND NAV LIGHTS|OFF
+sw_item:SPILL VALVES|BOTH OPEN
+sw_item:HP COCK LEVERS|SHUT:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL BOOSTER PUMPS|ALL OFF
+sw_item:ANTI COLLISION LIGHTS|OFF
+sw_item:GENERATORS, INVERTERS, ALTERNATORS|OFF
+sw_item:PANEL LIGHTS|OFF
+sw_item:BATTERY SWITCH|OFF
+sw_item:DC POWER MASTER SWITCHES|ALL OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:V1 90 kt, rotate 100 kt, V2 110 kt, flaps up at 120 kt
+sw_itemvoid:Climb 160 kt and 1000 ft/min at 14200 rpm
+sw_itemvoid:Cruise 225 kt at 6000 ft, 215 at 12000 ft, 205 at 24000 ft
+sw_itemvoid:Descent 200 kt, 1000 ft/min
+sw_itemvoid:Flaps 11 deg 180 kt, 16 deg 160 kt, 26 deg 140 kt
+sw_itemvoid:Gear and full flaps 130 kt, final 120 kt, landing 110 to 115 kt
+sw_item:SPEEDS|READ

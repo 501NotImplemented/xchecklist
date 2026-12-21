@@ -1,0 +1,144 @@
+# Robinson R66 Turbine - interactive checklist for Xchecklist
+# Source: Robinson R66 Pilot's Operating Handbook, sections 3 and 4 (pilote-virtuel.com POH-R66-Turbine.pdf)
+# Note: Real R66 handbook; the POH in the aircraft folder has no checklist
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL R66.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL VALVE|ON:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:CYCLIC, COLLECTIVE, PEDALS|FULL TRAVEL FREE
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|NEUTRAL, FRICTION ON
+sw_item:PEDALS|NEUTRAL
+sw_item:ROTOR BRAKE|DISENGAGED:sim/cockpit2/switches/rotor_brake:0
+sw_item:PITOT HEAT, ANTI-ICE, CABIN HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:AVIONICS SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GENERATOR SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:HYDRAULIC SWITCH|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:IGNITER KEY|ENABLE
+sw_item:AREA|CLEAR
+sw_item:FUEL CUTOFF|PULL OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:START BUTTON|PUSH AND RELEASE
+sw_item:N1|15 PERCENT, INCREASING:sim/cockpit2/engine/indicators/N1_percent[0]:>=15
+sw_item:MGT|BELOW 150 C
+sw_item:FUEL CUTOFF|PUSH ON:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION|WITHIN 3 SECONDS
+sw_item:MGT|MONITOR LIMITS
+sw_item:MAIN ROTOR|TURNING BY 25 PERCENT N1
+sw_item:OIL PRESSURE|INCREASING
+sw_item:N1|STABLE 65-67 PERCENT:sim/cockpit2/engine/indicators/N1_percent[0]:>=64
+sw_itemvoid:No lightoff in 3 s or MGT at limit, pull fuel cutoff OFF
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:AVIONICS SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:ANNUNCIATOR PANEL|TEST
+sw_item:ENGINE ANTI-ICE|CHECK LIGHT
+sw_item:DOORS|CLOSED AND LATCHED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:CYCLIC AND COLLECTIVE FRICTION|OFF
+sw_item:HYDRAULICS|CHECK
+sw_item:LOW RPM HORN|CHECK
+sw_item:WARM UP|AT LEAST 1 MIN IDLE
+sw_item:THROTTLE|SLOWLY FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_itemvoid:Max 50 percent torque while opening throttle
+sw_item:N2 AND ROTOR|STABLE 100 PERCENT
+sw_item:ANNUNCIATOR LIGHTS|OUT
+sw_item:ENGINE GAGES|NORMAL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:LIFT TO HOVER|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|60 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:GAGES|GREEN
+sw_itemvoid:Max 10 percent torque above hover torque
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:RPM|100 PERCENT
+sw_item:TORQUE|SET WITH COLLECTIVE
+sw_item:AIRSPEED|MAX 110 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=110
+sw_item:GAGES|GREEN, NO CAUTIONS
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_itemvoid:Significant turbulence 60-70 KIAS
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:6 Approach and Landing
+sw_item:DESCENT|LOWER COLLECTIVE, NOT FORWARD CYCLIC
+sw_item:APPROACH SPEED|60 KT INITIAL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|65
+sw_item:SINK RATE|BELOW 300 FPM BEFORE 30 KIAS:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<30)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>-300)
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:COLLECTIVE|DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CYCLIC AND PEDALS|NEUTRAL, FRICTION ON
+sw_item:COOL DOWN|2 MIN IDLE
+sw_item:FUEL CUTOFF|PULL OFF, MONITOR MGT:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:SPRAG CLUTCH|N2 AND ROTOR NEEDLES SPLIT
+sw_item:ROTOR BRAKE|APPLY AFTER 1 MIN:sim/cockpit2/switches/rotor_brake:1
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITER|OFF
+
+sw_checklist:Power Failure Above 500 Ft:E Power Failure Above 500 Ft
+sw_item:COLLECTIVE|DOWN IMMEDIATELY:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:GLIDE SPEED|ABOUT 70 KIAS
+sw_item:ROTOR RPM|95-106 PERCENT
+sw_item:LANDING SPOT|SELECT, INTO WIND
+sw_item:RESTART|IF TIME PERMITS
+sw_item:UNNECESSARY SWITCHES, FUEL VALVE|OFF
+sw_item:FLARE|ABOUT 40 FT AGL
+sw_item:LEVEL, RAISE COLLECTIVE|ABOUT 8 FT AGL
+
+sw_checklist:Air Restart:E Air Restart
+sw_itemvoid:N1 above 20 percent, press start button at once
+sw_itemvoid:At 20 percent or below use the steps here
+sw_item:FUEL CUTOFF|PULL OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:START BUTTON|PUSH AND RELEASE
+sw_item:FUEL CUTOFF|ON AT 15 PERCENT N1 OR ABOVE:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|FULL OPEN AFTER PEAK MGT:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+
+sw_checklist:Loss Of Tail Rotor Thrust:E Loss Of Tail Rotor Thrust
+sw_item:THROTTLE|CLOSE IMMEDIATELY:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AUTOROTATION|ENTER
+sw_item:AIRSPEED|AT LEAST 70 KIAS
+sw_item:LANDING SITE|SELECT, AUTOROTATION LANDING
+sw_itemvoid:In hover close throttle, cushion with collective
+
+sw_checklist:Engine Fire On Ground:E Engine Fire On Ground
+sw_item:FUEL CUTOFF|PULL OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:START BUTTON|PUSH AND RELEASE
+sw_item:FUEL VALVE|PULL OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:BATTERY|OFF BELOW 150 C MGT:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ROTOR BRAKE|APPLY:sim/cockpit2/switches/rotor_brake:1
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:AUTOROTATION|ENTER IMMEDIATELY
+sw_item:CABIN HEAT|OFF
+sw_item:LAND|IMMEDIATELY
+sw_item:FUEL CUTOFF|PULL OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL VALVE|PULL OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:ROTOR BRAKE|APPLY:sim/cockpit2/switches/rotor_brake:1
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Takeoff, climb and approach 60 KIAS
+sw_itemvoid:Max range 100, max cruise 110 KIAS
+sw_itemvoid:Autorotation 60-70 KIAS
+sw_itemvoid:Max glide distance 90 KIAS, min sink 60 KIAS, 90 percent RPM
+sw_item:SPEEDS|READ

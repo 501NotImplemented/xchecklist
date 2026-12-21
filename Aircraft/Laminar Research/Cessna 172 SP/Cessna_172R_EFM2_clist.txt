@@ -1,0 +1,119 @@
+# Cessna 172R (EFM) - interactive checklist for Xchecklist
+# Source: X-Plane Cessna 172SP Pilot's Operating Manual (Laminar), Checklists, pages 40-50
+# Note: Manual is for the 180 hp 172SP; the 172R has the same cockpit and systems with a 160 hp engine, speeds are 172SP values
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Cessna_172R_EFM2.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL SELECTOR|BOTH
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:LIGHTS|OFF
+sw_item:FUEL QUANTITY|CHECK
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:AVIONICS BUS 1 AND 2|CHECK OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|OPEN 1/4 TO 1/2 INCH:sim/cockpit2/engine/actuators/throttle_ratio_all:0.02|0.3
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|RICH UNTIL STABLE FUEL FLOW, THEN LEAN
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PROPELLER AREA|CLEAR
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|RICH WHEN ENGINE STARTS:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION SWITCH|BOTH
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_item:AVIONICS BUS 1 AND 2|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIOS|ON AND SET
+sw_item:TRANSPONDER|ON
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:GYRO INSTRUMENTS AND COMPASS|CHECK AND SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:FLIGHT CONTROLS PITCH|FREE AND CORRECT:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS ROLL|FREE AND CORRECT:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:FLIGHT CONTROLS YAW|FREE AND CORRECT:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ELEVATOR AND RUDDER TRIM|TAKEOFF
+sw_item:THROTTLE|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CHECK
+sw_item:ENGINE INSTRUMENTS, AMMETER, VACUUM|CHECK
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RADIOS|AS REQUIRED
+sw_item:LIGHTS|AS REQUIRED
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ELEVATOR|ROTATE AT 55 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:AIRSPEED|VY 74 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|SET FOR MAX RPM
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:RPM|2100 TO 2700:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2100|2700
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MIXTURE|RICHEN
+sw_item:POWER|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FLAPS|EXTENDED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:TRIM|RESET
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|800 TO 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:700|1100
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRICAL SWITCHES EXCEPT BEACON|OFF
+sw_item:MIXTURE|IDLE CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|RIGHT TANK
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Stall flaps down 40, flaps up 48 KIAS
+sw_itemvoid:Best angle VX 62, best rate VY 74 KIAS
+sw_itemvoid:Rotate VR 55, best glide VG 68 KIAS
+sw_itemvoid:Max flaps VFE 110 (10 deg), 85 (30 deg) KIAS
+sw_itemvoid:Maneuvering VA 99 KIAS
+sw_itemvoid:Max structural VNO 129, never exceed VNE 163 KIAS
+sw_itemvoid:Precautionary landing with power 65 KIAS
+sw_itemvoid:Landing without power, flaps up 70, down 65 KIAS
+sw_item:SPEEDS|READ

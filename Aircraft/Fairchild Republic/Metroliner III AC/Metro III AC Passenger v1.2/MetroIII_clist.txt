@@ -1,0 +1,153 @@
+# Fairchild Metro III AC - interactive checklist for Xchecklist
+# Source: Metro Checklist.pdf and Metro III AC Manual.pdf (flows), both in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MetroIII.acf
+
+sw_checklist:Originating:1 Originating
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:NOSEWHEEL STEERING|OFF
+sw_item:ICE PROTECTION|OFF
+sw_item:BATTERIES|ON, VOLTS CHECKED:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:STOP AND FEATHER CONTROLS|BOTH IN
+sw_item:BOOST PUMPS|OFF
+sw_item:FUEL AND HYD SHUTOFFS|OPEN
+sw_item:INVERTERS|OFF
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:BLEEDS|OFF
+sw_item:ANNUNCIATORS, FIRE PANEL|TESTED
+sw_item:RADAR|OFF
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:POWER LEVERS|FLIGHT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:SPEED LEVERS|LOW RPM
+sw_item:TRIMS|SET
+sw_item:INVERTER|NO 1
+sw_item:SEAT BELT, NO SMOKING|ON
+sw_item:PRESSURIZATION|FIELD ELEVATION PLUS 500
+sw_item:DOORS|CLOSED
+sw_continue:Start
+
+sw_checklist:Start:3 Start
+sw_item:BATTERY|23.5 V MIN, GPU 21 V MIN
+sw_item:RIGHT START BUTTON|PRESS AND HOLD
+sw_item:AT 10 PCT RPM|IGNITION LIGHT, FUEL FLOW
+sw_item:START BUTTON|RELEASE WHEN EGT RISES
+sw_item:EGT|MAX 770 C
+sw_item:OIL PRESSURE|GREEN
+sw_item:RIGHT BLEED|ON
+sw_item:LEFT ENGINE|START SAME WAY:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:BOTH BLEEDS|ON
+sw_item:GENERATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:GPU|DISCONNECTED
+sw_item:NOSEWHEEL STEERING|ARMED
+sw_item:BOOST PUMPS|ON
+sw_item:FLAPS|1/4:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:INSTRUMENTS|CHECKED
+sw_item:ICE PROTECTION|ON
+sw_item:V1/VR SPEED BUG|SET FOR FLAPS 1/4
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:EXTERNAL LIGHTS|ALL ON
+sw_item:SPEED LEVERS|HIGH
+sw_item:CROSSFLOW|OFF
+sw_item:RADAR|AS NEEDED
+sw_item:TRANSPONDER|ON ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:BLEEDS|OFF
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|HOLD
+sw_item:POWER|TORQUE 25 PCT DRY, 35 PCT WET
+sw_item:BRAKES|RELEASE
+sw_item:POWER|TORQUE 100 PCT DRY OR 650 C EGT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_itemvoid:110 pct torque with water injection
+sw_item:V1/VR|ROTATE 10 DEG:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:WATER INJECTION|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BLEEDS|ON
+sw_item:EGT|630 C
+sw_item:NOSEWHEEL STEERING|OFF
+sw_item:PRESSURIZATION|VERIFY
+sw_continue:Climb and Cruise
+
+sw_checklist:Climb and Cruise:8 Climb and Cruise
+sw_item:LIGHTS ABOVE 10000 FT|NAV, STROBE, BEACON
+sw_item:PROP SYNC|CLIMB AND CRUISE
+sw_item:ALTIMETERS AT FL180|29.92
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:EGT|620 C
+sw_item:SPEED LEVERS|97 PCT, 100 PCT IN ICING
+sw_item:CABIN DIFFERENTIAL|MAX 7.0 PSI
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:LANDING BRIEFING|COMPLETE
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:NOSEWHEEL STEERING|ARMED
+sw_item:VREF BUG|SET
+sw_item:EXTERNAL LIGHTS|ALL ON
+sw_item:PRESSURIZATION|DESTINATION PLUS 500
+sw_item:SEAT BELT SIGN|ON
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:PROP SYNC|TAKEOFF AND LANDING
+sw_item:SPEED LEVERS|HIGH
+sw_item:RADIOS AND COURSES|SET
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:FLAPS BELOW 210 KT|1/4:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:LANDING GEAR BELOW 176 KT|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS BELOW 176 KT|1/2:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:FLAPS BELOW 166 KT|FULL, OPTIONAL
+sw_item:SPEED|VREF
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:SPEED LEVERS|LOW
+sw_item:LANDING AND STROBE LIGHTS|OFF
+sw_item:ICE PROTECTION|OFF
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:RADAR|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIMS|CENTERED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:NOSEWHEEL STEERING|OFF
+sw_item:BOOST PUMPS|OFF
+sw_item:BLEEDS|OFF
+sw_item:INVERTERS|OFF
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:STOP BUTTONS|PUSH:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:LIGHTS EXCEPT NAV|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:SEAT BELT SIGN|OFF
+sw_item:BATTERIES|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:GO AROUND BUTTON|PRESS
+sw_item:PITCH|10 DEG
+sw_item:POWER|MAXIMUM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:FLAPS|1/2
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS ABOVE 130 KT|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05

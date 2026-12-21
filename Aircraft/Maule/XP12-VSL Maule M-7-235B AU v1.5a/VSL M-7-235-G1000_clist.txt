@@ -1,0 +1,134 @@
+# Maule M-7-235B - interactive checklist for Xchecklist
+# Source: VSKYLABS M-7-235 POH.pdf (aircraft folder), operating checklists and section IV
+# Note: O-540 carburetor items used. The manual has no water or amphibious gear procedure
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL M-7-235-G1000.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|FULLEST TANK OR BOTH
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|OPEN 1/4 INCH:sim/cockpit2/engine/actuators/throttle_ratio_all:<=0.2
+sw_item:PROPELLER|FULL INCREASE RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ANTI-COLLISION LIGHT|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:BATTERY AND ALTERNATOR|ON:(sim/cockpit2/electrical/battery_on[0]:1)&&(sim/cockpit2/electrical/generator_on[0]:1)
+sw_item:PRIMER|AS REQUIRED, NOT WHEN HOT
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|ABOVE 25 PSI WITHIN 30 S
+sw_item:ALTERNATOR|CHARGING
+sw_item:RADIOS AND ELECTRICS|AS REQUIRED
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:PARKING BRAKE|ON, IF DESIRED
+sw_item:ENGINE INSTRUMENTS|GREEN
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|MAX DROP 175, MAX DIFF 50 RPM
+sw_item:PROPELLER|CYCLE TWICE, MAX DROP 500 RPM
+sw_item:CARBURETOR HEAT|HOT, DROP 100-200 RPM
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:VACUUM|GREEN
+sw_item:ALTERNATOR LIGHT|OUT ABOVE 900 RPM
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FUEL SELECTOR|FULLEST TANK OR BOTH
+sw_item:FLAPS|24 NORMAL, MAX 24 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.58
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:FLIGHT CONTROLS|FREE, PROPER TRAVEL
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL INCREASE RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ENGINE INSTRUMENTS|NORMAL RANGE
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ATTITUDE AND DIRECTION INDICATORS|SET
+sw_item:DOORS|CLOSED, LATCHED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:BEST ANGLE CLIMB|65 KT AT FLAPS 24:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:FLAPS|FIRST NOTCH, 0 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.33
+sw_item:BEST RATE CLIMB|78 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=74
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:CLIMB SPEED|78 KT, FLAPS 0 DEG
+sw_itemvoid:Below 78 kt only as necessary
+sw_item:CYLINDER HEAD TEMPERATURE|MONITOR
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:FLAPS|-7 DEG OR 0 DEG:sim/cockpit2/controls/flap_handle_request_ratio:<=0.33
+sw_item:FUEL SELECTOR|MANAGE
+sw_itemvoid:Aux transfer when main is a little above 1/4 full
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:FUEL SELECTOR|FULLEST TANK OR BOTH
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL INCREASE RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_item:FLAPS|NORMALLY FULL, 48 DEG
+sw_itemvoid:Gusty crosswind use 0 deg, first notch
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARKING BRAKE|ON, IF DESIRED
+sw_item:RADIOS|OFF
+sw_item:MAGNETO GROUNDING|CHECK BELOW 1000 RPM
+sw_item:MIXTURE|FULL LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETO SWITCH|OFF
+sw_item:ANTI-COLLISION LIGHT|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:BATTERY AND ALTERNATOR|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/electrical/generator_on[0]:0)
+
+sw_checklist:Engine Failure Or Forced Landing:E Engine Failure Or Forced Landing
+sw_item:GLIDE|69 KT, FLAPS 0 DEG
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION|ON
+sw_item:ALTERNATE AIR|ON
+sw_item:IF NO RESTART|EMERGENCY SHUTDOWN
+sw_item:FLAPS|AS REQUIRED
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Airstart:E Airstart
+sw_item:FUEL SELECTOR|BOTH
+sw_item:ELECTRIC FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION|BOTH, START IF PROP STOPPED
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Propeller does not windmill below 61 kt
+
+sw_checklist:Emergency Engine Shutdown:E Emergency Engine Shutdown
+sw_item:MIXTURE|FULL LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:IGNITION|OFF
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:MIXTURE|FULL LEAN:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:CRANKING|CONTINUE SEVERAL REVOLUTIONS
+sw_item:IF FIRE CONTINUES|EMERGENCY SHUTDOWN
+
+sw_checklist:Alternator Failure:E Alternator Failure
+sw_item:ALTERNATOR SWITCH|OFF THEN ON, TRY TWICE MORE
+sw_item:ELECTRICAL LOAD|REDUCE
+sw_item:LAND|AS SOON AS PRACTICAL
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Best rate 78, best angle 65, glide 69 kt
+sw_itemvoid:Crosswind demonstrated 12 kt
+sw_item:SPEEDS|READ

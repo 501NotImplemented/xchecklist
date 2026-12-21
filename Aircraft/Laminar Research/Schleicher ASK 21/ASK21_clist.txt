@@ -1,0 +1,93 @@
+# Schleicher ASK 21 - interactive checklist for Xchecklist
+# Source: ASK 21 Information for Pilots, Waikerie Gliding Club, April 2017, pages 2 to 14; spin recovery from ASK 21 Mi Flight Manual 3.5, Schleicher 2007
+# Note: Club handbook for the ASK 21 glider; spin recovery comes from the motor-glider version ASK 21 Mi without the engine items
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ASK21.acf
+
+sw_checklist:Before Launch:1 Before Launch
+sw_item:PITCH CONTROL|FULL AND FREE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL AND FREE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL AND FREE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:HARNESS|SECURE
+sw_item:AIRBRAKES|CLOSED AND LOCKED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:OUTSIDE AND OPTIONS|CHECK
+sw_item:TRIM|SET
+sw_item:INSTRUMENTS|CHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CANOPIES|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TOW ROPE|CONNECTED
+sw_item:READY FOR LAUNCH|CONFIRM
+sw_itemvoid:Aerotow uses the front hook, winch uses the rear hook
+sw_itemvoid:Crosswind demonstrated 8 kt
+sw_continue:Aerotow
+
+sw_checklist:Aerotow:2 Aerotow
+sw_item:GROUND RUN|NOSE WHEEL OFF THE GROUND
+sw_item:WINGS LEVEL AND DIRECTION|HOLD
+sw_item:AIRBORNE|STAY LOW UNTIL TUG LIFTS OFF:sim/flightmodel/failures/onground_any:0
+sw_item:TOW SPEED|97 KT MAXIMUM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<97
+sw_item:RELEASE|PULL YELLOW KNOB
+sw_continue:After Release
+
+sw_checklist:Winch Launch:E Winch Launch
+sw_item:GROUND RUN|NOSE WHEEL OFF THE GROUND
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB|GENTLE, THEN FULL AS SPEED INCREASES
+sw_item:WINCH SPEED|81 KT MAXIMUM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<81
+sw_item:TOP OF LAUNCH|EASE BACK PRESSURE
+sw_item:POWER CUT BY WINCH|LOWER NOSE
+sw_item:RELEASE|PULL TWICE
+
+sw_checklist:After Release:3 After Release
+sw_item:SPEED|50 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:45|60
+sw_item:TRIM|SET FOR 50 KT
+sw_continue:Free Flight
+
+sw_checklist:Free Flight:4 Free Flight
+sw_item:NORMAL SPEED|45 TO 50 KT
+sw_item:ROUGH AIR|108 KT MAXIMUM
+sw_item:JOINING CIRCUIT|DECIDE
+sw_itemvoid:Best glide 48.5 kt, performance falls off above 80 kt
+sw_itemvoid:Full control movement 97 kt maximum
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:5 Before Landing
+sw_item:WIND AND GUSTS|CHECK
+sw_item:APPROACH SPEED|55 KT PLUS HALF WIND OR GUST:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=52
+sw_item:TRIM|SET FOR APPROACH SPEED
+sw_itemvoid:Wet wings add 5 kt
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:AIRBRAKES|AS REQUIRED, ABOUT HALF AT TOUCHDOWN
+sw_item:TOUCHDOWN|MAIN AND TAIL WHEEL TOGETHER:sim/flightmodel/failures/onground_any:1
+sw_item:DIRECTION|RUDDER
+sw_item:WHEEL BRAKE|FULL AIRBRAKE LEVER TRAVEL
+sw_item:GLIDER|STOPPED:sim/flightmodel/position/groundspeed:<0.5
+sw_itemvoid:Never touch down with full airbrake, the wheel brake is then on
+
+sw_checklist:Winch Launch Failure:E Winch Launch Failure
+sw_item:NOSE|LOWER QUICKLY TO SAFE SPEED
+sw_item:CABLE|RELEASE
+sw_item:LANDING|AS BRIEFED
+
+sw_checklist:Stall Recovery:E Stall Recovery
+sw_item:STICK|SLIGHTLY FORWARD
+sw_item:SPEED|REGAIN
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:RUDDER|OPPOSITE TO ROTATION
+sw_item:PAUSE|HOLD ABOUT HALF A TURN
+sw_item:STICK|RELEASE BACK PRESSURE, NOT FULL FORWARD
+sw_item:ROTATION|STOPPED
+sw_item:RUDDER|CENTRAL
+sw_item:DIVE|PULL OUT GENTLY
+sw_itemvoid:Height loss about 230 to 330 ft
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Never exceed 151 kt to 5000 ft, 144 at 10000, 132 at 15000
+sw_itemvoid:Rough air 108 kt, full control movement 97 kt
+sw_itemvoid:Aerotow 97 kt, winch 81 kt maximum
+sw_itemvoid:Stall 35 kt at 470 kg, 40 kt at 600 kg
+sw_itemvoid:Best glide 48.5 kt
+sw_itemvoid:Approach 55 kt plus half the wind or gust speed
+sw_item:SPEEDS|READ

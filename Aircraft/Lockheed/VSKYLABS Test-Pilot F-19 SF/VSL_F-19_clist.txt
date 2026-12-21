@@ -1,0 +1,156 @@
+# Lockheed F-19 SF - interactive checklist for Xchecklist
+# Source: VSKYLABS F-19 Pilot Operating Handbook.pdf (aircraft folder), T.O. 1F-19A-1CL-1 normal procedures
+# Note: Normal procedures only; the checklist has no emergency section
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL_F-19.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:OBOGS AND OXY FLOW|OFF
+sw_item:FCS MODE|NORM / TACTICAL
+sw_item:FCS ART STAB|ALL ON
+sw_item:RUDDER TRIM|CENTER
+sw_item:APU SWITCH|OFF
+sw_item:AIR REFUEL|CLOSED
+sw_item:FUEL DUMP|OFF
+sw_item:THROTTLES|OFF
+sw_item:EXTERNAL LIGHTS|SET
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:LANDING / TAXI LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:ANTI-SKID|ON
+sw_item:LE SLATS|EXTRACT
+sw_item:AFTERBURNER SWITCHES|BOTH ENABLED
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:MASTER ARM|SAFE
+sw_item:DRAG CHUTE HANDLE|IN
+sw_item:MFDS AND HMD|OFF
+sw_item:ARRESTING HOOK|UP:sim/cockpit2/switches/tailhook_deploy:0
+sw_item:BUS TIE|OFF
+sw_item:GENERATOR SWITCHES|NORM:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:ANTI-ICE AND DEFOG|OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FIRE WARNING|TEST
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ENGINE SHUTOFF SWITCHES|SET, UP POSITION
+sw_item:APU SWITCH|ON, READY WITHIN 30 S
+sw_item:RIGHT ENGINE CRANK|HOLD TO ABOUT 30 PERCENT
+sw_item:MFDS|ON
+sw_item:RIGHT ENGINE|IDLE, N2 61-72 PERCENT:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:LEFT ENGINE CRANK|HOLD TO ABOUT 30 PERCENT
+sw_item:LEFT ENGINE|IDLE, N2 61-72 PERCENT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Idle EGT 190-590 C, fuel 1100-1300 pph, oil 45-110 psi
+sw_item:APU SWITCH|OFF, NO LIGHT
+sw_item:BUS TIE|ON
+sw_item:AFTERBURNER SWITCHES|BOTH OFF
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:GPS AND RADIO|SET
+sw_item:FCS MODE|EMERGENCY / DOGFIGHT
+sw_item:TRIMS|ALL 3 CENTERED
+sw_item:SLATS|RETRACT
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONTROLS|CHECK
+sw_item:SPEED BRAKE, HOOK, PITOT HEAT|CYCLE
+sw_item:OBOGS AND OXY FLOW|ON
+sw_item:FUEL|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADAR ALTIMETER|ON
+sw_item:CANOPY|FULL UP OR FULL DOWN
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:NORMAL BRAKES|CHECK
+sw_item:NOSEWHEEL STEERING|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:PARKING BRAKE|FULL BRAKE:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AFTERBURNER SWITCHES|BOTH OFF
+sw_item:THROTTLES|MIL, N2 92-102 PERCENT:(sim/cockpit2/engine/indicators/N2_percent[0]:92|102)&&(sim/cockpit2/engine/indicators/N2_percent[1]:92|102)
+sw_itemvoid:EGT 600-830 C, fuel 9000-12000 pph, oil 95-220 psi
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AFTERBURNER SWITCHES|BOTH ON
+sw_item:LEFT AFTERBURNER|CHECK, THEN IDLE
+sw_item:RIGHT AFTERBURNER|CHECK, THEN IDLE
+sw_item:YAW DAMPER|ON, GREEN LIGHT:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLES|FULL AFTERBURNER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:ROTATE|130 KT, TO 10 DEG NOSE UP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=130
+sw_item:LIFTOFF|ABOVE 170 KT HEAVY, ABOUT 150 LIGHT:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:POWER|FULL MIL ABOVE 250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=250
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:AFTERBURNER SWITCHES|AS DESIRED
+sw_item:FCS MODE|AS DESIRED
+sw_item:AT 10000 FT|COCKPIT ALTIMETER CHECK
+sw_item:FUEL TRANSFER|CHECK
+sw_item:RADAR ALTIMETER WARNING|SET
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CABIN PRESSURE AND TEMPERATURE|MONITOR
+sw_itemvoid:Cabin 7000-12000 ft at 30000 ft, 7000-17000 at 40000
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ENGINE ANTI-ICE|AS DESIRED
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:DEFOG|ON
+sw_item:ALTIMETER|CHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADAR ALTIMETER|SET
+sw_item:NAVAIDS|CHECK
+sw_item:WEAPONS AND SENSORS|ALL OFF
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:BRAKES|PUSH, RELEASE
+sw_item:GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SLATS|RETRACTED
+sw_item:AFTERBURNER SWITCHES|BOTH ON
+sw_item:FCS MODE|EMERGENCY / DOGFIGHT
+sw_item:YAW DAMPER|ON:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:FINAL SPEED|160-170 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:155|175
+sw_item:TOUCHDOWN|150 KT, DO NOT FLARE:sim/flightmodel/failures/onground_any:1
+sw_item:DRAG CHUTE|AS DESIRED
+sw_item:BRAKING|AS DESIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:EJECTION SEAT|SAFE
+sw_item:TRIMS|ALL 3 ZERO
+sw_item:CANOPY|FULL UP OR FULL DOWN
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DISPLAYS|OFF
+sw_item:EXTERIOR AND INTERIOR LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)
+sw_item:OBOGS AND OXY FLOW|OFF
+sw_item:CANOPY|OPEN
+sw_item:BRAKE GAGE|ABOVE 3000 PSI
+sw_item:SLATS|EXTRACT
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LEFT ENGINE SHUTOFF|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:RIGHT ENGINE SHUTOFF|OFF:sim/flightmodel/engine/ENGN_running[1]:0
+sw_item:BUS TIE|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 130 kt, depart above 170 kt at max weight
+sw_itemvoid:Normal final 160-170, short final 160 kt
+sw_itemvoid:Touchdown 150 kt
+sw_item:SPEEDS|READ

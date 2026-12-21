@@ -1,0 +1,260 @@
+# Daher-Socata TBM 850 (G1000) - interactive checklist for Xchecklist
+# Source: TBM 850 Pilot's Information Manual, S/N 434-999, sections 3 and 4.3 (https://www.tbm.aero/documents/file/38)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: TBM_850_ERIC_2.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|CLOSED AND LOCKED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:LANDING GEAR CONTROL|DN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:IGNITION|AUTO OR OFF
+sw_item:STARTER|OFF
+sw_item:SOURCE SELECTOR|BATT:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:VOLTAGE|24.5 V MIN
+sw_item:INERT SEP|OFF
+sw_item:FUEL TANK SELECTOR|L OR R, GAGES CHECKED:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:MAN OVRD|OFF (NOTCHED)
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:AUX BP|ON, FUEL PRESS LIGHT OFF
+sw_item:PROPELLER AREA|CLEAR
+sw_item:IGNITION|AUTO
+sw_item:STARTER|ON:sim/cockpit2/engine/indicators/N1_percent[0]:>=12
+sw_item:CONDITION LEVER|LO / IDLE AT 13 PERCENT NG
+sw_item:ITT|MONITOR - 870 C FOR 20 S, 1000 C FOR 5 S
+sw_item:OIL PRESSURE|CHECK
+sw_item:STARTER|OFF ABOVE 52 PERCENT NG:sim/cockpit2/engine/indicators/N1_percent[0]:>=52
+sw_item:CONDITION LEVER|HI / IDLE:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:NG|70 PERCENT PLUS OR MINUS 2:sim/cockpit2/engine/indicators/N1_percent[0]:>=66
+sw_item:AUX BP|AUTO
+sw_item:GENERATOR|MAIN:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:VOLTAGE|28 V, CHARGING
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:AP / TRIMS MASTER|ON
+sw_item:FUEL SEL|AUTO
+sw_item:SHIFT BUTTON|PRESS, TANK CHANGE CHECKED
+sw_item:BLEED|AUTO BELOW 100 A
+sw_item:AIR COND|AUTO
+sw_item:STANDBY INSTRUMENTS|CHECK
+sw_item:ALTIMETERS|SET
+sw_item:RADIOS AND FLIGHT PLAN|SET
+sw_item:TRIMS|CHECK
+sw_item:DE-ICE SYSTEM|TEST, THEN OFF
+sw_item:INERT SEP|ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:PRESSURIZATION|CRUISE FL + 1000 FT
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI|START MOVING:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONDITION LEVER|HI / IDLE:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FEATHER TWICE, THEN MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS|TO:sim/cockpit2/controls/flap_handle_request_ratio:0.2|0.8
+sw_item:DE-ICE|AS REQUIRED
+sw_item:INERT SEP|OFF, ON IF RUNWAY CONTAMINATED
+sw_item:PITOT L, PITOT R AND STALL HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:FLIGHT CONTROLS|FREE
+sw_item:TRIMS|SET
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:CAS|CHECKED
+sw_item:FUEL GAGES|CHECK
+sw_item:FUEL SEL|AUTO
+sw_item:AUX BP|AUTO
+sw_item:ALTIMETERS AND ALT SEL|SET
+sw_item:TRANSPONDER|CHECKED
+sw_item:BATTERY CHARGE|BELOW 50 A
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|TRQ 100 PERCENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:ATTITUDE|7.5 DEG AFTER ROTATION
+sw_item:VERTICAL SPEED|POSITIVE:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>100)
+sw_item:GEAR|UP BELOW 128 KIAS:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AIRSPEED|110 KIAS (115 ABOVE 6579 LB):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=109
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:POWER|TRQ 121.4 PERCENT WITH FLAPS AT 850
+sw_item:CLIMB|130 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=125
+sw_item:YAW DAMPER|ON
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:POWER|SET PER TABLES
+sw_item:PRESSURIZATION|CHECK
+sw_item:FUEL|CHECK
+sw_item:DE-ICE|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|SET PER TABLES
+sw_item:PRESSURIZATION|CHECK
+sw_item:FUEL SYMMETRY|15 USG MAX DIFFERENCE
+sw_item:DE-ICE|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:FLAPS|UP FROM 850, TRQ 100 PERCENT MAX:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ALTIMETERS AND ALT SEL|SET
+sw_item:PRESSURIZATION|LANDING FIELD ALTITUDE
+sw_item:DE-ICE|AS REQUIRED
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:INERT SEP|ON BELOW 200 KIAS
+sw_item:PROPELLER LEVER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:GEAR|DN BELOW 178 KIAS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|TO BELOW 178 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:AUTOPILOT|DISCONNECT:sim/cockpit2/autopilot/servos_on:0
+sw_item:FLAPS|LDG BELOW 122 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|80 KIAS (85 ABOVE 6250 LB):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:76|95
+sw_item:YAW DAMPER|OFF
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_itemvoid:After touchdown - power idle, reverse, brakes as required
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:AIRFRAME AND PROPELLER DE-ICE|OFF
+sw_item:INERT SEP|ON
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:TRANSPONDER|STANDBY
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:STROBE|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BLEED|OFF
+sw_item:AIR COND|OFF
+sw_item:CONDITION LEVER|HI / IDLE
+sw_item:POWER LEVER|IDLE FOR 2 MINUTES:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AP / TRIMS MASTER|OFF
+sw_item:PROPELLER LEVER|FEATHER FOR 15 SECONDS
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:INERT SEP|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LIGHTS|ALL OFF
+sw_item:AUX BP|OFF
+sw_item:FUEL SEL|MAN
+sw_item:FUEL TANK SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:SOURCE SELECTOR|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|TRQ 100 PERCENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:ATTITUDE|7.5 DEG
+sw_item:FLAPS|TO:sim/cockpit2/controls/flap_handle_request_ratio:0.2|0.8
+sw_item:GEAR|UP, POSITIVE VS, 85 KIAS (90 HEAVY):(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP AT 110 KIAS (115 HEAVY):sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure Before Rotation:E Engine Failure Before Rotation
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|AS REQUIRED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Insufficient runway remaining
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL TANK SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:CRASH LEVER|PULL DOWN:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure After Rotation:E Engine Failure After Rotation
+sw_itemvoid:Low - land straight ahead, flaps TO, gear as it is
+sw_item:AIRSPEED|ABOVE 80 KIAS (85 HEAVY), FLAPS TO:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_itemvoid:Field or runway reachable - gear DN, flaps as required,
+sw_itemvoid:above 100 KIAS flaps UP, 90 flaps TO (105 / 95 heavy),
+sw_itemvoid:propeller FEATHER after power IDLE
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL TANK SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:CRASH LEVER|PULL DOWN:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AUTOPILOT|DISCONNECT:sim/cockpit2/autopilot/servos_on:0
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:REMAINING FUEL|CHECK
+sw_item:FUEL TANK|SWITCH
+sw_item:AUX BP|CHECK
+sw_itemvoid:Cause corrected - air start, otherwise forced landing
+
+sw_checklist:Air Start:E Air Start
+sw_item:BLEED AND AIR COND|OFF
+sw_item:ELECTRICAL LOAD|REDUCE
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL TANK|CHECK:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:AUX BP|ON
+sw_item:IGNITION|AUTO OR ON
+sw_item:STARTER|ON
+sw_item:CONDITION LEVER|LO / IDLE AT 13 PERCENT NG
+sw_item:ITT AND NG|MONITOR
+sw_item:STARTER|OFF AT 50 PERCENT NG:sim/cockpit2/engine/indicators/N1_percent[0]:>=50
+sw_item:CONDITION LEVER|HI / IDLE:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER LEVER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:POWER LEVER|AS REQUIRED
+sw_item:AUX BP|AUTO
+sw_item:BLEED AND AIR COND|AUTO
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:AUX BP|OFF
+sw_item:FUEL TANK SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:BLEED AND AIR COND|OFF
+sw_item:FORCED LANDING|PROCEED, NO AIR START
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:OXYGEN|USE IF NECESSARY
+sw_item:PROPELLER LEVER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_itemvoid:Smooth air
+sw_item:FLAPS AND GEAR|UP, 266 KIAS
+sw_itemvoid:Rough air or structural problem
+sw_item:GEAR|DN BELOW 178 KIAS, HOLD 178 KIAS
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PROPELLER LEVER|FEATHER:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CONDITION LEVER|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL TANK SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:AUX BP, BLEED, AIR COND|OFF
+sw_item:CABIN|DUMP
+sw_item:GLIDE|120 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:112|128
+sw_item:ESS BUS TIE|NORMAL
+sw_item:GEAR|DN IF GROUND ALLOWS
+sw_item:FLAPS|LDG WHEN LANDING IS ASSURED
+sw_item:CRASH LEVER|PULL DOWN:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VX 95 KIAS (100 heavy), VY 124 KIAS (123 heavy)
+sw_itemvoid:Flaps TO 178 KIAS, LDG 122 KIAS
+sw_itemvoid:Gear extension 178 KIAS, retraction 128 KIAS
+sw_itemvoid:Approach 80 KIAS, 85 above 6250 lb
+sw_itemvoid:Best glide 120 KIAS, VMO 266 KIAS
+sw_itemvoid:Inertial separator 200 KIAS
+sw_item:SPEEDS|READ

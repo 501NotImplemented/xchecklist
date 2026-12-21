@@ -1,0 +1,187 @@
+# Robin DR400-180 - interactive checklist for Xchecklist
+# Source: SimCoders REP Robin DR400-180 checklists (REP-DR400-checklists.txt) in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: JF_Robin_DR400.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CANOPY|AS REQUIRED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SEATBELTS|FASTEN
+sw_item:AVIONICS|OFF
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PASSENGER BRIEFING|COMPLETED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:SURROUNDING AREA|CLEAR
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MASTER BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ANTI-COLLISION LIGHT|ON
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL PRESSURE|CHECK
+sw_item:MAGNETOS|LEFT:sim/cockpit2/engine/actuators/ignition_key[0]:1
+sw_item:THROTTLE|PUMP THREE TIMES
+sw_item:THROTTLE|OPEN 1/2 INCH
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1150
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:AMMETER|CHECK
+sw_item:ALTERNATOR LIGHT|OFF
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:FUEL SELECTOR|LEFT
+sw_item:WARNING LIGHTS|TEST
+sw_item:AVIONICS|ON AND SET
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:FLIGHT CONTROLS|TEST
+sw_item:TAXI BRIEFING|COMPLETED
+sw_item:FUEL SELECTOR|RIGHT
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|TEST
+sw_item:GYRO INSTRUMENTS AND COMPASS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:5 Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:OIL TEMPERATURE|ABOVE 40 C
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK, DROP 175, DIFFERENCE 50 RPM
+sw_item:CARB HEAT|CHECK
+sw_item:MIXTURE|CHECK, THEN RICH
+sw_item:ENGINE INSTRUMENTS AND AMMETER|CHECK
+sw_item:VACUUM|CHECK
+sw_item:THROTTLE|IDLE, CHECK 600-650 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1150
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:CANOPY|CLOSED AND LATCHED
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FLAPS|1 NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:TRIM|SET
+sw_item:TAKEOFF BRIEFING|COMPLETED
+sw_item:LANDING LIGHT|ON
+sw_item:TRANSPONDER|ALT
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|FULL, MIN 2200 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATE|54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=54
+sw_item:CLIMB AT VX|70 KT:sim/flightmodel/failures/onground_any:0
+sw_item:ACCELERATE TO VY AT 500 FT AGL|80-90 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=78
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:LANDING LIGHT|OFF
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:THROTTLE|FULL FORWARD, MAX 2700 RPM
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:GYRO AND COMPASS|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:THROTTLE|AVOID RED ARC
+sw_item:MIXTURE|AS REQUIRED
+sw_item:GYRO AND COMPASS|CHECK
+sw_item:ENGINE INSTRUMENTS AND AMMETER|CHECK
+sw_item:FUEL CONSUMPTION|CHECK
+sw_itemvoid:Tank switch, pump ON, select tank, pump OFF, check pressure
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:APPROACH BRIEFING|COMPLETED
+sw_item:CARB HEAT|AS REQUIRED
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:FLAPS BELOW 91 KT|1 NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:>=0.42
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT|HOT:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:LANDING LIGHT|ON
+sw_item:SPEED|81 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=85
+sw_continue:Final
+
+sw_checklist:Final:12 Final
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:SPEED|68 KT + 1/2 GUST:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=76
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|RESET
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:TRANSPONDER|STBY
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:LANDING LIGHT|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1150
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:ELECTRICAL SWITCHES|OFF
+sw_item:MASTER BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_item:SPEED|AVOID STALL
+sw_item:FUEL SELECTOR|CLOSE
+sw_item:MIXTURE|CLOSE:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:BATTERY AND ALTERNATOR|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/electrical/generator_on[0]:0)
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:BEST GLIDE NO FLAP|81 KT
+sw_item:FUEL SELECTOR|OPEN
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT|HOT:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:THROTTLE|OPEN
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:COCKPIT|PREPARE FOR FORCED LANDING
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|CLOSE
+sw_item:THROTTLE|FULL FORWARD:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CABIN HEAT|OFF
+sw_item:EMERGENCY DESCENT|VNO 140 KT
+sw_item:BEST GLIDE|81 KT
+sw_item:COCKPIT|PREPARE FOR FORCED LANDING
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:SEATBELTS|FASTEN
+sw_item:FUEL SELECTOR|CLOSED
+sw_item:MIXTURE|CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FLAPS ON FINAL|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:BATTERY AND ALTERNATOR|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/electrical/generator_on[0]:0)
+sw_item:CANOPY|UNLATCH

@@ -1,0 +1,144 @@
+# Mil Mi-8 - interactive checklist for Xchecklist
+# Source: Start from the quick manual supplied with the aircraft, the rest from the DCS Mi-8MTV2 Flight Manual sections 9 and 10
+# Note: The DCS manual is a simulator document for the sibling Mi-8MTV2
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Mil-8.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BRAKES|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:GOVERNOR|OFF
+sw_item:ROTOR BRAKE|OFF
+sw_item:ICE DETECTION|OFF
+sw_item:FUEL SELECTOR|BOTH
+sw_item:BATTERY|ON
+sw_item:BEACON|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL 1|ON
+sw_item:IGNITER 1|ON
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:N1 ENGINE 1|54 PCT
+sw_item:GENERATOR 1|ON
+sw_item:AVIONICS|ON
+sw_item:FUEL 2|ON
+sw_item:IGNITER 2|ON
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:N1 ENGINE 2|54 PCT
+sw_item:GENERATOR 2|ON
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:INVERTERS 1 AND 2|ON
+sw_item:IGNITERS|OFF
+sw_item:NAVIGATION LIGHTS|ON
+sw_item:GOVERNOR|ON
+sw_item:N1 BOTH ENGINES|77 PCT
+sw_item:ICE DETECTION|ON
+sw_item:PITOT HEAT|ON
+sw_item:ANNUNCIATORS|TEST
+sw_item:ALTIMETER|SET
+sw_item:CABIN PRESSURE|SET
+sw_item:STROBE LIGHTS|ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:EXTERNAL POWER|DISCONNECTED
+sw_item:FUEL PUMPS|ON
+sw_item:THROTTLE|FULL RIGHT
+sw_item:PARTICLE SEPARATORS|ON
+sw_item:ROTOR SPEED|93 TO 97 PCT
+sw_item:WHEEL BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:COLLECTIVE|1 TO 2 DEG, CYCLIC SLIGHTLY FORWARD
+sw_item:TAXI SPEED|MAX 15-20 KM/H (8-11 KT)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:THROTTLE|FULL RIGHT
+sw_item:ROTOR SPEED|95 PCT
+sw_item:ATTITUDE INDICATOR|NO FLAG
+sw_item:HEADING AND COMPASS|CHECK
+sw_item:AUTOPILOT ROLL-PITCH|ON
+sw_item:CLOCK|START
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:COLLECTIVE|RAISE SMOOTHLY, MIN 5 SEC:sim/flightmodel/failures/onground_any:0
+sw_item:ROTOR SPEED|92 TO 94 PCT IN HOVER
+sw_item:CYCLIC|FORWARD, ACCELERATE
+sw_item:CLIMB SPEED|120 KM/H (65 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=60
+sw_item:PARTICLE SEPARATORS|OFF
+sw_itemvoid:Above 2000 m 110 km/h, above 4000 m 100 km/h
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:AUTOPILOT ROLL-PITCH AND YAW|ON
+sw_item:ROTOR SPEED|93 TO 97 PCT
+sw_item:PATTERN SPEED|160 KM/H (86 KT)
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent And Landing
+
+sw_checklist:Descent And Landing:8 Descent And Landing
+sw_item:DESCENT SPEED|120-180 KM/H (65-97 KT)
+sw_item:DESCENT RATE|3 TO 5 M/S
+sw_item:ALTIMETER|SET
+sw_item:APPROACH SPEED|120 KM/H (65 KT)
+sw_item:AT 100 M|START TO SLOW DOWN
+sw_item:AT 50 TO 60 M|50-60 KM/H (27-32 KT)
+sw_item:HOVER|AT 2 TO 3 M
+sw_item:TOUCHDOWN|MAX 0.2 M/S:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|DOWN WHEN FIRMLY ON GROUND:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARTICLE SEPARATORS|OFF
+sw_item:ELECTRICAL CONSUMERS|OFF
+sw_item:GENERATORS|OFF
+sw_item:THROTTLE|FULL LEFT, IDLE 2 MIN
+sw_item:FUEL SHUTOFF LEVERS|CLOSED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BELOW 15 PCT NR|ROTOR BRAKE ON
+sw_item:FUEL FIRE VALVES|CLOSED
+sw_item:FUEL PUMPS|OFF
+sw_item:SWITCHES|OFF
+sw_item:BATTERIES|OFF
+
+sw_checklist:Single Engine Failure:E Single Engine Failure
+sw_item:COLLECTIVE|REDUCE, KEEP NR 92 PCT OR MORE
+sw_item:AIRSPEED|120 KM/H (65 KT)
+sw_item:FAILED ENGINE|IDENTIFY
+sw_item:FUEL LEVER AND FIRE VALVE|CLOSE, FAILED ENGINE
+sw_item:COLLECTIVE|SET FOR LEVEL FLIGHT
+sw_item:LAND|NEAREST SUITABLE PLACE
+sw_itemvoid:Roll on at 30 km/h, at 50 km/h above 12000 kg
+
+sw_checklist:Dual Engine Failure:E Dual Engine Failure
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:FUEL SHUTOFF LEVERS|CLOSE
+sw_item:AIRSPEED|100-120 KM/H (54-65 KT)
+sw_item:ROTOR SPEED|90 TO 100 PCT
+sw_item:EXTERNAL LOAD|JETTISON
+sw_item:AT 70 TO 100 M|100 KM/H (54 KT) RUNNING LANDING
+sw_itemvoid:Or 70 km/h (38 kt) for a vertical landing
+sw_item:AT 10 TO 20 M|RAISE COLLECTIVE, NOSE UP
+sw_item:AFTER TOUCHDOWN|CYCLIC FORWARD, BRAKE
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:FUEL SHUTOFF LEVER|CLOSE, AFFECTED ENGINE
+sw_item:FIRE VALVE|CLOSE, AFFECTED ENGINE
+sw_item:FIRST EXTINGUISHER|CHECK DISCHARGED
+sw_itemvoid:If not, press manual first discharge
+sw_item:IF THE LIGHT STAYS ON|SECOND DISCHARGE
+sw_item:LAND|NEAREST AIRFIELD, NO RESTART
+
+sw_checklist:Main Hydraulic Failure:E Main Hydraulic Failure
+sw_item:MAIN HYDRAULIC SWITCH|OFF
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:LAND|NEAREST AIRFIELD
+
+sw_checklist:Speeds:E Speeds
+sw_item:CLIMB AND APPROACH 120 KM/H (65 KT)|READ
+sw_item:PATTERN 160 KM/H (86 KT)|READ
+sw_item:DESCENT 120-180 KM/H (65-97 KT)|READ
+sw_item:AUTOROTATION 100-120 KM/H (54-65 KT)|READ

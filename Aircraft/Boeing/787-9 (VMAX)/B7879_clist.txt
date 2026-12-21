@@ -1,0 +1,141 @@
+# Boeing 787-9 (VMAX) - interactive checklist for Xchecklist
+# Source: B7879_Checklist.txt in the aircraft folder (Boeing 787-9 Procedures)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: B7879.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:IRS SWITCHES|ON
+sw_item:APU|START THEN ON
+sw_item:APU GENERATORS|ON
+sw_item:AC BUSES|ON
+sw_item:WINDOW HEAT PRIMARY|ON
+sw_item:PASSENGER SIGNS|AUTO
+sw_item:FUEL PUMPS|ON
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:LOGO LIGHTS|AS DESIRED
+sw_item:PUSHBACK|REQUEST
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:LEFT STARTER|HOLD START TO 30 PERCENT N2
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT STARTER|HOLD START TO 30 PERCENT N2
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:DE-ICE|AS REQUIRED
+sw_item:PITCH CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL TRAVEL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:AUTOPILOT|SET AND OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:INSTRUMENTS|CHECKED
+sw_item:AUTOBRAKE|RTO
+sw_item:AVIONICS|SET:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TRANSPONDER|TA/RA:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:TRIM|SET
+sw_item:BEACON LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:TAXI LIGHTS|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:FLAPS|SET FOR TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:PASSENGER SIGNS|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLIGHT DIRECTOR|ON
+sw_item:STROBE LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:LANDING LIGHTS|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THRUST|40 PERCENT N1, THEN 93 PERCENT N1:(sim/cockpit2/engine/indicators/N1_percent[0]:>=85)&&(sim/cockpit2/engine/indicators/N1_percent[1]:>=85)
+sw_item:AIRSPEED|80 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_itemvoid:V1, VR rotate to about 10 deg, V2
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Maintain V2+15 KIAS
+sw_itemvoid:Start flap retraction on schedule at 1000 ft AGL
+sw_item:FLAPS|RETRACT ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AUTOTHROTTLE|ARM IF DESIRED
+sw_item:AUTOPILOT|ENGAGE
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:AUTOTHROTTLE|ON
+sw_itemvoid:Below 250 KIAS until 10000 ft MSL
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:LANDING LIGHTS|OFF
+sw_item:AIRSPEED|310 KIAS
+sw_item:ALTIMETER AT 18000 FT|STD
+sw_item:AIRSPEED AT 30000 FT|MACH 0.85
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:AIRSPEED|MACH 0.85
+sw_item:TRIM|AS NECESSARY
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:VREF AND VAPP|COMPUTED AND SET
+sw_item:AUTOBRAKE|AS DESIRED
+sw_item:DE-ICE|AS REQUIRED
+sw_item:AUTOPILOT|AS DESIRED
+sw_item:AUTOTHROTTLE|ARM
+sw_item:ALTIMETER AT 18000 FT|LOCAL SETTING
+sw_item:AVIONICS|SET
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:AIRSPEED|BELOW 250 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:LANDING LIGHTS|ON
+sw_item:APPROACH PROCEDURE|REVIEW
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:AIRSPEED|AS DESIRED
+sw_item:AUTOTHROTTLE|ARM
+sw_item:FLAPS|AS DESIRED
+sw_item:SPOILERS|ARMED
+sw_item:AUTOPILOT|AS DESIRED
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:LANDING GEAR|DOWN AND CONFIRMED:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|AS DESIRED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:AUTOTHROTTLE|ARM
+sw_item:AUTOPILOT|AS DESIRED
+sw_continue:Landing Roll
+
+sw_checklist:Landing Roll:12 Landing Roll
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THRUST LEVERS|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AUTOTHROTTLE|CHECK OFF
+sw_item:SPEEDBRAKE LEVER|CHECK FULL UP
+sw_item:THRUST LEVERS|REVERSE
+sw_item:THRUST LEVERS AT 60 KIAS|IDLE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<60
+sw_item:AUTOBRAKE|OFF
+sw_item:BRAKES|AS NECESSARY
+sw_item:AUTOPILOT|DISENGAGED:sim/cockpit2/autopilot/servos_on:0
+sw_continue:Taxi In
+
+sw_checklist:Taxi In:13 Taxi In
+sw_item:SPEEDBRAKE LEVER|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF
+sw_item:TAXI LIGHTS|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:FLAP LEVER|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_continue:Parking
+
+sw_checklist:Parking:14 Parking
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL CONTROL SWITCHES|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:DE-ICE|OFF
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FLIGHT DIRECTOR|OFF

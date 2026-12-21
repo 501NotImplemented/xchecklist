@@ -1,0 +1,177 @@
+# Cessna 172N - interactive checklist for Xchecklist
+# Source: C-172N checklist Rev E (10/2023), https://befa.org/wp-content/uploads/2023/10/C172N-Checklist-737WS-rev-E.pdf
+# Note: The 172 Bush model is a related carburetted 172, so speeds are approximate for it
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: C172N_seaplane.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:AVIONICS AND ELECTRICAL|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:BRAKES|SET/HOLD:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN 1/8 INCH
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PRIME|AS REQUIRED, 2-6 STROKES
+sw_itemvoid:No priming if the engine is warm
+sw_item:PROPELLER AREA|CLEAR
+sw_item:MASTER SWITCH|ON:(sim/cockpit2/electrical/battery_on[0]:1)&&(sim/cockpit2/electrical/generator_on[0]:1)
+sw_item:IGNITION SWITCH|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:50|90
+sw_item:THROTTLE|1000 RPM OR LESS:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:<=1050
+sw_item:NAV AND STROBE LIGHTS|ON AS REQUIRED
+sw_item:AVIONICS POWER AND RADIOS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ALTIMETER|SET
+sw_item:TAXI LIGHTS|ON AS REQUIRED
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:PARKING BRAKE|SET OR HOLD:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1600|1800
+sw_item:MAGNETOS|CHECK BOTH
+sw_itemvoid:Max drop 125 RPM, max difference 50 RPM
+sw_item:CARBURETOR HEAT|CHECK, THEN COLD
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:SUCTION AND AMMETER|CHECK
+sw_item:THROTTLE|CHECK IDLE
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:ELEVATOR TRIM|SET FOR TAKEOFF
+sw_item:RADIOS AND GPS|SET
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:MIXTURE|RICH
+sw_itemvoid:Lean for max RPM above 3000 ft
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:LIGHTS|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|55 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:CLIMB SPEED|70-80 KIAS:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|80)
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:AIRSPEED|70-85 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|85
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:MIXTURE|RICH, LEAN ABOVE 3000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:POWER|2200-2700 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2200|2700
+sw_itemvoid:Maximum 75 percent power
+sw_item:ELEVATOR AND RUDDER TRIM|ADJUST
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:POWER|AS REQUIRED
+sw_item:MIXTURE|ADJUST, FULL RICH FOR IDLE
+sw_item:CARBURETOR HEAT|ON AS REQUIRED
+sw_item:ALTIMETER|SET
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|ON AS REQUIRED
+sw_item:LANDING AND TAXI LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:WING FLAPS|AS DESIRED
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:WING FLAPS|AS DESIRED
+sw_itemvoid:First 10 deg below 110 KIAS, more below 85 KIAS
+sw_item:AIRSPEED|60-70 FLAPS UP, 55-65 FLAPS DOWN
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKING|MINIMUM REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:TAXI AND LANDING LIGHTS|AS REQUIRED
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:PARKING BRAKE|SET OR HOLD:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|1500 RPM
+sw_item:MIXTURE|LEANED FOR 20 SECONDS
+sw_item:THROTTLE|REDUCE
+sw_item:AVIONICS AND ELECTRICAL|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LIGHTS EXCEPT BEACON|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/taxi_light_on:0)
+sw_item:MAGNETO GROUND|CHECK
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:IGNITION SWITCH|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|RIGHT TANK:sim/cockpit2/fuel/fuel_tank_selector:3
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:WING FLAPS|RETRACT TO 20 DEG
+sw_item:CLIMB SPEED|55 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:WING FLAPS|10 DEG UNTIL OVER OBSTACLES
+sw_item:WING FLAPS|RETRACT AFTER 60 KIAS:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|65 KIAS
+sw_item:CARBURETOR HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:LANDING AREA|SELECT
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION SWITCH|BOTH OR START
+sw_item:PRIMER|IN AND LOCKED
+sw_item:TRANSPONDER|7700, MAYDAY CALL
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:CABIN HEAT AND AIR|OFF
+sw_item:AIRSPEED|100 KIAS
+sw_item:FORCED LANDING|EXECUTE
+
+sw_checklist:Fire During Start:E Fire During Start
+sw_item:CRANKING|CONTINUE
+sw_itemvoid:If the engine starts
+sw_item:POWER|1700 RPM FOR A FEW MINUTES
+sw_item:ENGINE|SHUT DOWN AND INSPECT
+sw_itemvoid:If the engine does not start
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:CRANKING|CONTINUE
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITION SWITCH|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VSO 41, VS1 47, VR 55 KIAS
+sw_itemvoid:VX 59, VY 73 KIAS (the takeoff page of the source says 76)
+sw_itemvoid:Best glide 65 KIAS
+sw_itemvoid:VFE 85, VA 80-97, VNO 128, VNE 160 KIAS
+sw_itemvoid:Short field climb 59 KIAS, approach 60 KIAS
+sw_itemvoid:Demonstrated crosswind 15 KT
+sw_item:SPEEDS|READ

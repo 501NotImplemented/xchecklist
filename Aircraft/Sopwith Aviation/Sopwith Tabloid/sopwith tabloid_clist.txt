@@ -1,0 +1,37 @@
+# Sopwith Tabloid floatplane - interactive checklist for Xchecklist
+# Source: Pilots Notes.txt supplied with the aircraft
+# Note: Very short document, water operation only
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: sopwith tabloid.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start (generic):1 Engine Start (generic)
+sw_item:THROTTLE|SET FOR START
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Water Takeoff
+
+sw_checklist:Water Takeoff:2 Water Takeoff
+sw_item:ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|ABOUT 25 PCT
+sw_item:SEA ANCHOR (BRAKE)|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|HALF
+sw_item:STEERING|WATER RUDDERS
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_item:THROTTLE|FULL, BACK PRESSURE:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_continue:Landing
+
+sw_checklist:Landing:3 Landing
+sw_item:APPROACH|GLIDE WITH MINIMUM POWER
+sw_item:FLARE|ABOUT 45 KT
+sw_item:TOUCHDOWN|STICK BACK
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):4 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

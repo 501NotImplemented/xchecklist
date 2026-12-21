@@ -1,0 +1,168 @@
+# Embraer ERJ Family - interactive checklist for Xchecklist
+# Source: X-Crafts ERJ checklist file (ERJ.txt) and ERJ Family Expanded Checklist guide in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: E140.acf
+
+sw_checklist:Power Up:1 Power Up
+sw_item:RADARS|OFF
+sw_item:GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:GUST LOCK|LOCKED
+sw_item:SPOILERS|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|NOTE POSITION, DO NOT MOVE
+sw_item:BATTERIES|AUTO:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AVIONICS MASTER|1 ON
+sw_item:BATTERY 2 VOLTAGE|19 V MINIMUM
+sw_item:AVIONICS MASTERS|BOTH OFF
+sw_item:SHED BUS|AUTO
+sw_item:FUEL PUMP 2|ON
+sw_item:APU BLEED|CLOSED
+sw_item:FIRE DETECTION|TEST
+sw_item:APU|START
+sw_item:AVIONICS MASTERS|ON
+sw_item:SHED BUS|OVRD
+sw_item:APU BLEED AFTER 3 MIN|OPEN
+sw_item:PACKS|AS REQUIRED
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:EMERGENCY LIGHTS|ARM
+sw_item:BATTERIES|AUTO:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ELECTRICAL POWER|GPU OR APU
+sw_item:NAV LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:HYDRAULIC PUMPS|OFF
+sw_item:NAV AND RADIOS|SET
+sw_item:TAKEOFF DATA|SET
+sw_item:TRIMS|TESTED ALL AXES
+sw_item:PRESSURIZATION|SET
+sw_item:SEAT BELT AND NO SMOKING|ON
+sw_item:STERILE LIGHT|OFF
+sw_item:APU|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:FUEL PUMPS|ON
+sw_item:APU BLEED|OPEN
+sw_item:ENGINE BLEEDS|CLOSED
+sw_item:XBLEED|OPEN
+sw_item:PACKS|ON
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TRANSPONDER|ATC ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:ENGINES|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_itemvoid:Starter cutout at about 56 pct N2, idle N1 22-24 pct
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:HYDRAULIC PUMPS|AUTO
+sw_item:ICE DETECTION OVERRIDE|ENG OR AUTO
+sw_item:APU BLEED|CLOSED
+sw_item:ENGINE BLEEDS|OPEN
+sw_item:XBLEED|AUTO
+sw_item:PACKS|ON
+sw_item:STERILE LIGHT|ON
+sw_item:FLIGHT DIRECTOR|ROL/TO
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:TAKEOFF DATA AND SPEEDS|SET, VERIFY PFD
+sw_item:EICAS|CHECKED
+sw_item:AILERON AND RUDDER TRIM|NEUTRAL
+sw_item:PITCH TRIM|7-8 UP
+sw_item:APU|OFF
+sw_item:SHED BUS|AUTO
+sw_item:RUDDER|FREE AND CLEAR
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLAPS|SET:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:TAKEOFF CONFIG TEST|TAKEOFF OK
+sw_item:BRAKE TEMPERATURES|CHECKED
+sw_item:EICAS|CHECKED
+sw_item:FUEL BALANCE|CHECKED, XFEED OFF
+sw_item:IGNITION|AUTO OR ON
+sw_item:WINDSHIELD HEAT 1 AND 2|ON
+sw_item:TRANSPONDER|TA/RA:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:GUST LOCK|FREE
+sw_item:FLIGHT CONTROLS|FREE AND CLEAR
+sw_item:EXTERIOR LIGHTS|SET
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THRUST RATING|CLB
+sw_item:EICAS|CHECKED
+sw_item:PRESSURIZATION|CHECKED
+sw_item:PACKS AFTER TO-1 TAKEOFF|RESET
+sw_item:ICE DETECTION OVERRIDE|AUTO
+sw_item:NOSE AND TAXI LIGHTS|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:STERILE LIGHT|OFF
+sw_item:ALTIMETERS|STANDARD, CROSSCHECKED
+sw_item:LANDING, WING AND LOGO LIGHTS|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:THRUST RATING|CRZ
+sw_item:FLUID LEVELS|CHECKED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ALTIMETERS|SET, CROSSCHECKED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:PRESSURIZATION|LANDING ELEVATION SET
+sw_item:XFEED|OFF
+sw_item:LANDING DATA AND SPEEDS|SET, VERIFY PFD
+sw_item:SEAT BELT SIGNS|ON
+sw_item:LANDING, WING AND LOGO LIGHTS|ON
+sw_item:STERILE LIGHT|ON
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEEDBRAKE|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:THRUST RATING|VERIFY TO-1
+sw_item:FLAPS|22 OR 45 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:MISSED APPROACH BUGS|SET
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:GUST LOCK|LOCKED
+sw_item:FLAPS|AS REQUIRED
+sw_item:PRESSURIZATION|CHECKED
+sw_item:RADAR|STBY
+sw_item:ICE DETECTION OVERRIDE|AS REQUIRED
+sw_item:WINDSHIELD HEATS|OFF OR AS REQUIRED
+sw_item:EXTERIOR LIGHTS|SET
+sw_item:APU|AS REQUIRED
+sw_item:SHED BUS|OVRD
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:CABIN SIGNS|OFF
+sw_item:ICE DETECTION OVERRIDE|AUTO
+sw_item:WINDSHIELD HEAT|BOTH OFF
+sw_item:TRANSPONDER|STBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:PACKS AND BLEEDS|AS REQUIRED
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:GUST LOCK|LOCKED
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:HYDRAULIC PUMPS|OFF
+sw_item:ENGINE START/STOP SELECTORS|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMPS|1 OFF, 2 ON
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_continue:Leaving Aircraft
+
+sw_checklist:Leaving Aircraft:13 Leaving Aircraft
+sw_item:PITCH TRIM|FULL NOSE DOWN
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:RADARS|OFF
+sw_item:AVIONICS MASTERS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:APU AND EXTERNAL POWER|OFF
+sw_item:BATTERIES|OFF:sim/cockpit2/electrical/battery_on[0]:0

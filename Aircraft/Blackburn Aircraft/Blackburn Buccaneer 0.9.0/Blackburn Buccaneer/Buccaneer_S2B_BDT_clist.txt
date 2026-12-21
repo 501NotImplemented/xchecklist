@@ -1,0 +1,199 @@
+# Blackburn Buccaneer S.2 - interactive checklist for Xchecklist
+# Source: Checklist.txt (Buccaneer S2 flight reference cards) in the aircraft folder
+# Note: Weapon and ejection seat checks left out. Flap notation is flaps-droop-TP flap
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Buccaneer_S2B_BDT.acf
+
+sw_checklist:Initial Checks:1 Initial Checks
+sw_item:LANDING GEAR SELECTOR|DOWN BUTTON FULLY IN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:BATTERY MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:VOLTMETER|ABOUT 25 V
+sw_item:DROOP AND TP FLAP SELECTOR|SET TO SURFACE POSITION
+sw_item:EXTERNAL SUPPLIES|CONNECTED
+sw_item:BATTERY MASTER SWITCH|FLIGHT, CANCEL SWS:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:VOLTMETER|27-28.5 V
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_continue:Before Start Port Side
+
+sw_checklist:Before Start Port Side:2 Before Start Port Side
+sw_item:ENGINE MASTER COCKS|ON
+sw_item:ENGINE MASTER SWITCHES|ON
+sw_item:RADIO ALTIMETER|ON
+sw_item:ADD CONTROL|ON, CHECK LIGHTS AND AUDIO
+sw_item:THROTTLES|FULL MOVEMENT, HP COCK SHUT
+sw_item:AIRBRAKES SWITCH|OFF (CENTRAL)
+sw_item:AUTOPILOT HEADING LOCK|OFF
+sw_item:TRIMS|NOTED
+sw_item:ANTI-SKID|ON
+sw_item:GENERATOR SWITCHES|ON
+sw_item:LANDING GEAR INDICATOR|3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAP, DROOP, TP INDICATORS|MATCH SELECTORS
+sw_item:ARRESTING HOOK|UP, LIGHT OUT:sim/cockpit2/switches/tailhook_deploy:0
+sw_item:LANDING LAMP|OFF
+sw_item:BLOW INDICATORS|OFF
+sw_continue:Before Start Starboard Side
+
+sw_checklist:Before Start Starboard Side:3 Before Start Starboard Side
+sw_item:AUTOPILOT CONTROL SWITCH|OFF
+sw_item:YAW DAMPER|OFF
+sw_item:AUTOSTABILISERS|OFF
+sw_item:ACCELEROMETER|RESET
+sw_item:BLOW SELECTOR|AUTO
+sw_item:WINDSCREEN WIPER|OFF
+sw_item:FUEL CONTENTS|NOTE
+sw_item:CROSSFEED COCK|CLOSE
+sw_item:RAM-AIR VALVE|OFF
+sw_item:FUEL JETTISON|OFF
+sw_item:OXYGEN CONTENTS|SUFFICIENT
+sw_item:SWS|TEST AND CANCEL
+sw_item:WING-FOLD LEVER|MATCHES WING POSITION
+sw_item:TGT CONTROL SWITCHES|AUTO
+sw_item:PRESSURE HEAD HEATERS|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:WINDSCREEN HEATING|OFF
+sw_item:ICE DETECTOR SWITCH|ON
+sw_item:ENGINE ANTI-ICING|OFF
+sw_item:NAV AND STROBE LIGHTS|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_itemvoid:Normally port first. Close HP cock if TGT tends above 535 C
+sw_item:PORT STARTER BUTTON|PRESS 3 SECONDS
+sw_item:PORT THROTTLE AT 12 PCT RPM|GROUND START
+sw_item:PORT RPM 35 PCT|LP ROTATION LIGHT OUT
+sw_item:PORT THROTTLE WHEN STABILISED|GROUND IDLING
+sw_item:PORT RPM|ABOUT 50 PCT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:PORT OIL PRESSURE|CROSS-HATCHED OR HIGH
+sw_item:EXTERNAL POWER|DISCONNECT
+sw_item:PORT FLYING CONTROL PRESSURE|3200-3400 PSI
+sw_item:WHEELBRAKES PRESSURE|3900-4100 PSI
+sw_item:STARBOARD STARTER BUTTON|PRESS 3 SECONDS
+sw_item:STARBOARD THROTTLE AT 12 PCT|GROUND START
+sw_item:STARBOARD THROTTLE WHEN STABILISED|GROUND IDLING
+sw_item:STARBOARD RPM|ABOUT 50 PCT:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:FLYING CONTROLS|ONE SLOW MOVEMENT EACH WAY
+sw_item:SWP LIGHTS|GEN, CON, FIRE, HYD OUT
+sw_item:BUS-TIE INDICATOR|VERTICAL LINE
+sw_item:VOLTMETER|28 V
+sw_item:STBD FLYING CONTROL PRESSURE|3200-3400 PSI
+sw_item:WINGS|AS REQUIRED
+sw_item:ENGINE ANTI-ICING|AS REQUIRED
+sw_item:AUTOPILOT ICO RESET|PRESS, AP LIGHT OUT
+sw_item:AUTOSTABILISERS|HIGH SPEED
+sw_item:AIRBRAKES|FULLY OUT, THEN IN
+sw_item:AILERON AND RUDDER TRIM|FULL RANGE, THEN SET
+sw_item:TAILPLANE TRIM|CHECK AND SET
+sw_item:FLAPS, DROOP, TP FLAP|45-25-25, CHECK BLOW ON
+sw_item:FLAPS, DROOP, TP FLAP|0-0-0, THEN TAKEOFF SETTING
+sw_item:ARRESTING HOOK|CHECK OPERATION
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:TAILPLANE TRIM|5, 3 OR 1 DEG NOSE UP BY CG
+sw_item:AIRBRAKES|IN
+sw_item:AUTOSTABILISERS|AS REQUIRED
+sw_item:YAW DAMPER|OFF
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:AILERON GEAR CHANGE|HIGH SPEED (DOWN)
+sw_item:BOMB DOOR|CLOSED
+sw_item:FUEL|CONTENTS, CROSSFEED CLOSE, ITT OFF
+sw_item:FLAPS, DROOP, TP FLAP|15-10-10, BLOWN 30-20-20
+sw_item:BLOW SELECTOR|AUTO
+sw_item:STANDBY INSTRUMENTS|FUNCTIONING, ALTIMETER SET
+sw_item:ADD|ON, VOLUME SET
+sw_item:CABIN PRESSURE|NORMAL
+sw_item:PRESSURE HEAD HEATERS|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:WINDSCREEN HEATING|ON
+sw_item:GS HYDRAULICS|3900-4100 PSI
+sw_item:SWS|ALL LIGHTS OUT
+sw_item:WINGS|SPREAD, VISUALLY CHECKED
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:FLYING CONTROLS|3200-3400 PSI, FULL MOVEMENT
+sw_item:LANDING LAMP|LAND/TAXI
+sw_item:STROBE LIGHTS|AS REQUIRED
+sw_item:TAKEOFF SPEEDS|CHECKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:TGT max 595 C blown, 585 C unblown
+sw_item:THROTTLES|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:RPM|95-97.5 PCT:(sim/cockpit2/engine/indicators/N2_percent[0]:>=94)&&(sim/cockpit2/engine/indicators/N2_percent[1]:>=94)
+sw_item:WHEELBRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:LIFT OFF|UNSTICK SPEED:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP, LIGHTS OUT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS, DROOP, TP FLAP|0-0-0:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AUTOSTABILISERS|HIGH SPEED
+sw_item:AILERON GEAR CHANGE|HIGH SPEED
+sw_item:BLOW SYSTEM|ALL OFF
+sw_item:STROBE LIGHTS|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Rejoining
+
+sw_checklist:Rejoining:8 Rejoining
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:BLOW SELECTOR|AUTO
+sw_item:ADD|ON, VOLUME SET
+sw_item:LANDING LAMP|AS REQUIRED
+sw_item:BELOW 300 KT|AUTOSTABILISERS APPROACH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<300
+sw_item:AILERON GEAR CHANGE|LOW SPEED
+sw_item:BELOW 280 KT|FLAPS AS REQUIRED:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<280
+sw_item:LANDING GEAR BELOW 240 KT|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:BELOW 220 KT|FLAPS AS REQUIRED:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<220
+sw_item:BELOW 190 KT|FLAPS AS REQUIRED:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<190
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_itemvoid:Pattern 180 kt, final datum +20, datum at 100 ft
+sw_item:AIRBRAKES|AS REQUIRED
+sw_item:LANDING GEAR|DOWN, 3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FUEL CONTENTS|CHECK
+sw_item:DATUM SPEED|CALCULATE
+sw_item:FLAPS, DROOP, TP FLAP|AS REQUIRED
+sw_item:BLOW INDICATORS AND PRESSURES|AS REQUIRED
+sw_item:WHEELBRAKES|3900-4100 PSI, FEET CLEAR
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:WHEELBRAKES|3900-4100 PSI
+sw_item:TACAN AND RADIO ALTIMETER|OFF
+sw_item:TRIMS|ALL TO ZERO
+sw_item:ADD|OFF
+sw_item:AIRBRAKES|IN
+sw_item:FLAPS, DROOP, TP FLAP|45-0-0
+sw_item:LANDING LAMP|AS REQUIRED
+sw_item:AUTOSTABILISERS|ALL OFF
+sw_item:AILERON GEAR CHANGE|DOWN
+sw_item:ILS|OFF
+sw_item:CABIN PRESSURISATION|OFF
+sw_item:PRESSURE HEAD HEATERS|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:WINDSCREEN HEATING|OFF
+sw_item:ICE DETECTOR AND ANTI-ICE|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:BOTH THROTTLES|GROUND IDLING 2 MINUTES:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LANDING LAMP|OFF
+sw_item:PORT HP COCK|SHUT:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:AIRBRAKES|FULLY OUT
+sw_item:PORT FLYING CONTROL PRESSURE|EXHAUSTED
+sw_item:FLYING CONTROLS|FREEDOM OF MOVEMENT
+sw_item:STARBOARD HP COCK|SHUT:sim/flightmodel/engine/ENGN_running[1]:0
+sw_item:RADIO|OFF
+sw_item:ENGINE MASTER COCKS|OFF
+sw_item:ENGINE MASTER SWITCHES|OFF
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:EXTERNAL LIGHTS|ALL OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)
+sw_item:INTERNAL LIGHTS|OFF
+sw_item:BATTERY MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Fails To Light:E Engine Fails To Light
+sw_itemvoid:No light-up within 15 seconds of pressing the starter
+sw_item:HP COCK|SHUT
+sw_item:ENGINE MASTER SWITCH|OFF
+sw_item:ENGINE|DRAIN 2 MINUTES
+sw_item:DRY RUN|IF NECESSARY
+sw_item:START ATTEMPTS|MAXIMUM TWO

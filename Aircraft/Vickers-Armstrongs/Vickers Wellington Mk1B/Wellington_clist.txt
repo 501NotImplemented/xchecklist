@@ -1,0 +1,74 @@
+# Vickers Wellington Mk I - interactive checklist for Xchecklist
+# Source: Wellington Mk Ia pilot notes by Hill and Henry supplied with the aircraft
+# Note: Written for the close Mk Ia, engine start and shutdown are not covered
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Wellington.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start (generic):1 Engine Start (generic)
+sw_item:THROTTLE|SET FOR START
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:FUEL|CHECK
+sw_item:TEMPERATURES AND PRESSURES|CHECK
+sw_item:CONTROLS|FREE
+sw_item:BOMB DOORS|CLOSED
+sw_item:PROPELLERS|MAX RPM
+sw_item:MIXTURE|RICH
+sw_item:FLAPS|FULL DOWN FOR SHORT FIELD
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:THROTTLES|MAX, THEN BRAKES OFF:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:DIRECTION|KEEP WITH RUDDER
+sw_item:AT 65 KT|TAIL UP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:LIFT OFF|85 KT OR MORE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=85
+sw_item:AT 95 KT|WHEELS UP:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=95)&&((sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01))
+sw_item:CLIMB ANGLE|MAX 5 DEG
+sw_item:AT 110 KT|SECOND FLAP STAGE UP
+sw_item:AT 130 KT|FIRST FLAP STAGE UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:4 Cruise
+sw_item:PROPELLERS|BACK
+sw_item:AIRSPEED|ABOUT 150 KT
+sw_item:MIXTURE|LEAN
+sw_item:THROTTLES|ABOUT 80 PCT
+sw_item:TRIM|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:AT 120 KT|FIRST FLAP STAGE AND GEAR DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SECOND FLAP STAGE|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:BEFORE THRESHOLD|95 KT
+sw_item:AT ABOUT 100 FT|RAISE NOSE FOR 3-POINT
+sw_item:THROTTLES|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|HOLD STICK BACK:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|AS REQUIRED
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:FAILED ENGINE PROPELLER|COARSE
+sw_item:LOAD|JETTISON
+sw_item:TRIM|SET
+sw_item:GOOD ENGINE|FULL THROTTLE
+
+sw_checklist:Speeds:E Speeds
+sw_item:STALL FULL FLAP 80 KT, CLEAN 95 KT|READ
+sw_item:LIFT OFF 85 KT|READ
+sw_item:CRUISE 150 KT|READ
+sw_item:THRESHOLD 95 KT|READ

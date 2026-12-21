@@ -1,0 +1,122 @@
+# Douglas X-3 Stiletto - interactive checklist for Xchecklist
+# Source: Douglas X-3 Flight Operating Handbook PDF (sections II and III) and the model supplement in the aircraft folder
+# Note: Model has Adour engines, engine start follows the supplement
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: X-3.acf
+
+sw_checklist:Cockpit Check:1 Cockpit Check
+sw_item:THROTTLES|CUT OFF
+sw_item:BOOSTER PUMPS, ENGINE MASTERS|OFF
+sw_item:FIRE SHUT-OFF HANDLES|IN
+sw_item:FUEL QUANTITY|CHECK
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:TANK JETTISON SWITCH|GUARD DOWN
+sw_item:AUX FUEL TRANSFER|OFF
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED FLAP|UP:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:LANDING PARACHUTE|IN
+sw_item:FUEL TANK SELECTOR|NORMAL
+sw_item:ENGINE AIR DUCT DOORS|OPEN
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:TRIM|TAKEOFF
+sw_item:COCKPIT DOOR|CLOSED AND LATCHED
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:INVERTERS|ON
+sw_item:GENERATORS|ON
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:ENGINE CUT-OFF VALVES|ON
+sw_item:FUEL BOOSTER PUMPS|ON
+sw_item:IGNITERS|ON
+sw_item:LEFT STARTER|HOLD TO 1000 RPM
+sw_item:RIGHT STARTER|HOLD TO 1000 RPM:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:PRESSURES|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:HYDRAULIC PRESSURE|WITHIN LIMITS
+sw_item:TRIM|AS DESIRED
+sw_item:TANK BOOSTER PUMPS|ON
+sw_item:GENERATOR AMMETERS|DIVIDING LOAD
+sw_item:WING FLAPS|TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:WARNING LIGHTS|OFF
+sw_item:CHOCKS AND GEAR PINS|REMOVED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:BRAKES|APPLY, RUN UP TO 90 PCT
+sw_item:BRAKES|RELEASE, FULL AFTERBURNER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:DIRECTION|BRAKES UNTIL RUDDER BITES
+sw_item:NOSE|RAISE ABOVE 110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=110
+sw_item:LIFT OFF|FLIES AWAY ABOUT 240 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR BEFORE 300 KT|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Handbook limit 350 kt, supplement limit 300 kt
+sw_continue:Climb and Cruise
+
+sw_checklist:Climb and Cruise:5 Climb and Cruise
+sw_item:CLIMB SPEED|MACH 0.85, AFTERBURNER
+sw_item:AUX FUEL TRANSFER WHEN EMPTY|OFF
+sw_item:DROP TANK BEFORE MACH 0.9|JETTISON
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:FUEL TANKS|MAX 600 LB DIFFERENCE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:WATER DUMP|PULL AFT
+sw_item:FUEL TANK SELECTOR|AS REQUIRED
+sw_item:INSTRUMENTS|CHECK
+sw_item:FLAPS BELOW 300 KT|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:AT 6000 FT|280 KT, 1500 FT/MIN
+sw_item:SPEED FLAP|20 DEG
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AT 1000 FT|250 KT, COMMITTED TO LAND
+sw_item:AT 50 FT|220 KT
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:THROTTLES|RETARD
+sw_item:TOUCHDOWN ON MAIN WHEELS|170-180 KT:sim/flightmodel/failures/onground_any:1
+sw_item:LANDING PARACHUTE BELOW 215 KT|PULL OUT
+sw_item:DIRECTION|RUDDER, THEN BRAKES
+sw_item:PARACHUTE|JETTISON AT DISCRETION
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:THROTTLES|CUT-OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ENGINE MASTER SWITCHES|OFF
+sw_item:INVERTERS|OFF
+sw_item:BOOSTER PUMPS|OFF
+sw_item:RADIO|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure on Takeoff:E Engine Failure on Takeoff
+sw_item:BELOW 280 KT|DISCONTINUE TAKEOFF
+sw_item:FIRE SHUT-OFF, FAILED ENGINE|PULL OUT
+sw_item:THROTTLES AFTER TOUCHDOWN|CUT OFF
+sw_item:LANDING PARACHUTE BELOW 215 KT|PULL OUT
+sw_item:BRAKES|AS NECESSARY
+sw_itemvoid:At 280-350 kt continue, flaps up, land when able
+
+sw_checklist:Engine Failure in Flight:E Engine Failure in Flight
+sw_item:THROTTLE, FAILED ENGINE|CUT OFF
+sw_item:FIRE SHUT-OFF|PULL OUT
+sw_item:BOOSTER PUMP|OFF
+sw_item:ENGINE MASTER SWITCH|OFF
+sw_item:AIR DUCT DOOR|CLOSE
+sw_item:OTHER THROTTLE|AS REQUIRED
+sw_item:LANDING|NORMAL PLUS 10 KT
+sw_item:BOTH FAILED, BEST GLIDE|350 KT, GEAR AND FLAPS UP
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:THROTTLE, AFFECTED ENGINE|CUT-OFF
+sw_item:FIRE SHUT-OFF|PULL OUT
+sw_item:ENGINE MASTER SWITCH|OFF
+sw_item:FIRE EXTINGUISHER|DISCHARGE
+sw_item:BOOSTER PUMP|OFF
+sw_item:LANDING|SINGLE ENGINE

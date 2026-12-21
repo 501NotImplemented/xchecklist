@@ -1,0 +1,96 @@
+# Bell 206B3 / 206L3 - interactive checklist for Xchecklist
+# Source: CowanSim CHECKLIST-STARTUP-206B3.pdf and 206L3.pdf in the aircraft folders
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 206L3.acf
+
+sw_checklist:Interior and Prestart:1 Interior and Prestart
+sw_item:DOORS|SECURED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:ROTOR BRAKE|OFF
+sw_item:SEATS AND BELTS|FASTENED
+sw_item:BATTERY|ON, MUTE HORN
+sw_item:GROUND POWER|AS REQUIRED
+sw_item:FLIGHT CONTROLS|FREE, THEN CENTER
+sw_item:LANDING LIGHT|OFF
+sw_item:THROTTLE|CHECK FULL RANGE, THEN CLOSED
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CLOCKS|SET AND RUNNING
+sw_item:MAGNETIC COMPASS|CHECK
+sw_item:CAUTION PANEL TEST|PRESS, ALL LIGHTS ON
+sw_item:TOT TEST|PRESS, RED LIGHT ON
+sw_item:FUEL VALVE|ON, GUARD SECURED
+sw_item:FUEL BOOST BREAKERS|ON (IN)
+sw_item:HYD SWITCH|ON
+sw_item:DIR GYRO SWITCH|ON
+sw_item:AVIONICS SWITCH (206L3)|ON
+sw_item:GEN SWITCH|OFF
+sw_item:ANTI ICE SWITCH|OFF
+sw_item:PITOT HEATER|OFF
+sw_item:POSITION LIGHTS|OFF
+sw_item:INSTRUMENT LIGHTS|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Max 810 C for 10 sec, peak 927 C for 1 sec
+sw_itemvoid:No start within 15 sec, close the throttle
+sw_item:ANTI COLLISION LIGHT|ON
+sw_item:POSITION LIGHTS|ON
+sw_item:ROTOR BLADES|CLEAR
+sw_item:ROTOR BRAKE|RELEASED
+sw_item:STARTER|HOLD TO 58 PCT N1:sim/cockpit2/engine/indicators/N1_percent[0]:>=10
+sw_item:THROTTLE AT 12-15 PCT N1|TO IDLE STOP
+sw_item:ENG OUT LIGHT|OUT ABOVE 55 PCT N1:sim/cockpit2/engine/indicators/N1_percent[0]:>=55
+sw_item:GAS PRODUCER N1|60-62 PCT:sim/cockpit2/engine/indicators/N1_percent[0]:>=59
+sw_item:ENGINE OIL|TEMPERATURE AND PRESSURE NORMAL
+sw_item:THROTTLE|OPEN TO 70 PCT N1
+sw_item:GEN SWITCH|ON, LIGHT OUT, AMMETER LOAD
+sw_item:ELT|CHECK NOT TRANSMITTING
+sw_item:HYD SYSTEM|CHECK OFF, THEN ON
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:GAUGES|NORMAL
+sw_item:THROTTLE|SLOWLY FULL OPEN, N2 97-100 PCT
+sw_item:PITOT HEATER BELOW 5 C|ON
+sw_item:ANTI ICE BELOW 5 C|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:DOORS|SECURED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:SEAT BELTS|FASTENED
+sw_item:CAUTION AND WARNING LIGHTS|OUT
+sw_item:FUEL QUANTITY|CHECK
+sw_item:INSTRUMENTS|NORMAL RANGES
+sw_item:AREA|CLEAR
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_itemvoid:97 to 100 pct N2, normal 98.5 pct
+sw_item:HOVER|LIFT OFF:sim/flightmodel/failures/onground_any:0
+sw_item:HOVER POWER|CHECK
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:INSTRUMENTS|NORMAL RANGES
+sw_item:SEAT BELTS|FASTENED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|CENTERED
+sw_item:THROTTLE|IDLE STOP, 64 PCT N1 FOR 2 MIN
+sw_item:ANTI ICE SWITCH|OFF
+sw_item:PITOT HEATER|OFF
+sw_item:GEN SWITCH|OFF
+sw_item:IDLE STOP BUTTON|PRESS
+sw_item:HYD SYSTEM|OFF
+sw_item:THROTTLE|CLOSE:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ROTOR BRAKE|APPLY AT 38-30 PCT NR
+sw_item:DIR GYRO SWITCH|OFF
+sw_item:AVIONICS SWITCH (206L3)|OFF
+sw_item:FUEL BOOST BREAKERS|OFF (OUT)
+sw_item:ANTI COLLISION LIGHT|OFF
+sw_item:POSITION LIGHTS|OFF
+sw_item:BATTERY|OFF

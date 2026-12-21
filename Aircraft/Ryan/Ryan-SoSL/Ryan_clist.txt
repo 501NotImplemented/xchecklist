@@ -1,0 +1,78 @@
+# Ryan NYP Spirit of St. Louis - interactive checklist for Xchecklist
+# Source: Spirit of St Louis for X-Plane 12 User Manual V 1.0.0 (Startup procedure, Flying)
+# Note: Aircraft has no brakes; landing and emergency procedures are not given
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Ryan.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_itemvoid:Cold state - throttle closed, magnetos off, carburetor heat off
+sw_item:CHOCKS|IN PLACE
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:THROTTLE|CRACK OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.3
+sw_item:IGNITION ADVANCE|CRACK OPEN
+sw_item:FUEL VALVES V1-V5, V7, V8, V9|OPEN
+sw_item:VALVE V11 AND MANUAL PUMP|OPEN, PUMP FORWARD
+sw_item:FUEL PRESSURE|3 PSI
+sw_item:VALVE V11|CLOSED
+sw_item:PRIMER|3 SHOTS
+sw_item:MAGNETO BOOSTER|CRANK
+sw_item:PROPELLER|SWING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:2 Warm-up
+sw_item:RPM|RAISED
+sw_item:IGNITION|ADVANCE SLIGHTLY AS RPM COMES UP
+sw_item:PERISCOPE AND COMPASS MIRROR|SET
+sw_item:EARTH INDUCTION COMPASS|SET DESIRED COURSE
+sw_item:PITCH TRIM|SET
+sw_item:CHOCKS|REMOVE (RIGHT WINDOW)
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:IGNITION|3/4 ADVANCED
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:4 Cruise
+sw_item:THROTTLE|1750 RPM WHEN HEAVY, ABOUT 100 MPH
+sw_item:IGNITION|RETARD SLIGHTLY, ADJUST FOR MAXIMUM RPM
+sw_item:FUEL TANKS|OUTER WING, MAIN/FORWARD, CENTER WING
+sw_item:CARBURETOR HEAT|AS REQUIRED FOR ICING
+sw_item:INDUCTION COMPASS NEEDLE|KEEP CENTERED
+sw_item:THROTTLE|REDUCE TO 1650 RPM AS WEIGHT DROPS
+sw_itemvoid:Most unstable in pitch with full wing and empty main tanks
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):5 Before Landing (generic)
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.9
+sw_item:APPROACH SPEED|1.3 VSO = 104 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:92|128
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):6 Landing (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.1
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED|TAXI SPEED:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):7 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Fuel Pump Failure:E Fuel Pump Failure
+sw_item:CENTER WING TANK|FEED BY GRAVITY
+sw_item:VALVE A7|OPEN
+sw_item:MANUAL PUMP|CYCLE TO FILL CENTER WING TANK
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Cruise about 100 mph at 1750 RPM
+sw_item:SPEEDS|READ

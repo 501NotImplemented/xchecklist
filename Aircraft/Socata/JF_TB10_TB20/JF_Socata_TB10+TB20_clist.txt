@@ -1,0 +1,256 @@
+# Socata TB-10 Tobago / TB-20 Trinidad - interactive checklist for Xchecklist
+# Source: Just Flight TB-10 Tobago and TB-20 Trinidad Operations Manual, pages 104-120
+# Note: One .acf covers both types; TB-20-only and TB-10-only items are marked
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: JF_Socata_TB10+TB20.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|CLOSED
+sw_item:MAIN SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|FULL AND FREE
+sw_item:PITCH AND RUDDER TRIM|CHECK DEFLECTION
+sw_item:FUEL SELECTOR|LEFT OR RIGHT
+sw_item:MAGNETO SELECTOR|OFF
+sw_item:EMERGENCY GEAR CONTROL (TB-20)|PUSHED
+sw_item:RADIO MASTER SWITCH|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LANDING GEAR LEVER (TB-20)|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:CARB HEAT / ALTERNATE AIR|OFF / PUSHED
+sw_item:ALTERNATE STATIC SOURCE|PUSHED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ANTI-COLLISION LIGHTS|ON
+sw_item:MAIN SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:PROPELLER|FULL FORWARD
+sw_item:THROTTLE|1/4 OPEN (HOT - FULL POWER)
+sw_item:FUEL PUMP|ON
+sw_item:MIXTURE|RICH 3-5 SEC, THEN IDLE CUT-OFF
+sw_itemvoid:Hot engine - mixture full rich for 1 second only
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:AREA|CLEAR
+sw_item:MAGNETO/START SELECTOR|START
+sw_item:MIXTURE|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/flightmodel/engine/ENGN_running[0]:1)
+sw_item:MAGNETO SELECTOR|BOTH
+sw_item:OIL PRESSURE|CHECK WITHIN 30 SECONDS
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ALTR FLD SWITCH|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:ALTR WARNING LIGHT|OFF
+sw_item:VOLTMETER|GREEN SECTOR
+sw_item:TURN AND BANK INDICATOR|ON
+sw_item:VACUUM GAUGE|CHECKED
+sw_item:ADVISORY PANEL|TEST
+sw_item:GEAR INDICATOR LIGHTS (TB-20)|TEST
+sw_item:RADIO MASTER SWITCH|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:RADIO AND NAV EQUIPMENT|ON
+sw_item:FUEL SELECTOR|CHECK EACH TANK, SET FULLEST
+sw_item:FLAPS|CHECKED AND RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECKED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLIGHT INSTRUMENTS|CHECKED IN TURNS
+sw_item:TAXI LIGHT|AS REQUIRED
+sw_itemvoid:Max 1200 RPM while oil temperature is in yellow sector
+sw_continue:Engine Run-up
+
+sw_checklist:Engine Run-up:5 Engine Run-up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:OIL TEMP AND PRESSURE|GREEN SECTOR
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT (TB-10)|OFF
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:PROPELLER|FULL FORWARD
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:PROPELLER|CYCLE TWICE - MAX 500 RPM DROP
+sw_item:MAGNETOS|CHECK - MAX DROP 175, DIFF 50 RPM
+sw_item:CARB HEAT / ALTERNATE AIR|CHECK THEN OFF / PUSHED
+sw_item:FULL THROTTLE|CHECK 2575 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:DOORS|LOCKED
+sw_item:CONTROLS|FREE
+sw_item:PITCH AND RUDDER TRIM|TAKE-OFF
+sw_item:FLAPS|TAKE-OFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:MAGNETO SELECTOR|BOTH
+sw_item:CARB HEAT / ALTERNATE AIR|OFF / PUSHED
+sw_item:PROPELLER|FULL FORWARD
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:OIL TEMP, PRESSURE, VOLTMETER|GREEN SECTOR
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:HSI AND ATTITUDE INDICATOR|SET
+sw_item:PARKING BRAKE|RELEASE - LIGHT OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:LIGHTS AND PITOT HEAT|AS REQUIRED
+sw_item:TRANSPONDER|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|FULL POWER SMOOTHLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATION|63 KIAS TB-10 / 68 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=62
+sw_item:INITIAL CLIMB|70 KIAS TB-10 / 75 KIAS TB-20:(sim/flightmodel/failures/onground_any:0)&&(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=68)
+sw_item:BRAKES|APPLY
+sw_item:LANDING GEAR (TB-20)|RETRACT
+sw_item:FLAPS|RETRACT AT 300 FT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMP|OFF AT 1000 FT:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:PROPELLER|FULL FORWARD 2575 RPM
+sw_item:CLIMB SPEED|78 KIAS TB-10 / 95 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=73
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:FUEL TANKS|CHANGE EVERY 30 MIN
+sw_itemvoid:Max fuel imbalance 20 US gallons (75 litres)
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:DESCENT POWER|SET
+sw_item:MANIFOLD PRESSURE|AVOID PROLONGED USE BELOW 14 INHG
+sw_itemvoid:Apply engine power every 1500 ft
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:AIRSPEED|78 KIAS TB-10 / 86 KIAS TB-20
+sw_item:FLAPS|TAKE-OFF - MAX 95 KT TB-10 / 129 KT TB-20:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:LANDING GEAR LEVER (TB-20)|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:CARB HEAT (TB-10)|ON
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER|FULL FORWARD
+sw_item:BRAKES|CHECKED
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_item:FLAPS|LANDING - MAX 95 KT TB-10 / 103 KT TB-20:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AIRSPEED|72 KIAS TB-10 / 73 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:67|80
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:TAXI LIGHT|AS REQUIRED
+sw_item:TRIMS|TAKE-OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:CARB HEAT (TB-10)|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:TURN AND BANK INDICATOR|OFF
+sw_item:TAXI AND INTERIOR LIGHTS|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:RADIO MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:THROTTLE|REDUCE TO 1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:MAGNETO SELECTOR|OFF THEN BOTH
+sw_item:THROTTLE|1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1130|1270
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETO SELECTOR|OFF
+sw_item:ALTR FLD SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:MAIN SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|OFF
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL POWER SMOOTHLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CARB HEAT (TB-10)|OFF
+sw_item:AIRSPEED|70 KIAS TB-10 / 76 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=68
+sw_item:LANDING GEAR LEVER (TB-20)|UP
+sw_item:FLAPS|TAKE-OFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AIRSPEED|73 KIAS TB-10 / 90 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=71
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRSPEED|78 KIAS TB-10 / 95 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=76
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|85
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL SELECTOR|SWITCH TANKS
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_itemvoid:If engine does not start
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:LANDING GEAR LEVER (TB-20)|AS REQUIRED
+sw_item:LAND|STRAIGHT AHEAD
+sw_item:MAGNETO SELECTOR|OFF
+sw_item:MAIN SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:GLIDE SPEED|86 KIAS TB-10 / 92 KIAS TB-20
+sw_item:MAIN SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL GAUGES|CHECK
+sw_item:FUEL TANKS|SWITCH
+sw_item:MAGNETO SELECTOR|BOTH
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:CARB HEAT / ALTERNATE AIR|PULLED IF ICING
+sw_itemvoid:If engine does not start
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:THROTTLE|HALF OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:0.4|0.6
+sw_item:STARTER|ENGAGE
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+
+sw_checklist:Emergency Landing Without Power:E Emergency Landing Without Power
+sw_item:GLIDE SPEED|86 KIAS TB-10 / 92 KIAS TB-20
+sw_item:RADIO|TRANSMIT MAYDAY
+sw_item:LANDING GEAR LEVER (TB-20)|AS REQUIRED
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:MAGNETO SELECTOR|OFF
+sw_item:FLAPS|LANDING WHEN LANDING SECURED:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH SPEED|70 KIAS TB-10 / 75 KIAS TB-20:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|82
+sw_item:MAIN SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CABIN AIR COOLING AND DEMISTING|FIRE CUT-OFF
+sw_itemvoid:After engine has stopped
+sw_item:MAGNETO SELECTOR|OFF
+sw_item:ALTR FLD SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:FORCED LANDING|EXECUTE
+
+sw_checklist:Gear Fails To Extend:E Gear Fails To Extend
+sw_itemvoid:TB-20 only
+sw_item:MAIN SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FLAPS|TAKE-OFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:AIRSPEED|97 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:90|104
+sw_item:LANDING GEAR LEVER|UP
+sw_item:LDG GEAR CIRCUIT BREAKER|OPEN
+sw_item:LANDING GEAR LEVER|DOWN
+sw_item:EMERGENCY GEAR CONTROL|PULL
+sw_item:GEAR DOWN LIGHTS|GREEN ON, RED OFF
+
+sw_checklist:Alternator Failure:E Alternator Failure
+sw_item:ALTR WARNING LIGHT|CONFIRM ON
+sw_item:VOLTMETER|CHECK - GREEN, CONTINUE FLYING
+sw_item:ALTR FLD SWITCH|OFF THEN ON IF RED OR YELLOW
+sw_item:ALTR FLD SWITCH|OFF IF LIGHT REMAINS ON:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:NON-ESSENTIAL ELECTRICAL LOADS|OFF
+sw_itemvoid:Use emergency gear extension - normal may drain battery
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:TB-10 - VY 78, VX 65, rotate 63 KIAS
+sw_itemvoid:TB-10 - flaps max 95, final 72, glide 86, VA 122 KIAS
+sw_itemvoid:TB-20 - VY 95 gear up, 73 gear and flaps down KIAS
+sw_itemvoid:TB-20 - VX 81 gear up, 67 gear and flaps down, rotate 68 KIAS
+sw_itemvoid:TB-20 - flaps T/O 129, landing 103, gear extended 139 KIAS max
+sw_itemvoid:TB-20 - final 73, glide 92, VA 129 KIAS
+sw_itemvoid:Max demonstrated crosswind 25 knots
+sw_item:SPEEDS|READ

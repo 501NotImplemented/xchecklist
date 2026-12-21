@@ -1,0 +1,103 @@
+# Scheibe SF-25C Falke - interactive checklist for Xchecklist
+# Source: VSKYLABS Scheibe SF-25C POH.pdf (aircraft folder), section 2
+# Note: Speeds in knots. In-flight engine stop and restart are normal motor glider procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL SF-25C-Dragger.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:TRIM|SET
+sw_item:SPOILERS|CLOSED AND LOCKED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CONTROLS|FULL AND FREE
+sw_item:FUEL QUANTITY|CHECK
+sw_item:PARKING BRAKE|APPLY:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:COWL FLAP|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL COCK|OPEN
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:PRIMER|5 SECONDS IF COLD
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:SENSITIVE ELECTRICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITION|ON
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STARTER|PUSH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|ABOUT 1000 RPM
+sw_item:OIL PRESSURE|RISING WITHIN 10 SECONDS
+sw_continue:Warm Up and Check
+
+sw_checklist:Warm Up and Check:3 Warm Up and Check
+sw_item:WARM UP|1000 RPM 2 MIN, THEN 1500 RPM
+sw_itemvoid:Full warm up is optional in this model
+sw_item:OIL TEMPERATURE|50 C
+sw_item:STICK|FULLY BACK
+sw_item:THROTTLE|RUN UP 20-30 SECONDS
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:CARBURETOR HEAT|CHECK, DROP ABOUT 150 RPM
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:TRIM|NEUTRAL
+sw_item:SPOILERS|CLOSED AND LOCKED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CONTROL COLUMN|CENTRAL
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:SPEED|46-49 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=46
+sw_item:CLIMB|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:AIRSPEED|MIN 46 KT, HIGHER WHEN HOT
+sw_item:ENGINE SPEED|2600-2700 RPM
+sw_itemvoid:Power may be reduced after 150-250 ft
+sw_item:OIL PRESSURE AND TEMPERATURE|GREEN
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:ENGINE SPEED|2500 RPM
+sw_item:AIRSPEED|70 KT, MAX 81 KT AT 2700 RPM
+sw_itemvoid:Minimum level flight speed 43 kt
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:8 Approach and Landing
+sw_item:APPROACH SPEED|49 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:45|56
+sw_item:GLIDE PATH|CONTROL WITH SPOILERS
+sw_item:TOUCHDOWN|TAILWHEEL THEN MAINWHEEL:sim/flightmodel/failures/onground_any:1
+sw_item:PARKING BRAKE HANDLE|PULL GRADUALLY
+sw_continue:Engine Stop In Flight
+
+sw_checklist:Engine Stop In Flight:9 Engine Stop In Flight
+sw_item:COOL DOWN|1-2 MIN AT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:SENSITIVE ELECTRONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITION|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:AIRSPEED|MAX 43-46 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=47
+sw_item:COWL FLAP|CLOSED:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1
+sw_itemvoid:Soar at 43-51 kt, never below 43 kt
+sw_continue:Engine Restart In Flight
+
+sw_checklist:Engine Restart In Flight:10 Engine Restart In Flight
+sw_item:COWL FLAP|OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:SENSITIVE ELECTRONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:FUEL COCK|OPEN
+sw_item:PRIMER|IF ENGINE COLD
+sw_item:IGNITION|ON
+sw_item:AIRSPEED|43-49 KT
+sw_item:STARTER|PUSH:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:Or 70-80 kt with a quick starter blip, 1/3 throttle
+sw_item:OIL TEMPERATURE|GREEN BEFORE FULL POWER
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Climb min 46, best cruise 70, max cruise 81 kt
+sw_itemvoid:Approach 49, engine off soaring 43-51 kt
+sw_itemvoid:Windmill assisted restart 70-80 kt, loses 500-600 ft
+sw_item:SPEEDS|READ

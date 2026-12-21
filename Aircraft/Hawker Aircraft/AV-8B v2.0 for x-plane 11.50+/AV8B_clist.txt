@@ -1,0 +1,181 @@
+# AV-8B Harrier II - interactive checklist for Xchecklist
+# Source: AV-8B v2.0 CHECK_LIST.pdf supplied with the add-on
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AV8B.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY|ALERT
+sw_item:CANOPY|AS REQUIRED
+sw_item:FUEL SHUT-OFF|ON
+sw_item:RPM SWITCH|HI
+sw_item:OXYGEN|ON
+sw_item:H2O DUMP|OFF
+sw_item:ANTICOLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:AUX AND LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:FUEL PROPORTIONER|ON
+sw_item:FUEL PUMPS|BOTH ON
+sw_item:MANUAL FUEL|OFF
+sw_item:JPTL|ON
+sw_item:NOZZLE LIMITER|FULL AFT
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SAAHS|ON
+sw_item:AFC AND ALT HOLD|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:LDG LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:NOSE WHEEL STEERING|ON
+sw_item:FLAPS MODE|AUTO THEN OFF
+sw_item:H2O|OFF
+sw_item:FUEL QUANTITY|CHECK
+sw_item:VOLTMETER|BELOW 24 V, APU GENERATOR ON
+sw_item:WARNING LIGHTS|TEST
+sw_item:ECS|ON
+sw_item:BATTERY|BATT
+sw_item:GENERATOR|ON
+sw_item:RADIO|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENG ST|SELECT
+sw_item:RPM|INCREASING
+sw_item:THROTTLE|START
+sw_item:ENGINE|RUNNING, ABOVE 68 PERCENT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|SLIGHTLY UP THEN IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:APU GENERATOR|OFF
+sw_item:HYDRAULICS|3000 PSI
+sw_item:NOZZLES|10 DEG
+sw_item:FLAPS MODE|ON, STOL
+sw_item:NOZZLES|50 DEG, FLAPS 62
+sw_item:NOZZLES|10 DEG
+sw_item:FLAPS MODE|CRUISE
+sw_item:TRIMS|NEUTRAL
+sw_item:MFDS|ON
+sw_item:HUD|ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_itemvoid:Maximum taxi speed 25 kt
+sw_item:AUX LIGHT|ON
+sw_item:BINGO FUEL|SET
+sw_item:RADAR ALTIMETER|ON, LAW SET
+sw_item:ALTIMETER|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TACAN|SET
+sw_item:IFF|SET
+sw_item:CANOPY|CLOSED, LIGHT OUT
+sw_item:PARK BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Line Up
+
+sw_checklist:Line Up:4 Line Up
+sw_item:BRAKES|HOLD
+sw_item:FLAPS MODE|AUTO, 25 DEG
+sw_item:AUX LIGHT|OFF
+sw_item:TRIM|SET 0 TO 1.0
+sw_item:H2O|AS REQUIRED
+sw_item:FUEL|CHECK
+sw_item:WARNINGS|OFF
+sw_item:LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:DUCT PRESSURE|ABOVE 0
+sw_item:NAV MODE|SELECT
+sw_item:NOZZLES|10 DEG
+sw_item:NOZZLE LIMITER|FULL AFT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Conventional Takeoff
+
+sw_checklist:Conventional Takeoff:5 Conventional Takeoff
+sw_itemvoid:Rotate 111 kt at 15-16,000 lb to 145 kt at 31,000 lb
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|111 TO 145 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=110
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Approach
+
+sw_checklist:Vertical Takeoff:E Vertical Takeoff
+sw_item:NOZZLE LIMITER|FULL AFT
+sw_item:FLAPS MODE|STOL
+sw_item:H2O|T/O
+sw_item:NOZZLES|83 DEG, FLAPS 62
+sw_item:DUCT PRESSURE|CHECK
+sw_item:BRAKES|HOLD UNTIL AIRBORNE
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ABOVE 50 FT|START TRANSITION
+
+sw_checklist:Short Takeoff:E Short Takeoff
+sw_item:NOZZLE LIMITER|55 DEG
+sw_item:FLAPS MODE|AUTO
+sw_item:NOZZLES|10 DEG
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:LIFT-OFF SPEED|NOZZLES 55 DEG:sim/flightmodel/failures/onground_any:0
+
+sw_checklist:Approach:6 Approach
+sw_item:EXTERIOR AND LANDING LIGHTS|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:FLAPS MODE|AUTO
+sw_item:HUD|VSTOL
+sw_item:SPEED BRAKE|BELOW 350 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<350
+sw_continue:Conventional Landing
+
+sw_checklist:Conventional Landing:7 Conventional Landing
+sw_item:SPEED|BELOW 250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:FLAPS MODE|AUTO
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:TRIM|2 TO 3 DEG
+sw_item:AOA|10 TO 12 DEG
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY
+sw_continue:After Landing
+
+sw_checklist:Vertical Landing:E Vertical Landing
+sw_item:H2O|LDG
+sw_item:FLAPS MODE|STOL
+sw_item:SPEED|BELOW 250 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:NOZZLE LIMITER|83 DEG
+sw_item:NOZZLES|40 TO 60 DEG
+sw_item:DUCT PRESSURE|CHECK
+sw_item:SPEED|BELOW 160 KT, FLAPS AND DROOP:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<160
+sw_item:TRIM|0.0
+sw_item:NOZZLES|83 DEG
+sw_item:AOA|10 TO 12 DEG
+sw_item:SPEED|50 KT, FLARE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<55
+sw_item:HOVER|6 DEG NOSE UP
+sw_item:TOUCHDOWN|THROTTLE IDLE:(sim/flightmodel/failures/onground_any:1)&&(sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05)
+sw_item:NOZZLES|FULL AFT
+sw_item:FLAPS MODE|OFF
+sw_item:BRAKES|APPLY
+sw_item:H2O|OFF
+
+sw_checklist:Slow Landing:E Slow Landing
+sw_item:NOZZLES|60 DEG
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AOA|10 TO 12 DEG
+sw_item:TOUCHDOWN|THROTTLE IDLE:(sim/flightmodel/failures/onground_any:1)&&(sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05)
+
+sw_checklist:After Landing:8 After Landing
+sw_item:H2O|OFF
+sw_item:FLAPS MODE|SET
+sw_item:NOZZLES|10 DEG
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:AUX LIGHT|ON
+sw_item:PROBE HEAT|AUTO
+sw_item:IFF AND RADAR ALTIMETER|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PARK BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AUX LIGHT|OFF
+sw_item:NOZZLES|10 DEG
+sw_item:APU|OFF
+sw_item:HUD AND MFDS|OFF
+sw_item:AVIONICS|OFF
+sw_item:THROTTLE|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:RADIO|OFF
+sw_item:BATTERY|ALERT
+sw_item:FUEL SHUT-OFF|CLOSE
+sw_item:OXYGEN|OFF
+sw_item:EXTERIOR LIGHTS|OFF
+sw_item:ECS|OFF
+sw_item:CANOPY|OPEN
+sw_item:BATTERY|OFF

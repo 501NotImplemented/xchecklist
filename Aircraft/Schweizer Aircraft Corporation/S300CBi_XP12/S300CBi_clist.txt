@@ -1,0 +1,116 @@
+# Schweizer S300CBi - interactive checklist for Xchecklist
+# Source: DreamFoil S300CBi checklist and manual supplied with the aircraft (manual/Checklist.pdf)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: S300CBi.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FRICTION LOCKS|RELEASE
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:COLLECTIVE|DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC AND PEDALS|CENTERED
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:SWITCHES|OFF
+sw_item:THROTTLE|CLOSED
+sw_item:MIXTURE|CUT-OFF
+sw_item:BATTERY|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:LOW VOLTAGE, LOW FUEL LIGHTS|TEST
+sw_item:TRANSMISSION, LOW RPM LIGHTS|ON
+sw_item:LOW RPM HORN|TEST
+sw_item:CLUTCH SWITCH|RELEASE, GUARD OPEN
+sw_item:CLUTCH LIGHT|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL VALVE|OPEN
+sw_item:THROTTLE|CLOSE, THEN OPEN 1/2 INCH
+sw_item:BOOST PUMP|ON, CHECK FUEL PRESSURE
+sw_item:MIXTURE|RICH 3 SEC, THEN CLOSE
+sw_item:BOOST PUMP|OFF
+sw_item:MAGNETOS|BOTH
+sw_item:BEACON|ON
+sw_item:ROTOR AREA|CLEAR
+sw_item:THROTTLE|CLOSED
+sw_item:STARTER|ENGAGE
+sw_item:MIXTURE|RICH WHEN ENGINE FIRES
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE SPEED|1400 RPM, MAX 1600 RPM
+sw_item:OIL PRESSURE|CHECK WITHIN 30 SEC:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:55|95
+sw_item:ALTERNATOR|ON
+sw_item:LOW VOLTAGE LIGHT|OUT
+sw_item:RADIO|ON
+sw_continue:Rotor Engagement
+
+sw_checklist:Rotor Engagement:3 Rotor Engagement
+sw_item:ROTOR AREA|CLEAR
+sw_item:ENGINE SPEED|1500 RPM
+sw_item:CLUTCH SWITCH|ENGAGE, THEN HOLD
+sw_item:CLUTCH|AUTO UNTIL NEEDLES JOIN
+sw_item:CLUTCH LIGHT|OUT
+sw_item:CLUTCH SWITCH|UP, GUARD CLOSED
+sw_continue:Ground Checks
+
+sw_checklist:Ground Checks:4 Ground Checks
+sw_item:ENGINE SPEED|2000 RPM
+sw_item:WARNING LIGHTS|OUT
+sw_item:OIL TEMPERATURE AND PRESSURE|GREEN:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:55|95)&&(sim/cockpit2/engine/indicators/oil_temperature_deg_C[0]:120|170)
+sw_item:MANIFOLD PRESSURE|15 IN AT 2000 RPM
+sw_item:MAGNETOS|CHECK, MAX DROP 125 RPM
+sw_item:THROTTLE|CLOSE, CHECK NEEDLE SPLIT
+sw_item:VNE|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:CHT AND FUEL PRESSURE|GREEN
+sw_item:MAGNETOS|BOTH
+sw_item:MIXTURE|FULL RICH
+sw_item:CYCLIC FRICTION|RELEASE
+sw_item:TRIM AND TIP PATH|CHECK
+sw_item:BOOST PUMP|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:WARNING LIGHTS|OUT
+sw_item:COLLECTIVE FRICTION|RELEASE
+sw_item:ENGINE SPEED|2700 RPM
+sw_item:FUEL QUANTITY|CHECK
+sw_item:GAUGES|GREEN
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:LANDING AREA|CLEAR
+sw_item:WARNING LIGHTS|OUT
+sw_item:BOOST PUMP|ON
+sw_item:ENGINE SPEED|2700 RPM
+sw_item:FUEL QUANTITY|CHECK
+sw_item:GAUGES|GREEN
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:7 After Landing
+sw_item:COLLECTIVE|DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:RADIO|OFF
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:BOOST PUMP|OFF
+sw_item:TRANSPONDER|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:ENGINE SPEED|2500 RPM FOR 2 MIN
+sw_item:ENGINE SPEED|2000 RPM UNTIL CHT BELOW 300 F
+sw_itemvoid:Or 5 minutes, at least 1 minute
+sw_item:CYCLIC|CENTERED
+sw_item:THROTTLE|CLOSED
+sw_item:CLUTCH SWITCH|RELEASE
+sw_item:MIXTURE|CUT-OFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF
+sw_item:ALTERNATOR|OFF
+sw_item:BEACON|OFF
+sw_item:NAVIGATION LIGHTS|OFF
+sw_item:BATTERY|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_item:MAX CRUISE 80 KT|READ
+sw_item:VNE 95 KT|READ
+sw_item:LOW ROTOR HORN BELOW 439 RPM|READ
+sw_item:HORN CONSTANT BELOW 386 RPM|READ

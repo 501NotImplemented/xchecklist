@@ -1,0 +1,151 @@
+# Kaman K-1200 K-MAX - interactive checklist for Xchecklist
+# Source: Kaman K-1200 Rotorcraft Flight Manual, FAA approved 2004, sections 3 and 4
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: K1200.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:NOSE WHEEL|LOCKED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PITOT HEAT, ANTI-ICE AND HEATER|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:EXTERNAL POWER|OFF
+sw_item:SAS|OFF
+sw_item:THROTTLE|CHECK TRAVEL, THEN GND IDLE
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:ROTOR BRAKE|AS DESIRED
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:STANDBY POWER|TEST, THEN ARMED
+sw_item:FUEL/OIL SWITCH|ON
+sw_item:FUEL PRESSURE|7 TO 15 PSI
+sw_item:CAUTION LIGHTS|TEST
+sw_item:MASTER CAUTION|RESET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ROTOR AREA|CLEAR
+sw_item:ANTI-COLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:START TRIGGER|HOLD TO 36 PCT NG
+sw_item:EGT|MAX 675 C FOR 5 SEC
+sw_item:GROUND IDLE|48 TO 52 PCT NG:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ROTOR BRAKE|RELEASE SLOWLY:sim/cockpit2/switches/rotor_brake:0
+sw_item:TRANSMISSION OIL PRESSURE|INCREASING
+sw_item:THROTTLE|FLT IDLE, 68 TO 72 PCT NG
+sw_item:DROOP STOPS|OUT AT ABOUT 50 PCT NR
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:BOOST PUMP|ON
+sw_item:PARTICLE SEPARATOR|ON
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:EXTERNAL POWER|OFF
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:FUEL QUANTITY AND PRESSURE|CHECK
+sw_item:RADIOS|SET
+sw_item:SAS|ON
+sw_item:LIGHTS|AS REQUIRED
+sw_item:HSI|SET
+sw_item:TRANSPONDER|SET
+sw_item:DOORS|CLOSED
+sw_item:THROTTLE|FLY
+sw_continue:Ground Taxi
+
+sw_checklist:Ground Taxi:4 Ground Taxi
+sw_item:ROTOR SPEED|85 TO 90 PCT NR
+sw_item:NOSE WHEEL|UNLOCKED
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:COLLECTIVE|ABOUT ONE THIRD
+sw_itemvoid:Do not taxi in wind above 15 kt
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ENGINE AND TRANSMISSION INSTRUMENTS|CHECK
+sw_item:CAUTION LIGHTS|CHECK
+sw_item:ATTITUDE INDICATOR|SET
+sw_item:ROTOR SPEED|100 PCT NR MINIMUM
+sw_itemvoid:104 pct for external loads
+sw_item:PARTICLE SEPARATOR|ON
+sw_item:NOSE WHEEL|LOCKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:HOVER|5 TO 10 FT, NOTE TORQUE:sim/flightmodel/failures/onground_any:0
+sw_item:TORQUE|ADD 5 PSI, TRANSITION TO FORWARD FLIGHT
+sw_item:BEST CLIMB SPEED|50 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=45
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:ROTOR SPEED|100 PCT NR MINIMUM
+sw_item:PARTICLE SEPARATOR|ON
+sw_item:NOSE WHEEL|LOCKED
+sw_item:HOVER|ESTABLISH, THEN LAND VERTICALLY
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:NOSE WHEEL|LOCKED
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|FLT IDLE FOR 2 MIN
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:SAS|OFF
+sw_item:THROTTLE|GND IDLE
+sw_item:DROOP STOPS|IN AT ABOUT 40 PCT NR
+sw_item:THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ROTOR BRAKE|ON SMOOTHLY:sim/cockpit2/switches/rotor_brake:1
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:FUEL/OIL SWITCH|OFF
+sw_item:BOOST PUMP|OFF
+sw_item:PARTICLE SEPARATOR|OFF
+sw_item:EGT|DECREASING
+sw_item:LIGHTS AND RADIOS|OFF
+sw_item:STANDBY POWER|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:EXTERNAL LOAD|JETTISON
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:ROTOR SPEED|75 TO 100 PCT NR
+sw_item:AIRSPEED|50 KT MIN DESCENT, 65 KT MAX RANGE
+sw_item:MAX POWER-OFF SPEED|80 KT
+sw_item:FLARE|AT 50 TO 75 FT
+sw_item:LEVEL AND CUSHION|AT 10 TO 15 FT
+sw_item:ROTOR BRAKE|ON AFTER LANDING
+sw_item:FUEL/OIL SWITCH|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Air Restart:E Air Restart
+sw_item:ALTITUDE|2000 FT AGL OR MORE
+sw_item:BATTERY AND FUEL/OIL SWITCH|ON
+sw_item:THROTTLE|GND IDLE
+sw_item:START TRIGGER|HOLD TO 36 PCT NG
+sw_item:THROTTLE|OPEN
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:EXTERNAL LOAD|JETTISON
+sw_item:LAND|AS SOON AS POSSIBLE
+sw_item:THROTTLE|OFF AFTER LANDING
+sw_item:FUEL/OIL SWITCH|OFF
+sw_item:ROTOR BRAKE|ON
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Fire On Start:E Engine Fire On Start
+sw_item:THROTTLE|OFF
+sw_item:FUEL/OIL SWITCH|OFF
+sw_item:ROTOR BRAKE|ON
+sw_item:EXTERNAL POWER|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Electrical Fire VFR:E Electrical Fire VFR
+sw_item:EXTERNAL LOAD|JETTISON
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:STANDBY POWER|OFF
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Speeds:E Speeds
+sw_item:BEST CLIMB 50 KT|READ
+sw_item:MIN DESCENT POWER OFF 50 KT|READ
+sw_item:MAX RANGE POWER OFF 65 KT|READ
+sw_item:VNE POWER OFF 80 KT|READ

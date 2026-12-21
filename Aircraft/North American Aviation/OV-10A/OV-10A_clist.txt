@@ -1,0 +1,152 @@
+# North American OV-10A Bronco - interactive checklist for Xchecklist
+# Source: NATOPS Flight Manual NAVAIR 01-60GCB-1, Oct 1980 (usaf-sig.org), pages 3-8 to 3-15, 5-3 to 5-9
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: OV-10A.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY|ON, CHECK VOLTAGE
+sw_item:FIRE DETECTORS|TEST
+sw_item:WARNING LIGHTS|TEST
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Abort if there is no light-off in 15 seconds
+sw_item:FIRST ENGINE START SWITCH|START
+sw_item:CONDITION LEVER|NORMAL FLIGHT
+sw_item:INSTRUMENT POWER|INV NO. 1
+sw_item:RPM AND EGT|CHECK, 65 PERCENT MINIMUM
+sw_item:RADIOS|ON
+sw_item:AMMETER|BELOW 75 A
+sw_item:SECOND ENGINE|START THE SAME WAY:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:INVERTER|CHECK NO. 2, BACK TO NO. 1
+sw_item:RADAR ALTIMETER|ON
+sw_item:GENERATORS|CHECK
+sw_item:COMPASS|CHECK
+sw_item:TRIM|1/2 DOWN ELEVATOR, STOL 1 DOWN
+sw_item:ATTITUDE INDICATOR|SET
+sw_item:TACAN|SET
+sw_item:FUEL|CHECK
+sw_item:IFF|STANDBY
+sw_item:CONTROLS|FREE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:FLAPS|CHECK OPERATION
+sw_item:POWER LEVERS|REVERSE MOMENTARILY
+sw_item:IDLE|71 PERCENT AT FLIGHT IDLE
+sw_item:ALTIMETER|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES AND NWS|CHECK:sim/flightmodel/position/groundspeed:>1
+sw_item:YAW DAMPER|TEST, OFF
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:EJECTION SEATS|ARMED
+sw_item:FUEL|CHECK
+sw_item:EXTERNAL FUEL TRANSFER|OFF
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:FLAPS|AS DESIRED
+sw_item:TRIM|SET
+sw_item:CANOPY|LOCKED
+sw_item:CONDITION LEVERS|T.O./LAND
+sw_item:IFF|NORMAL
+sw_item:CONTROLS|FREE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:POWER LEVERS|MILITARY, 101 PERCENT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_itemvoid:Rotate 5 KIAS below chart takeoff speed
+sw_item:POWER LEVERS|MAXIMUM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:BRAKES|RELEASED:sim/flightmodel/position/groundspeed:>1
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP BELOW 158 KIAS:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP ABOVE 110 KIAS:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=110)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_item:YAW DAMPER|ON
+sw_item:CONDITION LEVERS|NORMAL FLIGHT ABOVE 1000 FT
+sw_item:OXYGEN|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:DEFROST|AS REQUIRED
+sw_item:ALTIMETER|SET
+sw_item:RADAR ALTIMETER|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_itemvoid:Initial 160 to 200 KIAS, pattern 120 KIAS
+sw_item:EXTERNAL FUEL TRANSFER|OFF
+sw_item:CONDITION LEVERS|T.O./LAND
+sw_item:SPEED|BELOW 158 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<158
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|AS DESIRED
+sw_item:BRAKES|CHECK
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:PATTERN|120 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<128
+sw_item:TOUCHDOWN|POWER LEVERS FLIGHT IDLE:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSE|AS NEEDED, FULL ONLY BELOW 70 KT
+sw_continue:After Landing
+
+sw_checklist:Wave-off:E Wave-off
+sw_item:POWER LEVERS|MILITARY:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:NOSE|UP
+sw_item:FLAPS|TAKEOFF
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP ABOVE 110 KIAS:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=110)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CONDITION LEVERS|NORMAL FLIGHT
+sw_item:NAV EQUIPMENT|OFF
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CONDITION LEVERS|FUEL SHUT-OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:POWER LEVERS|FULL REVERSE UNTIL STOPPED
+sw_item:RADIOS|OFF
+sw_item:INSTRUMENT POWER|OFF
+sw_item:BATTERY|OFF
+sw_item:LIGHTS|OFF
+
+sw_checklist:Engine Fire On Start:E Engine Fire On Start
+sw_item:CONDITION LEVER|FUEL SHUT-OFF
+sw_item:FUEL EMERGENCY SHUT-OFF|SHUT OFF
+sw_item:AIR START SWITCH|CRANK
+sw_item:START SWITCH|ABORT
+sw_item:AIR START SWITCH|RELEASE
+sw_item:BATTERY|OFF
+
+sw_checklist:Generator Failure:E Generator Failure
+sw_item:GENERATOR SWITCH|RESET
+sw_itemvoid:Does not reset, switch that generator off
+sw_item:ELECTRICAL LOAD|CHECK
+
+sw_checklist:Both Generators Out:E Both Generators Out
+sw_item:UNNECESSARY ELECTRICS|OFF
+sw_item:GENERATORS|RESET
+sw_itemvoid:Neither resets, both generator switches off
+sw_item:BATTERY|EMERGENCY AS REQUIRED
+sw_item:LAND|AS SOON AS PRACTICABLE
+
+sw_checklist:Gear Emergency Extension:E Gear Emergency Extension
+sw_item:LANDING GEAR HANDLE|DOWN BELOW 158 KIAS:sim/cockpit2/controls/gear_handle_down:1
+sw_item:SPEED|REDUCE TO 120 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<125
+sw_item:G LOAD|INCREASE IF NEEDED TO LOCK
+sw_item:GEAR|CHECK DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:FAILED ENGINE|IDENTIFY
+sw_item:GOOD ENGINE POWER LEVER|AS REQUIRED
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CONDITION LEVER FAILED ENGINE|FEATHER AND SHUT-OFF
+sw_item:LAND|AS SOON AS PRACTICABLE

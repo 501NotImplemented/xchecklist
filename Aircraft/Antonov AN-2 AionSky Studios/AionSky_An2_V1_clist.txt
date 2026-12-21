@@ -1,0 +1,199 @@
+# Antonov An-2 (AionSky) - interactive checklist for Xchecklist
+# Source: AN-2 V2.pdf in the aircraft folder, Pilot Operating Manual, sections 7.1-7.9 and 8
+# Note: Speeds are in km/h and pressures in kgf/cm2, as in the manual
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AionSky_An2_V1.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL|AT LEAST 75 L IN EACH GROUP
+sw_item:COVERS AND CONTROL LOCK|REMOVED
+sw_item:DOORS|CLOSED
+sw_item:PITCH CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL TRAVEL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:BATTERY OR GROUND POWER|ON, 24-28.5 V
+sw_item:AIR PRESSURE|AT LEAST 40
+sw_item:FIRE TEST|COMPLETE
+sw_item:ALTIMETERS|SET
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:GENERATOR|OFF
+sw_item:MAGNETOS|0
+sw_item:COWL FLAPS AND OIL SHUTTERS|CLOSED
+sw_item:CARBURETTOR HEAT|OFF
+sw_item:PROPELLER LEVER|FULLY FORWARD
+sw_item:ALTITUDE CORRECTOR|FULLY AFT
+sw_item:FUEL SELECTOR|BOTH
+sw_item:ENGINE STOP LEVER|OPEN
+sw_item:THROTTLE|SLIGHTLY OPEN
+sw_item:PROPELLER|PULLED THROUGH
+sw_item:PRIMER|5-8 STROKES, THEN OFF AND LOCKED
+sw_itemvoid:2-3 strokes at CHT 60-80 C, none above 80 C
+sw_item:START SWITCH|ON
+sw_item:MAGNETOS|1+2
+sw_item:HAND PUMP|FUEL PRESSURE 0.2-0.25
+sw_item:SPIN-UP|10-12 SECONDS
+sw_item:ENGAGE|HOLD UNTIL ENGINE RUNS EVENLY
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:START SWITCH|OFF
+sw_item:THROTTLE|700-800 RPM
+sw_item:OIL PRESSURE|AT LEAST 3 WITHIN 10 SECONDS
+sw_item:GROUND POWER|DISCONNECTED
+sw_item:GENERATOR AT 1200 RPM|ON
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:3 Warm-up
+sw_item:WARM-UP AT 700-800 RPM|3 MINUTES
+sw_item:1200 RPM UNTIL|CHT 100 C, OIL 30 C
+sw_item:1600 RPM, EACH TANK GROUP|1 MINUTE, THEN BOTH
+sw_item:COWL FLAPS AT CHT 100 C|CRACK OPEN
+sw_item:TEMPERATURES|CHT 150 C, OIL AT LEAST 50 C
+sw_item:GYROS, CONVERTERS, RADIOS|ON, CHECKED
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:COWL FLAPS|OPEN
+sw_item:CONTROL WHEEL|FULLY BACK
+sw_item:NOMINAL POWER|2100 RPM, 900 MM, 15-20 S
+sw_item:MAGNETOS AT 2000 RPM|DROP MAX 60 RPM
+sw_item:PROPELLER AT 1850-1900 RPM|FALLS TO 1450-1500, RETURNS
+sw_item:CARBURETTOR HEAT AT 1850 RPM|DROP 150-250 RPM
+sw_item:CARBURETTOR HEAT|OFF
+sw_item:IDLE|500 RPM, OIL AT LEAST 2:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:CHOCKS|REMOVED
+sw_item:MAIN AIR VALVE|OPEN, AT LEAST 40
+sw_item:GYROS|UNCAGED AND SET
+sw_item:PITOT HEAT AT 0 C AND BELOW|ON
+sw_item:PRIMER|LOCKED
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:TAILWHEEL LOCK|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:FUEL SELECTOR|BOTH
+sw_item:ALTITUDE CORRECTOR|AFT
+sw_item:PROPELLER LEVER|FORWARD
+sw_item:TRIMS|NEUTRAL, LAMPS GREEN
+sw_item:FLAPS|20 NORMAL, 30 SHORT FIELD:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_itemvoid:Flaps 0 for a long runway or a strong wind
+sw_item:COWL FLAPS AND SHUTTERS|SET
+sw_item:TEMPERATURES|CHT 150-215 C, OIL 50-75 C
+sw_item:CARBURETTOR HEAT|OFF
+sw_item:HEADING GYROS|SET TO RUNWAY
+sw_item:TAILWHEEL LOCK|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:Nominal 2100 rpm, 900 mm; maximum 2200 rpm, 1050 mm
+sw_itemvoid:Lift-off 80-85 km/h flaps 20, 110 flaps 0, 70-75 flaps 30
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Build 120 km/h with flaps, 140 km/h clean by 15-20 m
+sw_item:AIRSPEED|120 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:FLAPS ABOVE 50 M|UP IN THREE STAGES:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:AIRSPEED|140 KM/H
+sw_item:POWER|1850 RPM, 760 MM
+sw_itemvoid:To reduce power, boost first, then rpm
+sw_item:TAILWHEEL LOCK ABOVE 50 M|UNLOCKED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:POWER|1500-1800 RPM, 530-760 MM
+sw_item:AIRSPEED|145-225 KM/H
+sw_item:ALTITUDE CORRECTOR|FULLY AFT
+sw_item:CYLINDER HEAD TEMPERATURE|165-200 C
+sw_item:OIL TEMPERATURE|60-75 C
+sw_item:GENERATOR|CHARGING
+sw_item:HEADING INSTRUMENTS|CROSS-CHECK EVERY 15-20 MIN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:POWER|1500 RPM, REDUCE BOOST
+sw_item:CHT AND OIL|AT LEAST 160 C AND 50 C
+sw_item:ALTIMETERS|SET
+sw_item:NAVIGATION AIDS AND GYROS|SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_itemvoid:Circuit 155-160 km/h, final 140 km/h, lower flaps
+sw_item:MAIN AIR VALVE|OPEN, AT LEAST 40
+sw_item:BRAKE LEVER|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:PROPELLER LEVER|FULLY FORWARD
+sw_item:TAILWHEEL LOCK IN CROSSWIND|LOCKED
+sw_item:FLAPS|30:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:AIRSPEED|115 KM/H TO THE FLARE
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_itemvoid:Flare at 6-7 m, three-point touchdown at 85-90 km/h
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:CONTROL WHEEL|FULLY BACK
+sw_item:BRAKES|SMOOTHLY
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:COWL FLAPS AND OIL SHUTTERS|OPEN
+sw_item:CARBURETTOR HEAT|OFF
+sw_item:PROPELLER LEVER|FORWARD
+sw_item:800-900 RPM UNTIL|CHT 120-140 C
+sw_item:1700 RPM|5-6 SECONDS
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE STOP AT 1100-1200 RPM|PULL
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|0
+sw_item:OIL SHUTTERS|CLOSED
+sw_item:FUEL SELECTOR|OFF
+sw_item:ATTITUDE INDICATORS|CAGED
+sw_item:ALL SWITCHES|OFF
+sw_item:BATTERY|OFF
+sw_item:COWL FLAPS AT CHT 80 C|CLOSED
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRSPEED|120-125 KM/H:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:64|69
+sw_item:FLAPS ABOVE 50 M|UP IN THREE STAGES
+
+sw_checklist:Engine Failure on Takeoff:E Engine Failure on Takeoff
+sw_item:ATTITUDE|LEVEL AT ONCE
+sw_item:LAND|STRAIGHT AHEAD
+sw_itemvoid:Below 100 m before the first turn do not turn back
+
+sw_checklist:Forced Landing:E Forced Landing
+sw_item:FIELD|SELECTED
+sw_item:FUEL SELECTOR|OFF
+sw_item:MAGNETOS|0
+sw_item:FLAPS|30 OR 40:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:TOUCHDOWN SPEED|80-85 FLAPS 40, 85-90 FLAPS 30
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:FUEL SELECTOR|OFF
+sw_item:MAGNETOS|0
+sw_item:GENERATOR|OFF
+sw_item:COWL FLAPS|CLOSED
+sw_item:FIRE BUTTON|PRESS
+sw_item:FORCED LANDING|CARRY OUT
+
+sw_checklist:Oil Pressure Loss:E Oil Pressure Loss
+sw_item:PROPELLER LEVER|MOVE BRISKLY 2-3 TIMES
+sw_item:PRESSURE BACK TO 4-5|CONTINUE
+sw_item:PRESSURE STILL LOW|MORE RPM, LESS BOOST
+sw_item:OIL SHUTTERS|OPEN
+sw_item:LAND|NEAREST AIRFIELD
+sw_itemvoid:If the propeller does not respond, make a forced landing
+
+sw_checklist:Generator Failure:E Generator Failure
+sw_item:NON-ESSENTIAL CONSUMERS|OFF
+sw_itemvoid:Keep engine gauges, left horizon, GPK and one VHF radio
+sw_item:VOLTAGE|MONITOR
+sw_item:LAND|IN GOOD TIME

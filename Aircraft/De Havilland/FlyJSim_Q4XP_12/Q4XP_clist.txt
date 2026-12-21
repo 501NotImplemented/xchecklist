@@ -1,0 +1,135 @@
+# De Havilland Dash 8 Q400 - interactive checklist for Xchecklist
+# Source: FlyJSim Dash 8 Q400 Normal Checklist, pages 1-2 (2014)
+# Note: Written for the FlyJSim Q4XP Legacy; FlyJSim_Q4XP_12 is the newer version of the same model
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Q4XP.acf
+
+sw_checklist:First Flight Checks:1 First Flight Checks
+sw_item:BATTERY MASTER, MAIN, AUX, STBY|ON
+sw_item:MAIN BUS TIE|TIE
+sw_item:ENGINE INTAKE BYPASS DOORS|OPEN HTR
+sw_item:APU|ON
+sw_item:PRESSURIZATION AND PACKS|AUTO
+sw_item:RECIRC FAN|ON
+sw_item:CAUTION AND ADVISORY LIGHTS|TEST
+sw_item:BLEED AIR 1 AND 2|MIN/OFF
+sw_item:PFD, MFD, ED AND FMS|ON, CHECKED
+sw_item:POSITION LIGHTS|ON
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:EMERGENCY LIGHTS|ARM
+sw_item:FUEL QUANTITY|SUFFICIENT
+sw_item:PARKING BRAKE|ON, CHECK PRESSURE:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:POWER LEVERS|DISC
+sw_item:CONDITION LEVERS|FUEL OFF
+sw_item:DEPARTURE BRIEFING|COMPLETE
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:TAKEOFF SPEEDS AND TRIMS|SET
+sw_item:SEAT BELTS SIGN|ON
+sw_item:ANTI-COLLISION LIGHT|RED
+sw_item:APU BLEED|OFF
+sw_item:ENGINES 1 AND 2|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:APU|OFF
+sw_item:BLEEDS|MIN/ON
+sw_item:CONDITION LEVERS AFTER PUSHBACK|MAX:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS|SET:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:AUTOFEATHER|SELECT
+sw_item:FUEL PUMPS|ON
+sw_item:STBY HYD PUMP AND PTU CONTROL|ON
+sw_item:RUDDER|FULL TRAVEL
+sw_item:FLIGHT/TAXI SWITCH|TAXI
+sw_item:PFD, MFD AND ED|CHECKED
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:TRANSPONDER|ALT/ON
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:BRAKES|CHECK
+sw_item:ALTIMETERS|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TAKEOFF POWER RATING|NTOP
+sw_item:FLYING CONTROLS|FULL AND FREE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:ANTI-COLLISION LIGHT|WHITE
+sw_item:LANDING AND FLARE LIGHTS|ON
+sw_item:PITOT STATIC SWITCHES|ON
+sw_item:FLIGHT/TAXI SWITCH|FLIGHT
+sw_item:CAUTION AND WARNING PANEL|CHECK
+sw_item:TAXI LIGHT|OFF
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS FROM 1000 FT AGL|ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BLEEDS|ON/NORM
+sw_item:CLIMB POWER|900 RPM SET
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:ALTIMETERS|STANDARD SET
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:STBY HYD PUMP AND PTU CONTROL|OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:AUTOFEATHER|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:ARRIVAL BRIEF, MSA AND SPEEDS|SET
+sw_item:ALTIMETERS|QNH SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:FUEL PUMPS|ON
+sw_item:STBY HYD PUMP AND PTU CONTROL|ON
+sw_item:HYDRAULIC QUANTITY AND PRESSURE|CHECK
+sw_item:SEAT BELTS SIGN|ON
+sw_item:CAUTION AND WARNING PANEL|CHECK
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:LANDING GEAR|DOWN, 3 GREENS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|SET:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:BLEEDS|MIN/ON
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:LANDING AND FLARE LIGHTS|OFF
+sw_item:ANTI-COLLISION LIGHT|RED
+sw_item:ICE PROTECTION|OFF
+sw_item:PITOT STATIC SWITCHES|OFF
+sw_item:FLIGHT/TAXI SWITCH|TAXI
+sw_item:FUEL PUMPS|OFF
+sw_item:FLAPS|ZERO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BLEEDS|MIN/OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:TAXI LIGHT|OFF
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:STBY HYD PUMP AND PTU CONTROL|OFF
+sw_item:POWER LEVERS|DISC
+sw_item:CONDITION LEVERS|START/FEATHER
+sw_item:TRANSPONDER|STBY
+sw_item:APU|ON
+sw_item:CONDITION LEVERS AFTER 30 SEC|FUEL OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEAT BELTS SIGN|OFF
+sw_continue:Leaving Aircraft
+
+sw_checklist:Leaving Aircraft:13 Leaving Aircraft
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:RECIRC FAN|OFF
+sw_item:IGNITION|OFF
+sw_item:APU|OFF
+sw_item:ICE PROTECTION|OFF
+sw_item:ENGINE INTAKE BYPASS DOORS|CLOSED
+sw_item:STBY, AUX AND MAIN BATTERIES|OFF
+sw_item:BATTERY MASTER|OFF

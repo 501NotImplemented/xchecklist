@@ -1,0 +1,160 @@
+# Sud Aviation SE 210 Caravelle III - interactive checklist for Xchecklist
+# Source: Manual RVD Caravelle III xp12 v034, Standard Operating Procedures, pages 20-33
+# Note: Crew coordination items are condensed; source has no flight emergencies
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: CaravelleIII_RVD.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL AND HYDRAULIC QUANTITIES|CHECKED
+sw_item:OXYGEN SYSTEM|CHECKED AND SET
+sw_item:BRAKE CHUTE HANDLE|CHECKED
+sw_item:FUEL PUMPS MAIN 1 AND MAIN 2|ON
+sw_item:FUEL PUMPS|AUX 1 NORMAL, AUX 2 OFF
+sw_item:HEADING AND NAV AIDS|SET
+sw_item:RADIO ALTIMETERS|TEST, MDA 400 FT
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ALTIMETERS|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:BELLY DOOR WARNING|OUT
+sw_item:START-UP CLEARANCE|RECEIVED
+sw_item:ANTI-COLLISION LIGHT|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Right engine first. EGT limit 700 C, close throttle if exceeded
+sw_item:IGNITION SELECTOR|START
+sw_item:ENGINE SELECTOR|RIGHT
+sw_item:START BUTTON|PRESS 3 SECONDS
+sw_item:AT 500 RPM|OPEN THROTTLE 2 INCHES, BACK TO IDLE
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:RPM, FUEL FLOW, EGT, OIL PRESSURE|CHECK
+sw_item:ENGINE SELECTOR|LEFT
+sw_item:START BUTTON|PRESS 3 SECONDS
+sw_item:AT 500 RPM|OPEN THROTTLE 2 INCHES, BACK TO IDLE
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RPM, FUEL FLOW, EGT, OIL PRESSURE|CHECK
+sw_item:ENGINE SELECTOR|OFF
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:FUEL HEATERS|AUTO
+sw_item:AIR COND MASTER VALVES|OPEN, GREEN LIGHTS
+sw_item:PRINCIPAL SELECTOR|CHECK BLUE, GREEN, THEN BLUE-GREEN
+sw_item:HYDRAULIC PRESSURE AND FLOW|CHECK
+sw_item:PITOT AND STATIC HEAT|ON
+sw_item:DEFOG FAN|ON
+sw_item:WINDSHIELD DE-ICING|NORMAL
+sw_item:BATTERY HANDLE|28 V
+sw_item:ALTERNATORS|ON
+sw_item:AC POWER SELECTOR|PLANE ALT
+sw_item:GENERATORS|ON
+sw_item:DC POWER SELECTOR|PLANE BATT
+sw_item:SERVODYNE HEATING|AUTO, LEFT HOT
+sw_item:YELLOW SELECTOR|NEUTRAL
+sw_item:ARTIFICIAL FEEL|ON
+sw_item:ANTI-ICE|SET
+sw_item:WARNING LIGHTS|CHECKED
+sw_item:DOORS AND CABIN REPORT|CHECKED
+sw_item:CLEAR SIGNAL|RECEIVED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:SPEED BRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_item:TAKE-OFF DATA|CHECKED
+sw_item:ELEVATOR TRIM|SET FOR CG
+sw_item:FUEL HEATERS|CHECKED AND OFF
+sw_item:NAV AIDS|SET AND CHECKED
+sw_item:FLAPS|10 DEG (5 IF REQUIRED):(sim/cockpit2/controls/flap_handle_request_ratio:>=0.2)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.6)
+sw_item:RIGHT AIR COND MASTER VALVE|CLOSED
+sw_item:COMPASSES|CHECKED WITH RUNWAY
+sw_item:LANDING LIGHTS|EXTEND AND ON AT NIGHT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THRUST|TAKE-OFF, GREEN NOZZLE LIGHTS:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.85
+sw_item:BRAKES|RELEASE, START TIMER:(sim/cockpit2/controls/parking_brake_ratio:<0.1)&&(sim/flightmodel/position/groundspeed:>1)
+sw_item:90 KT|CHECK TIME:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=90
+sw_item:AT V1|ROTATE 3 DEG/SEC TO 10 DEG:sim/flightmodel/failures/onground_any:0
+sw_item:AT 50 FT|GEAR UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|1000 FT PER MINUTE:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>700
+sw_item:THRUST|ABOUT 7700 RPM
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|RETRACT AND OFF
+sw_item:ACCELERATE|258 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=250
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:IGNITION OVERRIDE|OFF
+sw_item:RIGHT AIR COND MASTER VALVE|OPEN
+sw_item:FUEL HEATERS|AUTO
+sw_item:ANTI-ICE|SET
+sw_item:GEAR LIGHTS OUT, HANDLE|NEUTRAL
+sw_item:FLAPS|CHECK UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RED PUMP|OFF
+sw_item:CABIN SIGNS|OFF
+sw_item:ALTIMETERS|1013 MB AT TRANSITION
+sw_item:RADIO ALTIMETERS|SET 2000 FT
+sw_item:AIR CONDITIONING|CHECK GREEN LIGHTS
+sw_item:RADIO VENTILATION|FLIGHT
+sw_item:BATTERY AMMETERS|CHECK
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:SERVODYNE HEATING|RIGHT HOT
+sw_item:CABIN PRESSURE PANEL|SET LANDING ELEVATION
+sw_item:ELECTRICAL PANEL|CHECK
+sw_item:FINAL APPROACH SPEED|CALCULATE
+sw_continue:Approach
+
+sw_checklist:Approach:8 Approach
+sw_item:SEAT BELTS|ON
+sw_item:RADIO VENTILATION|GROUND
+sw_item:CABIN PRESSURE|CHECK, MAX 0.3 PSI AT LANDING
+sw_item:MAIN TANK FUEL PUMPS|ON
+sw_item:CROSS-FEED VALVE|CLOSED
+sw_item:RED PUMP|ON, PRESSURE 2500 PSI
+sw_item:ALTIMETERS|SET QNH AT TRANSITION LEVEL:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:ENGINE SYNCHRONIZER|OFF
+sw_item:NAV AIDS|SET AND CHECKED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:NO SMOKING|ON
+sw_item:GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:BRAKES|CHECK
+sw_item:ANTI-ICE|SET
+sw_item:FLAPS|FULL
+sw_item:CHECKLIST|COMPLETED
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:IGNITION OVERRIDE|OFF
+sw_item:PITOT AND STATIC HEAT|OFF
+sw_item:WINDSHIELD DE-ICING|NORMAL
+sw_item:FUEL PUMPS MAIN 2|OFF
+sw_item:SPEED BRAKES|IN AND SECURED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.67|0.83
+sw_item:CABIN PRESSURE|DOWN
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ALTERNATORS|OFF BEFORE RPM BELOW 2000
+sw_item:THROTTLES|CLOSED
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEAT BELT SIGN|OFF
+sw_item:ANTI-COLLISION LIGHT|OFF
+sw_item:TAXI AND LANDING LIGHTS|OFF
+sw_item:ANTI-ICE|OFF
+sw_item:DEFOG FAN AND WINDSHIELD DE-ICING|OFF
+sw_item:RADIOS AND RADAR|OFF
+sw_item:YELLOW SELECTOR|NEUTRAL (WIND BELOW 30 KT)
+sw_item:SERVODYNE HEATING|COLD AND OFF
+sw_item:GROUND POWER|ON, IF AVAILABLE
+sw_item:FUEL HEATERS|OFF
+sw_item:INVERTERS|OFF
+sw_item:FUEL PUMPS|ALL OFF
+sw_item:RADIO VENTILATION|OFF
+sw_item:RED PUMP|OFF

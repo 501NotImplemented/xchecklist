@@ -1,0 +1,137 @@
+# Beechcraft Baron 58 - interactive checklist for Xchecklist
+# Source: X-Plane Beechcraft Baron 58 Pilot's Operating Manual (Laminar), Check Lists, pages 45-53
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Baron_58.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:POWER LEVERS|SLIGHTLY FORWARD:sim/cockpit2/engine/actuators/throttle_ratio_all:0.02|0.5
+sw_item:PROPELLER LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE LEVERS|FULL FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:ALL SWITCHES|OFF
+sw_item:BATTERY SWITCH|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:ANNUNCIATOR PANEL|CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY SWITCH|CHECK ON
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LEFT ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:LEFT MAGNETO SWITCH|START, HOLD UNTIL RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:LEFT POWER LEVER|IDLE
+sw_item:LEFT MAGNETO SWITCH|CHECK BOTH
+sw_item:RIGHT ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:RIGHT MAGNETO SWITCH|START, HOLD UNTIL RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:RIGHT POWER LEVER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RIGHT MAGNETO SWITCH|CHECK BOTH
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:LIGHTS|AS REQUIRED
+sw_item:RADIOS|AS REQUIRED
+sw_item:TRANSPONDER|ON AND SET
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MIXTURE LEVERS|CHECK FULL FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLER LEVERS|CHECK FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:LEFT THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:LEFT MAGNETO|RIGHT, CHECK RPM DROP
+sw_item:LEFT MAGNETO|LEFT, CHECK RPM DROP
+sw_item:LEFT MAGNETO|BOTH
+sw_item:RIGHT THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1900|2100
+sw_item:RIGHT MAGNETO|RIGHT, CHECK RPM DROP
+sw_item:RIGHT MAGNETO|LEFT, CHECK RPM DROP
+sw_item:RIGHT MAGNETO|BOTH
+sw_item:LEFT PROP LEVER|RETARD 50 PCT, CHECK DROP, FORWARD
+sw_item:RIGHT PROP LEVER|RETARD 50 PCT, CHECK DROP, FORWARD
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ELEVATOR TRIM|SET TAKEOFF
+sw_itemvoid:Flaps retracted for standard, APPROACH for short field
+sw_item:FLAPS|SET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:LIGHTS|AS REQUIRED
+sw_item:PROPELLER LEVERS|CHECK FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE LEVERS|CHECK FULL FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLES|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|85 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=85
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Best angle 92 knots, best rate 105 knots
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BEST RATE CLIMB|105 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:CLIMB POWER|SET
+sw_item:ENGINE INSTRUMENTS|MONITOR
+sw_item:LIGHTS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|SET
+sw_item:PROP LEVERS|2200 RPM:(sim/cockpit2/engine/indicators/prop_speed_rpm[0]:2100|2300)&&(sim/cockpit2/engine/indicators/prop_speed_rpm[1]:2100|2300)
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:DESCENT POWER|SET
+sw_item:ENGINE INSTRUMENTS|CHECKED
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:LANDING LIGHTS|ON
+sw_item:TAXI LIGHTS|AS REQUIRED
+sw_itemvoid:Max 152 knots for gear and flaps
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:PROP LEVERS|FULL FORWARD:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS|AS REQUIRED
+sw_item:POWER|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|OFF
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):12 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURE|CUTOFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMPS|OFF
+sw_item:BEACON|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Never exceed VNE 223 KIAS
+sw_itemvoid:Max structural cruise VC 195 KIAS
+sw_itemvoid:Maneuvering VA 156 KIAS
+sw_itemvoid:Max flap extension VFE 152 KIAS
+sw_itemvoid:Max gear operating VLO 152 KIAS
+sw_itemvoid:Single engine min control VMCA 84 KIAS
+sw_itemvoid:Stall landing VSO 74, clean VS 80 KIAS
+sw_itemvoid:Rotation VR 85 KIAS
+sw_itemvoid:Best angle VX 92, best rate VY 105 KIAS
+sw_item:SPEEDS|READ

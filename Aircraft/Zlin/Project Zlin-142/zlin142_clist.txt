@@ -1,0 +1,137 @@
+# Zlin Z-142 - interactive checklist for Xchecklist
+# Source: Z-142 checklist scans supplied with the aircraft (Aresti/zlin142_checklist_01-06.jpg)
+# Note: A, U, N are the aerobatic, utility and normal weight categories
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: zlin142.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CONTROLS|FREE
+sw_item:FLAPS|CHECK OPERATION
+sw_item:TRIMS|NEUTRAL
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATOR AND STARTER SWITCHES|ON
+sw_item:FLIGHT INSTRUMENT SWITCHES|ON
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:STALL WARNING AND PITOT HEAT|CHECK
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL VALVE|RIGHT
+sw_item:THROTTLE AND MIXTURE|SET FOR START
+sw_item:HAND FUEL PUMP|20 TO 30 KPA
+sw_item:PRIME|AS REQUIRED
+sw_item:PROPELLER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:COMPRESSOR|ON
+sw_item:PROPELLER AREA|CLEAR
+sw_item:MAGNETOS|1+2:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER|ENGAGE
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE SPEED|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1150
+sw_item:OIL PRESSURE|MIN 120 KPA WITHIN 10 SEC
+sw_item:MIXTURE|SET
+sw_continue:Warm-up
+
+sw_checklist:Warm-up:3 Warm-up
+sw_item:ENGINE SPEED|1000 RPM FOR 2 TO 5 MIN
+sw_item:ENGINE SPEED|1500 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1400|1600
+sw_item:FUEL VALVE|CHECK ALL POSITIONS
+sw_item:FUEL VALVE|RIGHT
+sw_item:AT 1800 RPM|GENERATOR LIGHT OUT, 26 TO 28 V
+sw_item:CYLINDER HEAD TEMPERATURE|MIN 120 C
+sw_item:OIL TEMPERATURE|MIN 25 C
+sw_item:OIL PRESSURE|350 KPA
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:PROPELLER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FLAPS|RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CONTROLS|FREE
+sw_item:TRIMS|NEUTRAL
+sw_item:FLAPS|START:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:FUEL VALVE|RIGHT, QUANTITY CHECKED
+sw_item:SWITCHES|ON
+sw_item:COMPRESSOR|ON
+sw_item:PROPELLER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:MIXTURE|SET
+sw_item:ENGINE INSTRUMENTS|CHECK AT 1500 RPM
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CANOPY|CLOSED
+sw_item:GYROS|UNLOCKED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:NOSEWHEEL|LIFT AT 80-90 KM/H (43-49 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=43
+sw_item:UNSTICK|90-100 KM/H (49-54 KT):sim/flightmodel/failures/onground_any:0
+sw_item:ACCELERATE|120 A,U OR 130 N KM/H (65/70 KT)
+sw_item:SAFE ALTITUDE|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|SET
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:TAKEOFF POWER|MAX 5 MIN, 2750 RPM, 118 KPA
+sw_item:MAX CONTINUOUS|2600 RPM, 98 KPA
+sw_item:CLIMB SPEED N|150 KM/H (81 KT)
+sw_item:CLIMB SPEED A,U|140 KM/H (76 KT)
+sw_item:AFTER 5 MIN|FUEL VALVE LEFT+RIGHT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|2400 RPM, 90 KPA
+sw_item:ECONOMY POWER|2300 RPM, 82 KPA
+sw_item:MIXTURE|LEAN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:THROTTLE|IDLE
+sw_item:MIXTURE|LEAN
+sw_item:AIRSPEED|150-200 KM/H (81-108 KT)
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:AIRSPEED|130 A,U OR 140 N KM/H (70/76 KT)
+sw_item:FLAPS|START:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:FUEL VALVE|RIGHT
+sw_item:COMPRESSOR|ON
+sw_item:PROPELLER|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:MIXTURE|SET
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:FLAPS|START OR LANDING
+sw_item:FLARE|FROM 7 M TO 1 M
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:NOSEWHEEL|DOWN AT 80-90 KM/H (43-49 KT)
+sw_item:BRAKES|BELOW 100 KM/H (54 KT)
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:COMPRESSOR|OFF
+sw_item:TRIMS|NEUTRAL
+sw_item:CYLINDER HEAD TEMPERATURE|BELOW 140 C
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RADIO|OFF
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:SWITCHES|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL VALVE|OFF
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+
+sw_checklist:Speeds:E Speeds
+sw_item:UNSTICK 49-54 KT|READ
+sw_item:CLIMB A,U 76 KT, N 81 KT|READ
+sw_item:DESCENT 81-108 KT|READ
+sw_item:APPROACH A,U 70 KT, N 76 KT|READ

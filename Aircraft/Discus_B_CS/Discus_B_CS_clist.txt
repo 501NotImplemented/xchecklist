@@ -1,0 +1,60 @@
+# Schempp-Hirth Discus B / CS - interactive checklist for Xchecklist
+# Source: Discus_B_CS_manual_POH.pdf in the aircraft folder, chapter 7
+# Note: Speeds in kt converted from km/h
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Discus_B_CS.acf
+
+sw_checklist:Before Takeoff:1 Before Takeoff
+sw_item:WEIGHT AND BALANCE|CHECKED
+sw_item:BELTS|FASTENED
+sw_item:ALTIMETER|SET
+sw_item:MAIN SWITCH|ON
+sw_item:RADIO|ON
+sw_item:GLIDING COMPUTER|ON
+sw_item:CONTROLS|FREE
+sw_item:AIR BRAKES|RETRACTED AND LOCKED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CANOPY|CLOSED AND LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:AIR VENT, WINDOW|CLOSED
+sw_item:CROSSWIND|CHECKED
+sw_item:TRIM|WINCH MIDDLE, TOW 1/3 FROM FRONT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Aerotow
+
+sw_checklist:Aerotow:2 Aerotow
+sw_item:LIFT OFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:RETRIM|AT 75-95 KM/H (40-51 KT)
+sw_item:TOW SPEED|54-65 KT (100-120 KM/H)
+sw_item:TOW SPEED WITH BALLAST|65-76 KT
+sw_item:MAX TOW SPEED|97 KT (180 KM/H)
+sw_item:RELEASE|PULL 3 TIMES, TURN RIGHT
+sw_item:LANDING GEAR|UP:sim/flightmodel2/gear/deploy_ratio[0]:<0.01
+sw_continue:Soaring
+
+sw_checklist:Winch Launch:E Winch Launch
+sw_item:TRIM|MIDDLE
+sw_item:MIN SPEED|49 KT (90 KM/H)
+sw_item:NORMAL SPEED|54 KT (100 KM/H)
+sw_item:WITH BALLAST|62-67 KT (115-125 KM/H)
+sw_item:MAX SPEED|81 KT (150 KM/H)
+sw_item:RELEASE|PULL 3 TIMES
+
+sw_checklist:Soaring:3 Soaring
+sw_item:THERMAL SPEED, 45 DEG BANK|46-51 KT
+sw_item:VNE|135 KT (250 KM/H)
+sw_item:VA AND ROUGH AIR|108 KT (200 KM/H)
+sw_continue:Landing
+
+sw_checklist:Landing:4 Landing
+sw_item:LANDING GEAR|DOWN:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_item:APPROACH SPEED|51 KT (95 KM/H)
+sw_item:AT MAX WEIGHT|62 KT (115 KM/H)
+sw_item:AIR BRAKES|AS REQUIRED
+sw_item:TOUCHDOWN|38 KT, TAIL FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:WHEEL BRAKE|APPLY
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:RUDDER|FULL OPPOSITE
+sw_item:PAUSE|SHORT
+sw_item:STICK|FORWARD UNTIL ROTATION STOPS
+sw_item:RUDDER|CENTRAL
+sw_item:DIVE|PULL OUT GENTLY

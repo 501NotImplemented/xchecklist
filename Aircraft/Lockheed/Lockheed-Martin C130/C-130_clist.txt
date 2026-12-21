@@ -1,0 +1,197 @@
+# Lockheed C-130 Hercules - interactive checklist for Xchecklist
+# Source: T.O. 1C-130B-1 Flight Manual C-130B/HC-130B/C-130E, 13 Nov 1970 (usaf-sig.org), Sections II and III
+# Note: Close sibling, the model is an MC-130P. Takeoff and landing speeds come from charts
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: C-130.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:ENGINE GENERATORS|OFF
+sw_item:INVERTERS|OFF
+sw_item:BUS TIE|TIED
+sw_item:DC POWER|BATTERY:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:RADIO|ON
+sw_item:GTC|START
+sw_item:GTC BLEED AIR|OPEN WHEN ON SPEED
+sw_item:ATM AND GENERATOR|ON
+sw_item:LIGHTS|AS REQUIRED
+sw_item:COPILOT INVERTER|ESSENTIAL AC BUS
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL ENRICHMENT|OFF IF TIT ABOVE 100 C
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_itemvoid:Normal sequence 3, 4, 2, 1. On speed within one minute
+sw_item:NO. 3 CONDITION LEVER|RUN
+sw_item:NO. 3 STARTER BUTTON|IN
+sw_item:FUEL FLOW AND IGNITION|CHECK
+sw_item:OIL AND HYDRAULIC PRESSURE|RISING
+sw_item:PEAK TIT|CHECK
+sw_item:ENGINE 3|RUNNING:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:ENGINE 4|START:sim/flightmodel/engine/ENGN_running[3]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:LEADING EDGE TEMPERATURE|NORMAL
+sw_item:COMPASS SYSTEMS|CHECK AND SET
+sw_item:RADIOS AND IFF|ON / STANDBY
+sw_item:DOORS|CLOSED
+sw_item:WARNING LIGHTS|CHECK
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:HYDRAULIC PRESSURE AND QUANTITY|CHECK
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:sim/flightmodel/position/groundspeed:>1
+sw_item:AUXILIARY HYDRAULIC PUMP|AS REQUIRED
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:PROPELLER REVERSING|CHECK
+sw_continue:Engine Runup
+
+sw_checklist:Engine Runup:5 Engine Runup
+sw_item:NOSE WHEEL AND PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|8000 IN-LB TORQUE MINIMUM
+sw_item:RPM|WITHIN LIMITS
+sw_item:PROPELLER GOVERNORS|MECH, THEN NORMAL
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:THROTTLES|FLIGHT IDLE, CHECK RPM
+sw_item:THROTTLES|GROUND IDLE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:PRESSURIZATION|SET
+sw_item:TRIM TABS|SET
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:FLAPS|50 PERCENT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:FLIGHT CONTROLS|CHECK:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:HYDRAULICS|CHECK
+sw_item:GROUND IDLE|NORMAL
+sw_item:ATM|STOP
+sw_item:ENGINE GENERATORS|ON
+sw_item:BUS TIE|NORMAL
+sw_item:WINDSHIELD ANTI-ICE|NORMAL
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:PROP AND ENGINE ANTI-ICE|ON / AUTO
+sw_item:CROSSFEED VALVES|CLOSED
+sw_item:MAIN TANK BOOST PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[2]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[3]:!0)
+sw_item:WARNING LIGHTS AND INSTRUMENTS|CHECK
+sw_item:NAVIGATION LIGHTS|AS REQUIRED
+sw_item:ANTI-COLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:IFF|SET
+sw_item:OIL COOLER FLAPS|AUTO
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:Rotate 5 kt below chart takeoff speed
+sw_item:THROTTLES|TOWARD MAXIMUM POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP, 20 KIAS ABOVE TAKEOFF SPEED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING AND TAXI LIGHTS|OFF:(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/taxi_light_on:0)
+sw_item:SYNCHROPHASER MASTER|ENGINE 2 OR 3
+sw_item:AUXILIARY HYDRAULIC PUMP|AS REQUIRED
+sw_item:PRESSURIZATION|CHECK
+sw_item:LEADING EDGE ANTI-ICE|AS REQUIRED
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_itemvoid:180 KIAS to 10,000 ft, 170 to 15,000, 160 to 25,000 ft
+sw_item:SPEED|180 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:165|195
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CONDITION LEVERS|RUN
+sw_item:FUEL MANAGEMENT|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_itemvoid:Below 20,000 ft penetration descent at 250 KIAS
+sw_item:THROTTLES|FLIGHT IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<=0.3
+sw_item:PRESSURIZATION|SET
+sw_item:TEMP DATUM CONTROL|AS REQUIRED
+sw_item:LANDING DATA|CHECK
+sw_item:RADAR ALTIMETER|SET
+sw_item:ALTIMETERS|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:PATTERN ENTRY SPEED|170 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<180
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:FLAPS|50 PERCENT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:LANDING GEAR|DOWN, CHECK INDICATORS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:LANDING LIGHTS|AS REQUIRED
+sw_item:HYDRAULICS AND BRAKE SELECT|CHECK
+sw_item:SYNCHROPHASER MASTER|OFF
+sw_item:PATTERN SPEED|150 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<158
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_item:FLAPS|50 OR 100 PERCENT
+sw_item:FINAL|APPROACH SPEED FROM CHART
+sw_item:TOUCHDOWN|MAIN WHEELS FIRST:sim/flightmodel/failures/onground_any:1
+sw_item:NOSE WHEEL|LOWER SMOOTHLY
+sw_item:THROTTLES|GROUND IDLE, THEN REVERSE
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLES|ADVANCE:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:FLAPS|50 PERCENT
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:IFF AND RADAR ALTIMETER|OFF
+sw_item:PRESSURIZATION|NO PRESSURE
+sw_item:ATM AND GENERATOR|ON
+sw_item:BUS TIE|TIED
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:ANTI-COLLISION LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:WINDSHIELD AND WING ANTI-ICE|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:PROP AND ENGINE ANTI-ICE|OFF / AUTO
+sw_item:FUEL BOOST PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[2]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[3]:0)
+sw_item:GTC|START
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|GROUND IDLE
+sw_item:CONDITION LEVERS|GROUND STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:AIR CONDITIONING|OFF
+sw_item:ENGINE BLEED AIR VALVES|CLOSE
+sw_item:ENGINE GENERATORS|OFF
+sw_item:INVERTERS|OFF
+sw_item:OIL COOLER FLAPS|FIXED
+sw_item:TEMP DATUM CONTROL|NULL
+sw_item:RADAR|OFF
+sw_item:AUXILIARY HYDRAULIC PUMP|OFF
+sw_item:EXTERIOR LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:ATM AND GTC|OFF
+sw_item:RADIOS|OFF
+sw_item:DC POWER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Shutdown In Flight:E Engine Shutdown In Flight
+sw_itemvoid:Fire, turbine or nacelle overheat, loss of oil pressure
+sw_item:FIRE HANDLE|PULL
+sw_item:CONDITION LEVER|FEATHER
+sw_item:EXTINGUISHER|DISCHARGE IF FIRE OR OVERHEAT
+sw_itemvoid:Fire persists, discharge the remaining bottle
+sw_item:FLAPS|SET
+sw_item:LANDING GEAR|SET
+sw_item:ENGINE BLEED AIR VALVE|CLOSE
+sw_item:GENERATOR|OFF
+sw_item:FUEL BOOST PUMP|OFF
+sw_item:CROSSFEED VALVE|CLOSED
+
+sw_checklist:Tailpipe Fire On Start:E Tailpipe Fire On Start
+sw_item:CONDITION LEVER|GROUND STOP
+sw_item:STARTER|KEEP MOTORING
+sw_itemvoid:Flames beyond the tailpipe, use engine shutdown list
+sw_item:TAILPIPE|CHECK CLEAR

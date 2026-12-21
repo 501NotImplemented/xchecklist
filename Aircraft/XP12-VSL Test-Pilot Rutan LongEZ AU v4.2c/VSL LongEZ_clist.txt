@@ -1,0 +1,127 @@
+# Rutan Long-EZ - interactive checklist for Xchecklist
+# Source: VSKYLABS Rutan Long-EZ Owners Manual PDF (aircraft folder), checklist, flying and emergency sections
+# Note: Speeds in knots. Only the nose gear retracts
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL LongEZ.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:BRAKES|HOLD:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|PRIME AND CRACK:sim/cockpit2/engine/actuators/throttle_ratio_all:<=0.2
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AUXILIARY FUEL PUMP|ON, CHECK PRESSURE, OFF
+sw_item:PROPELLER|CLEAR
+sw_item:MAG SWITCHES|ON, LEFT ONLY FOR LYCOMING
+sw_item:ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MAG SWITCHES|BOTH ON:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:OIL PRESSURE|CHECK
+sw_item:RADIO, AVIONICS, LIGHTS|AS REQUIRED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:CONTROLS|FREE AND CORRECT
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:LANDING BRAKE|UP
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FLIGHT INSTRUMENTS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:AUXILIARY FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MAGNETOS AND CARB HEAT|CHECK
+sw_item:OIL AND FUEL PRESSURE|CHECK
+sw_item:GENERATOR OUTPUT|CHECK
+sw_item:MIXTURE|SET AS REQUIRED
+sw_item:STATIC RPM|MIN 2450
+sw_item:CANOPY|LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|SMOOTHLY FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:NOSEWHEEL|JUST CLEAR AT 50-60 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_item:ROTATE|63-65 KT, PLUS 5 IF HEAVY:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=63
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Never raise the canard above the horizon
+sw_item:GEAR|UP:sim/flightmodel2/gear/deploy_ratio[0]:<0.01
+sw_continue:Climb
+
+sw_checklist:Climb:4 Climb
+sw_item:CLIMB SPEED|90 KT BEST RATE, 110 KT CRUISE CLIMB
+sw_item:AUXILIARY FUEL PUMP|OFF ABOVE 1000 FT AGL:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:MIXTURE|LEAN AS REQUIRED
+sw_item:FUEL SELECTOR|BALANCE TANKS
+sw_item:CARBURETOR HEAT|CHECK OFTEN IN MOIST AIR
+sw_item:ROUGH AIR SPEED|BELOW 120 KT
+sw_itemvoid:Max recommended cruise power 75 percent
+sw_itemvoid:Start down 6 miles out for every 1000 ft to lose
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Landing
+
+sw_checklist:Descent and Landing:6 Descent and Landing
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_item:AUXILIARY FUEL PUMP|ON BELOW 1000 FT AGL:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:SPEED FOR GEAR|BELOW 110 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<110
+sw_item:GEAR|DOWN:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_item:LANDING BRAKE|DEPLOY DOWNWIND OR BASE
+sw_item:PATTERN SPEED|70-75 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=80
+sw_item:FINAL SPEED|65 KT, GUSTY 70-75 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=75
+sw_itemvoid:Never flare above canard on the horizon
+sw_item:TOUCHDOWN|55 KT:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:AUXILIARY FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:LANDING BRAKE|UP
+sw_item:LIGHTS|OFF AS REQUIRED
+sw_item:RADIOS AND NAV|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURE|IDLE CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure:E Engine Failure
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL|SWITCH TANKS
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MAGNETOS|BOTH ON:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:RESTART|ATTEMPT
+sw_itemvoid:Propeller windmills above about 70 kt
+sw_itemvoid:Stopped propeller needs 130 kt or more to turn again
+
+sw_checklist:Engine Out Approach:E Engine Out Approach
+sw_item:GLIDE SPEED|70-75 KT
+sw_item:LANDING AREA|CHOOSE, CHECK WIND
+sw_item:RADIO|121.5, GIVE LANDING SITE
+sw_item:FUEL VALVE|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:GEAR|DOWN, ALSO OFF AIRPORT:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_item:LANDING BRAKE|OUT, RETRACT IF SHORT
+sw_item:ELECTRICS AND MAGNETOS|OFF BEFORE TOUCHDOWN:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Fire In Flight:E Fire In Flight
+sw_item:CAUSE|DETERMINE
+sw_item:IF ELECTRICAL|ALL ELECTRICAL POWER OFF
+sw_item:IF FUEL|FUEL OFF, ELECTRICAL POWER OFF
+sw_item:CABIN HEAT|OFF IN FUEL FIRE
+
+sw_checklist:Canopy Opening In Flight:E Canopy Opening In Flight
+sw_item:AIRCRAFT CONTROL|MAINTAIN
+sw_item:AIRSPEED|REDUCE
+sw_item:IF FULLY OPEN|PULL CANOPY DOWN AND HOLD
+sw_item:LANDING|RETURN AND LAND
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Liftoff 63-65, best angle 70, best rate 90 kt
+sw_itemvoid:Cruise climb 110, maneuvering 120 kt
+sw_itemvoid:Gear extension max 120, gear down max 140 kt
+sw_itemvoid:Final 65, touchdown 55 kt
+sw_item:SPEEDS|READ

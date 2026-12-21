@@ -1,0 +1,180 @@
+# DHC-2 Beaver (SoulMade) - interactive checklist for Xchecklist
+# Source: SoulMade Simulations DHC-2 Beaver Normal and Emergency Procedures, pages 1-16
+# Note: Source speeds are in mph; automatic checks use them converted to knots
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: SMS_Beaver_Regular.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MAGNETO SWITCH|OFF
+sw_item:CONTROLS|FREE
+sw_item:TRIMS|AS REQUIRED
+sw_item:BATTERY AND ALTERNATOR|ON
+sw_item:FUEL QUANTITIES|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADIOS SWITCH|ON
+sw_item:THROTTLE|1/4 TO 1/2 IN OPEN
+sw_item:PROPELLER LEVER|FULL DECREASE RPM
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:CARBURETOR HOT AIR|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:BATTERY SWITCH|ON
+sw_item:ALTERNATOR SWITCH|ON
+sw_item:FUEL AND OIL EMERGENCY LEVER|OPEN
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1/4 TO 1/2 IN OPEN
+sw_item:FUEL PRESSURE|MAXIMUM 5 PSI
+sw_item:PRIMER|4 STROKES, 6-8 BELOW 0 C
+sw_item:STARTER AND BOOST COIL|ON, COUNT 4-5 BLADES
+sw_item:MAGNETO SWITCH|BOTH
+sw_item:ENGINE FIRES|500-800 RPM:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|50 PSI, WITHIN 30 SEC OR STOP
+sw_continue:Warm-Up
+
+sw_checklist:Warm-Up:3 Warm-Up
+sw_item:PROPELLER LEVER|FULLY FORWARD
+sw_item:THROTTLE|1000 RPM
+sw_item:OIL TEMPERATURE|40 C, THEN 1000-1400 RPM
+sw_item:PROPELLER LEVER|COARSER, THEN FORWARD
+sw_item:OIL AND FUEL PRESSURE|CHECK
+sw_item:TANK FEEDS|CHECK EACH TANK
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:PROPELLER LEVER|FULL INCREASE
+sw_item:THROTTLE|1750 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1800
+sw_item:MAGNETO LEFT|CHECK, MAX DROP 100 RPM
+sw_item:MAGNETO RIGHT|CHECK, MAX DROP 100 RPM
+sw_item:MAGNETO SWITCH|BOTH
+sw_item:THROTTLE|600 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:500|700
+sw_item:GENERATOR|CUTS IN AT ABOUT 700 RPM
+sw_item:PRESSURES AND TEMPERATURES|IN RANGE
+sw_item:THROTTLE|1600 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1550|1650
+sw_item:PROPELLER LEVER|CYCLE, BACK TO 1600 RPM
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PROPELLER LEVER|FULL INCREASE
+sw_item:BRAKES|CHECK
+sw_item:WHEN STOPPED|1200-1400 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:ELEVATOR TRIM|SET
+sw_item:MIXTURE|FULLY FORWARD:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER LEVER|FULLY FORWARD
+sw_item:FUEL TANK|DESIRED TANK
+sw_item:FLAPS|TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:NAV AND RADIO EQUIPMENT|SET
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:CYLINDER HEAD TEMPERATURE|BELOW 230 C
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_item:THROTTLE|TAKEOFF POWER, SMOOTHLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:LIFT OFF|50-65 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:AIRSPEED|80 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=68
+sw_item:POWER NORMAL WEIGHT|30 IN HG, 2000 RPM
+sw_item:POWER FULL LOAD|33.5 IN HG, 2200 RPM
+sw_item:FLAPS|CLIMB
+sw_item:FLAPS AT 500 FT|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:BEST RATE|95 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=78
+sw_item:BEST ANGLE|80 MPH
+sw_item:CYLINDER HEAD AND OIL TEMPERATURE|IN LIMITS
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CRUISE POWER AND RPM|SET
+sw_item:MIXTURE|AS REQUIRED
+sw_item:CYLINDER HEAD AND OIL TEMPERATURE|IN LIMITS
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:AIRSPEED AND POWER|AS REQUIRED
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:INSTRUMENTS|CHECK
+sw_item:CARBURETOR HEAT|AS REQUIRED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:AIRSPEED|90 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=82
+sw_item:PROPELLER LEVER|FULLY FORWARD
+sw_item:MIXTURE|FULLY FORWARD:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FLAPS|LANDING OR AS DESIRED:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:APPROACH SPEED|70 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:56|68
+sw_item:CARBURETOR HEAT ON LATE FINAL|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_item:TRIM|AS REQUIRED
+sw_item:TOUCHDOWN|THREE POINT, STICK BACK:sim/flightmodel/failures/onground_any:1
+sw_item:WHEEL BRAKES|AS NECESSARY
+sw_item:SEAPLANE WATER RUDDER|DOWN WHEN STOPPED
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|SLOWLY TO TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:AIRSPEED TAKEOFF FLAP|65 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:AIRSPEED CLIMB OR CRUISE FLAP|75-90 MPH
+sw_item:FLAPS AT SAFE ALTITUDE|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM|AS REQUIRED
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FLAPS|CRUISE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ELEVATOR TRIM|NEUTRAL
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:CARBURETOR HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ENGINE|IDLE TO COOL DOWN
+sw_item:THROTTLE|1000-1200 RPM
+sw_item:PROPELLER LEVER|FULLY BACK
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETO SWITCH|OFF AFTER PROP STOPS
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:ALL SWITCHES|OFF
+
+sw_checklist:Engine Failure Takeoff Run:E Engine Failure Takeoff Run
+sw_item:BRAKES|APPLY, STICK FULLY BACK
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FLAPS|FULLY DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:MAGNETO SWITCH|OFF
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:BATTERY AND ALTERNATOR|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_item:AIRSPEED|65 MPH, LOWER NOSE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=55
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER LEVER|FULLY BACK
+sw_item:FUEL AND OIL EMERGENCY SHUT-OFF|CLOSED
+sw_item:MAGNETO SWITCH|OFF
+sw_item:BATTERY AND ALTERNATOR|OFF
+sw_item:FUEL SELECTOR|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:LAND|STRAIGHT AHEAD, RUDDER ONLY
+sw_itemvoid:Above 800 ft AGL use 95 mph and choose field or circuit
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|95 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:78|88
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:FUEL PRESSURE|CHECK, BOOSTER OR WOBBLE PUMP
+sw_item:THROTTLE|1/3 OPEN
+sw_item:PRIMER|MAXIMUM 4 STROKES
+sw_item:MAGNETO SWITCH|BOTH
+sw_item:STARTER SWITCH|ON
+sw_item:IF RESTART FAILS|MAGNETOS, FUEL, MIXTURE OFF
+sw_item:PROPELLER LEVER|FULLY BACK

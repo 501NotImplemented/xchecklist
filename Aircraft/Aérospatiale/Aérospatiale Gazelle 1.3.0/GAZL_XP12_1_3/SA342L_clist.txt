@@ -1,0 +1,62 @@
+# SA 342L Gazelle (GAZL) - interactive checklist for Xchecklist
+# Source: README of the add-on (start, autorotation) and JRX Design SA 341/2 Gazelle user guide, page 13 (flight and shutdown)
+# Note: Flight and shutdown pages are from the guide of a sibling SA 341/342 add-on
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: SA342L.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY|ON
+sw_item:DOORS|CLOSED
+sw_item:COLLECTIVE|FULLY DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:ROTOR BRAKE|OFF, RED HANDLE FORWARD:sim/cockpit2/switches/rotor_brake:0
+sw_item:YELLOW THROTTLE HANDLE|FORWARD
+sw_item:WARNING PANEL|TEST
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:START SWITCH|HOLD IGN
+sw_item:ENGINE RPM|RISING
+sw_item:START SWITCH|RELEASE, GOES TO RUN
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ROTOR|ENGAGED, GOVERNOR IN CONTROL
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:WARNING PANEL|CLEAR
+sw_item:TEMPERATURES|WITHIN LIMITS
+sw_item:YAW SWITCH, YAW DAMPER|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:4 After Takeoff
+sw_item:AIRCRAFT|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:TORQUE METER|NOTE READING
+sw_itemvoid:Over-torque light shows above 100 pct
+sw_item:T4|WITHIN LIMITS
+sw_item:WARNING PANEL|CLEAR
+sw_item:APPROACH|STARTED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:5 Before Landing
+sw_item:FUEL|ADEQUATE
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_item:STROBES|AS REQUIRED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing and Shutdown
+
+sw_checklist:After Landing and Shutdown:6 After Landing and Shutdown
+sw_item:COLLECTIVE|FULLY DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|CENTERED
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:YELLOW THROTTLE HANDLE|BACK, IDLE
+sw_item:START SWITCH AFTER 1 MINUTE IDLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:ROTOR BRAKE BELOW 170 NR|APPLY:sim/cockpit2/switches/rotor_brake:1
+sw_item:STROBES|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:BATTERY|OFF
+
+sw_checklist:Autorotation:E Autorotation
+sw_item:YELLOW THROTTLE HANDLE|BACK
+sw_item:COLLECTIVE|DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:AIRSPEED|56-60 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:54|62
+sw_itemvoid:To recover put the handle forward and lower the collective quickly

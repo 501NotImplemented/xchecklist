@@ -1,0 +1,59 @@
+# Aeronca L-16 Grasshopper - interactive checklist for Xchecklist
+# Source: USAF Flight Handbook L-16A and L-16B, AN 01-145LAA-1, rev 15 July 1953 (public Google Docs transcription), sections II and III
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: L16.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:PRIMER|3-5 STROKES COLD, 2-3 WARM
+sw_item:MAIN TANK FUEL VALVE|ON
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:IGNITION|ON
+sw_item:STICK|BACK
+sw_item:THROTTLE|SLIGHTLY OPEN
+sw_item:PROPELLER|TURN BY HAND:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|IDLE 700-800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:600|900
+sw_item:OIL PRESSURE|WITHIN 30 SEC
+sw_item:THROTTLE AFTER 3 MIN|1200 RPM
+sw_item:OIL TEMPERATURE|WITHIN LIMITS
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:BRAKES|SET
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:IGNITION AT 700 RPM|OFF CHECK, THEN ON
+sw_item:IGNITION CHECK, A 2400 / B 2300|MAX DROP 75 RPM
+sw_item:ACCELERATION|SMOOTH, NO BACKFIRE
+sw_item:IDLE SPEED|600 RPM
+sw_item:TRIM|NEUTRAL, SOLO SLIGHTLY NOSE UP
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:3 Takeoff and Climb
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT OFF|ABOUT 48 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:BEST CLIMB, L-16A / L-16B|52 / 55 MPH
+sw_itemvoid:L-16B avoid continuous 2030-2270 rpm
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:4 Approach and Landing
+sw_item:APPROACH, POWER OFF|55 MPH
+sw_item:TRIM|AS REQUIRED
+sw_item:ENGINE ON LONG GLIDE|CLEAR AT INTERVALS
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|WITH CAUTION
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:5 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ENGINE|IDLE 2-3 MIN TO COOL
+sw_item:IGNITION|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:THROTTLE AFTER STOP|OPEN
+sw_item:MAIN TANK FUEL VALVE|OFF
+
+sw_checklist:Engine Fire on Start:E Engine Fire on Start
+sw_item:MAIN TANK FUEL VALVE|OFF
+sw_item:IGNITION|OFF
+sw_item:FIRE EXTINGUISHER|USE

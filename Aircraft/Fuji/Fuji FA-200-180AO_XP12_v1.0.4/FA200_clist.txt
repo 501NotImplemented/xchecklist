@@ -1,0 +1,137 @@
+# Fuji FA-200-180AO Aero Subaru - interactive checklist for Xchecklist
+# Source: FA-200-180AO_check list.pdf (JA3844 flight club list, made for simulation) in the aircraft folder
+# Note: The source has no after landing or shutdown list
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: FA200.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:SEAT AND BELT|ADJUST AND FASTEN
+sw_item:AVIONICS SWITCH|OFF
+sw_item:ALL SWITCHES|OFF
+sw_item:CONTROLS|CHECK
+sw_item:TRIM|CHECK
+sw_item:FLAPS|FULL DOWN AND UP CHECK
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN 1 SCALE
+sw_item:CANOPY|LOCKED
+sw_item:PRIMER|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:OUTSIDE|CLEAR
+sw_item:MASTER SWITCH|ON
+sw_item:BOOSTER PUMP|ON, PRESSURE RISING
+sw_item:BEACON|ON
+sw_item:MAGNETO|BOTH
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:BOOSTER PUMP|OFF, PRESSURE CHECK
+sw_item:OIL PRESSURE|25 PSI WITHIN 30 SEC
+sw_itemvoid:If not, mixture cut-off, ignition off, master off
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:THROTTLE|1000 RPM
+sw_item:INTERCOM|ON
+sw_item:RADIO AND NAV|ON
+sw_item:TRANSPONDER|STANDBY
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_item:OIL TEMPERATURE|38 C CHECK
+sw_item:ALTIMETER|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:FUEL SELECTOR|OPPOSITE TANK
+sw_item:BRAKES AND STEERING|CHECK
+sw_item:TURN AND BANK|CHECK
+sw_continue:Engine Run Up
+
+sw_checklist:Engine Run Up:5 Engine Run Up
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:OIL TEMPERATURE|38 C CHECK
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|MAX DROP 174, DIFF 50 RPM
+sw_item:MIXTURE|CHECK
+sw_item:CARB HEAT|CHECK
+sw_item:THROTTLE|IDLE 650-750 RPM
+sw_item:ACCELERATION|2320-2480 RPM CHECK
+sw_item:THROTTLE|1400-1500 RPM
+sw_item:ELT|ARMED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:CANOPY|LOCKED
+sw_item:BOOSTER PUMP|ON, PRESSURE RISING
+sw_item:ENGINE INSTRUMENTS|CHECK AND SET
+sw_item:FLIGHT AND NAV INSTRUMENTS|SET
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:TRIM|TAKEOFF
+sw_item:PRIMER|IN AND LOCKED
+sw_item:CARB HEAT|COLD:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:CONTROLS|FREE
+sw_item:TOWER|CLEARED
+sw_item:THROTTLE|1500 RPM
+sw_item:DIRECTIONAL GYRO|RESET
+sw_item:LANDING LIGHT|ON
+sw_item:TRANSPONDER|ALT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff and Climb
+
+sw_checklist:Takeoff and Climb:7 Takeoff and Climb
+sw_item:VR|52 KT (60 MPH):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=52
+sw_item:VY|80 KT (92 MPH):sim/flightmodel/failures/onground_any:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BOOSTER PUMP|OFF
+sw_item:CLIMB POWER|2400 RPM
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:LANDING LIGHT|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|2380 RPM
+sw_item:MIXTURE|ADJUST
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_item:DIRECTIONAL GYRO|RESET
+sw_item:FUEL SELECTOR|CHANGE TANK EVERY 15 MIN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent and Approach
+
+sw_checklist:Descent and Approach:9 Descent and Approach
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:BOOSTER PUMP|ON, PRESSURE RISING
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:ALTIMETER|SET
+sw_item:FLIGHT AND NAV INSTRUMENTS|CHECK AND SET
+sw_item:CARB HEAT|AS REQUIRED
+sw_item:LANDING LIGHT|ON
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:SEAT BELT|FASTENED
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:CARB HEAT|AS REQUIRED
+sw_item:BASE, FLAPS 35|78 KT (90 MPH)
+sw_item:FINAL, FULL FLAPS|74 KT (85 MPH):sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:THRESHOLD|70 KT (80 MPH)
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):11 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+

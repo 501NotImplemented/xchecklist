@@ -1,0 +1,170 @@
+# Boeing 767 - interactive checklist for Xchecklist
+# Source: 763 FCOM.pdf in the aircraft folder, 767-300 FCOM amplified normal procedures, NP.21
+# Note: 767-300 procedures, also used for the other variants in this folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 767-400ER_xp12.acf
+
+sw_checklist:Power Up and Preflight:1 Power Up and Preflight
+sw_item:BATTERY SWITCH|ON
+sw_item:STANDBY POWER SELECTOR|AUTO
+sw_item:APU GENERATOR AND UTILITY BUSES|ON
+sw_item:BUS TIES|AUTO
+sw_item:APU SELECTOR|START, THEN ON
+sw_item:IRS MODE SELECTORS|OFF, THEN NAV
+sw_item:YAW DAMPERS|ON
+sw_item:ELECTRONIC ENGINE CONTROLS|NORM
+sw_item:ENGINE PRIMARY HYDRAULIC PUMPS|ON
+sw_item:ELECTRIC PUMPS AND DEMAND PUMPS|OFF
+sw_item:ENGINE START SELECTORS|AUTO
+sw_item:FUEL PUMPS AND CROSSFEED|OFF
+sw_item:WING AND ENGINE ANTI-ICE|OFF
+sw_item:LANDING LIGHTS|OFF
+sw_item:WINDOW HEAT|ON
+sw_item:PASSENGER SIGNS|AUTO OR ON
+sw_item:LANDING ALTITUDE|SET
+sw_item:TRIM AIR AND RECIRCULATION FANS|ON
+sw_item:PACKS|AUTO
+sw_item:ISOLATION SWITCHES|ON
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:CDU AND TAKEOFF THRUST REFERENCE|SET
+sw_item:SPEED BUGS|V1, VR, VREF30+40, VREF30+80
+sw_item:MCP|V2, HEADING, ALTITUDE
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:RIGHT ELECTRIC DEMAND PUMP|AUTO
+sw_itemvoid:Pressurize the right hydraulic system first
+sw_item:CENTER 1 AND 2 PRIMARY PUMPS|ON
+sw_item:LEFT ELECTRIC DEMAND PUMP|AUTO
+sw_item:CENTER AIR DEMAND PUMP|AUTO
+sw_item:LEFT AND RIGHT FUEL PUMPS|ON
+sw_item:CENTER FUEL PUMPS|ON IF CENTER TANK HAS FUEL
+sw_item:RED ANTI-COLLISION LIGHT|ON
+sw_item:RECALL|CHECKED
+sw_item:STABILIZER TRIM|SET IN GREEN BAND
+sw_item:AILERON AND RUDDER TRIM|0
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:PACKS|OFF
+sw_item:CANCEL SWITCH|PUSH
+sw_item:ENGINE START SELECTOR|GND
+sw_item:FUEL CONTROL AT 20 PERCENT N2|RUN
+sw_itemvoid:PW4000 at maximum motoring; minimum 15 percent N2
+sw_item:EGT|RISING, BELOW LIMIT
+sw_item:OIL PRESSURE|RISING
+sw_item:OTHER ENGINE WHEN STABLE AT IDLE|START
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:APU SELECTOR|OFF
+sw_item:ENGINE ANTI-ICE|AS NEEDED
+sw_item:PACKS|AUTO
+sw_item:LEFT AND RIGHT ISOLATION|OFF
+sw_item:FLAPS|TAKEOFF SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:PITCH CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL TRAVEL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TRANSPONDER|AS NEEDED
+sw_item:RECALL|CHECKED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ENGINE WARM-UP|GE AT LEAST 3 MIN, PW 5 MIN
+sw_item:CABIN|SECURE
+sw_item:WHITE ANTI-COLLISION LIGHTS|ON
+sw_item:TRANSPONDER|TA/RA
+sw_item:BRAKES|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:LANDING LIGHTS|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_itemvoid:Stabilize at about 70 percent N1 or 1.10 EPR, then push THR
+sw_item:AIRSPEED|80 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_itemvoid:V1; at VR rotate toward 15 degrees
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Roll mode above 400 ft; VNAV at thrust reduction height
+sw_itemvoid:Flaps 5 at VREF30+20, 1 at VREF30+40, up at VREF30+60
+sw_item:FLAPS|UP ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING GEAR LEVER|OFF
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:LANDING LIGHTS|OFF
+sw_item:PASSENGER SIGNS|AS NEEDED
+sw_item:ALTIMETERS AT TRANSITION ALTITUDE|STANDARD
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CENTER FUEL PUMPS AT CTR PUMP MESSAGES|OFF
+sw_item:ARRIVAL AND APPROACH IN FMC|SET
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:PRESSURIZATION|LANDING ALTITUDE SET
+sw_item:RECALL|CHECKED
+sw_item:VREF AND BUGS|VREF, VREF30+40, VREF30+80
+sw_item:MINIMUMS|SET
+sw_item:NAVIGATION RADIOS AND COURSE|SET
+sw_item:AUTOBRAKE|SET
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_continue:Approach
+
+sw_checklist:Approach:10 Approach
+sw_item:PASSENGER SIGNS|AS NEEDED
+sw_item:LANDING LIGHTS AT 10000 FT|ON
+sw_item:ALTIMETERS AT TRANSITION LEVEL|SET QNH
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_itemvoid:Flaps 1 at VREF30+80, 5 at +60, 20 at +40, 25 or 30 at +20
+sw_item:LOCALIZER AND GLIDE SLOPE|ARMED
+sw_itemvoid:At glide slope alive gear down and flaps 20
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|20:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:SPEEDBRAKE|ARMED
+sw_item:FLAPS AT GLIDE SLOPE CAPTURE|25 OR 30:sim/cockpit2/controls/flap_handle_request_ratio:>=0.75
+sw_item:MISSED APPROACH ALTITUDE|SET
+sw_continue:After Landing
+
+sw_checklist:After Landing:12 After Landing
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:SPEEDBRAKE|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:APU SELECTOR|START, THEN ON
+sw_item:EXTERIOR LIGHTS|AS NEEDED
+sw_item:WEATHER RADAR|OFF
+sw_item:AUTOBRAKE|OFF
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRANSPONDER|AS NEEDED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:13 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRICAL POWER|APU OR EXTERNAL
+sw_item:ENGINE ANTI-ICE|OFF
+sw_item:FUEL CONTROL SWITCHES|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SEATBELT SIGNS|OFF
+sw_item:CENTER AIR AND LEFT DEMAND PUMPS|OFF
+sw_item:CENTER 1 AND 2 PRIMARY PUMPS|OFF
+sw_item:RIGHT DEMAND PUMP, LAST|OFF
+sw_item:FUEL PUMPS|OFF
+sw_item:RED ANTI-COLLISION LIGHT|OFF
+sw_item:LEFT AND RIGHT ISOLATION|ON
+sw_item:FLIGHT DIRECTORS|OFF
+sw_item:TRANSPONDER|STANDBY
+sw_continue:Secure
+
+sw_checklist:Secure:14 Secure
+sw_item:IRS MODE SELECTORS|OFF
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:WINDOW HEAT|OFF
+sw_item:CARGO HEAT|OFF
+sw_item:PACKS|OFF
+sw_item:SECURE PROCEDURE|COMPLETE

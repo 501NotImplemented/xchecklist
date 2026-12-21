@@ -1,0 +1,88 @@
+# MiG-23MLD - interactive checklist for Xchecklist
+# Source: MiG-23MLD manual by Dan Hopgood supplied with the aircraft
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: mig-23.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:CANOPY|CLOSE:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:BATTERY|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL BOOSTER PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:TANK PUMPS|ON
+sw_item:IGNITION|ON
+sw_item:IGNITER|ON
+sw_item:FUEL CUT-OFF|ON
+sw_item:STARTER|HOLD 2 SEC OR MORE
+sw_item:ENGINE|IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:GENERATORS|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:INVERTERS|ON
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:2 Before Taxi
+sw_item:NOSE WHEEL STEERING|ON
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:STATIC HEAT|ON
+sw_item:ANTI-ICE|AS REQUIRED
+sw_item:NAV AND COM RADIOS|SET
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:FLAPS|50 PCT:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:NOSE WHEEL STEERING|OFF
+sw_item:WINGS|MINIMUM SWEEP
+sw_item:FLAPS|50 PCT:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|AFTERBURNER, 100 PCT:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATE|140 KT, 160 KT AT MAX WEIGHT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=138
+sw_item:POSITIVE CLIMB|GEAR UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AT 200 KT|FLAPS UP:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=195)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+sw_continue:Flight
+
+sw_checklist:Flight:5 Flight
+sw_item:WING SWEEP|MINIMUM UP TO MACH 0.8
+sw_item:WING SWEEP|45 DEG OR MORE ABOVE, TO MACH 2.35
+sw_item:ANGLE OF ATTACK|MAX 18
+sw_item:LOAD|MAX 8.5 G
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:WINGS|MINIMUM SWEEP
+sw_item:AIRSPEED|230 KT, SPEED BRAKE AS REQUIRED
+sw_item:FLAPS|50 PCT AT 230 KT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:LANDING GEAR|DOWN AT 210 KT:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|FULL AT 200 KT
+sw_itemvoid:With wing tanks keep 50 pct and add 15 kt
+sw_item:FINAL SPEED|170 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:160|185
+sw_continue:Landing Roll
+
+sw_checklist:Landing Roll:7 Landing Roll
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:SPEED BRAKE|OUT
+sw_item:BRAKES AND CHUTE|AS REQUIRED
+sw_item:BELOW 30 KT|NOSE WHEEL STEERING ON
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:ANTI-ICE, PITOT AND STATIC HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:FUEL CUT-OFF|CLOSED
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:IGNITERS|OFF
+sw_item:BOOSTER PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:GENERATORS AND INVERTERS|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY|OFF
+sw_item:CANOPY|OPEN
+
+sw_checklist:Speeds:E Speeds
+sw_item:ROTATE 140 KT, MAX WEIGHT 160 KT|READ
+sw_item:STALL CLEAN 120 KT, MAX WEIGHT 160 KT|READ
+sw_item:STALL FLAPS 95 KT, MAX WEIGHT 150 KT|READ
+sw_item:GEAR DOWN 210 KT|READ
+sw_item:FULL FLAPS 200 KT|READ
+sw_item:FINAL 170 KT|READ

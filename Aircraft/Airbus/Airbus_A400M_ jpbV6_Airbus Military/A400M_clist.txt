@@ -1,0 +1,39 @@
+# Airbus A400M - interactive checklist for Xchecklist
+# Source: Manuel A400M_XP11-v6 beta-FRA.docx in the aircraft folder (jpbV6, in French)
+# Note: The add-on manual covers only engine start, landing and engine shutdown, there is no full checklist
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A400M.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_itemvoid:About 20 seconds for each engine, air from APU or a running engine
+sw_item:ENG START SELECTOR|IGN/START
+sw_item:ENG MASTER 1|HOLD FTHR UNTIL POWER ABOVE 20 PCT
+sw_item:ENGINE 1|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENG MASTER 2|HOLD FTHR UNTIL POWER ABOVE 20 PCT
+sw_item:ENGINE 2|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENG MASTER 3|HOLD FTHR UNTIL POWER ABOVE 20 PCT
+sw_item:ENGINE 3|RUNNING:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:ENG MASTER 4|HOLD FTHR UNTIL POWER ABOVE 20 PCT
+sw_item:ENGINE 4|RUNNING:sim/flightmodel/engine/ENGN_running[3]:1
+sw_item:THROTTLES|GI, PARAMETERS STABLE
+sw_item:ENG MASTER 1 TO 4|RUN
+sw_item:ENG START SELECTOR|NORM
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:2 Approach and Landing
+sw_item:FLAPS|2 OR 3 DEPENDING ON LOAD
+sw_item:POWER|55 TO 60 PCT
+sw_item:RUNWAY|ALIGNED, DESCENDING
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:POWER|CORRECT, THEN 55 TO 60 PCT
+sw_item:SPEED BRAKES, VERY SHORT RUNWAY|FULL
+sw_item:FLARE|SLIGHT, BEFORE MAIN GEAR TOUCHDOWN
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSE|MAXIMUM
+sw_item:BRAKES|APPLY
+sw_continue:Engine Shutdown
+
+sw_checklist:Engine Shutdown:3 Engine Shutdown
+sw_item:THROTTLES|GI OR FI, ENGINES STABLE AT IDLE
+sw_item:ENG MASTER 1 TO 4|FTHR, THEN OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)

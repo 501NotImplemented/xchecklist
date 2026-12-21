@@ -1,0 +1,166 @@
+# COLIMATA F-104 FXP - interactive checklist for Xchecklist
+# Source: COLIMATA F-104 FXP in-sim checklists (GUI/CHECKLISTS) and Quickstart
+# Note: Landing speeds for 1000 lb fuel, add 5 kt per extra 1000 lb
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-104_FXP_G.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:GROUND POWER|CONNECT
+sw_item:COM RADIOS|ON
+sw_item:C2G COMPASS|MAG
+sw_item:INS|ALIGN
+sw_item:APC SWITCH|ON
+sw_item:STABILITY ROLL PITCH YAW|ON
+sw_item:TRIM|NEUTRAL
+sw_item:FUEL SHUTOFF|ON
+sw_item:TANK SELECTOR|BOTH
+sw_item:THROTTLE|OFF
+sw_item:MASTER ARM|SAFE
+sw_item:EMERG NOZZLE CLOSURE|STOWED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:G-METER|RESET
+sw_item:ALTIMETER|SET QNH
+sw_item:GENERATORS|OFF
+sw_item:FUEL QUANTITY|CHECK
+sw_item:WARNING LIGHTS|TEST
+sw_item:OXYGEN|ON
+sw_item:COCKPIT TEMPERATURE|AUTO
+sw_item:PITOT HEAT AND RAIN REMOVER|OFF
+sw_item:CHUTE, MANUAL GEAR, RAT HANDLES|STOWED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:GROUND POWER|CHECK
+sw_item:FUEL SHUTOFF|ON
+sw_item:THROTTLE|OFF
+sw_item:STARTER 1 OR 2|START
+sw_item:THROTTLE|IDLE AT 15 PERCENT RPM
+sw_item:FUEL FLOW AND EGT|CHECK
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:STARTER|OFF ABOVE 40 PERCENT:sim/cockpit2/engine/indicators/N2_percent[0]:>=40
+sw_item:GENERATORS 1 AND 2|ON
+sw_item:GROUND POWER|DISCONNECT
+sw_item:IDLE RPM|STABLE ABOUT 66 PERCENT
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:CONTROLS|FULL TRAVEL:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:SPEEDBRAKES|OPEN THEN CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|TAKEOFF, LAND, THEN UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:COM AND TRANSPONDER|SET
+sw_item:INS|NAV
+sw_item:NAV FREQUENCIES|SET
+sw_item:RADAR ALTIMETER BUG|SET
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:TAXI LIGHTS|ON
+sw_item:CHOCKS|REMOVE
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:CANOPY|CLOSED
+sw_item:SPEEDBRAKES|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:TRIM|NEUTRAL
+sw_item:FLAPS|TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:PITOT HEAT AND RAIN REMOVER|AS REQUIRED
+sw_item:BRAKES|APPLY
+sw_item:THROTTLE|FULL MIL, CHECK
+sw_item:ENGINE|STALL CHECK AT 80 PERCENT
+sw_item:IDLE FUEL FLOW|CHECK
+sw_item:COM|SET
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:BRAKES|RELEASED:sim/flightmodel/position/groundspeed:>1
+sw_item:ASI|ALIVE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=60
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:THROTTLE|AS REQUIRED
+sw_item:INSTRUMENTS AND FUEL|CHECK
+sw_item:ALTIMETER|SET
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:6 Descent
+sw_item:ANTI-ICE AND PITOT HEAT|AS REQUIRED
+sw_item:MASTER ARM|SAFE
+sw_item:RADAR|OFF
+sw_item:ALTIMETER|SET QNH
+sw_item:COM|SET
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_itemvoid:Keep RPM above 80 percent with LAND flaps, BLC fail use TAKEOFF
+sw_item:FLAPS|TAKEOFF BELOW 325 KT:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<325)&&(sim/cockpit2/controls/flap_handle_request_ratio:>=0.4)
+sw_item:LANDING GEAR|DOWN BELOW 260 KT:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|LAND BELOW 240 KT:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL|190 THEN 170 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<195
+sw_item:TOUCHDOWN|150 KT, MAX 700-800 FPM:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:DRAG CHUTE|PULL
+sw_item:BRAKES|BELOW 100 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<100
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL MIL, AB IF REQUIRED:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:SPEEDBRAKES|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|TAKEOFF
+sw_item:TRIM|AS REQUIRED
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ALTIMETER|SET QNH
+
+sw_checklist:After Landing:8 After Landing
+sw_item:CHUTE HANDLE|IN
+sw_item:FLAPS|TAKEOFF:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:SPEEDBRAKES|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:ANTI-ICE AND PITOT HEAT|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:CHOCKS|SET
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE|COOL DOWN
+sw_item:FUEL SHUTOFF|OFF
+sw_item:THROTTLE|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Airborne and not recoverable, jettison stores and eject
+sw_item:THROTTLE|OFF
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FUEL SHUTOFF|OFF
+sw_item:DRAG CHUTE|PULL
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RAT|PULL
+sw_item:FLAPS|TAKEOFF BELOW 325 KT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:GLIDE|240 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:230|255
+
+sw_checklist:Air Start:E Air Start
+sw_item:NOZZLE POSITION|CHECK
+sw_item:EMERG NOZZLE HANDLE|PULL IF NOZZLE OPEN
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL SHUTOFF|ON
+sw_item:STARTER|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:NOZZLE HANDLE|PUSH
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL SHUTOFF|OFF
+sw_item:FIRE BUTTONS|PUSH
+sw_item:NEAREST AIRFIELD|LAND
+sw_itemvoid:Fire persists, eject
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Flaps TAKEOFF 325 kt, gear 260 kt, flaps LAND 240 kt
+sw_itemvoid:Rollout on final 190, final 170, touchdown 150 kt
+sw_itemvoid:Glide 240 kt
+sw_item:SPEEDS|READ

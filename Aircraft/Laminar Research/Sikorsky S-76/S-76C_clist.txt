@@ -1,0 +1,140 @@
+# Sikorsky S-76 - interactive checklist for Xchecklist
+# Source: S-76A Corporate Checklist, real operator checklist of 7 March 1997, simviation.com file S-76A_Real_World_Checklist.zip
+# Note: Checklist for the S-76A; the model is an S-76C with other engines, so this is a sibling. The source has no start sequence, speeds or emergencies
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: S-76C.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Cockpit Setup:1 Cockpit Setup
+sw_item:HYDRAULIC SERVO SWITCHES|ON
+sw_item:ECU AND BLEED AIR|OFF
+sw_item:WINDSHIELD WIPER|OFF
+sw_item:LIGHTS|AS REQUIRED
+sw_item:SEAT BELT, NO SMOKING SIGNS|ON
+sw_item:ANTI-ICE|OFF
+sw_item:TRIM SWITCHES|ON
+sw_item:INVERTER|ON
+sw_item:GENERATORS|ON
+sw_item:MASTER START|ON
+sw_item:BATTERY|ON, CHECK VOLTS:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ROTOR BRAKE|CHECKED
+sw_item:T-HANDLES|FORWARD
+sw_item:ENGINE LEVERS|OFF
+sw_item:FIRE DETECTION SYSTEM|CHECKED, NORMAL
+sw_item:PRIME AND CONTINUOUS IGNITION|OFF
+sw_item:GYRO COMPASSES|MAG, SLAVED
+sw_item:CAUTION ADVISORY PANEL|TEST, NORMAL
+sw_item:GAUGES AND INSTRUMENTS|CHECKED
+sw_item:ALTIMETERS|SET, CROSS-CHECKED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:AVIONICS AND RADAR|OFF
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PREFLIGHT AND COCKPIT SETUP|COMPLETE
+sw_item:SEAT BELT, HARNESS|FASTENED
+sw_item:BATTERY OR EXTERNAL POWER|CHECK VOLTS:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:GROSS WEIGHT, POWER AVAILABLE|CHECK
+sw_item:GEAR HANDLE|DOWN, 3 GREEN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:ROTOR BRAKE|AS REQUIRED
+sw_item:T-HANDLES|FORWARD
+sw_item:ANTI-COLLISION LIGHTS|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:AREA|CLEAR
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):3 Engine Start (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ROTOR AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|RISING:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>40)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:>40)
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:EXTERNAL POWER|DISCONNECTED
+sw_item:ROTOR BRAKE|OFF:sim/cockpit2/switches/rotor_brake:0
+sw_item:EMERGENCY LIGHTS|ARMED
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_item:RADIO MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:DOORS|SECURED, LIGHTS OUT
+sw_item:CAUTION PANEL, TEMPS, PRESSURES|NORMAL
+sw_item:VOLTS AND AMPS|CHECKED
+sw_item:STANDBY ATTITUDE|ON
+sw_item:FLIGHT CONTROLS AND SERVOS|CHECKED
+sw_item:BUS TIE AND GENERATORS|CHECKED
+sw_item:AUTOPILOTS AND FLIGHT DIRECTOR|CHECKED
+sw_itemvoid:Bus tie and generator checks on the first start of the day
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:BRIEFING|COMPLETE
+sw_item:ENGINE LEVERS|FORWARD, FLY
+sw_item:SEAT BELT, NO SMOKING SIGNS|ON
+sw_item:ANTI-ICE AND VENTILATION|AS REQUIRED
+sw_item:CAUTION PANEL, TEMPS, PRESSURES|NORMAL
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:COMPASSES|MAG, CHECKED
+sw_item:FLIGHT AND NAV INSTRUMENTS|CHECKED, SET
+sw_item:TORQUE AND RPM|MATCHED
+sw_item:BRAKES|CHECKED, AS REQUIRED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:AUTOPILOTS|ON
+sw_item:TRANSPONDER|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:LIGHTS|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:CAUTION PANEL, TEMPS, PRESSURES|NORMAL
+sw_item:SEAT BELT, NO SMOKING SIGNS|AS REQUIRED
+sw_item:ANTI-ICE AND VENTILATION|AS REQUIRED
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:In Range
+
+sw_checklist:In Range:7 In Range
+sw_item:APPROACH BRIEFING|COMPLETED
+sw_item:ENGINE LEVERS|FORWARD, FLY
+sw_item:CAUTION PANEL, TEMPS, PRESSURES|NORMAL
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:COMPASSES|MAG, CHECKED
+sw_item:TORQUE AND RPM|MATCHED, NORMAL
+sw_item:FUEL QUANTITY|CHECK
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:SEAT BELT, NO SMOKING SIGNS|ON
+sw_item:ANTI-ICE AND VENTILATION|AS REQUIRED
+sw_item:CAUTION PANEL, TEMPS, PRESSURES|NORMAL
+sw_item:RADAR|STANDBY
+sw_item:BRAKES|AS REQUIRED
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:LANDED|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:STROBES|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:TRANSPONDER|OFF:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:AUTOPILOTS|OFF
+sw_item:SEARCHLIGHT|AS REQUIRED
+sw_item:ANTI-ICE AND VENTILATION|AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ROTOR DISK|CHECKED
+sw_item:ENGINE LEVERS|IDLE
+sw_item:SEAT BELT SIGN|AS REQUIRED
+sw_item:STANDBY AVIONICS, EMERGENCY LIGHTS|OFF
+sw_item:RADIO MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINE LEVERS|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ROTOR BRAKE|AS REQUIRED
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:OVERHEAD SWITCHES|ALL OFF
+sw_item:FUEL LEVERS|OFF
+

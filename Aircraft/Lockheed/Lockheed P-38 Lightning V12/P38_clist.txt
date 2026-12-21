@@ -1,0 +1,112 @@
+# Lockheed P-38J Lightning - interactive checklist for Xchecklist
+# Source: P-38J Manual.pdf (pilot training manual) supplied with the add-on
+# Note: Speeds in mph IAS
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: P38.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:FUEL SELECTORS|RESERVE
+sw_item:CROSSFEED|OFF
+sw_item:BOOST PUMPS|OFF
+sw_item:PROPELLERS|FORWARD
+sw_item:FEATHER SWITCHES|NORMAL
+sw_item:OIL AND COOLANT SHUTTERS|OPEN
+sw_item:BATTERY|ON
+sw_item:IGNITION|ON
+sw_item:GENERATORS|ON
+sw_item:BOOST PUMPS|ON
+sw_item:PRIME|AS REQUIRED
+sw_item:LEFT ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT ENGINE|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:MIXTURES|FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:THROTTLES|1000 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1400)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:900|1400)
+sw_item:OIL TEMPERATURE|40 C BEFORE EXCEEDING 1400 RPM
+sw_item:OIL PRESSURE|ABOUT 75 PSI:(sim/cockpit2/engine/indicators/oil_pressure_psi[0]:46|92)&&(sim/cockpit2/engine/indicators/oil_pressure_psi[1]:46|92)
+sw_item:FUEL PRESSURE|16 TO 18 PSI
+sw_continue:Run-up
+
+sw_checklist:Run-up:2 Run-up
+sw_item:THROTTLES|2300 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:2200|2400)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:2200|2400)
+sw_item:MAGNETOS|MAX DROP 100 RPM
+sw_item:PROPELLERS|CHECK 200 RPM CHANGE
+sw_item:VOLTS AND AMPS|28 V, BELOW 50 A
+sw_item:THROTTLES|1000 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:800|1200)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:800|1200)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:CANOPY AND WINDOWS|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:RUDDER AND AILERON TABS|0
+sw_item:ELEVATOR TAB|0 TO 3 DEG BACK
+sw_item:FUEL SELECTORS|RESERVE
+sw_item:BOOST PUMPS|ON
+sw_item:PROPELLERS|FORWARD
+sw_item:MIXTURES|FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:GENERATORS|ON
+sw_item:SHUTTERS|OPEN
+sw_item:DIVE FLAPS|UP
+sw_item:FLAPS|UP, HALF FOR SHORT FIELD
+sw_item:CONTROLS|FREE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLES|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:EASE BACK|80 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=68
+sw_item:AIRBORNE|ABOUT 100 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:SAFE SINGLE ENGINE SPEED|130 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=113
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:SPEED|155 TO 175 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=130
+sw_item:POWER|35 TO 40 IN, 2300 RPM
+sw_item:BOOST PUMPS|OFF, ON ABOVE 12,000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:POWER|30 IN, 2300 RPM
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:FUEL SELECTORS|FULLEST TANKS
+sw_item:BOOST PUMPS|ON
+sw_item:MIXTURES|FORWARD:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLERS|2600 RPM
+sw_item:SHUTTERS|OPEN
+sw_item:SPEED|175 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<155
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_item:BASE AND FINAL|150 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<135
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:GLIDE|130 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<118
+sw_item:OVER FENCE|110 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<100
+sw_item:CONTACT|90 TO 100 MPH:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BOOST PUMPS|OFF
+sw_item:PROPELLERS|FORWARD
+sw_item:TABS|0
+sw_item:SHUTTERS|OPEN
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:THROTTLES|1600 THEN 1200 RPM
+sw_item:MIXTURES|IDLE CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:THROTTLES|OPEN
+sw_item:IGNITION|OFF
+sw_item:GENERATORS AND BATTERY|OFF
+sw_item:FUEL SELECTORS|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Airborne 100, safe single engine 130 mph
+sw_itemvoid:Climb 155-175 mph
+sw_itemvoid:Gear down 175, final 150, glide 130, fence 110 mph
+sw_item:SPEEDS|READ

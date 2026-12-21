@@ -1,0 +1,176 @@
+# AgustaWestland AW109SP - interactive checklist for Xchecklist
+# Source: X-Plane AW109SP Check List 1.0 (05/2024), PDF in the aircraft folder
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AW109SP.acf
+
+sw_checklist:Pre-Start:1 Pre-Start
+sw_item:DOORS|CLOSED AND LOCKED
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:NOSE WHEEL LOCK|ON
+sw_item:CYCLIC STICK|CENTERED
+sw_item:COLLECTIVE|FULLY DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:ALL SWITCHES|OFF OR NORMAL
+sw_item:MSTR AVNX|GND
+sw_item:BAT SWITCH|ON
+sw_item:GEN BUS 1 AND 2|ON
+sw_item:GEN 1 AND 2|ON
+sw_item:INV 1 AND 2|ON
+sw_item:MASTER WARNING AND CAUTION|RESET
+sw_item:PFD, MFD, EDU, ESIS|ON
+sw_continue:System Tests
+
+sw_checklist:System Tests:2 System Tests
+sw_item:EDU TEST|PERFORM, ALL BIT PASS
+sw_item:AWG SWITCH|TEST, AURAL MESSAGES OK
+sw_item:ENG GOV 1 AND 2|AUTO
+sw_item:ENGINE POWER LEVERS|FLIGHT, PLA MESSAGES OUT
+sw_item:FIRE BOTTLE SWITCH|CENTERED
+sw_item:STATIC SOURCE|NORM
+sw_item:SERVO, MAIN HYDRAULICS|NORM
+sw_item:LANDING GEAR LIGHTS|3 GREEN, RED OUT
+sw_item:LAMP SWITCH|TEST, THEN RELEASE
+sw_item:OEI TNG SWITCH|OFF, CENTERED
+sw_item:ALTIMETER|SET
+sw_item:FUEL QUANTITY|CHECK
+sw_item:NR SWITCH|100 PCT
+sw_item:ROTOR BRAKE|CHECK, THEN DISENGAGED
+sw_continue:Engine 1 Start
+
+sw_checklist:Engine 1 Start:3 Engine 1 Start
+sw_itemvoid:Abort if no light-up in 15 s, no rotor turning at 40 pct N1
+sw_itemvoid:Abort on hot start or if N1 hangs below 54 pct
+sw_item:EDU 1|START PAGE
+sw_item:FUEL VALVE 1|OPEN, BAR VERTICAL
+sw_item:FUEL PUMP 1|ON, PRESSURE CHECKED
+sw_item:ENG 1 MODE|IDLE
+sw_item:N1 AND TOT|RISING
+sw_item:ROTOR|TURNING BEFORE 40 PCT N1
+sw_item:OIL PRESSURE ABOVE 40 PCT N1|RISING
+sw_item:STARTER|OFF AT 50 PCT N1
+sw_item:MAIN HYDRAULIC PRESSURE|RISING
+sw_item:N2|IDLE 65 PCT
+sw_item:OIL TEMPERATURES AND PRESSURES|WITHIN LIMITS
+sw_item:ENG 1 MODE|FLT
+sw_item:ENGINE 1|N2 AND NR 100 PCT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Engine 2 Start
+
+sw_checklist:Engine 2 Start:4 Engine 2 Start
+sw_itemvoid:N1 max 90 pct until engine oil temperature reaches 10 C
+sw_item:FUEL VALVE 2|OPEN, BAR VERTICAL
+sw_item:FUEL PUMP 2|ON, PRESSURE CHECKED
+sw_item:ENG 2 MODE|IDLE
+sw_item:N1 AND TOT|RISING
+sw_item:OIL PRESSURE ABOVE 40 PCT N1|RISING
+sw_item:STARTER|OFF AT 50 PCT N1
+sw_item:ENG 2 MODE|FLT, CHECK ENGAGED
+sw_item:ENGINE 2|N2 AND NR 100 PCT:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE AND TRANSMISSION PARAMETERS|WITHIN LIMITS
+sw_item:EXTERNAL POWER|DISCONNECTED
+sw_item:MSTR AVNX|NORM
+sw_item:CO-PILOT PFD AND MFD|ON
+sw_continue:System Checks
+
+sw_checklist:System Checks:5 System Checks
+sw_item:SERVO SWITCH|SOV 2 OFF, SOV 1 OFF, THEN NORM
+sw_item:XFEED VALVE|CHECK, THEN AUTO
+sw_item:FUEL PUMPS 1 AND 2|ON
+sw_item:INV 1 AND 2|CHECK EACH, THEN ON
+sw_item:AHRS, ADU, GPS KNOBS|CHECK, THEN NORM
+sw_item:AP1 AND AP2|ENGAGE
+sw_item:PITOT 1 AND 2 HEAT|CHECK, THEN OFF
+sw_item:COM AND NAV FREQUENCIES|SET
+sw_item:ALTIMETERS|QNH, CROSS-CHECK
+sw_item:RADIO ALTIMETER|BETWEEN 0 AND 5 FT
+sw_item:NR SWITCH|AUTO, N2 AND NR 102 PCT
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:COCKPIT LIGHTS|AS REQUIRED
+sw_item:POSITION AND ANTI-COLLISION LIGHTS|ON
+sw_item:TAXI AND LANDING LIGHTS|AS REQUIRED
+sw_item:PITOT HEAT|ON IN VISIBLE MOISTURE
+sw_item:NR SWITCH|AUTO, 102 PCT
+sw_item:TQ LIM|AS REQUIRED
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:WARNING AND CAUTION MESSAGES|NONE
+sw_item:READY FOR TAXI OR HOVER|CONFIRM
+sw_continue:Ground Taxi
+
+sw_checklist:Ground Taxi:7 Ground Taxi
+sw_item:NOSE WHEEL LOCK|OFF
+sw_item:COLLECTIVE|INCREASE SLOWLY
+sw_item:CYCLIC|GENTLY FORWARD
+sw_item:PEDAL BRAKES|CHECK
+sw_item:NOSE WHEEL|ALIGNED FORWARD
+sw_item:NOSE WHEEL LOCK|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:8 Takeoff
+sw_itemvoid:Nose 10 deg down, at 30 KIAS add 15 pct torque, 0 deg attitude
+sw_itemvoid:Max 140 KIAS with gear moving or down
+sw_item:HOVER|3 FT, PARAMETERS CHECKED:sim/flightmodel/failures/onground_any:0
+sw_item:AIRSPEED|30 KIAS, ADD TORQUE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=30
+sw_item:LANDING GEAR ABOVE 200 FT|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:N2 AND NR|100 PCT
+sw_continue:In Flight
+
+sw_checklist:In Flight:9 In Flight
+sw_item:LOAD SHARE AND TQ LIM|AS REQUIRED
+sw_item:ENGINE AND TRANSMISSION PARAMETERS|WITHIN LIMITS
+sw_item:HYDRAULIC PARAMETERS|WITHIN LIMITS
+sw_item:LANDING LIGHTS|OFF
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:COMPASS|SYNCHRONIZED
+sw_item:RADIOS AND NAVIGATION|AS REQUIRED
+sw_item:APPROACH|STARTED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:10 Approach and Landing
+sw_itemvoid:Flare at 70 ft, 30 KIAS at 30 ft, hover at 3 ft
+sw_item:LANDING GEAR BELOW 140 KIAS|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:NOSE WHEEL LOCK|ON
+sw_item:PARKING BRAKE|OFF, ON FOR A SLOPE
+sw_item:LANDING LIGHTS|AS REQUIRED
+sw_item:N2 AND NR BELOW 75 KIAS|102 PCT
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|MINIMUM PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_itemvoid:No collective while the rotor slows down
+sw_item:NOSE WHEEL LOCK|ON
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:COLLECTIVE|FULLY DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC AND PEDALS|CENTERED, TRIMMED
+sw_item:ENG 1 AND 2 MODE|IDLE, THEN OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMPS 1 AND 2|OFF
+sw_item:FUEL VALVES 1 AND 2|CLOSED
+sw_item:XFEED VALVE|AUTO
+sw_item:ROTOR BRAKE BELOW 40 PCT NR|APPLY
+sw_item:PITOT 1 AND 2 HEAT|OFF
+sw_item:MSTR AVNX|AS REQUIRED
+sw_item:INV 1 AND 2|OFF
+sw_item:EXTERNAL AND COCKPIT LIGHTS|OFF
+sw_item:ROTOR BRAKE|DISENGAGED
+sw_item:BAT, GEN 1 AND 2 AT 0 PCT N1|OFF
+
+sw_checklist:Aborted Engine Start:E Aborted Engine Start
+sw_item:ENG MODE SWITCH|OFF
+sw_item:ENGINE POWER LEVER IF IT KEEPS RUNNING|OFF
+sw_item:FUEL PUMP|OFF
+sw_item:FUEL VALVE|CLOSED
+sw_item:FUEL DRAIN|WAIT 30 SECONDS
+sw_item:DRY MOTORING RUN|30 SECONDS
+
+sw_checklist:Dry Motoring Run:E Dry Motoring Run
+sw_item:ENG GOV|OFF
+sw_item:ENG MODE|OFF
+sw_item:ENGINE POWER LEVER|OFF
+sw_item:FUEL PUMP|OFF
+sw_item:FUEL VALVE|CLOSED
+sw_itemvoid:IGN circuit breaker out during the run, reset it afterwards
+sw_item:STARTER BUTTON|PUSH AND HOLD
+sw_item:N1 AND TOT|N1 RISING, TOT FALLING
+sw_item:STARTER BUTTON|RELEASE

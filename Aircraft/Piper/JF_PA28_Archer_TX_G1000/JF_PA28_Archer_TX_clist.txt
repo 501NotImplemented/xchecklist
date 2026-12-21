@@ -1,0 +1,198 @@
+# Piper PA-28-181 Archer TX/LX - interactive checklist for Xchecklist
+# Source: Just Flight PA-28-181 Archer TX/LX Operations Manual, pages 61-70
+# Note: Speeds for 2550 lb
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: JF_PA28_Archer_TX.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MAGNETO SWITCHES|OFF
+sw_item:ALTERNATE AIR|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:FLIGHT CONTROLS|CHECK FREE
+sw_item:TRIM|NEUTRAL
+sw_item:FUEL SELECTOR|DESIRED TANK
+sw_item:EMERG BATT SWITCH|ARM
+sw_item:PFD AND STANDBY INSTRUMENTS|ILLUMINATED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|1/4 INCH OPEN (HOT ENGINE 1/2):sim/cockpit2/engine/actuators/throttle_ratio_all:0.01|0.35
+sw_item:ALTR SWITCH|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:BATT MASTR SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:LEFT MAGNETO SWITCH|ON
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:PROPELLER AREA|CLEAR
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_itemvoid:No start within 10 seconds - prime and repeat
+sw_item:RIGHT MAGNETO SWITCH|ON
+sw_item:THROTTLE|800-1200 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:780|1220
+sw_item:OIL PRESSURE|CHECK WITHIN 30 SECONDS
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:AVIONICS MASTER|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TAXI AREA|CLEAR
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|APPLY SLOWLY:sim/flightmodel/position/groundspeed:>1
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:STEERING|CHECK
+sw_continue:Ground Check
+
+sw_checklist:Ground Check:4 Ground Check
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|2000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1900|2100
+sw_item:MAGNETOS|CHECK - MAX DROP 175 RPM
+sw_item:VACUUM|4.8-5.2 INHG
+sw_item:OIL TEMPERATURE|CHECK
+sw_item:OIL PRESSURE|CHECK
+sw_item:ALTERNATOR AMPS|CHECK
+sw_item:ALTERNATE AIR|CHECK
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:ENGINE OPERATION|VERIFY
+sw_item:THROTTLE|RETARD:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.3
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:BATT MASTR AND ALTR SWITCHES|ON:(sim/cockpit2/electrical/battery_on[0]:1)&&(sim/cockpit2/electrical/generator_on[0]:1)
+sw_item:MAGNETOS|ON
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:STANDBY FLIGHT INSTRUMENTS|CHECK
+sw_item:FUEL SELECTOR|AS REQUIRED
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:ENGINE GAUGES|CHECK
+sw_item:ALTERNATE AIR|OFF
+sw_item:MIXTURE|SET
+sw_item:FLAPS|SET
+sw_item:TRIM|SET
+sw_item:CONTROLS|FREE
+sw_item:DOORS|LATCHED:sim/cockpit2/switches/door_open[1]:0
+sw_item:HEADING|CHECK ON RUNWAY
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:PARKING BRAKE|RELEASED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:AIRSPEED|60 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=58
+sw_item:YOKE|ROTATE SMOOTHLY:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|76 KIAS BEST RATE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=71
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Short field - flaps 25, rotate 55, hold 60 KIAS to obstacle
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:BEST RATE CLIMB|76 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=71
+sw_item:EN ROUTE CLIMB|87 KIAS
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:POWER|SET - MAX 75 PERCENT
+sw_item:MIXTURE|LEAN AT 75 PERCENT OR LESS
+sw_item:ALTERNATE AIR|AS REQUIRED
+sw_item:FUEL TANKS|ALTERNATE EVERY 15 MIN
+sw_itemvoid:Fuel pump on before switching tanks
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|2500 RPM
+sw_item:AIRSPEED|122 KIAS
+sw_itemvoid:Power-off descent - apply power every 1500 ft
+sw_continue:Approach And Landing
+
+sw_checklist:Approach And Landing:10 Approach And Landing
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|SET
+sw_item:TRIM|75 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<102
+sw_item:FLAPS|SET - 102 KIAS MAX:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:FLAPS|40 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL APPROACH SPEED|66 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:61|73
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:EMERG BATT SWITCH|OFF
+sw_item:AVIONICS MASTER|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ELECTRICAL SWITCHES|OFF
+sw_item:ALTR SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MAGNETOS|OFF
+sw_item:BATT MASTR SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:STANDBY INSTRUMENTS|VERIFY SHUTDOWN
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:STARTER|CRANK ENGINE
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:FUEL SELECTOR|OFF
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|76 KIAS MIN:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=76
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ALTERNATE AIR|ON
+sw_item:LEFT AND RIGHT MAGS|OFF THEN ON ONE AT A TIME
+sw_item:ENGINE GAUGES|CHECK FOR CAUSE
+sw_itemvoid:Power restored - alternate air off, fuel pump off
+sw_itemvoid:Not restored - trim 76 KIAS, power off landing
+
+sw_checklist:Power Off Landing:E Power Off Landing
+sw_item:TRIM|76 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:70|84
+sw_item:SUITABLE FIELD|LOCATE
+sw_item:SPIRAL PATTERN|1000 FT ABOVE FIELD DOWNWIND
+sw_item:AIRSPEED|66 KIAS WHEN FIELD EASILY REACHED
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|OFF
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CABIN HEAT|OFF
+sw_item:POWER OFF LANDING|PROCEED
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:EMERG BATT SWITCH|VERIFY ARM
+sw_item:BATT MASTR SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ALTR SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:CABIN HEAT|OFF
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Alternator Failure:E Alternator Failure
+sw_item:AMMETER|VERIFY ALTERNATOR INOPERATIVE
+sw_item:ALTR SWITCH|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:ELECTRICAL LOADS|REDUCE TO MINIMUM
+sw_item:ALTR SWITCH|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_itemvoid:Not restored - ALTR off, land as soon as practical
+sw_item:EMERG BATT SWITCH|VERIFY ARM
+
+sw_checklist:Spin Recovery:E Spin Recovery
+sw_item:RUDDER|FULL OPPOSITE TO ROTATION:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:YOKE|FULL FORWARD, AILERONS NEUTRAL
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RUDDER|CENTRALISE WHEN SPIN STOPS
+sw_item:WINGS|LEVEL, EASE OUT OF DIVE
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VY best rate 76 KIAS
+sw_itemvoid:VX best angle 64 KIAS
+sw_itemvoid:En route climb 87 KIAS
+sw_itemvoid:VFE flaps 102 KIAS
+sw_itemvoid:Final approach flaps 40 - 66 KIAS
+sw_itemvoid:Power off glide 76 KIAS
+sw_itemvoid:Stall flaps up 50 KIAS, flaps full 45 KIAS
+sw_itemvoid:VA 113 KIAS at 2550 lb, 89 KIAS at 1634 lb
+sw_itemvoid:VNE 154 KIAS
+sw_itemvoid:Max demonstrated crosswind 17 KIAS
+sw_item:SPEEDS|READ

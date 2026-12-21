@@ -1,0 +1,158 @@
+# Piper PA-18 Super Cub (REP) - interactive checklist for Xchecklist
+# Source: SimCoders Reality Expansion Pack, Piper PA-18 Super Cub Checklists (REP-PA18-checklists.txt)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: PA-18-150.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:ELECTRIC SWITCHES|OFF
+sw_item:CABIN|SECURED
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:BATTERY AND ALTERNATOR MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL QUANTITY AND ENDURANCE|CHECK
+sw_item:FUEL SELECTOR|ON
+sw_item:BEACON LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PROPELLER AREA|CLEAR
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MIXTURE|ADVANCE SLOWLY AS ENGINE FIRES:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:OIL PRESSURE|RISES WITHIN 30 SECONDS
+sw_item:GPS AND RADIOS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:TRANSPONDER|SET
+sw_item:AVIONICS|SET
+sw_item:FLIGHT INSTRUMENTS|CHECKED AND SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:BRAKES|CHECKED:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:COMPASS|FREE
+sw_item:SLIP INDICATOR|TURNING AND SKIDDING
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ENGINE INSTRUMENTS|IN LIMITS
+sw_item:AREA BEHIND|CLEAR
+sw_item:THROTTLE|1800 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1700|1900
+sw_item:MAGNETOS|MAX DROP 175, MAX DIFF 50 RPM
+sw_item:ENGINE INSTRUMENTS|IN LIMITS
+sw_item:MIXTURE CONTROL|EGT RISE WITH LEAN
+sw_item:MIXTURE|LEAN ABOVE 3000 FT DENSITY ALT
+sw_item:ALTERNATOR|CHARGING
+sw_item:THROTTLE|CHECK IDLE 500-700 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:MIXTURE|SET, LEANED ABOVE 3000 FT
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:FLAPS|AS REQUIRED
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:FLIGHT INSTRUMENTS|CHECKED
+sw_item:AVIONICS|SET
+sw_item:DOORS AND WINDOWS|SECURE
+sw_item:APPROACH AND RUNWAY|CLEAR
+sw_item:TRANSPONDER|MODE C:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:COMPASS AND DG|ALIGNED WITH RUNWAY
+sw_item:LIGHTS|AS REQUIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:Best rate 65 knots (75 mph), best angle 40 knots (45 mph)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TEMPERATURES AND PRESSURES|WITHIN LIMITS
+sw_item:LIGHTS|AS REQUIRED
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:ALTIMETER|SET
+sw_item:ENGINE INSTRUMENTS|WITHIN LIMITS
+sw_item:CRUISE POWER|SET
+sw_item:MIXTURE|LEAN TO 50 BELOW MAX EGT
+sw_item:FUEL QUANTITY AND ENDURANCE|CHECK
+sw_item:COMPASS AND DG|ALIGNED
+sw_item:TRANSPONDER|MODE C
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:ATIS AND WEATHER|RECEIVED
+sw_item:APPROACH AND LANDING BRIEF|COMPLETED
+sw_item:FUEL QUANTITY|SUFFICIENT
+sw_item:AVIONICS|SET
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:MIXTURE|ENRICH TO SMOOTH RUNNING
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_item:MIXTURE|FULL RICH, LEANED ABOVE 3000 FT
+sw_item:FLAPS|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:TRANSPONDER|STANDBY:sim/cockpit2/radios/actuators/transponder_mode:<=1
+sw_item:MIXTURE|LEAN FOR SMOOTH RUNNING
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:THROTTLE|1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:900|1100
+sw_item:RADIOS AND AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURE|CUT OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL|OFF
+sw_item:MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Power Loss In Flight:E Power Loss In Flight
+sw_item:FUEL SELECTOR|ON
+sw_item:FUEL QUANTITY|SUFFICIENT
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:ALTERNATE AIR (IF INSTALLED)|PULL ON
+sw_itemvoid:If power is not restored
+sw_item:MAGNETOS|CHECK LEFT AND RIGHT
+sw_item:THROTTLE|CHECK TRAVEL AND POSITIONS
+sw_item:MIXTURE|CHECK TRAVEL AND POSITIONS
+
+sw_checklist:Power Off Landing:E Power Off Landing
+sw_item:TRIM FOR BEST GLIDE|65 KNOTS (75 MPH):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|70
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SUITABLE LANDING AREA|SELECTED
+sw_item:RADIO CALL|MAYDAY
+sw_itemvoid:When committed to landing
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:DOOR AND WINDOW|UNLATCHED, OPEN
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:LAND|AS SOON AS POSSIBLE
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FORCED LANDING|PREPARE
+
+sw_checklist:Engine Fire During Start:E Engine Fire During Start
+sw_item:ENGINE|CONTINUE CRANKING
+sw_itemvoid:If the fire continues, shut down and evacuate
+sw_itemvoid:If the engine is not running
+sw_item:MIXTURE|OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ENGINE|CONTINUE CRANKING

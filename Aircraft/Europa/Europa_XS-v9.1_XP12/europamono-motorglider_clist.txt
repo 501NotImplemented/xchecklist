@@ -1,0 +1,61 @@
+# Europa XS Monowheel - interactive checklist for Xchecklist
+# Source: Europa Mono Takeoff and Landing Techniques PDF in the aircraft folder, limits from LAA TADS 247 Europa, also there
+# Note: Takeoff and landing only, the sources have no start or shutdown list ; Monowheel versions only, tri-gear versions not covered
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: europamono-motorglider.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start (generic):1 Engine Start (generic)
+sw_item:THROTTLE|SET FOR START
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ENGINE|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|RISING:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:>1
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:2 Takeoff
+sw_item:RUNWAY|ALIGNED WITH CENTERLINE
+sw_item:NOSE ATTITUDE|MEMORIZE
+sw_item:STICK|FULL BACK
+sw_item:POWER|APPLY SMOOTHLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:DIRECTION|SMALL RUDDER INPUTS
+sw_item:WINGS|LEVEL
+sw_item:STICK AT ABOUT 40 KT|RELAX FROM STOP
+sw_item:LIFT OFF|HOLD ATTITUDE:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR AT 65 KT|HALF UP
+sw_item:GEAR BY 75 KT|FULL UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB|75 KT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:3 Landing
+sw_item:SPEED FOR FLAPS|BELOW 83 KT
+sw_item:GEAR AND FLAPS ON DOWNWIND|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:GLIDE|TRIM FOR 75 KT
+sw_item:FINAL|65-70 KT, STABILIZED
+sw_item:ROUND OUT|HOLD OFF, TAILWHEEL FIRST
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:STICK|FULL BACK
+sw_item:DIRECTION|KEEP STRAIGHT WITH RUDDER
+sw_itemvoid:If it bounces, go around
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):4 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TAXI LIGHT|OFF:sim/cockpit2/switches/taxi_light_on:0
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Short Field Landing:E Short Field Landing
+sw_item:ROLL OUT ON FINAL|60 KT
+sw_item:FINAL UNTIL CLEAR OF OBSTACLES|55 KT
+sw_item:ROUND OUT|REDUCE POWER SLOWLY
+
+sw_checklist:Speeds:E Speeds
+sw_item:FLAPS EXTENDED MAX|83 KT
+sw_item:MAXIMUM SPEED|150 KT
+sw_item:CLIMB|75 KT

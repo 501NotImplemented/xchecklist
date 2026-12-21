@@ -1,0 +1,117 @@
+# Dynali H3 - interactive checklist for Xchecklist
+# Source: VSKYLABS Dynali H3 POH.pdf (aircraft folder), emergency procedures and standard checklist
+# Note: Source speeds are km/h, shown here with knots
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL Dynali-H3-Sport.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL QUANTITY|CHECK
+sw_item:CANOPY|CLOSED AND LATCHED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:FLIGHT CONTROLS|CHECK FULL TRAVEL
+sw_item:FUEL TANK SELECTOR|OFF
+sw_item:FUEL SHUTOFF VALVE|OFF
+sw_item:MASTER KEY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:INSTRUMENTS|CHECKED
+sw_item:ALL SWITCHES|OFF
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MASTER KEY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:FUEL TANK SELECTOR|ON
+sw_item:FUEL SHUTOFF VALVE|ON
+sw_item:IGNITION 1 AND 2|ON
+sw_item:START|PUSH AND RELEASE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL TEMPERATURE|ABOVE 30 C AT IDLE
+sw_item:CLUTCH|ENGAGE
+sw_item:OIL TEMPERATURE|ABOVE 50 C
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:FREEWHEEL AT 100 PERCENT RPM|REDUCE, NEEDLES SPLIT
+sw_item:THROTTLE|4500 RPM
+sw_item:IGNITION 1|OFF THEN ON, RPM DROPS AND RECOVERS
+sw_item:IGNITION 2|OFF THEN ON, RPM DROPS AND RECOVERS
+sw_item:THROTTLE|IDLE
+sw_item:GOVERNOR|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:WARNING LIGHTS|ALL OFF
+sw_item:FAN 1 AND FAN 2 LIGHTS|OFF OR GREEN
+sw_item:GOVERNOR LIGHT|BLUE
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FUEL|CHECKED
+sw_item:ENGINE AND ROTOR RPM|BOTH GREEN
+sw_item:WIND DIRECTION|CHECKED
+sw_item:CONTROLS|NORMAL AND FREE
+sw_item:CYLINDER HEAD TEMPERATURE|70-120 C
+sw_item:OIL TEMPERATURE|60-130 C
+sw_item:OIL PRESSURE|MIN 1.5 BAR
+sw_item:INSTRUMENTS|ALL GREEN
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:LIFTOFF|INTO WIND:sim/flightmodel/failures/onground_any:0
+sw_item:SPEED BEFORE CLIMB|MIN 80 KM/H, 43 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=43
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:WIND DIRECTION|CHECKED
+sw_item:WARNING LIGHTS|ALL OFF
+sw_item:FAN 1 AND FAN 2 LIGHTS|OFF OR GREEN
+sw_item:INSTRUMENTS|ALL GREEN
+sw_item:FUEL|CHECKED
+sw_item:APPROACH SPEED|80-100 KM/H, 43-54 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:41|56
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:7 Shutdown
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:GOVERNOR|OFF
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TEMPERATURES|COOL DOWN FOR 2 MIN
+sw_item:CLUTCH|OFF AFTER 3 MIN
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:IGNITIONS|BOTH OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:MASTER KEY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SHUTOFF VALVE|OFF
+sw_item:FUEL TANK SELECTOR|OFF
+
+sw_checklist:Engine Failure Above 500 Ft:E Engine Failure Above 500 Ft
+sw_item:COLLECTIVE|DOWN IMMEDIATELY:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:AIRSPEED|70-100 KM/H, 38-54 KT
+sw_item:ROTOR RPM|100 PERCENT WITH COLLECTIVE
+sw_item:LANDING|PLAN INTO WIND
+sw_item:FLARE|CYCLIC, DO NOT RAISE COLLECTIVE
+sw_item:LEVEL, RAISE COLLECTIVE|10 FT
+
+sw_checklist:Engine Failure Low Or On Takeoff:E Engine Failure Low Or On Takeoff
+sw_item:DIRECTIONAL CONTROL|MAINTAIN
+sw_item:COLLECTIVE|LOWER, GENTLY WHEN LOW
+sw_item:LANDING|STRAIGHT AHEAD, SLIDING
+sw_item:COLLECTIVE|CUSHION GROUND IMPACT
+
+sw_checklist:Loss Of Tail Rotor In Flight:E Loss Of Tail Rotor In Flight
+sw_item:AUTOROTATION|INITIATE, THEN ADJUST POWER
+sw_item:AIRSPEED|110 KM/H, 59 KT
+sw_item:LANDING|SLIDING LANDING
+
+sw_checklist:Loss Of Tail Rotor In Hover:E Loss Of Tail Rotor In Hover
+sw_item:ATTITUDE|KEEP LEVEL
+sw_item:THROTTLE|CUT IMMEDIATELY:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:COLLECTIVE|CUSHION IMPACT
+
+sw_checklist:Governor Failure:E Governor Failure
+sw_item:ROTOR RPM|MAINTAIN MANUALLY WITH THROTTLE
+sw_item:LANDING|AVERAGE ANGLE APPROACH
+
+sw_checklist:Low Rotor RPM:E Low Rotor RPM
+sw_item:COLLECTIVE|LOWER
+sw_item:THROTTLE|RECOVER RPM IMMEDIATELY
+sw_item:IF RPM STAYS LOW|LAND AT CLOSEST SPOT

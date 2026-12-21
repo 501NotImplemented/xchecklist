@@ -1,0 +1,79 @@
+# Flight Design CTLS - interactive checklist for Xchecklist
+# Source: VSKYLABS Flight Design CTLS POH.pdf (aircraft folder), Operations and Checklist supplement
+# Note: Condensed from operating guidance; the manual has no itemized checklist. Speeds at 1320 lb
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL CTLS.acf
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL SHUTOFF VALVE|FULLY OPEN, UP
+sw_item:CHOKE|OUT, COLD ENGINE
+sw_item:THROTTLE|MAX 10 PERCENT OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:<=0.1
+sw_item:STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE SPEED|2000-2500 RPM
+sw_item:OIL PRESSURE|ABOVE 28 PSI BEFORE ADDING POWER
+sw_item:CHOKE|IN AFTER 20-30 SECONDS
+sw_item:WARM UP|2000 RPM FOR 2 MIN
+sw_item:OIL TEMPERATURE|ABOVE 122 F
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:2 Before Takeoff
+sw_item:OIL TEMPERATURE|MIN 120 F
+sw_item:OIL PRESSURE|29-73 PSI:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:30|70
+sw_item:CARBURETOR HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:FLAPS|0, OR 15 ON SHORT RUNWAY:sim/cockpit2/controls/flap_handle_request_ratio:0.25|0.5
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:3 Takeoff
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:ENGINE SPEED|ABOVE 4800 RPM
+sw_item:STICK|GENTLY BACK, UNLOAD NOSEWHEEL
+sw_item:LIFTOFF|47 KT FLAPS 15, 54 KT FLAPS 0:sim/flightmodel/failures/onground_any:0
+sw_continue:Climb
+
+sw_checklist:Climb:4 Climb
+sw_item:CLIMB SPEED|67 KT FLAPS 15, 72 KT FLAPS 0:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=67
+sw_item:FLAPS|0 ABOVE 150 FT AGL:sim/cockpit2/controls/flap_handle_request_ratio:<=0.33
+sw_item:SPEED FOR FLAPS -6|ABOVE 73 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=73
+sw_item:FLAPS|-6, NOT CLOSE TO THE GROUND:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB SPEED|78 KT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:FLAPS|-6:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ENGINE SPEED|4800 RPM EFFICIENT, MAX 5500
+sw_item:FUEL QUANTITY|CHECK WITH WINGS LEVEL
+sw_itemvoid:Never exceed 145 kt, rough air 138 kt
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach
+
+sw_checklist:Approach:6 Approach
+sw_item:CARBURETOR HEAT|ON IF ICING RISK
+sw_item:POWER|10-20 PERCENT ABOVE IDLE
+sw_item:FLAPS|0 OR 15, 35 FOR SHORT RUNWAY
+sw_itemvoid:Flap limits are 100 kt at 0, 80 kt at 15, 63 kt at 35
+sw_item:APPROACH SPEED|54 KT FLAPS 0, 64 KT FLAPS -6
+sw_item:CARBURETOR HEAT|OFF BEFORE LANDING:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:THROTTLE|IDLE AT ABOUT 3 FT, FLARE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/beacon_on:0)&&(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:IGNITION|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Stall 44 kt flaps -6, 42 kt flaps 0, 39 kt flaps 35
+sw_itemvoid:Best glide 78 kt at 1320 lb, 69 at 1100, 64 at 880
+sw_itemvoid:Max crosswind 16 kt flaps 0, 11 kt flaps 35
+sw_item:SPEEDS|READ

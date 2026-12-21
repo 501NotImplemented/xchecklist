@@ -1,0 +1,145 @@
+# Cessna 170B - interactive checklist for Xchecklist
+# Source: Cessna 170 N3813V Custom Checklists, https://docs.google.com/document/d/1W1QXdw_SYw7197XDb-h-5-NZ_rSHSFCm/ ; cruise from the Cessna 170B Manual English V1 in the aircraft folder, page 20
+# Note: All speeds are in MPH as in the source
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Cessna_170B.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL SELECTOR|BOTH
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:BEACON|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:LANDING AND NAV LIGHTS|OFF:(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/navigation_lights_on:0)
+sw_item:AVIONICS|OFF
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|OPEN 1/4 INCH
+sw_item:PRIMER|0-3 SHOTS, THEN LOCKED
+sw_item:PROPELLER AREA|CLEAR
+sw_item:IGNITION SWITCH|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:STARTER HANDLE|PULL, MAX 10 SECONDS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:THROTTLE|800-1000 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:750|1050
+sw_item:OIL PRESSURE|CHECK
+sw_itemvoid:Shut down if no pressure within 30 seconds
+sw_item:MIXTURE|LEAN FOR TAXI
+sw_item:AVIONICS|ON
+sw_item:BRAKES|TEST:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:FLIGHT CONTROLS|QUICK CHECK
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:FLIGHT INSTRUMENTS|CHECK AND SET
+sw_item:RADIOS AND NAVIGATION|SET
+sw_item:TRANSPONDER|ALT:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:FUEL SELECTOR|BOTH
+sw_item:MIXTURE|BEST POWER
+sw_itemvoid:Lean if density altitude is above 5000 ft
+sw_item:TRIM|TAKEOFF
+sw_item:FLAPS|UP, 20 DEG IF SOFT FIELD
+sw_item:BRAKES|HOLD
+sw_item:THROTTLE|1600 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1500|1700
+sw_item:MAGNETOS|CHECK, MAX DROP 75 RPM
+sw_item:CARB HEAT|ON, CHECK DROP
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:AMMETER AND FUEL GAUGES|CHECK
+sw_item:THROTTLE|IDLE CHECK
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|FULL, OVER 2 SECONDS:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:ROTATE|40 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=35
+sw_item:CLIMB ATTITUDE|HOLD:sim/flightmodel/failures/onground_any:0
+sw_itemvoid:VX 56 MPH, VY 75 MPH
+sw_item:FLAPS|UP WHEN OBSTACLES CLEARED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Cruise
+
+sw_checklist:Cruise:5 Cruise
+sw_item:POWER|2450 RPM RECOMMENDED
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:OIL PRESSURE AND TEMPERATURE|CHECK
+sw_item:MIXTURE|LEAN
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:6 Before Landing
+sw_item:CARB HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:MIXTURE|BEST POWER
+sw_item:FUEL SELECTOR|BOTH
+sw_item:AIRSPEED|70 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:56|65
+sw_itemvoid:60 MPH for short or soft field
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:7 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:TRIM|TAKEOFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:AVIONICS|OFF
+sw_item:LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/landing_lights_on:0)
+sw_item:IGNITION|CHECK GROUNDING
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:PROPELLER|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|SMOOTHLY FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:CARB HEAT|OFF:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05
+sw_item:ELEVATOR|PUSH TO LEVEL ATTITUDE
+sw_item:FLAPS|RETRACT GRADUALLY AT 56 MPH:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:AIRSPEED|70 MPH
+sw_item:BEST FIELD|TURN TOWARD IT
+sw_item:CARB HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:FUEL SELECTOR|TRY BOTH, LEFT, RIGHT
+sw_item:MIXTURE|TRY RICH, THEN PARTIAL LEAN
+sw_item:IGNITION SWITCH|TRY BOTH, LEFT, RIGHT
+sw_item:THROTTLE|TRY PUMPING
+sw_item:COMMUNICATIONS|7700, 121.5
+
+sw_checklist:Emergency Landing:E Emergency Landing
+sw_item:AIRSPEED|70 MPH, FLAPS UP
+sw_item:APPROACH|UPHILL OR INTO THE WIND
+sw_item:DOORS|OPEN
+sw_itemvoid:When the field is assured
+sw_item:AIRSPEED|60 MPH, FLAPS 30 DEG
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+
+sw_checklist:Fire In Flight:E Fire In Flight
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITION SWITCH|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MIXTURE|IDLE CUT-OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL SELECTOR|OFF
+sw_item:CARB HEAT|ON:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:THROTTLE|FULL OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CABIN HEAT|OFF
+sw_item:CABIN AIR VENTS|OPEN, WINDOWS CLOSED
+sw_item:AIRSPEED|DIVE INTO THE YELLOW ARC
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:POWER|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AIRSPEED|90 MPH
+sw_item:FLAPS|30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.67|0.83
+sw_item:STEEP SPIRAL|45 DEG OVER BEST FIELD
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate 40 MPH
+sw_itemvoid:VX 56 MPH, VY 75 MPH
+sw_itemvoid:Approach 70 MPH, 60 MPH short or soft field
+sw_itemvoid:Glide 70 MPH, emergency descent 90 MPH
+sw_item:SPEEDS|READ

@@ -1,0 +1,132 @@
+# SA 341 Gazelle (JRX, military) - interactive checklist for Xchecklist
+# Source: JRX Design SA 341/2 Gazelle user guide v1.0.0 (PDF in the Manual folder of the aircraft), pages 1, 12-13, 25
+# Note: Rotor brake release and throttle forward are taken from the system description, the card in the guide stops before rotor engagement
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 34x.acf
+
+sw_checklist:Internal Checks:1 Internal Checks
+sw_item:BATTERY MASTER|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:STATION BOXES|AS REQUIRED
+sw_item:DOPPLER AND PBDI|ON, PROGRAM AS REQUIRED
+sw_item:CONTROLS|RELEASE FRICTION, FREE
+sw_item:PEDALS|NEUTRAL
+sw_item:CYCLIC|NEUTRAL, SET FRICTION
+sw_item:COLLECTIVE|FULLY DOWN, FRICTION TIGHT:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:HYDRAULIC SERVO|ON
+sw_item:START SWITCH AND BOOSTER PUMP|OFF
+sw_item:FERRY TANK AND SAND FILTER|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:WIPERS AND CARGO MASTER|OFF
+sw_item:WARNING LIGHTS|TEST
+sw_item:ALTERNATOR|ON
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:NAVIGATION AND PANEL LIGHTS|AS REQUIRED
+sw_item:RADIO ALTIMETER|ON
+sw_continue:Instruments and Levers
+
+sw_checklist:Instruments and Levers:2 Instruments and Levers
+sw_item:STANDBY AND MAIN AI|CAGED
+sw_item:ALTIMETER|PRESSURE SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:TORQUE METER|TEMPERATURE AND BUG SET
+sw_item:STROBES|OFF
+sw_item:THROTTLE LEVER|FREE, LEAVE FULLY AFT
+sw_item:ROTOR BRAKE|ON
+sw_item:FUEL SHUT-OFF|FULLY FORWARD
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:BOOSTER PUMP|ON FOR 20 SECONDS
+sw_item:START SWITCH|RUN, START LIGHT ON
+sw_item:START SWITCH AT NC 2000-4000|IGN
+sw_item:INJ LIGHT WITHIN 10 SECONDS|ON
+sw_item:START SWITCH AT NC 25500|RUN
+sw_item:INJ LIGHT WITHIN 10 SECONDS|OUT
+sw_item:START LIGHT|OUT
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:ENG GI CAPTION|CLEAR
+sw_item:NC|STABLE ABOUT 25500
+sw_item:T4|STABLE ABOUT 300 C
+sw_item:STANDBY AI|UNCAGED, 0 DEG PITCH
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:OIL TEMPERATURE|RISING
+sw_item:VOLTMETER|ABOVE 24 V
+sw_item:RADIOS|ON
+sw_continue:Rotor Start
+
+sw_checklist:Rotor Start:5 Rotor Start
+sw_itemvoid:Maximum wind speed 40 kt
+sw_item:DOORS|CLOSED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:CYCLIC|CENTERED
+sw_item:COLLECTIVE|FULLY DOWN, FRICTION:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:PEDALS|CENTERED
+sw_item:TORQUE METER|0-1 PCT
+sw_item:STROBES|UPPER RED, LOWER OFF
+sw_item:NAVIGATION LIGHTS|FLASH
+sw_item:ROTOR BRAKE|RELEASED
+sw_item:THROTTLE LEVER|SLOWLY FORWARD
+sw_item:NC AND NR|43700 AND 380 RPM
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:WARNING PANEL|CLEAR
+sw_item:TEMPERATURES|WITHIN LIMITS
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:7 After Takeoff
+sw_item:AIRCRAFT|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:TORQUE METER|NOTE READING
+sw_item:NC AND T4|WITHIN LIMITS
+sw_item:WARNING PANEL|CLEAR
+sw_item:APPROACH|STARTED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:OAT|NOTE
+sw_item:TORQUE METER|TEMPERATURE AND BUG SET
+sw_item:RADIO ALTITUDE BUG|AS REQUIRED
+sw_item:FUEL|ADEQUATE
+sw_item:LANDING LIGHT|AS REQUIRED
+sw_item:STROBES|AS REQUIRED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:COLLECTIVE|FULLY DOWN, FRICTION:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|CENTERED
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:STROBES|UPPER RED, LOWER OFF
+sw_item:PBDI|STANDBY
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:NAVIGATION LIGHTS|FLASH
+sw_item:MAIN AI|CAGED
+sw_item:THROTTLE LEVER|FULLY AFT, GATED
+sw_item:NC|STABLE ABOUT 25500
+sw_item:STANDBY AI|CAGED
+sw_item:ROTOR BRAKE BELOW 170 NR|APPLY
+sw_item:STROBES|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:START SWITCH AFTER 1 MINUTE IDLE|OFF
+sw_item:BOOSTER PUMP|OFF
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_itemvoid:Engine stops after 5 to 20 seconds
+sw_item:RADIOS AND REMAINING SERVICES|OFF
+sw_item:ALTERNATOR|OFF
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY MASTER|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Limits:E Limits
+sw_itemvoid:NR governed 380, transient 359 to 391
+sw_itemvoid:NR power off 310 to 430, 415 below -15 C
+sw_itemvoid:Transmission torque max 102.5 pct
+sw_itemvoid:VL 168 KIAS at sea level, minus 4 KIAS per 1000 ft
+sw_itemvoid:Minimum speed in cloud 40 KIAS
+sw_itemvoid:Sideways and backwards 30 KIAS, 25 KIAS above 1800 kg
+sw_item:LIMITS|READ

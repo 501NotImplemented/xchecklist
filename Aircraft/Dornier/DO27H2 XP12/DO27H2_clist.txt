@@ -1,0 +1,125 @@
+# Dornier Do 27 - interactive checklist for Xchecklist
+# Source: Do-27 XP12 User Manual Issue 1 Rev 0 (Dornier_Do27_XP12_AFN), on-board Normal Checklist page 7 and operating text pages 8-13
+# Note: Written for the AFN model with the GO-480 engine; the DO27, H2 and Q folders are sibling models, their switches may differ
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: DO27H2.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FLIGHT CONTROL LOCKS|REMOVED
+sw_item:PARKING BRAKE|APPLIED AND LOCKED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|CHECK LEVER
+sw_item:TRIM|NEUTRAL MARK (TAKE-OFF)
+sw_item:FUEL SELECTOR|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MASTER SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:PRIMER IF ENGINE COLD|2-4 STROKES
+sw_item:STARTER SWITCH|ON
+sw_item:STARTER BUTTON|PRESS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:OIL PRESSURE|CHECK:sim/cockpit2/engine/indicators/oil_pressure_psi[0]:65|85
+sw_item:GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:VOLTMETER|CHECK
+sw_item:IDLE|1000 RPM
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:MAGNETOS LEFT|NOTE RPM DROP:sim/cockpit2/engine/actuators/ignition_key[0]:1
+sw_item:MAGNETOS RIGHT|NOTE RPM DROP:sim/cockpit2/engine/actuators/ignition_key[0]:2
+sw_item:MAGNETOS|BOTH:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:TEMPERATURES AND PRESSURES|GREEN ARCS
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FLAPS|15 DEG:(sim/cockpit2/controls/flap_handle_request_ratio:>=0.25)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.7)
+sw_item:COWLING FLAPS|FULLY OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:ALTIMETER|SET QNH
+sw_item:ATTITUDE INDICATOR|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLE|TAKEOFF POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:ROTATE|STOL 33-35, NORMAL 50 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=33
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:INITIAL CLIMB|STOL 50, NORMAL 55 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=50
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:FLAPS ABOVE 300 FT AGL|RETRACT SLOWLY:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CLIMB RPM|2750
+sw_item:BEST RATE OF CLIMB|75 KNOTS
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:FINAL APPROACH STOL|50 KNOTS
+sw_item:MIXTURE|RICH
+sw_item:PROPELLER PITCH|FULL FORWARD
+sw_item:COWLING FLAPS|AS REQUIRED
+sw_item:FLAPS|15 OR 35 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.25
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:THROTTLE|IDLE, STABILISE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:RADIOS AND ELECTRICAL LOADS|OFF
+sw_item:PROPELLER PITCH|FULL FORWARD
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:MAGNETOS|OFF AFTER PROP STOPS:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL SELECTOR|OFF
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Engine Failure Takeoff Run:E Engine Failure Takeoff Run
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|MAXIMUM, NO WHEEL LOCK
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:FUEL SELECTOR|OFF
+
+sw_checklist:Engine Failure After Takeoff:E Engine Failure After Takeoff
+sw_itemvoid:Do not turn back, land straight ahead
+sw_item:GLIDE SPEED|65 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:60|72
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:MAGNETOS|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FLAPS|FULL JUST BEFORE TOUCHDOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:DOORS|UNLOCK
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:GLIDE SPEED|70 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|77
+sw_item:LANDING AREA|SELECT
+sw_item:AUXILIARY FUEL PUMP|ON
+sw_item:FUEL SELECTOR|OPPOSITE TANK
+sw_item:MIXTURE|RICH
+sw_item:CARBURETOR HEAT|HOT:sim/cockpit2/engine/actuators/carb_heat_ratio[0]:>0.9
+sw_item:MAGNETOS|BOTH, THEN TRY L OR R
+sw_item:NO RESTART|CUT MIXTURE, MAGS, FUEL, BATTERY
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FUEL SELECTOR|OFF
+sw_item:MIXTURE|IDLE CUT-OFF
+sw_item:THROTTLE|FULLY OPEN:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:CABIN HEAT AND VENTILATION|CLOSED
+sw_item:DESCENT|SIDESLIP, LAND
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:RADIOS AND LIGHTS|OFF
+sw_item:CABIN VENTILATION|OPEN
+sw_item:IF POWER NEEDED|BATTERY ON, ONE LOAD AT A TIME
+
+sw_checklist:Low Oil Pressure:E Low Oil Pressure
+sw_item:POWER|MINIMUM TO REACH AIRFIELD
+sw_item:PROPELLER PITCH|NO ABRUPT CHANGES
+sw_item:LANDING|AS SOON AS POSSIBLE
+
+sw_checklist:Speeds:E Speeds
+sw_item:VNE 180, VNO 140, VA 105, VFE 80 KNOTS|READ
+sw_item:VSO 40, VS1 50, VX 60, VY 75 KNOTS|READ
+sw_item:CRUISE 105-125, BEST GLIDE 70 KNOTS|READ

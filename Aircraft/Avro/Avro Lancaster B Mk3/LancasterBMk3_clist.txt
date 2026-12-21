@@ -1,0 +1,122 @@
+# Avro Lancaster B Mk III - interactive checklist for Xchecklist
+# Source: Lancaster manual, Pilot's and Flight Engineer's Notes (based on AP 2062), pages 8-13; Lancaster I and III drills
+# Note: Speeds in mph IAS. Source covers Mk I, III and X
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: LancasterBMk3.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:MASTER FUEL COCKS|OFF
+sw_item:THROTTLES|1/2 IN OPEN
+sw_item:PROPELLERS|FULLY UP
+sw_item:SLOW RUNNING CUT-OUT|IDLE CUT-OFF
+sw_item:SUPERCHARGERS|M GEAR
+sw_item:AIR INTAKE|COLD
+sw_item:RADIATOR SHUTTERS|AUTO
+sw_item:FUEL SELECTORS|NO. 2 TANK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:MASTER FUEL COCK|ON
+sw_item:NO. 2 BOOSTER PUMPS|ON
+sw_item:IGNITION|ON
+sw_item:BOOSTER COIL|ON
+sw_item:STARTER|PRESS, MAX 20 SEC
+sw_item:ENGINES|ALL RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)&&(sim/flightmodel/engine/ENGN_running[3]:1)
+sw_item:BOOSTER COIL|OFF
+sw_item:THROTTLES|1200 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1100|1300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1100|1300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[2]:1100|1300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[3]:1100|1300)
+sw_item:WARM-UP|OIL 15 C, COOLANT 60 C
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:FLAPS|CHECK
+sw_item:RADIATOR SHUTTERS|OPEN
+sw_item:THROTTLES|1500 RPM, CHECK MAGNETOS
+sw_item:THROTTLES|+4 LB, SUPERCHARGER CHECK
+sw_item:PROPELLERS|EXERCISE DOWN TO 1800 RPM
+sw_item:THROTTLES|+9 LB, MAGNETO DROP MAX 100
+sw_item:THROTTLES|1200 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1000|1300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1000|1300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[2]:1000|1300)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[3]:1000|1300)
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_item:ALTIMETER|SET
+sw_item:VACUUM|4.5 IN
+sw_item:RADIATOR SHUTTERS|OPEN
+sw_item:BRAKE PRESSURE|250 TO 300 PSI
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:AUTOPILOT|CLUTCH IN, COCK SPIN:sim/cockpit2/autopilot/servos_on:0
+sw_item:PITOT HEAT|ON
+sw_item:ELEVATOR TRIM|SLIGHTLY FORWARD
+sw_item:RUDDER AND AILERON TRIM|NEUTRAL
+sw_item:PROPELLERS|FULLY UP
+sw_item:FUEL|CONTENTS, NO. 2 TANKS, COCKS ON
+sw_item:CROSSFEED|OFF
+sw_item:BOOSTER PUMPS|NO. 1 AND 2 ON
+sw_item:SUPERCHARGERS|M GEAR
+sw_item:AIR INTAKE|COLD
+sw_item:RADIATOR SHUTTERS|AUTO
+sw_item:FLAPS|15 TO 20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_itemvoid:Open to zero boost on the brakes, then release
+sw_item:THROTTLES|TAKEOFF BOOST:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:LIFT-OFF|95 MPH AT 50,000, 105 AT 60,000 LB:sim/flightmodel/failures/onground_any:0
+sw_item:SAFETY SPEED|130 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=113
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+sw_item:FLAPS|UP AT 500 FT OR ABOVE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:POWER|2850 RPM, +9 LB
+sw_item:SPEED|160 MPH, 175 COMFORTABLE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:130|160
+sw_item:BOOSTER PUMPS|OFF, ON AT ABOUT 17,000 FT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:AUTOPILOT|SPIN:sim/cockpit2/autopilot/servos_on:0
+sw_item:SUPERCHARGERS|M GEAR
+sw_item:AIR INTAKE|COLD
+sw_item:BRAKE PRESSURE|CHECK
+sw_item:SPEED|BELOW 200 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<173
+sw_item:FLAPS|20 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.2
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)
+sw_item:PROPELLERS|2850 RPM OR MORE
+sw_item:BOOSTER PUMPS|ON
+sw_item:FLAPS|DOWN ON FINAL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH|110 AT 45,000, 120 MPH AT 55,000 LB:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<112
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLES|CLIMB POWER:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:SPEED|140 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=118
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)
+sw_item:FLAPS|UP IN STAGES:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:RADIATOR SHUTTERS|OPEN
+sw_item:OUTER ENGINES|STOP
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:BOOSTER PUMPS|OFF
+sw_item:THROTTLES|800 RPM
+sw_item:SLOW RUNNING CUT-OUT|IDLE CUT-OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)&&(sim/flightmodel/engine/ENGN_running[3]:0)
+sw_item:IGNITION|OFF
+sw_item:MASTER FUEL COCKS|OFF
+sw_item:ELECTRICAL SWITCHES|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Dive limit 360 mph, gear and flaps 200 mph
+sw_itemvoid:Stall at 50,000 lb 110 clean, 92 mph gear and flaps
+sw_itemvoid:Glide approach 120 at 45,000, 130 mph at 55,000 lb
+sw_itemvoid:Merlin 38 takeoff limit +14 lb 3000 RPM
+sw_item:SPEEDS|READ

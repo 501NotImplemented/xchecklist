@@ -1,0 +1,202 @@
+# Boeing 737-400 (Flight Course) - interactive checklist for Xchecklist
+# Source: IXEG 737-300 Pilot Quick Reference Handbook (April 2016), normal and minimum procedures, pages 14-52
+# Note: From the 737-300 handbook (same 737 Classic family); climb and descent speeds are 737-300 values
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: B734PAX_XP12.acf
+
+sw_checklist:Cockpit Preparation:1 Cockpit Preparation
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ELECTRIC HYDRAULIC PUMPS|OFF
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:WXR RADAR|OFF
+sw_item:APU|START
+sw_item:APU GENERATORS|ON BUSSES
+sw_item:EMERGENCY EXIT LIGHTS|ARM
+sw_item:GALLEY POWER|ON
+sw_item:IRS MODE SELECTORS|NAV
+sw_item:FMC POSITION|ENTER
+sw_item:FUEL PUMPS|ON FOR TANKS WITH FUEL
+sw_item:YAW DAMPER|ON:sim/cockpit2/switches/yaw_damper_on:1
+sw_item:CABIN SIGNS|ON
+sw_item:WINDOW HEAT|ON
+sw_item:PITOT STATIC HEAT|OFF
+sw_item:ANTI-ICE|OFF
+sw_item:HYDRAULIC PUMPS|ON
+sw_item:CABIN CONTROL|SET, GRD
+sw_item:ENGINE START SWITCHES|OFF
+sw_item:ALTIMETERS|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:AUTO BRAKE|RTO
+sw_item:SPEEDBRAKE|DOWN DETENT:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_continue:Before Start
+
+sw_checklist:Before Start:2 Before Start
+sw_item:FMC ROUTE, PERF, N1 LIMIT, TAKEOFF PAGES|SET
+sw_item:MCP COURSE, HEADING, ALTITUDE|SET
+sw_item:FLIGHT DIRECTORS|ON
+sw_item:SPEED BUGS|V1, VR, V2, V2+15
+sw_item:RADIOS|SET
+sw_item:STABILIZER TRIM|TAKEOFF SETTING
+sw_item:DOOR ANNUNCIATOR LIGHTS|OUT
+sw_item:TRANSPONDER|CODE SET, AUTO
+sw_item:ANTI-COLLISION LIGHT|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_itemvoid:Release the parking brake for pushback
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:PACKS|OFF
+sw_item:APU BLEED|ON
+sw_item:DUCT PRESSURE|ABOVE 30 PSI
+sw_item:ISOLATION VALVE|OPEN
+sw_item:ENGINE 2 START SWITCH|GRD
+sw_item:ENGINE 2 START LEVER AT 25 PERCENT N2|IDLE
+sw_itemvoid:Minimum 20 percent N2; starter cuts out at 46 percent N2
+sw_item:ENGINE 2|STABILIZED:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 1 START SWITCH|GRD
+sw_item:ENGINE 1 START LEVER AT 25 PERCENT N2|IDLE
+sw_item:ENGINE 1|STABILIZED:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:ENGINE GENERATORS|ON
+sw_item:PITOT STATIC HEAT|ON
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_item:ENGINE BLEEDS|ON
+sw_item:APU BLEED|OFF
+sw_item:PACKS|AUTO
+sw_item:FLT/GRD SWITCH|FLT
+sw_item:ENGINE START SWITCHES|CONT
+sw_item:APU|OFF
+sw_item:RECALL|CHECK
+sw_item:FLAPS|TAKEOFF SETTING:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:PITCH CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|FULL TRAVEL:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|FULL TRAVEL:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI SPEED|15 KTS TURNS, 35 KTS STRAIGHT
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:FLAPS|GREEN LIGHT
+sw_item:TRIM|SET, ZERO, ZERO
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:STROBE LIGHTS|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:LANDING LIGHTS|ON
+sw_item:AUTOTHROTTLE|ARM
+sw_item:TCAS MODE SELECTOR|TA/RA
+sw_item:TERRAIN SWITCH|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:Set about 40 percent N1, then press TO/GA
+sw_itemvoid:At VR rotate 3 deg per second to 15-20 deg nose up
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Climb thrust at 1500 ft AGL
+sw_item:FLAPS|UP ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:LANDING GEAR LEVER|OFF
+sw_item:ENGINE START SWITCHES|OFF
+sw_itemvoid:250 KIAS below 10000 ft, then 290 KIAS to Mach 0.74
+sw_item:ALTIMETERS AT TRANSITION ALTITUDE|1013 / 29.92
+sw_item:PASSING FL100|CONFIRM
+sw_item:LANDING LIGHTS|OFF
+sw_item:FASTEN BELTS|AUTO
+sw_item:AUTO BRAKE|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:CABIN FLIGHT ALTITUDE|VERIFY
+sw_item:FMC CRUISE ALTITUDE|VERIFY
+sw_item:FUEL PANEL|CENTER PUMPS OFF WHEN DRY
+sw_item:FUEL BALANCE|CHECK
+sw_item:APPROACH BRIEFING|COMPLETE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_itemvoid:Mach 0.74, then 280 KIAS; 250 KIAS below FL100
+sw_itemvoid:Needed height is about 3.3 x distance (60 NM = FL200)
+sw_item:FASTEN BELTS|ON
+sw_item:CABIN CONTROL|SET
+sw_item:LANDING LIGHTS|ON
+sw_item:RECALL|CHECKED
+sw_item:AUTOBRAKE|SET
+sw_item:VREF|SET
+sw_item:ALTIMETERS|SET QNH:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:ENGINE START SWITCHES|CONT
+sw_item:SPEEDBRAKE|ARMED, GREEN LIGHT
+sw_item:LANDING GEAR AT 2000 FT AGL|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|30 OR 40, GREEN LIGHT:sim/cockpit2/controls/flap_handle_request_ratio:>=0.8
+sw_item:TARGET SPEED|VREF+5 TO VREF+20
+sw_item:AUTOPILOT BY 100 FT AGL|DISCONNECT
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_itemvoid:Cross the threshold at 50 ft, VREF+5, 700 fpm
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:SPEEDBRAKE|FULL UP
+sw_item:BRAKES OR AUTOBRAKE|MONITOR
+sw_item:REVERSERS|AS REQUIRED
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:REVERSERS|STOWED
+sw_item:SPEEDBRAKE|DOWN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF
+sw_item:TAXI LIGHT|ON:sim/cockpit2/switches/taxi_light_on:1
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PITOT STATIC HEAT|OFF
+sw_item:FLT/GRD SWITCH|GRD
+sw_item:ENGINE START SWITCHES|OFF
+sw_item:APU|AS REQUIRED
+sw_item:FLIGHT DIRECTORS|OFF
+sw_item:AUTO BRAKE|OFF
+sw_item:WXR MODE|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRICAL SUPPLY|APU OR GROUND POWER
+sw_itemvoid:Cool engines at idle thrust for 3 minutes
+sw_item:ENGINE START LEVERS|CUTOFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FASTEN BELTS|OFF
+sw_item:WINDOW HEAT|OFF
+sw_item:ANTI-ICE|OFF
+sw_item:ANTI-COLLISION LIGHT|OFF:sim/cockpit2/switches/beacon_on:0
+sw_item:TRANSPONDER|STANDBY
+sw_item:FUEL PUMPS|OFF
+sw_continue:Leaving Airplane
+
+sw_checklist:Leaving Airplane:15 Leaving Airplane
+sw_item:IRS MODE SELECTORS|OFF
+sw_item:GALLEY POWER|OFF
+sw_item:EMERGENCY EXIT LIGHTS|OFF
+sw_item:ELECTRIC HYDRAULIC PUMPS|OFF
+sw_item:PACKS|OFF
+sw_item:STABILIZER TRIM|0
+sw_item:RADAR|OFF
+sw_item:APU|OFF
+sw_itemvoid:Wait 20 seconds after APU shutdown
+sw_item:BATTERY SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_item:TO/GA|PUSH
+sw_item:PITCH|15 DEG NOSE UP
+sw_item:FLAPS|15
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:At 1500 ft AGL lower nose to 10 deg and accelerate
+sw_item:FLAPS|UP ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05

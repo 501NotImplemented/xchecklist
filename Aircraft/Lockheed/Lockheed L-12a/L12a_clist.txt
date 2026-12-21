@@ -1,0 +1,94 @@
+# Lockheed L-12A Electra Junior - interactive checklist for Xchecklist
+# Source: Lockheed_L12A_X-Plane_Manual.pdf, pages 2 and 12-14
+# Note: Speeds in mph as in the manual
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: L12a.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:DOORS|CLOSED
+sw_item:FUEL GAUGES|CHECK
+sw_item:COMPASS|CHECK
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:VACUUM PUMP|RIGHT ENGINE
+sw_item:TAIL WHEEL LOCK|OFF
+sw_item:BRAKES|LOCKED:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:CONTROL LOCK|OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:CARB HEAT|COLD:(sim/cockpit2/engine/actuators/carb_heat_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/carb_heat_ratio[1]:<0.05)
+sw_item:MIXTURES|RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLERS|LOW PITCH, HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:FUEL VALVE|BOTH ON
+sw_item:MASTER SWITCH|ON
+sw_item:IGNITION KNOB|IN
+sw_item:IGNITION|BOTH
+sw_item:PRIME|1 TO 5 STROKES
+sw_item:FUEL PUMP|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:THROTTLES|ONE INCH OPEN
+sw_item:FIRST ENGINE|START
+sw_item:SECOND ENGINE|START:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:IDLE|800 TO 1000 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:750|1050)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:750|1050)
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:TAIL WHEEL|UNLOCKED
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:MIXTURES|RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLERS|LOW PITCH:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:TRIM TABS|SET
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:BRAKES|HOLD
+sw_item:TAIL WHEEL LOCK|ON
+sw_item:THROTTLES|30 IN, CHECK IGNITION
+sw_item:CYLINDER HEADS|250 MINIMUM
+sw_item:OIL TEMPERATURE|40 C MINIMUM
+sw_item:OIL PRESSURE|CHECK
+sw_item:FUEL PRESSURE|3 LB MINIMUM
+sw_item:CARB TEMPERATURE|ABOUT 80 F
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLES|ABOUT 35 IN, MAX 36.5:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LIFT-OFF|ABOUT 80 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB POWER|30 IN, 2000 RPM
+sw_item:CLIMB SPEED|125 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:100|118
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:POWER|1900 RPM, 27 IN AT 8000 FT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:FUEL SELECTOR|FULLEST TANK
+sw_item:LANDING GEAR|DOWN, 140 TO 120 MPH:(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:PROPELLERS|LOW PITCH AFTER GEAR:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:CARB HEAT AND MIXTURE|SET
+sw_item:FLAPS|FIRST NOTCH AT 100 MPH:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:CIRCUIT|90 MPH, SECOND NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_item:FLAPS|FULL AT 80 MPH:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_itemvoid:Crosswind, use no more than 20 deg flaps
+sw_item:APPROACH|80 TO 85 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<80
+sw_item:TOUCHDOWN|ON RUNWAY:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TAIL WHEEL LOCK|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:PARK BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL PUMP|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:ENGINES|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:IGNITION|OFF
+sw_item:MASTER SWITCH|OFF
+sw_item:FUEL VALVE|OFF

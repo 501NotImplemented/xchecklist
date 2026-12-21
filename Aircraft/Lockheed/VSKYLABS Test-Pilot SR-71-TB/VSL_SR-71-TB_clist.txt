@@ -1,0 +1,280 @@
+# Lockheed SR-71 - interactive checklist for Xchecklist
+# Source: VSKYLABS-SR71A-Abbreviated Checklist.pdf pages N-1 to N-21; emergencies from VSKYLABS-SR71A-1-REMASTERED.pdf pages 3-4, 3-5, 3-31, 3-32
+# Note: Condensed; RSO, crew chief and ANS or INS details left out
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL_SR-71-TB.acf
+
+sw_checklist:Preflight Left and Center:1 Preflight Left and Center
+sw_item:AFT BYPASS|BOTH CLOSED
+sw_item:EGT TRIM|BOTH AUTO
+sw_item:THROTTLES|OFF
+sw_item:THROTTLE RESTART SWITCH|CYCLE, OFF
+sw_item:TEB COUNTERS|16
+sw_item:LANDING / TAXI LIGHTS|OFF:(sim/cockpit2/switches/landing_lights_on:0)&&(sim/cockpit2/switches/taxi_light_on:0)
+sw_item:DERICH|ARM
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:DRAG CHUTE|CHECKED, LIGHT OFF
+sw_item:SPIKE AND FORWARD BYPASS|CYCLE, AUTO
+sw_item:RESTARTS|BOTH OFF
+sw_item:SURFACE LIMITER|PULLED, LIGHT OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:TRIM POWER|ON
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_continue:Preflight Right
+
+sw_checklist:Preflight Right:2 Preflight Right
+sw_item:IGNITER PURGE|OFF
+sw_item:FORWARD TRANSFER|OFF
+sw_item:EMERGENCY FUEL SHUTOFF|FUEL ON
+sw_item:FUEL DUMP|OFF
+sw_item:BATTERY|BAT:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:INSTRUMENT INVERTER|NORM
+sw_item:SAS|OFF
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:IGV LOCKOUT|NORM
+sw_item:CANOPY SEAL|OFF
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:CG|WITHIN 0.5 PERCENT
+sw_item:OXYGEN 1 AND 2|ON
+sw_item:EXTERIOR LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:BRAKES|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FIRST ENGINE|START, USUALLY LEFT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:FLIGHT CONTROLS|CHECKED AFTER 2 MIN
+sw_item:SECOND ENGINE|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:TEB|15 FOR EACH ENGINE
+sw_item:GENERATORS|ON, LIGHTS OFF:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:BUS TIE LIGHT|OFF
+sw_item:FORWARD BYPASS|BOTH OPEN
+sw_item:SPIKES|ZERO INCHES AFT
+sw_item:BRAKES|CHECKED, ANTI-SKID ON
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:4 Before Taxi
+sw_item:IFF|STANDBY
+sw_item:FLIGHT INSTRUMENTS AND NAV|CHECKED
+sw_item:TRIM|ALL ZERO
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:DERICH|CHECKED AND REARMED
+sw_item:REFUEL AND CHUTE DOORS|CLOSED
+sw_item:CANOPY|CLOSED AND LOCKED
+sw_item:CANOPY SEAL|ON
+sw_item:LEFT AND RIGHT REFRIG|ON
+sw_item:CANOPY AND AIR SYSTEM LIGHTS|OFF
+sw_item:NOSEWHEEL STEERING|ENGAGED
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKING AND STEERING|CHECKED
+sw_item:TURN AND SLIP|CHECKED
+sw_item:SAS LIGHTS|CHECKED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:FLIGHT INSTRUMENTS|SET
+sw_item:ENGINE RUN|IGV LOCKOUT, EGT TRIM CHECKED
+sw_item:FLIGHT CONTROLS AND TRIM|CHECKED
+sw_item:FUEL SEQUENCING|CHECKED
+sw_item:CG|BELOW 22 PERCENT, 19 IDEAL
+sw_item:FORWARD TRANSFER|OFF
+sw_item:DERICH|ARM
+sw_item:OXYGEN 1 AND 2|ON
+sw_item:BRAKE SWITCHES|DRY / WET, ANTI-SKID ON
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:BATTERY|BAT:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:SAS|ENGAGE, LIGHTS OFF
+sw_item:TANK 4|PRESS ON
+sw_item:STEERING|ENGAGED
+sw_item:TAKEOFF DATA|REVIEWED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:Hold brakes, release at 6000 RPM
+sw_item:THROTTLES|ADVANCE, MIL CHECK:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.5
+sw_item:THROTTLES|AFTERBURNER, MAX THRUST:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_itemvoid:Start rotation at computed KIAS, 8-10 deg nose high
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:THROTTLES|CLIMB POWER
+sw_item:SURFACE LIMITER|IN, LIGHT OFF
+sw_item:EGT TRIM|AUTO
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:PUMP RELEASE|TANK 4 RELEASED, LIGHT OUT
+sw_item:AIRSPEED|CLIMB SCHEDULE
+sw_item:ALTIMETER|29.92 AT FL180
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Climb To Mach 3
+
+sw_checklist:Climb To Mach 3:9 Climb To Mach 3
+sw_item:THROTTLES|MIN AFTERBURNER
+sw_item:TRANSONIC ACCELERATION|MAX AFTERBURNER
+sw_item:INLET PARAMETERS|MONITOR AT MACH 1.7
+sw_item:AFT BYPASS|A
+sw_item:CG AND TRIM|MONITOR
+sw_item:IGV SWITCHES|LOCKOUT AT 150 C SHIFT
+sw_item:AFT BYPASS|B
+sw_item:EXTERIOR LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:IFF|MODE C OUT AT FL600
+sw_item:AFT BYPASS|A AT MACH 2.6
+sw_item:AFT BYPASS|SET AT MACH 3.0
+sw_item:AFT BYPASS|CLOSE AT MACH 3.5
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_item:IGV SWITCHES|LOCKOUT
+sw_item:INLETS|AUTO AND CLOSE
+sw_item:THROTTLES|EGT 720 C, TO MILITARY
+sw_item:AIRSPEED|365 KEAS, MIN 350
+sw_item:THROTTLES|6900 RPM AT MACH 2.5
+sw_item:FORWARD TRANSFER|ON BELOW MACH 1.7
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:EXTERIOR LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:INLET CONTROLS|CHECKED BELOW MACH 1.3
+sw_item:IGV SWITCHES|NORMAL
+sw_item:THROTTLES|MACH 0.9
+sw_item:FORWARD TRANSFER|OFF AT DESIRED CG
+sw_item:CROSSFEED|SET
+sw_continue:Approach
+
+sw_checklist:Approach:11 Approach
+sw_item:DISPLAY MODE|SET
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:CROSSFEED|OPEN
+sw_item:BRAKE SWITCHES|SET, ANTI-SKID ON
+sw_item:SURFACE LIMITER|PULLED BELOW MACH 0.5
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_on:1
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:12 Before Landing
+sw_item:APPROACH AND LANDING SPEED|COMPUTED
+sw_item:CG|17-22 PERCENT
+sw_item:SPEED FOR GEAR|MAX 300 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=300
+sw_item:GEAR|DOWN 5-10 MILES OUT:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:RIGHT REFRIG|OFF
+sw_item:ANNUNCIATOR PANEL|CHECKED
+sw_continue:Landing
+
+sw_checklist:Landing:13 Landing
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:CHUTE|DEPLOY
+sw_item:STEERING|ENGAGE
+sw_item:BRAKES|CHECKED
+sw_item:CHUTE|JETTISON ABOVE 55 KT
+sw_continue:After Landing
+
+sw_checklist:After Landing:14 After Landing
+sw_item:SAS|OFF
+sw_item:LANDING LIGHT|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:RIGHT REFRIG|ON
+sw_item:IFF|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:CROSSFEED|CLOSED
+sw_item:EGT TRIM|HOLD
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:15 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:NOSEWHEEL STEERING|DISENGAGE
+sw_item:CG|FORWARD OF 17 PERCENT
+sw_item:EXTERIOR LIGHTS|OFF:(sim/cockpit2/switches/navigation_lights_on:0)&&(sim/cockpit2/switches/strobe_lights_on:0)
+sw_item:CANOPY SEAL|OFF
+sw_item:CANOPY|OPEN
+sw_item:DERICH|OFF
+sw_item:GENERATOR EMERGENCY CHECK|COMPLETE
+sw_item:FIRST ENGINE THROTTLE|OFF
+sw_item:FLIGHT CONTROLS, BRAKES, STEERING|CHECKED
+sw_item:SECOND GENERATOR|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:SECOND ENGINE THROTTLE|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:INSTRUMENT INVERTER|OFF
+sw_item:RADIOS|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Go Around:E Go Around
+sw_itemvoid:Never after the drag chute control has been actuated
+sw_item:THROTTLES|MILITARY, MAX IF NECESSARY:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.5
+sw_item:GEAR|UP WITH POSITIVE CLIMB:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+
+sw_checklist:Air Refueling:E Air Refueling
+sw_item:CG|CHECKED
+sw_item:REFUEL SWITCH|AIR REFUEL, READY LIGHT ON
+sw_item:TANK 4|PRESS ON
+sw_item:FORWARD TRANSFER|OFF
+sw_itemvoid:After refueling
+sw_item:REFUEL SWITCH|OFF
+sw_item:CG|CHECKED
+sw_item:PUMP RELEASE|PRESS, TANKS NORMAL
+sw_item:CROSSFEED|CLOSED
+
+sw_checklist:Engine Fire Or Shutdown:E Engine Fire Or Shutdown
+sw_itemvoid:If subsonic skip the restart step
+sw_item:THROTTLE AFFECTED ENGINE|MILITARY OR IDLE
+sw_item:RESTART|ON
+sw_item:THROTTLE AFFECTED ENGINE|OFF
+sw_item:AFT BYPASS|OPEN
+sw_item:EMERGENCY FUEL SHUTOFF|FUEL OFF FOR FIRE
+
+sw_checklist:Airstart:E Airstart
+sw_itemvoid:If subsonic do only derich, crossfeed and throttle steps
+sw_item:RESTART AFFECTED SIDE|ON
+sw_item:AFT BYPASS|OPEN
+sw_item:DERICH|CHECK
+sw_item:CROSSFEED|OPEN
+sw_item:THROTTLE|OFF, THEN 1/3 TO 1/2 MIL
+sw_item:AFT BYPASS|SET AFTER ENGINE STARTS
+
+sw_checklist:Double Engine Flameout:E Double Engine Flameout
+sw_itemvoid:With both generator out lights on
+sw_item:ATTITUDE REFERENCE|INS
+sw_item:GENERATORS|BOTH EMERGENCY
+sw_item:TANK 4|PRESS ON
+sw_item:ENGINES|AIRSTART
+
+sw_checklist:Inlet Unstart:E Inlet Unstart
+sw_item:ANGLE OF ATTACK|WITHIN LIMIT
+sw_itemvoid:If the inlet does not clear or unstart recurs
+sw_item:RESTARTS|ON
+sw_item:AFT BYPASS|SET
+sw_item:EGT|CHECK
+sw_item:AIRSPEED|350 KEAS
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_item:IF GEAR DOWN AND CONDITIONS PERMIT|ABORT
+sw_item:IF ABLE TO HOLD ALTITUDE|THROTTLES MAX
+sw_item:GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:IF UNABLE TO HOLD ALTITUDE|EJECT
+
+sw_checklist:Abort:E Abort
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY
+sw_item:CHUTE|DEPLOY
+sw_item:IF TIRE FAILS, BRAKING ABNORMAL|ANTI-SKID OFF
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:RESTARTS|ON
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AFT BYPASS|CLOSE
+sw_item:AIRSPEED|350-400 KEAS
+sw_item:FUEL TANK PRESSURE|MONITOR
+sw_item:IGV SWITCHES|LOCKOUT
+sw_item:CG|FORWARD OF 22 PERCENT
+sw_item:PITOT HEAT|ON BELOW MACH 1.7:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:EXTERIOR LIGHTS|ON
+sw_item:INLETS AND IGV SWITCHES|NORMAL WHEN SUBSONIC
+sw_item:GEAR|DOWN ONLY SUBSONIC, MAX 300 KEAS
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Gear down max 300 KIAS
+sw_itemvoid:Pattern final 190, touchdown 170 KIAS
+sw_itemvoid:Descent 365 KEAS, min 350
+sw_itemvoid:Chute jettison above 55 kt
+sw_item:SPEEDS|READ

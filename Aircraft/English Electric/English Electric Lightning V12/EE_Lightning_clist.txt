@@ -1,0 +1,131 @@
+# English Electric Lightning (early mark) - interactive checklist for Xchecklist
+# Source: Lightning Pilot's Notes, development batch XA847-XG310, part 3 sections 112-134 (scottbouch.com/rtfm)
+# Note: Early mark notes. The add-on does not state its mark, so switches may differ
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: EE_Lightning.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:INSTRUMENT MASTER|ON
+sw_item:THROTTLES|HP COCKS CLOSED
+sw_item:LANDING GEAR|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:TRIMS|CHECK
+sw_item:CABIN AIR|ON
+sw_item:NAV LIGHTS|AS REQUIRED
+sw_item:INVERTER|NORMAL
+sw_item:FUEL SWITCHES|BOTH FORWARD
+sw_item:AUTOPILOT MASTER|SET
+sw_item:PARKING BRAKE|ON, 2000 PSI MINIMUM:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:ENGINE START MASTER|ON
+sw_item:BATTERY|FLIGHT:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION|ON
+sw_item:NO. 1 THROTTLE|IDLE
+sw_item:NO. 1 STARTER BUTTON|PRESS 2 SEC
+sw_item:NO. 1 ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:JET PIPE TEMPERATURE|MAX 700 C, IDLE 625 C
+sw_item:FIRE WARNING|OUT
+sw_item:OIL INDICATOR|BLACK ABOVE 45 PERCENT
+sw_item:HYDRAULICS 1 WARNING|OUT
+sw_item:FLAPS AND AIRBRAKES|TEST
+sw_item:NO. 2 ENGINE|START THE SAME WAY:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ALTERNATOR|ON LINE ABOVE 58 PERCENT
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:CANOPY|CLOSE:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:INSTRUMENTS|CHECK
+sw_item:BRAKE PRESSURE|3000 PSI
+sw_item:WARNINGS|OUT
+sw_item:CONTROLS|FREE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:TRIMS|CHECK
+sw_item:AIRBRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:FLAPS|CHECK
+sw_item:VHF, CABIN AIR, COMPASS|SET
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK:sim/flightmodel/position/groundspeed:>1
+sw_item:NO. 2 ENGINE|FAST IDLE
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:WINDSCREEN HEAT|ON
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRBRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:TRIMS|NEUTRAL, TAILPLANE TAKEOFF
+sw_item:AUTOSTABILISERS|ON
+sw_item:FUEL CONTENTS|CHECK, SWITCHES FORWARD
+sw_item:PITOT HEATER|ON
+sw_item:WARNINGS|OUT
+sw_item:OXYGEN|CHECK
+sw_item:CANOPY|LOCKED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:HYDRAULICS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLES|MAX COLD THRUST, JPT ABOVE 650:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:NOSE|RAISE AT 145 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=145
+sw_item:UNSTICK|160 TO 165 KT:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP BELOW 250 KT, BEST 220:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:BRAKES|APPLY
+sw_item:GEAR LIGHTS|OUT
+sw_item:CLIMB SPEED|450 KT OR M0.90:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=400
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_itemvoid:Fuel in the circuit normally 500/500 lb or more
+sw_item:BRAKE PRESSURE|3000 PSI
+sw_item:AIRBRAKES|OUT
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_continue:Landing
+
+sw_checklist:Landing:8 Landing
+sw_itemvoid:Approach angle no more than 3 deg
+sw_item:FINAL TURN|ABOUT 190 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<200
+sw_item:FINAL|170 KT MINIMUM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<180
+sw_item:BOUNDARY|ABOUT 165 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<170
+sw_item:TOUCHDOWN|155 TO 145 KT:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLES|SLOW IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:NOSE WHEEL|LOWER FIRMLY
+sw_item:BRAKE PARACHUTE|STREAM
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLES|OPEN SMOOTHLY:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP FROM 180 KT:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=180)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+
+sw_checklist:Flapless Landing:E Flapless Landing
+sw_item:APPROACH|185 KT, FLATTER:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:178|195
+sw_item:TOUCHDOWN|165 KT:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKE PARACHUTE|STREAM
+
+sw_checklist:After Landing:9 After Landing
+sw_item:BRAKE PARACHUTE|JETTISON AT LOW SPEED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRBRAKES|IN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:NO. 2 ENGINE|FAST IDLE
+sw_item:NO. 1 ENGINE|STOP:sim/flightmodel/engine/ENGN_running[0]:0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:NO. 2 THROTTLE|HP COCK CLOSED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMP SWITCHES|OFF
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRICAL SWITCHES|OFF
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Below 130 kt, throttles idle, parachute, brakes
+sw_itemvoid:Above 130 kt, continue the takeoff
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:HP COCK FAILED ENGINE|CLOSED
+sw_item:FUEL SWITCHES|TO GOOD ENGINE
+sw_item:SPEED|140 KT MINIMUM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=140

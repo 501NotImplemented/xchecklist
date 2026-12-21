@@ -1,0 +1,132 @@
+# Westland Sea King - interactive checklist for Xchecklist
+# Source: Virtavia Sea King for X-Plane checklist (Sea King Checklist.pdf), pages 1-3
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Sea_King.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:HATCHES AND DOORS|SECURE
+sw_item:CONTROLS|FULL AND FREE
+sw_item:ALL SWITCHES|OFF
+sw_item:EXTERNAL POWER|ON IF AVAILABLE
+sw_item:APU|START IF NO EXTERNAL POWER
+sw_item:ANTI-ICE SWITCHES|AS REQUIRED
+sw_item:ANTI-COLLISION AND POSITION LIGHTS|AS REQUIRED
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:IGNITION 1 AND 2|NORM
+sw_item:FIRE EXTINGUISHER HANDLES|UP
+sw_item:EMERGENCY FUEL CUTOFF LEVERS|OPEN
+sw_item:ENGINE CONTROL LEVERS|SHUT-OFF
+sw_item:ROTOR BRAKE|ON:sim/cockpit2/switches/rotor_brake:1
+sw_item:FUEL QUANTITY GAUGE TEST|PRESS
+sw_item:FUEL QUANTITY GAUGES|CHECK
+sw_item:FUEL BOOST PUMPS|OFF
+sw_item:FIREWALL FUEL VALVES|ON
+sw_item:FUEL CROSS-FEED|OFF
+sw_item:FIRE WARNING LIGHTS|TEST
+sw_item:ALTIMETERS|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADIOS|AS REQUIRED
+sw_item:TAIL WHEEL LOCK|AS REQUIRED
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:WARNING LIGHT PANELS|TEST
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:NO.1 ENGINE CONTROL LEVER|GROUND IDLE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:NO.1 N1, EGT AND OIL PRESSURE|CHECK
+sw_item:NO.2 ENGINE CONTROL LEVER|GROUND IDLE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:NO.2 N1, EGT AND OIL PRESSURE|CHECK
+sw_continue:Rotor Engagement
+
+sw_checklist:Rotor Engagement:3 Rotor Engagement
+sw_item:ROTOR BRAKE|OFF:sim/cockpit2/switches/rotor_brake:0
+sw_item:NO.1 ENGINE CONTROL LEVER|100 PERCENT
+sw_item:GENERATOR 1|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:NO.2 ENGINE CONTROL LEVER|100 PERCENT
+sw_item:GENERATOR 2|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:EXTERNAL POWER|OFF
+sw_item:APU|OFF
+sw_item:FLIGHT INSTRUMENTS|CHECK
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAIL WHEEL|UNLOCK
+sw_item:WARNING PANEL LIGHTS|OFF
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:FUEL BOOST PUMPS|AS REQUIRED
+sw_item:ENGINE POWER LEVELS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:5 Before Landing
+sw_item:ENGINE CONTROL LEVERS|100 PERCENT
+sw_item:BRAKES|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:LANDING GEAR|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FUEL QUANTITY|CHECK
+sw_item:FUEL BOOST PUMPS|AS REQUIRED
+sw_item:HATCHES AND HARNESSES|SECURE
+sw_item:ENGINE TEMPERATURES AND PRESSURES|CHECK
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:6 Shutdown
+sw_item:HEATER SWITCHES|OFF
+sw_item:TAIL WHEEL|LOCKED
+sw_item:PARKING BRAKE|AS REQUIRED
+sw_item:ENGINE CONTROL LEVERS|GROUND IDLE
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:ENGINE CONTROL LEVERS|SHUT OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ROTOR BRAKE|ON BELOW 45 PERCENT NR:sim/cockpit2/switches/rotor_brake:1
+sw_item:FIREWALL FUEL VALVES|OFF
+sw_item:ALL OTHER SWITCHES|OFF
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Climb-out not possible
+sw_item:ROTOR SPEED|MIN 100 PERCENT NR
+sw_item:AIRSPEED|INCREASE AS NECESSARY
+sw_item:CYCLIC AND COLLECTIVE|SLOW AND CUSHION LANDING
+sw_itemvoid:Climb-out continued
+sw_item:COLLECTIVE|REDUCE TO MAINTAIN ROTOR RPM
+sw_item:NOSE|ABOUT 5 DEG DOWN TO GAIN SPEED
+sw_item:AT VTOSS 57 KT|LEVEL ATTITUDE:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:CLIMB|TAKEOFF POWER TO CLEAR OBSTACLES
+sw_item:SPEED|VY 67 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=66
+sw_item:POWER|MAX CONTINUOUS OEI 102.3 PERCENT
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:ROTOR SPEED|MIN 100 PERCENT NR
+sw_item:GOOD ENGINE CONTROL LEVER|100 PERCENT
+sw_item:AIRSPEED|ABOUT 70 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|76
+sw_item:RESTART|ATTEMPT IF FEASIBLE
+sw_item:IF NO RESTART|SHUT DOWN FAILED ENGINE
+sw_item:LAND|NEAREST SITE
+
+sw_checklist:Engine Restart In Flight:E Engine Restart In Flight
+sw_item:ENGINE CONTROL LEVER|SHUT OFF
+sw_item:IGNITION SWITCH|NORM
+sw_item:FIREWALL FUEL VALVE|ON
+sw_item:FUEL BOOST PUMPS|ON
+sw_item:EMERGENCY FUEL SHUT-OFF LEVER|OPEN
+sw_item:ENGINE CONTROL LEVER|GROUND IDLE
+sw_item:ENGINE INSTRUMENTS|MONITOR
+sw_item:ENGINE CONTROL LEVER|100 PERCENT
+
+sw_checklist:Engine Shutdown In Flight:E Engine Shutdown In Flight
+sw_item:ENGINE CONTROL LEVER|SHUT OFF
+sw_item:FIRE EXTINGUISHER HANDLE|CLOSED
+sw_item:FUEL CROSS-FEED|AS REQUIRED
+sw_item:BOOST PUMPS AFFECTED ENGINE|OFF
+sw_item:FIREWALL FUEL VALVE|OFF
+sw_item:FIRE WARNING LIGHTS|MONITOR
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:FIRE EXTINGUISHER HANDLE|PULL
+sw_item:AIRSPEED|ABOUT 70 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:65|76
+sw_item:BOOST PUMPS AFFECTED ENGINE|OFF
+sw_item:LAND|NEAREST SITE
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:NO.2 GENERATOR|OFF:sim/cockpit2/electrical/generator_on[1]:0
+sw_item:NO.1 GENERATOR IF FIRE PERSISTS|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY IF FIRE PERSISTS|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:PORTABLE FIRE EXTINGUISHER|USE
+sw_item:LAND|NEAREST SITE

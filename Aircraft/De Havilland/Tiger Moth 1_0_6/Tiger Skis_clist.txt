@@ -1,0 +1,121 @@
+# De Havilland DH.82A Tiger Moth - interactive checklist for Xchecklist
+# Source: RAAF Publication 416, Pilot's Notes for Tiger Moth Aircraft (February 1944), pages 10-21, in the Documents folder
+# Note: Seaplane and ski versions use the same engine and speeds; chocks apply to the wheel versions
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Tiger Skis.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CHOCKS|IN FRONT OF WHEELS
+sw_item:TAIL TRIM LEVER|FULLY TAIL HEAVY
+sw_item:MAGNETO SWITCHES|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:FUEL COCK|ON:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:CARBURETTOR IF ENGINE COLD|FLOOD
+sw_item:THROTTLE|NEARLY CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<=0.15
+sw_item:STICK|FULLY BACK
+sw_item:IMPULSE MAGNETO, FRONT KNOB|ON
+sw_item:AIRSCREW|SWING UNTIL ENGINE FIRES:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:SECOND MAGNETO, REAR KNOB|ON:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_continue:Warm-Up
+
+sw_checklist:Warm-Up:3 Warm-Up
+sw_item:ENGINE|900-1000 RPM FOR 4 MINUTES:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:850|1050
+sw_item:MIXTURE|FULLY RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ALTIMETER|SET TO ZERO
+sw_itemvoid:As in the source, height above the airfield
+sw_item:OIL PRESSURE AT 1000 RPM|35 PSI
+sw_item:SLOTS|CHECK LEVER, LOCK
+sw_item:MAGNETO SWITCHES|BOTH ON:sim/cockpit2/engine/actuators/ignition_key[0]:3
+sw_item:FUEL GAUGE|SUFFICIENT
+sw_item:FLYING CONTROLS|FREE AND CORRECT
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:STICK|RIGHT BACK
+sw_item:THROTTLE|1600 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1550|1650
+sw_item:MAGNETOS|TEST, MAX DROP 100 RPM
+sw_item:THROTTLE|FULLY OPEN, 1825 RPM MINIMUM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:>=1825
+sw_item:OIL PRESSURE|40-45 PSI
+sw_item:THROTTLE|SLOW RUNNING, 550-600 RPM:sim/cockpit2/engine/indicators/engine_speed_rpm[0]:<=650
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ELEVATOR TRIM|NEUTRAL
+sw_item:MIXTURE|FULLY RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL COCK|FULLY ON, CONTENTS SUFFICIENT:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:SLOTS|UNLOCKED
+sw_item:ENGINE|CLEAR AT 900 RPM, TEST MAGNETOS
+sw_item:OIL PRESSURE|35 PSI
+sw_item:FLYING CONTROLS|FREE
+sw_item:TAIL SKID|STRAIGHTEN INTO WIND
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:AIRBORNE|CHECK:sim/flightmodel/failures/onground_any:0
+sw_item:INITIAL CLIMB|60 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:AT 200-300 FT|THROTTLE BACK TO 2050 RPM
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:CLIMB SPEED|58 KNOTS
+sw_item:CLIMB POWER|2050 RPM
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_item:CRUISE POWER|1950 RPM
+sw_item:CRUISE SPEED|65-70 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:62|75
+sw_item:MIXTURE|NOT USED BELOW 5000 FT
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_item:ENGINE|1100-1200 RPM
+sw_item:SPEED|58 KNOTS
+sw_item:GLIDING TURNS|UP TO 60 KNOTS
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:10 Before Landing
+sw_item:FUEL|SUFFICIENT FOR ANOTHER CIRCUIT
+sw_item:MIXTURE|FULLY RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:SLOTS|UNLOCKED
+sw_item:APPROACH SPEED|58 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:54|64
+sw_continue:Landing
+
+sw_checklist:Landing:11 Landing
+sw_item:PRECAUTIONARY FINAL|48 KNOTS FROM 250 FT
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:INITIAL CLIMB|60 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:AT 200-300 FT|2050 RPM, 58 KNOTS
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:TAIL TRIM LEVER|FULLY TAIL HEAVY
+sw_item:THROTTLE|900-1000 RPM
+sw_item:STICK|FULLY BACK
+sw_item:MAGNETO SWITCHES|OFF:sim/cockpit2/engine/actuators/ignition_key[0]:0
+sw_item:THROTTLE|OPEN UNTIL PROP STOPS:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL COCK|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+
+sw_checklist:Aerobatics:E Aerobatics
+sw_item:MIXTURE|FULLY RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:FUEL CONTENTS|CHECK
+sw_item:SLOTS|LOCKED
+sw_item:LOOP 100, STALL TURN 78 KNOTS|READ
+sw_item:SLOW ROLL 95, BARREL ROLL 100 KNOTS|READ
+
+sw_checklist:Speeds:E Speeds
+sw_item:MAXIMUM DIVE|156 KNOTS, 2200 RPM
+sw_item:STALL ENGINE OFF|35 KNOTS
+sw_item:STALL ENGINE ON|25 KNOTS
+sw_item:STEEP TURNS|MINIMUM 60 KNOTS, 2100 RPM
+sw_item:SPEEDS|READ

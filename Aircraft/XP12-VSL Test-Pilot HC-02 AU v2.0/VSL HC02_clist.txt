@@ -1,0 +1,108 @@
+# HC-02 Helicopter - interactive checklist for Xchecklist
+# Source: VSKYLABS HC-02 POH.pdf (aircraft folder), section 4 normal procedures
+# Note: The autorotation page is the practice procedure; the checklist has no emergency section
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL HC02.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:COLLECTIVE, CYCLIC, PEDALS|FULL TRAVEL FREE
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|NEUTRAL, FRICTION ON
+sw_item:THROTTLE|MINIMUM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:PEDALS|CENTERED
+sw_item:AREA|CLEAR
+sw_item:BATTERY MAIN SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:LOW FUEL LIGHT|OFF
+sw_item:CLUTCH SWITCH AND LIGHT|OFF
+sw_item:CHIP LIGHT|OFF
+sw_item:COOLING FAN SAFETY SWITCHES|CHECK WARNING LIGHTS
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL VALVE|ON
+sw_item:STROBE LIGHT|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:START POWER SWITCH|ON
+sw_item:LANE SWITCHES A AND B|ON
+sw_item:FUEL PUMPS MAIN AND AUX|ON
+sw_item:AREA|CLEAR
+sw_item:STARTER|OPERATE, THEN RELEASE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE|STABLE AT 2600 RPM
+sw_item:CLUTCH SWITCH|ON, LIGHT ON
+sw_item:ENGINE OIL PRESSURE|MIN 2.0 BAR
+sw_item:ALTERNATOR|OPERATING AFTER 8 SECONDS
+sw_item:ENGINE AND ROTOR NEEDLES|OVERLAP
+sw_item:CLUTCH LIGHT|OFF
+sw_item:AVIONICS|SET
+sw_item:WARNING LIGHTS|CHECK
+sw_continue:Run-up
+
+sw_checklist:Run-up:3 Run-up
+sw_item:THROTTLE|2500 RPM AFTER 2 MIN
+sw_item:LANE A|OFF, MAX DROP 250 RPM, ON
+sw_item:LANE B|OFF, MAX DROP 250 RPM, ON
+sw_item:FUEL PUMPS MAIN AND AUX|RESET, ENGINE NORMAL
+sw_item:THROTTLE|4000 RPM
+sw_item:THROTTLE|SHUT ABRUPTLY, NEEDLES SPLIT
+sw_item:ROTOR|550 RPM, 100 PERCENT
+sw_item:LOW RPM HORN|CHECK BELOW 96 PERCENT
+sw_item:THROTTLE|IDLE, COLLECTIVE FULL DOWN
+sw_item:WARNING LIGHTS|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FUEL QUANTITY|CHECK
+sw_item:WATER TEMPERATURE|MIN 60 C
+sw_item:ENGINE OIL TEMPERATURE|MIN 50 C
+sw_item:ENGINE OIL PRESSURE|MIN 2.0 BAR
+sw_item:WARNING AND CAUTION LIGHTS|OFF
+sw_item:GOVERNOR|ON
+sw_item:THROTTLE|SET 100 PERCENT
+sw_item:ROTOR AND ENGINE RPM|100 PERCENT
+sw_item:DOORS|LATCHED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:LIFT TO HOVER|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:ACCELERATION|ABOUT 5 IN MP ABOVE HOVER
+sw_item:NOSE|LOWER, ACCELERATE TO CLIMB
+sw_itemvoid:If RPM drops below 100 percent lower the collective
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:ENGINE RPM|GREEN, 5400-5600
+sw_item:MANIFOLD PRESSURE|SET WITH COLLECTIVE
+sw_item:TRIM|AS NECESSARY
+sw_item:GAGES AND WARNING LIGHTS|GREEN AND OUT
+sw_itemvoid:Significant turbulence 50-60 KIAS
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:7 Approach and Landing
+sw_item:DESCENT|LOWER COLLECTIVE, NOT FORWARD CYCLIC
+sw_item:APPROACH SPEED|50 KT INITIAL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:40|56
+sw_item:SINK RATE|BELOW 300 FPM BEFORE 30 KIAS:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<30)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>-300)
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:TWIST GRIP|MINIMUM:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE COOLING|MIN 30 SECONDS
+sw_item:HEATING|OFF
+sw_item:COM AND NAV|OFF
+sw_item:LANE SWITCHES|OFF:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:ANTI-COLLISION LIGHT|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:MASTER SWITCH|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Practice Autorotation:E Practice Autorotation
+sw_item:COLLECTIVE|DOWN STOP:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:THROTTLE|REDUCE, NEEDLES SPLIT
+sw_item:ROTOR RPM|WITHIN LIMITS WITH COLLECTIVE
+sw_item:AIRSPEED|40-65 KIAS
+sw_item:FLARE|ABOUT 40 FT AGL
+sw_item:LEVEL, RAISE COLLECTIVE|ABOUT 8 FT AGL
+sw_item:THROTTLE|ADD TO KEEP RPM GREEN

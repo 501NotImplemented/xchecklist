@@ -1,0 +1,99 @@
+# MiG-29SMT - interactive checklist for Xchecklist
+# Source: Eagle Dynamics DCS MiG-29 Fulcrum early access manual, normal procedures
+# Note: Simulator document for the sibling MiG-29A, shutdown is not covered
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: MiG-29-TRC.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY AND GROUND SUPPLY|ON
+sw_item:VOLTAGE|ABOUT 28 V
+sw_item:ELECTRICAL POWER PANEL|ALL ON
+sw_item:NAVIGATION, GYROS, AIRCRAFT SYSTEMS|ON
+sw_item:HEADING|ALIGN AFTER 30 TO 40 SEC
+sw_item:LAMPS|TEST
+sw_item:MASTER CAUTION|RESET
+sw_item:ALTIMETER|SET
+sw_item:RADIO ALTIMETER|BUG 200 FT, TEST
+sw_item:HYDRAULIC PRESSURE|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:OXYGEN|OPEN, MIX
+sw_item:BRAKE PRESSURE|CHECK
+sw_item:RADIO|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:CANOPY|CLOSED, LIGHT OUT:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:START MODE SWITCH|START BOTH
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:GROUND START BUTTON|PRESS
+sw_item:RPM AND HYDRAULIC PRESSURE|RISING
+sw_item:EGT|WITHIN LIMITS
+sw_item:ENGINES|IDLE 58 TO 72 PCT:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_item:GROUND POWER|DISCONNECT
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:TRIMS|CHECK, THEN NEUTRAL
+sw_item:FLIGHT CONTROL SYSTEM|ON, WAIT FOR SELF-TEST
+sw_item:PITOT HEAT|ON
+sw_item:VOICE WARNING|TEST
+sw_item:ADF|CHECK
+sw_item:FLAPS|CHECK, THEN UP
+sw_item:INTAKE RAMPS|CHECK AT 80 TO 90 PCT RPM
+sw_item:WARNING MESSAGES|CLEAR
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:ENGINE SPEED|72 TO 75 PCT
+sw_item:TURNS|SLOW, USE NOSE WHEEL STEERING
+sw_item:NAVIGATION AND HSI|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>=0.4
+sw_item:ATTITUDE, HEADING, ALTIMETER|CHECK
+sw_item:TAKEOFF-LANDING LAMP|LIT
+sw_item:TRIMS|NEUTRAL
+sw_item:CLOCK|START
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|HOLD, THROTTLES MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_itemvoid:EGT in limits, rpm difference max 4 pct
+sw_item:ROTATE|125-135 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=125
+sw_item:PITCH|8 TO 10 DEG
+sw_item:LIFT OFF|140-150 KT:sim/flightmodel/failures/onground_any:0
+sw_item:AT 32 TO 50 FT|GEAR UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AT 350 FT|FLAPS UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AT 270 KT|ENGINES 83 TO 85 PCT
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:7 Landing
+sw_item:AIRSPEED|REDUCE FOR GEAR
+sw_item:DOWNWIND|GEAR DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|DOWN BEFORE BASE:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FLARE|AT 20 TO 30 FT
+sw_item:TOUCHDOWN|ABOUT 140 KT, 11 DEG AOA:sim/flightmodel/failures/onground_any:1
+sw_itemvoid:Max 13 deg AOA, add 5 to 10 kt if heavy
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:DRAG CHUTE|DEPLOY
+sw_item:BRAKES|BELOW 115 KT
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):8 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:ROTATE 125-135 KT|READ
+sw_item:LIFT OFF 140-150 KT|READ
+sw_item:CLIMB OUT 270 KT|READ
+sw_item:TOUCHDOWN 140 KT|READ

@@ -1,0 +1,92 @@
+# Grumman F-14D Tomcat - interactive checklist for Xchecklist
+# Source: X-Plane F-14 Pilot's Operating Manual (Laminar), Checklists, pages 75-94
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-14D.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:REQUEST GROUND SERVICE|REQUEST
+sw_item:GPU|ON
+sw_item:BLEED AIR|ON
+sw_item:MFD1 POWER|ON
+sw_item:MFD1 MENU|VDI
+sw_item:MFD2 POWER|ON
+sw_item:FUEL PUMPS|ON
+sw_item:LEFT GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:RIGHT GENERATOR|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLES|ADVANCE FROM OFF TO IDLE
+sw_item:LEFT ENGINE|CRANK
+sw_item:LEFT EXHAUST GAS TEMPERATURE|MONITOR
+sw_item:CRANK SWITCH|WAIT, AUTO RETURN TO NEUTRAL
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT ENGINE|CRANK
+sw_item:RIGHT EXHAUST GAS TEMPERATURE|MONITOR
+sw_item:CRANK SWITCH|WAIT, AUTO RETURN TO NEUTRAL
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:WING SWEEP GUARD|UP
+sw_item:WING SWEEP LEVER|OV (FULL REARWARD)
+sw_item:ANTI-SKID|OFF
+sw_item:NOSEWHEEL STEERING|ON
+sw_item:FLAPS|50 PERCENT:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:WING SWEEP GUARD|UP
+sw_item:WING SWEEP LEVER|20 DEG (FULL FORWARD)
+sw_item:WING SWEEP GUARD|DOWN
+sw_item:ANTI-SKID|BOTH
+sw_item:PITCH TRIM|2 DEG POSITIVE
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLES|ADVANCE UNTIL 95 PCT RPM:(sim/cockpit2/engine/indicators/N2_percent[0]:>=94)&&(sim/cockpit2/engine/indicators/N2_percent[1]:>=94)
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:NOSEWHEEL STEERING AT 100 KIAS|OFF:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=100
+sw_item:ROTATE|150 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=150
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:6 After Takeoff
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:WING SWEEP|AUTO ON
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:7 Before Landing
+sw_item:MFD1 MENU|VDI
+sw_item:SPEEDBRAKES|ARM
+sw_item:WING SWEEP|AUTO
+sw_item:AIRSPEED|250 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=250
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:AIRSPEED|220 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=220
+sw_item:FLAPS|EXTEND FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_continue:After Landing
+
+sw_checklist:After Landing:8 After Landing
+sw_item:NOSEWHEEL STEERING AT 100 KIAS|ON
+sw_item:BRAKES|AS REQUIRED
+sw_item:WING SWEEP|AUTO OFF
+sw_item:WING SWEEP GUARD|UP
+sw_item:WING SWEEP LEVER|OV (FULL REARWARD)
+sw_item:SPEEDBRAKES|OFF
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:9 Shutdown
+sw_item:FUEL PUMPS|OFF
+sw_item:MFD1 POWER|OFF
+sw_item:MFD2 POWER|OFF
+sw_item:THROTTLES|LIFT AND MOVE REARWARD TO OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:LEFT GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:RIGHT GENERATOR|OFF:sim/cockpit2/electrical/generator_on[1]:0
+sw_item:EXTERNAL LIGHTS|OFF

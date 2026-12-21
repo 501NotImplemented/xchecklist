@@ -1,0 +1,78 @@
+# Mitsubishi A6M2 Zero - interactive checklist for Xchecklist
+# Source: Zero manual supplied with the aircraft p 11, plus wartime USAAF flight test report of a captured Zero
+# Note: Takeoff, approach and stall speeds come from the USAAF report, in mph indicated
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: A6M21 bomber.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Engine Start:1 Engine Start
+sw_item:CANOPY|CLOSED
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:FUEL PUMP|ON:sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0
+sw_item:FUEL QUANTITY|CHECK
+sw_item:COWL FLAPS|HALF OPEN
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:THROTTLE|OPEN 1/2 INCH
+sw_item:PROPELLER AREA|CLEAR
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:MAGNETO|BOTH
+sw_item:PRIME|AS REQUIRED
+sw_item:FUEL SELECTOR|RIGHT:sim/cockpit2/fuel/fuel_tank_selector:3
+sw_item:STARTER BUTTON|PRESS
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:IDLE|ABOUT 500 RPM FOR 2 MIN
+sw_item:OIL TEMPERATURE|56 TO 60 C
+sw_item:OIL PRESSURE|CHECK
+sw_continue:Taxi
+
+sw_checklist:Taxi:2 Taxi
+sw_item:COWL FLAPS|FULL OPEN:sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAXI SPEED|SLOW
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:BRAKES|HOLD ON RUNWAY:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:FLAPS|40 DEG
+sw_item:TAIL WHEEL|LOCK
+sw_item:FUEL SELECTOR|BOTH:sim/cockpit2/fuel/fuel_tank_selector:4
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:THROTTLE|FULL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:LIFT OFF|75 MPH (65 KT):sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP, LEVER TO NEUTRAL:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FUEL PUMP|OFF:sim/cockpit2/engine/actuators/fuel_pump_on[0]:0
+sw_item:CLIMB SPEED|80-85 MPH (70-74 KT)
+sw_item:CRUISE ALTITUDE|REACHED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:5 Landing
+sw_item:AIRSPEED|80-85 MPH (70-74 KT)
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_itemvoid:The horn sounds if throttled back with gear up
+sw_item:FLAPS|DOWN:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:BRAKES|AVOID DURING THE RUN
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):6 Shutdown (generic)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MIXTURE|CUTOFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ENGINE|STOPPED:sim/flightmodel/engine/ENGN_running[0]:0
+sw_item:FUEL PUMPS|OFF
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Speeds:E Speeds
+sw_item:STALL CLEAN 56 KT, GEAR AND FLAPS 50 KT|READ
+sw_item:LIFT OFF 65 KT|READ
+sw_item:CLIMB 70-74 KT|READ
+sw_item:APPROACH 70-74 KT|READ

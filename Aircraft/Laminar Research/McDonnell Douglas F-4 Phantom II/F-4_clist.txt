@@ -1,0 +1,174 @@
+# McDonnell Douglas F-4 Phantom II (Laminar) - interactive checklist for Xchecklist
+# Source: NATOPS Flight Manual F-4J, NAVAIR 01-245FDD-1, pages 3-9 to 3-28 and 5-24 to 5-29, vmfa251.org
+# Note: F-4J manual, close sibling of the modelled US Navy F-4; items for systems not simulated are to be read only
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-4.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:GENERATOR SWITCHES|OFF
+sw_item:FLAP SWITCH|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:STAB AUG SWITCHES|OFF
+sw_item:ENGINE ANTI-ICE|NORMAL
+sw_item:THROTTLES|OFF
+sw_item:SPEED BRAKE|NEUTRAL
+sw_item:ENGINE MASTER SWITCHES|OFF
+sw_item:DRAG CHUTE HANDLE|DOWN AND SECURE
+sw_item:GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:MISSILE AND BOMB SWITCHES|OFF OR SAFE
+sw_item:ARRESTING HOOK|UP
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:BLEED AIR|NORM
+sw_item:RUDDER|CHECK MOVEMENT
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:EXTERNAL POWER AND AIR|CONNECTED
+sw_item:ENGINE MASTER SWITCHES|ON
+sw_item:ENGINE START SWITCH|RIGHT
+sw_item:RIGHT IGNITION AT 10 PERCENT RPM|DEPRESS
+sw_item:RIGHT THROTTLE|HALF WAY UP, THEN IDLE
+sw_item:IGNITION AT LIGHT-OFF|RELEASE
+sw_item:START SWITCH AT 45 PERCENT RPM|NEUTRAL
+sw_item:EGT, FUEL FLOW|WITHIN LIMITS
+sw_item:OIL PRESSURE|12 PSI MINIMUM AT IDLE
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:RIGHT GENERATOR|ON:sim/cockpit2/electrical/generator_on[1]:1
+sw_item:LEFT ENGINE|START THE SAME WAY
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:LEFT GENERATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:EXTERNAL POWER AND AIR|DISCONNECT
+sw_item:BUS TIE OPEN LIGHT|OUT
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:BOOST PUMP PRESSURES|NORMAL
+sw_item:ANTI-COLLISION LIGHT|ON
+sw_item:EXTERNAL LIGHTS|AS REQUIRED
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:NOSE GEAR STEERING|ENGAGE
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_itemvoid:Turns at 12 to 13 knots, as wide as practicable
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:ENGINES, ONE AT A TIME|RUN UP, INSTRUMENTS NORMAL
+sw_item:INLET RAMPS|FULLY RETRACTED
+sw_item:PNEUMATIC PRESSURE|2680-3270 PSI
+sw_item:ANTI-SKID|ON, LIGHT OUT
+sw_item:STAB AUGS|ON
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:COMPASS|SYNC
+sw_item:PITCH CONTROL|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:WINGS|LOCKED
+sw_item:TRIM|SET
+sw_item:FLAPS|1/2:sim/cockpit2/controls/flap_handle_request_ratio:>=0.3
+sw_item:HOOK|UP
+sw_item:WARNING LIGHTS|OUT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLES|MIL, OR MAX IF DESIRED:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_itemvoid:Stick slightly aft until 120 knots, rotate to 10-12 degrees
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:AIRSPEED|200 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=200
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AIRSPEED|250 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=250
+sw_item:AFTERBURNER|OFF
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:EXTERNAL TRANSFER|AS DESIRED
+sw_item:COMPASS|SLAVED, SYNC
+sw_itemvoid:MIL climb 350 knots until cruise Mach
+sw_itemvoid:MAX climb 20-25 degrees nose up to Mach 0.9
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:ENGINE ANTI-ICE|AS DESIRED
+sw_item:RADAR ALTIMETER BELOW 5000 FT|SET AND CHECK
+sw_item:DEFOG|DEFOG
+sw_item:PITOT HEAT|ON:sim/cockpit2/ice/ice_pitot_heat_on_pilot:1
+sw_item:COMPASS|SYNC
+sw_item:MISSILE POWER|OFF
+sw_item:ALTIMETER|SET
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_item:SPEED BRAKES AT THE BREAK|AS REQUIRED
+sw_item:AIRSPEED|BELOW 250 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|EXTENDED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.5
+sw_item:ARMAMENT|OFF OR SAFE
+sw_item:ANTI-SKID|ON
+sw_item:AIRSPEED ON DOWNWIND|150 KNOTS
+sw_itemvoid:On-speed AOA on final, about 700 fpm
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:DRAG CHUTE|DEPLOY AS REQUIRED
+sw_item:BRAKES|APPLY
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:FLAPS CLEAR OF RUNWAY|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:ANTI-SKID|OFF
+sw_item:SPEED BRAKES|IN
+sw_item:STAB AUG|OFF
+sw_item:RADAR ALTIMETER|OFF
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:IFF|OFF
+sw_item:DRAG CHUTE|RELEASE
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_itemvoid:Idle the engines for 3 to 5 minutes
+sw_item:RIGHT THROTTLE|OFF
+sw_item:RIGHT ENGINE MASTER|OFF
+sw_item:RIGHT GENERATOR|OFF:sim/cockpit2/electrical/generator_on[1]:0
+sw_item:LEFT THROTTLE|OFF
+sw_item:LEFT ENGINE MASTER|OFF
+sw_item:LEFT GENERATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:ALL SWITCHES|OFF
+
+sw_checklist:Waveoff:E Waveoff
+sw_item:THROTTLES|MIL OR MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:SINK RATE|STOPPED:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>=0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS AT SAFE SPEED AND ALTITUDE|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Failure During Takeoff:E Engine Failure During Takeoff
+sw_item:BOTH ENGINES|MAX AFTERBURNER
+sw_item:EXTERNAL STORES|JETTISON IF NECESSARY
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:FAILED ENGINE|SHUT DOWN
+sw_item:LAND|AS SOON AS PRACTICABLE
+
+sw_checklist:Airstart:E Airstart
+sw_item:ENGINE MASTER SWITCH|CHECK ON
+sw_item:IGNITION BUTTON|DEPRESS
+sw_item:THROTTLE|IDLE
+sw_item:EGT AND RPM|MONITOR
+sw_itemvoid:Throttle off if there is no light-off within 30 seconds
+
+sw_checklist:Double Engine Failure:E Double Engine Failure
+sw_item:RAM AIR TURBINE|EXTEND
+sw_item:EITHER THROTTLE|OFF
+sw_item:OTHER ENGINE|AIRSTART
+sw_item:NO START WITHIN 30 SECONDS|THROTTLE OFF
+sw_item:REMAINING ENGINE|ATTEMPT AIRSTART
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:THROTTLE, BAD ENGINE|IDLE
+sw_item:WARNING LIGHT OUT|CHECK FIRE DETECTION
+sw_item:LIGHT ON OR FIRE CONFIRMED|THROTTLE OFF
+sw_item:ENGINE MASTER SWITCH|OFF
+sw_item:FIRE PERSISTS|EJECT
+sw_item:FIRE CEASES|LAND AS SOON AS PRACTICABLE

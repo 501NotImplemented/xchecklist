@@ -1,0 +1,87 @@
+# AgustaWestland AW139 (X-Rotors v5) - interactive checklist for Xchecklist
+# Source: X-Rotors AW139 guide v5.01 (PDF in the aircraft folder), checklist and technical data pages
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: AW139.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Start-up:1 Start-up
+sw_item:GENERATORS 1 AND 2|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:MASTER BATTERY|ON
+sw_item:MAIN AND AUX BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:EXTERNAL POWER|ON IF AVAILABLE
+sw_item:POSITION LIGHTS|ON:sim/cockpit2/switches/navigation_lights_on:1
+sw_item:ANTI-COLLISION LIGHTS|ON:sim/cockpit2/switches/beacon_on:1
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL PUMP 2|ON
+sw_item:FUEL MASTER 2|ON
+sw_item:ENGINE 2 IGNITER|IDLE
+sw_item:NF AND NR 2|50 PCT
+sw_item:ENGINE 2 IGNITER|FLT
+sw_item:ENGINE 2|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:FUEL PUMP 1|ON
+sw_item:FUEL MASTER 1|ON
+sw_item:ENGINE 1 IGNITER|IDLE
+sw_item:NF AND NR 1|50 PCT
+sw_item:ENGINE 1 IGNITER|FLT
+sw_item:ENGINE 1|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_continue:Taxi
+
+sw_checklist:Taxi:2 Taxi
+sw_itemvoid:Max ground speed 20 KT
+sw_item:EXTERNAL POWER|OFF
+sw_item:STEERING LIGHT|ON
+sw_item:FORCE TRIM|ON
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:NOSE WHEEL|UNLOCK
+sw_item:COLLECTIVE|GENTLY UP
+sw_item:CYCLIC|GENTLY FORWARD
+sw_item:POWER INDEX|ABOUT 75 PCT
+sw_item:TAXI|COMPLETED
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:NOSE WHEEL|LOCK
+sw_item:STROBE LIGHT|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:LANDING LIGHT|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_itemvoid:Rotor speed 102 pct allowed up to 90 KT
+sw_item:CYCLIC|CENTERED
+sw_item:COLLECTIVE|GENTLY UP, ABOUT 85 PCT
+sw_item:HOVER|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_continue:Before Landing (generic)
+
+sw_checklist:Before Landing (generic):5 Before Landing (generic)
+sw_item:SPEED|BELOW VLE 150 KT:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<150
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:APPROACH SPEED|SET
+sw_continue:Landing (generic)
+
+sw_checklist:Landing (generic):6 Landing (generic)
+sw_item:APPROACH to HOVER|CONTROLLED
+sw_item:TOUCHDOWN|ON GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Power-off
+
+sw_checklist:Power-off:7 Power-off
+sw_item:PARKING BRAKE|ON:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:NOSE WHEEL|LOCK
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|CENTERED
+sw_item:ENGINE 1 IGNITER|OFF AND PRESSED
+sw_item:ENGINE 2 IGNITER|OFF AND PRESSED
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:EXTERNAL POWER|ON IF AVAILABLE
+sw_item:STROBE LIGHT|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:ROTOR BRAKE BELOW 40 PCT NR|ON:sim/cockpit2/switches/rotor_brake:1
+sw_itemvoid:Battery drains when engines are off without external power
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:VNE 167 KT
+sw_itemvoid:Maximum cruise with flight director 155 KT
+sw_itemvoid:VLO landing gear operating 150 KT
+sw_item:SPEEDS|READ

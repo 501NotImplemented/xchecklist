@@ -1,0 +1,150 @@
+# Robinson R44 Raven II - interactive checklist for Xchecklist
+# Source: Robinson R44 II Pilot's Operating Handbook, sections 3 and 4 (robinsonstrapistorprod.blob.core.windows.net r44ii_poh_full_book)
+# Note: Real R44 II handbook; the POH in the aircraft folder has no checklist
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL R44.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL SHUTOFF VALVE|ON:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:CYCLIC, COLLECTIVE, PEDALS|FULL TRAVEL FREE
+sw_item:THROTTLE|FULL TRAVEL FREE
+sw_item:COLLECTIVE|FULL DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:CYCLIC|NEUTRAL, FRICTION ON
+sw_item:PEDALS|NEUTRAL
+sw_item:ROTOR BRAKE|DISENGAGED:sim/cockpit2/switches/rotor_brake:0
+sw_item:LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_on:0
+sw_item:CLUTCH|DISENGAGED
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:HYD AND GOVERNOR SWITCHES|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:STROBE|ON:sim/cockpit2/switches/strobe_lights_on:1
+sw_item:AREA|CLEAR
+sw_item:MIXTURE|RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:IGNITION|PRIME, THEN BOTH
+sw_item:MIXTURE|OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:STARTER|ENGAGE UNTIL ENGINE FIRES
+sw_item:MIXTURE|FULL RICH:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:STARTER LIGHT|OUT
+sw_continue:Rotor Engagement
+
+sw_checklist:Rotor Engagement:3 Rotor Engagement
+sw_item:ENGINE RPM|50-60 PERCENT
+sw_item:CLUTCH SWITCH|ENGAGED
+sw_item:BLADES|TURNING WITHIN 5 SECONDS
+sw_item:ALTERNATOR|ON:sim/cockpit2/electrical/generator_on[0]:1
+sw_item:OIL PRESSURE|25 PSI WITHIN 30 SECONDS
+sw_item:AVIONICS|ON
+sw_item:CLUTCH LIGHT|OUT
+sw_item:WARM UP|60-70 PERCENT RPM
+sw_item:ENGINE GAGES|GREEN
+sw_continue:Run-up
+
+sw_checklist:Run-up:4 Run-up
+sw_item:MAG DROP AT 75 PERCENT|MAX 7 PERCENT
+sw_item:SPRAG CLUTCH|NEEDLES SPLIT
+sw_item:DOORS|CLOSED AND LATCHED:(sim/cockpit2/switches/door_open[0]:0)&&(sim/cockpit2/switches/door_open[1]:0)
+sw_item:LIMIT MAP CHART|CHECK
+sw_item:CYCLIC AND COLLECTIVE FRICTION|OFF
+sw_item:HYDRAULICS|CHECK
+sw_item:GOVERNOR|ON, RPM 101-102 PERCENT
+sw_item:WARNING LIGHTS|OUT
+sw_item:LOW RPM HORN AND LIGHT|CHECK AT 97 PERCENT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:LIFT TO HOVER|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|60 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=57
+sw_item:GAGES|GREEN
+sw_itemvoid:Accelerate along the height-velocity profile
+sw_itemvoid:Max 2 in MAP above IGE hover power
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:RPM|GREEN ARC
+sw_item:MANIFOLD PRESSURE|SET WITH COLLECTIVE
+sw_item:AIRSPEED|MAX 110 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=110
+sw_item:MIXTURE|FULL RICH IN FLIGHT:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:GAGES AND WARNING LIGHTS|GREEN AND OUT
+sw_itemvoid:Significant turbulence 60-70 KIAS
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Approach and Landing
+
+sw_checklist:Approach and Landing:7 Approach and Landing
+sw_item:DESCENT|LOWER COLLECTIVE, NOT FORWARD CYCLIC
+sw_item:APPROACH SPEED|60 KIAS INITIAL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:50|65
+sw_item:SINK RATE|BELOW 300 FPM BEFORE 30 KIAS:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<30)&&(sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>-300)
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:COLLECTIVE|FULL DOWN:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:8 Shutdown
+sw_item:COLLECTIVE|DOWN, FRICTION ON:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:RPM|60-70 PERCENT
+sw_item:CYCLIC AND PEDALS|NEUTRAL, FRICTION ON
+sw_item:THROTTLE|CLOSED AFTER CHT DROP:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:CLUTCH SWITCH|DISENGAGE
+sw_item:MIXTURE|OFF AFTER 30 SECONDS:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:ROTOR BRAKE|APPLY AFTER 30 SECONDS:sim/cockpit2/switches/rotor_brake:1
+sw_item:CLUTCH LIGHT|OUT
+sw_item:AVIONICS|OFF
+sw_item:ALTERNATOR|OFF:sim/cockpit2/electrical/generator_on[0]:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:IGNITION|OFF
+
+sw_checklist:Power Failure Above 500 Ft:E Power Failure Above 500 Ft
+sw_item:COLLECTIVE|DOWN IMMEDIATELY:sim/cockpit2/engine/actuators/prop_ratio_all:<0.05
+sw_item:GLIDE SPEED|ABOUT 70 KIAS
+sw_item:ROTOR RPM|97-108 PERCENT
+sw_item:LANDING SPOT|SELECT, INTO WIND
+sw_item:RESTART|IF TIME PERMITS
+sw_item:UNNECESSARY SWITCHES, FUEL VALVE|OFF
+sw_item:FLARE|ABOUT 40 FT AGL
+sw_item:LEVEL, RAISE COLLECTIVE|ABOUT 8 FT AGL
+
+sw_checklist:Air Restart:E Air Restart
+sw_itemvoid:Not recommended below 2000 ft AGL
+sw_item:MIXTURE|OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:THROTTLE|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:STARTER|ENGAGE
+sw_item:MIXTURE|SLOWLY RICH WHILE CRANKING:sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95
+sw_item:ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+
+sw_checklist:Loss Of Tail Rotor Thrust:E Loss Of Tail Rotor Thrust
+sw_item:IN FORWARD FLIGHT|AUTOROTATE IMMEDIATELY
+sw_item:AIRSPEED|AT LEAST 70 KIAS
+sw_item:LANDING SITE|SELECT
+sw_item:THROTTLE|OFF, AUTOROTATION LANDING
+sw_itemvoid:In hover roll throttle off, cushion with collective
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:AUTOROTATION|ENTER
+sw_item:CABIN HEAT|OFF
+sw_item:CABIN VENT|ON
+sw_item:LANDING|NORMAL IF ENGINE RUNS
+sw_item:MIXTURE|OFF AFTER LANDING:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL VALVE|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ROTOR BRAKE|APPLY:sim/cockpit2/switches/rotor_brake:1
+
+sw_checklist:Electrical Fire In Flight:E Electrical Fire In Flight
+sw_item:BATTERY AND ALTERNATOR|OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/electrical/generator_on[0]:0)
+sw_itemvoid:Governor and low RPM warning are then inoperative
+sw_item:CABIN VENTS|OPEN
+sw_item:LAND|IMMEDIATELY
+sw_item:MIXTURE|OFF:sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05
+sw_item:FUEL VALVE|OFF:sim/cockpit2/fuel/fuel_tank_selector:0
+sw_item:ROTOR BRAKE|APPLY:sim/cockpit2/switches/rotor_brake:1
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Takeoff, climb and approach 60 KIAS, VY 55 KIAS
+sw_itemvoid:Max range 100, max cruise 110 KIAS
+sw_itemvoid:Autorotation 60-70 KIAS
+sw_itemvoid:Max glide distance 90 KIAS, min sink 55 KIAS, 90 percent RPM
+sw_item:SPEEDS|READ

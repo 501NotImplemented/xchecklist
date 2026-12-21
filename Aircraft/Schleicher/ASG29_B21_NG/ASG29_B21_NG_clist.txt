@@ -1,0 +1,66 @@
+# Schleicher ASG 29 - interactive checklist for Xchecklist
+# Source: ASG 29 pilot's manual by B21 and its panel checklists, supplied with the aircraft
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: ASG29_B21_NG.acf
+
+sw_checklist:Before Launch:1 Before Launch
+sw_item:FLAPS|4/A OR 5T
+sw_item:TRIM|FORWARD
+sw_item:WATER BALLAST|MAX 25 PCT FOR WINCH LAUNCH
+sw_item:AIRBRAKES|CLOSED, LAMP GREEN:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:CANOPY|CLOSED
+sw_item:WIND|AHEAD
+sw_item:ALTIMETER|SET QFE OR QNH
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Aerotow
+
+sw_checklist:Aerotow:2 Aerotow
+sw_item:WINGS|LEVEL
+sw_item:HOLD|JUST ABOVE THE RUNWAY:sim/flightmodel/failures/onground_any:0
+sw_item:WHEEL|UP WHEN ESTABLISHED:sim/flightmodel2/gear/deploy_ratio[0]:<0.01
+sw_item:TOW CABLE|RELEASE AT HEIGHT
+sw_continue:Soaring
+
+sw_checklist:Soaring:3 Soaring
+sw_item:THERMAL|FLAPS 5T OR 6T, BANK 30 TO 45 DEG
+sw_item:THERMAL SPEED DRY|49-54 KT
+sw_item:THERMAL SPEED FULL BALLAST|54-59 KT
+sw_item:CRUISE|FLAPS BY SPEED TO FLY
+sw_itemvoid:Dry 3 to 2 at 72 kt, 2 to 1 at 95 kt
+sw_itemvoid:At 600 kg 3 to 2 at 86 kt, 2 to 1 at 106 kt
+sw_item:CIRCUIT|JOIN
+sw_continue:Landing
+
+sw_checklist:Landing:4 Landing
+sw_item:WATER BALLAST|ZERO, TAKES 4 MIN
+sw_item:WHEEL|DOWN:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+sw_item:FLAPS|4/A OR 5T ON DOWNWIND
+sw_item:TRIM|FORWARD
+sw_item:AIRSPEED|59 KT + HALF THE WIND
+sw_item:FLAPS|L ON BASE OR FINAL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:AIRBRAKES|ABOUT 50 PCT
+sw_item:TOUCHDOWN|ABOUT 40 KT:sim/flightmodel/failures/onground_any:1
+sw_item:STICK|BACK
+sw_item:WHEEL BRAKE|FULL AIRBRAKE LEVER
+
+sw_checklist:Rope Break:E Rope Break
+sw_item:NOSE|DOWN
+sw_item:AIRSPEED|54 KT OR MORE
+sw_item:LAND|AHEAD OR TURN BACK
+
+sw_checklist:Landing Out:E Landing Out
+sw_item:FIELD|CHOOSE BY 1000 FT
+sw_item:WATER BALLAST|DUMP
+sw_item:WHEEL|DOWN:sim/flightmodel2/gear/deploy_ratio[0]:>0.99
+
+sw_checklist:Spin:E Spin
+sw_item:RUDDER|OPPOSITE TO ROTATION
+sw_item:STICK|FORWARD
+sw_item:WHEN ROTATION STOPS|CENTRALISE
+sw_item:DIVE|PULL OUT
+
+sw_checklist:Speeds:E Speeds
+sw_item:TOUCHDOWN 40 KT|READ
+sw_item:APPROACH 59 KT + HALF THE WIND|READ
+sw_item:ROUGH AIR MAX 108 KT|READ
+sw_item:VNE 145 KT|READ

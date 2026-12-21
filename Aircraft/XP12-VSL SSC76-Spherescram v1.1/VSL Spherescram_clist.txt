@@ -1,0 +1,61 @@
+# SKYSCENDERS 76 Spherescram - interactive checklist for Xchecklist
+# Source: VSKYLABS SKYSCENDERS 76 POH.pdf (aircraft folder), Spherescram section
+# Note: Tail-sitting launch from a flat site; lands on its belly on a runway or water
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: VSL Spherescram.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Cold and Dark Start:1 Cold and Dark Start
+sw_item:APU SWITCH|ENGAGE, WAIT FOR POWER-UP
+sw_item:AVIONICS|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_item:AUTOMATIC CHECK-UP|COMPLETED
+sw_item:LEFT ENGINE STARTER|HOLD 3 SECONDS:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:RIGHT ENGINE STARTER|HOLD 3 SECONDS:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:LIGHTS|AS DESIRED
+sw_continue:Before Launch
+
+sw_checklist:Before Launch:2 Before Launch
+sw_item:VEHICLE|STABLE ON ITS TAIL
+sw_item:READY FOR LAUNCH|CONFIRM
+sw_continue:Launch
+
+sw_checklist:Launch:3 Launch
+sw_item:THROTTLE|100 PERCENT:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.95
+sw_item:LIFTOFF|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LAUNCH PADS|RETRACTED, BEEP STOPS
+sw_item:CLIMB|GENTLY TO 45 DEG, UP TO 30000 FT
+sw_continue:Acceleration and Boost
+
+sw_checklist:Acceleration and Boost:4 Acceleration and Boost
+sw_item:LEVEL FLIGHT|AT 30000 FT
+sw_item:ACCELERATE|MACH 1.4
+sw_item:CLIMB|15-20 DEG, KEEP ABOVE MACH 1.3
+sw_item:ROCKET BOOSTER|AUTOMATIC ABOVE 55000 FT
+sw_item:CLIMB|25 DEG UNTIL BOOSTER SHUTOFF
+sw_itemvoid:Booster needs Mach 1.3 and 55000 ft, else return to base
+sw_continue:Suborbital Flight
+
+sw_checklist:Suborbital Flight:5 Suborbital Flight
+sw_item:TRAJECTORY|STABLE PARABOLA, ZERO AOA
+sw_itemvoid:RCS works automatically above about 100000 ft
+sw_item:ON DESCENT|LOW POSITIVE AOA
+sw_item:BELOW 100000 FT|GENTLE PULL-UP TO MACH 2.0
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Landing
+
+sw_checklist:Landing:6 Landing
+sw_item:SPEED AND ALTITUDE|MANAGE WITH ATTITUDE
+sw_item:THROTTLE|ZERO DEPLOYS PADS AS AIR BRAKES
+sw_item:LAUNCH PADS|AUTO RETRACTED AT LOW ALTITUDE
+sw_item:TOUCHDOWN|ON BELLY, RUNWAY OR WATER:sim/flightmodel/failures/onground_any:1
+sw_continue:Shutdown (generic)
+
+sw_checklist:Shutdown (generic):7 Shutdown (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:AVIONICS|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:ENGINES 1 - 2|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:FUEL PUMPS|OFF
+sw_item:NAV LIGHTS|OFF:sim/cockpit2/switches/navigation_lights_on:0
+

@@ -1,0 +1,147 @@
+# Northrop T-38A Talon - interactive checklist for Xchecklist
+# Source: T.O. 1T-38A-1 Flight Manual, 1 Jul 1978 (usaf-sig.org), pages 2-5 to 2-14 and Section III
+# Note: Speeds for 1000 lb fuel or less, add 1 kt per 100 lb above
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: T38.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:CABIN PRESSURE AND TEMPERATURE|AUTO
+sw_item:PITOT HEAT|OFF
+sw_item:ENGINE ANTI-ICE|OFF
+sw_item:BOOST PUMPS|ON
+sw_item:CROSSFEED|OFF
+sw_item:GENERATORS|ON
+sw_item:IFF|STANDBY
+sw_item:WARNING LIGHTS|TEST
+sw_item:BEACON|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:RIGHT START BUTTON|PRESS
+sw_item:RIGHT THROTTLE|IDLE AT 14 PERCENT MINIMUM
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:INSTRUMENTS AND HYDRAULICS|CHECK
+sw_item:LEFT START BUTTON|PRESS
+sw_item:LEFT THROTTLE|IDLE AT 14 PERCENT MINIMUM
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:INSTRUMENTS AND HYDRAULICS|CHECK
+sw_item:BATTERY|ON
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:PITOT HEAT|CHECK
+sw_item:YAW DAMPER|ON
+sw_item:TAKEOFF TRIM|SET
+sw_item:CONTROLS|FREE:((sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9))&&((sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9))
+sw_item:SPEED BRAKE|CLOSED
+sw_item:FLAPS|60, FULL, THEN 60 PERCENT:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:COMM AND NAV|SET
+sw_item:ALTIMETER|SET
+sw_item:BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:BATTERY|ON
+sw_item:ENGINE ANTI-ICE|AS REQUIRED
+sw_item:CONTROLS|CHECK
+sw_item:TAKEOFF TRIM|SET
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_continue:Line Up
+
+sw_checklist:Line Up:5 Line Up
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:IFF|SET
+sw_item:NOSE WHEEL STEERING|DISENGAGE
+sw_item:THROTTLES|MIL
+sw_item:CAUTION LIGHTS|OUT
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:HYDRAULICS|CHECK
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:BRAKES|RELEASE:sim/flightmodel/position/groundspeed:>1
+sw_item:THROTTLES|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:STICK BACK|135 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=135
+sw_item:NOSE WHEEL OFF|145 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=145
+sw_item:LIFT-OFF|160 KIAS AT 12,500 LB:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP, LIGHT OUT BELOW 240 KIAS:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_item:OXYGEN|CHECK
+sw_item:CABIN PRESSURE|CHECK
+sw_item:FUEL|CHECK
+sw_item:ALTIMETER|SET
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:CANOPY DEFOG|AS REQUIRED
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:ALTIMETER|SET
+sw_item:FUEL BALANCE|CHECK
+sw_item:CROSSFEED|OFF
+sw_item:LIGHTS|AS REQUIRED
+sw_continue:Landing
+
+sw_checklist:Landing:9 Landing
+sw_itemvoid:Initial pattern 300 KIAS
+sw_item:SPEED|BELOW 240 KIAS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<240
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:HYDRAULICS|CHECK
+sw_item:FLAPS|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:FINAL TURN|175 KIAS PLUS FUEL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<190
+sw_item:FINAL|155 KIAS PLUS FUEL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<168
+sw_item:TOUCHDOWN|130 KIAS PLUS FUEL:sim/flightmodel/failures/onground_any:1
+sw_continue:After Landing
+
+sw_checklist:Go Around:E Go Around
+sw_item:THROTTLES|MIL:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.8
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:After Landing:10 After Landing
+sw_item:PITOT HEAT|OFF
+sw_item:TAKEOFF TRIM|SET
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPEED BRAKE|OPEN
+sw_item:TACAN AND IFF|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:THROTTLES|70 PERCENT OR LESS FOR 1 MIN
+sw_item:POSITION LIGHTS|OFF
+sw_item:BEACON|OFF
+sw_item:THROTTLES|OFF:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SWITCHES|OFF
+sw_item:BATTERY|OFF
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Below decision speed, throttles idle and brake
+sw_item:THROTTLES|MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.9
+sw_item:SPEED|SETOS PLUS 10 KT
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|UP AT 190 KIAS MINIMUM:(sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=190)&&(sim/cockpit2/controls/flap_handle_request_ratio:<0.05)
+
+sw_checklist:Engine Fire In Flight:E Engine Fire In Flight
+sw_item:THROTTLE AFFECTED ENGINE|IDLE
+sw_item:THROTTLE AFFECTED ENGINE|OFF IF LIGHT STAYS ON
+sw_itemvoid:Fire confirmed, eject
+
+sw_checklist:Electrical Fire:E Electrical Fire
+sw_item:BATTERY AND GENERATORS|OFF
+sw_item:ELECTRICAL EQUIPMENT|OFF
+sw_item:BATTERY AND GENERATORS|ON AS NECESSARY
+
+sw_checklist:Gear Alternate Extension:E Gear Alternate Extension
+sw_item:SPEED|240 KIAS OR LESS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=240
+sw_item:GEAR DOOR SWITCH|OPEN
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:ALTERNATE RELEASE HANDLE|PULL ABOUT 10 IN
+sw_item:GEAR|CHECK DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+
+sw_checklist:Maximum Glide:E Maximum Glide
+sw_itemvoid:Both engines windmilling, clean, no fuel
+sw_item:GLIDE|230 KIAS PLUS 1 KT PER 100 LB FUEL:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:225|250

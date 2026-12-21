@@ -1,0 +1,171 @@
+# McDonnell Douglas F/A-18C Hornet - interactive checklist for Xchecklist
+# Source: NATOPS A1-F18AC-NFM-000 (15 September 2008), chapters 7, 15-18, vmfa251.org/pdffiles/F18-ABCD-000.pdf
+# Note: Land-based procedures; APU switch positions follow the README of the model
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: F-18DGF.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:BATTERY SWITCH|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:GENERATOR SWITCHES|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:THROTTLES|OFF
+sw_item:FIRE WARNING TEST A|PERFORM
+sw_item:FIRE WARNING TEST B|PERFORM
+sw_item:WARNING AND CAUTION LIGHTS|TEST
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:APU SWITCH|ON, READY LIGHT WITHIN 30 SECONDS
+sw_item:ENGINE CRANK SWITCH|RIGHT
+sw_item:RIGHT THROTTLE AT 15 PERCENT RPM|IDLE
+sw_itemvoid:Maximum EGT during start 815 C
+sw_item:RIGHT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:DISPLAYS, HUD, UFC, RADAR ALTIMETER|ON
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_itemvoid:Idle N2 61-72, EGT 190-590 C, oil pressure 45-110 psi
+sw_item:BLEED AIR KNOB|CYCLE THRU OFF TO NORM
+sw_item:ENGINE CRANK SWITCH|LEFT
+sw_item:LEFT THROTTLE AT 15 PERCENT RPM|IDLE
+sw_item:LEFT ENGINE|RUNNING:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE CRANK SWITCH|CHECK OFF
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_continue:Before Taxi
+
+sw_checklist:Before Taxi:3 Before Taxi
+sw_item:INS KNOB|GND OR IFA
+sw_item:RADAR|OPR
+sw_item:WING FOLD|SPREAD AND LOCKED
+sw_item:FCS RESET BUTTON|PUSH
+sw_item:T/O TRIM BUTTON|PRESS UNTIL TRIM ADVISORY
+sw_item:FLAP SWITCH|AUTO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:PITCH CONTROL|CYCLE:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|CYCLE:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:FLAP SWITCH|HALF
+sw_item:RUDDER PEDALS|CYCLE:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TRIM|SET FOR TAKEOFF, 12 DEG NOSE UP
+sw_item:REFUEL PROBE, SPEEDBRAKE, HOOK|CYCLE
+sw_item:PITOT HEAT|CYCLE
+sw_item:APU|VERIFY OFF
+sw_item:BINGO FUEL|SET
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:STANDBY ATTITUDE INDICATOR|UNCAGE
+sw_item:CANOPY|FULL UP OR FULL DOWN
+sw_continue:Taxi
+
+sw_checklist:Taxi:4 Taxi
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:NORMAL BRAKES|CHECK:(sim/cockpit2/controls/parking_brake_ratio:>0.1)||(sim/cockpit2/controls/left_brake_ratio:>0.1)
+sw_item:NOSEWHEEL STEERING|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:5 Before Takeoff
+sw_item:CANOPY|CLOSED:sim/flightmodel2/misc/canopy_open_ratio:<0.01
+sw_item:IFF|ON:sim/cockpit2/radios/actuators/transponder_mode:>=2
+sw_item:INS|NAV OR IFA
+sw_item:PARKING BRAKE|FULLY STOWED:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:TAKEOFF CHECKLIST ON DDI|COMPLETE
+sw_item:SPEEDBRAKE|RETRACTED
+sw_item:ENGINES AT MIL|CHECK IF DESIRED
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:6 Takeoff
+sw_item:THROTTLES|MIL, OR MAX IF DESIRED:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_itemvoid:Rotate to 6-8 degrees nose high
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAP SWITCH|AUTO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:7 Climb
+sw_itemvoid:350 knots to 10000 ft
+sw_item:PASSING 10000 FT|CONFIRM
+sw_item:COCKPIT ALTIMETER|CHECK
+sw_item:FUEL TRANSFER|CHECK
+sw_item:RADAR ALTIMETER WARNING|SET
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:8 Cruise
+sw_itemvoid:Maximum range at 4.2 degrees AOA, not above Mach 0.85
+sw_itemvoid:Maximum endurance at 5.6 degrees AOA
+sw_item:CABIN PRESSURIZATION|MONITOR
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:9 Descent
+sw_itemvoid:Normal penetration 250 knots, 4000-6000 fpm
+sw_item:ENGINE ANTI-ICE|AS DESIRED
+sw_item:PITOT ANTI-ICE|AUTO
+sw_item:DEFOG|HIGH
+sw_item:ALTIMETER|CHECK:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:RADAR ALTIMETER|SET AND CHECK
+sw_item:HUD|NAV, COMPARE WITH STANDBY
+sw_item:NAVAIDS|CROSSCHECK
+sw_item:ILS|ON, CHANNEL SET
+sw_item:WEAPONS AND SENSORS|AS REQUIRED
+sw_continue:Landing
+
+sw_checklist:Landing:10 Landing
+sw_item:SPEEDBRAKE AT THE BREAK|AS REQUIRED
+sw_item:AIRSPEED|BELOW 250 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<250
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAP SWITCH|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:SPEEDBRAKE|RETRACTED
+sw_itemvoid:On-speed 125 kts at 2000 lb fuel, plus 2.5 per 1000 lb
+sw_item:TOUCHDOWN|CONFIRM:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:BRAKES|APPLY SMOOTHLY
+sw_continue:After Landing
+
+sw_checklist:After Landing:11 After Landing
+sw_item:EJECTION SEAT|SAFE
+sw_item:FLAP SWITCH|AUTO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:T/O TRIM BUTTON|PUSH
+sw_item:OXYGEN|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:12 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:INS KNOB|OFF
+sw_item:STANDBY ATTITUDE INDICATOR|CAGE
+sw_item:SENSORS, RADAR, AVIONICS|OFF
+sw_item:COMM 1 AND 2|OFF
+sw_item:EXTERIOR AND INTERIOR LIGHTS|OFF
+sw_item:CANOPY|OPEN
+sw_item:NOSEWHEEL STEERING|DISENGAGE
+sw_item:FLAP SWITCH|FULL:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_itemvoid:Idle the engines for 5 minutes before shutdown
+sw_item:THROTTLES, ONE AT A TIME|OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:DISPLAYS AND HUD|OFF
+sw_item:BATTERY WHEN FLAPS LIGHT IS ON|OFF:sim/cockpit2/electrical/battery_on[0]:0
+
+sw_checklist:Waveoff:E Waveoff
+sw_item:THROTTLES|MIL OR MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:ANGLE OF ATTACK|MAINTAIN
+sw_item:SAFE CLIMB|ESTABLISHED:sim/cockpit2/gauges/indicators/vvi_fpm_pilot:>=300
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAP SWITCH|AUTO:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+
+sw_checklist:Engine Fire in Flight:E Engine Fire in Flight
+sw_item:THROTTLE, AFFECTED ENGINE|OFF
+sw_item:FIRE LIGHT, AFFECTED ENGINE|PUSH
+sw_item:FIRE EXTINGUISHER READY LIGHT|PUSH
+sw_item:HOOK|DOWN:sim/cockpit2/switches/tailhook_deploy:1
+
+sw_checklist:Engine Fire on Ground:E Engine Fire on Ground
+sw_item:THROTTLES|OFF
+sw_item:FIRE LIGHT, AFFECTED ENGINE|PUSH
+sw_item:FIRE EXTINGUISHER READY LIGHT|PUSH
+
+sw_checklist:Single Engine in Landing Configuration:E Single Engine in Landing Configuration
+sw_item:THROTTLES|MIL OR MAX:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:FLAP SWITCH|HALF
+sw_item:ON-SPEED AOA, BALANCED FLIGHT|MAINTAIN
+sw_itemvoid:AOA limits 12 degrees flaps half, 10 degrees flaps full
+
+sw_checklist:APU Fire:E APU Fire
+sw_item:APU FIRE LIGHT|PUSH
+sw_item:FIRE EXTINGUISHER READY LIGHT|PUSH
+sw_item:THROTTLES ON GROUND|OFF

@@ -1,0 +1,135 @@
+# Embraer E170 Evolution (SSG) - interactive checklist for Xchecklist
+# Source: SSG E-Jet Evolution Series Quick Start Guide ver 1.2, pages 18-50
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: SSGE-170LR_Evo.acf
+
+sw_checklist:Safety Inspection:1 Safety Inspection
+sw_item:WINDSHIELD WIPER|CHECKED
+sw_item:HYDRAULIC PANEL|CHECKED
+sw_item:LANDING GEAR LEVER|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:START/STOP SELECTORS|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:SPEED BRAKE LEVER|CLOSED:sim/cockpit2/controls/speedbrake_ratio:<0.05
+sw_item:RAT MANUAL DEPLOY|STOWED
+sw_item:FLAP LEVER|VERIFY POSITION
+sw_continue:Power Up
+
+sw_checklist:Power Up:2 Power Up
+sw_item:BATTERY 1|ON
+sw_item:BATTERY 2|AUTO
+sw_item:EMERGENCY LIGHT|ARMED
+sw_item:BATTERY VOLTAGE|CHECKED
+sw_item:DC AND AC BUS TIES|AUTO
+sw_item:GPU BUTTON|PRESSED IN
+sw_item:APU GEN AND SELECTOR|AS REQUIRED
+sw_item:FIRE EXTINGUISHER PANEL|CHECKED
+sw_item:AC FUEL PUMPS 1 AND 2, DC PUMP|AUTO
+sw_item:TRU 1, 2 AND ESSENTIAL|AUTO
+sw_item:CROSS-FEED|OFF
+sw_item:NAV LIGHTS|ON
+sw_item:WINDSHIELD HEATING|AS REQUIRED
+sw_item:ANNUNCIATORS TEST|PUSH, VERIFY LIGHTS
+sw_continue:Before Start
+
+sw_checklist:Before Start:3 Before Start
+sw_item:PASSENGER SIGNS|SET
+sw_item:PRESSURIZATION|SET
+sw_item:FLIGHT INSTRUMENTS|CROSSCHECKED
+sw_item:THRUST LEVERS|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:MCDU|SET
+sw_item:TRIM|SET
+sw_item:DOORS AND WINDOWS|CLOSED
+sw_item:RED BEACON|ON
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:4 Engine Start
+sw_item:IGNITION|AUTO
+sw_item:FIRST ENGINE SELECTOR|START, THEN RUN
+sw_item:ENGINE PARAMETERS|MONITOR
+sw_item:SECOND ENGINE SELECTOR|START, THEN RUN
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:After Start
+
+sw_checklist:After Start:5 After Start
+sw_item:GROUND EQUIPMENT|REMOVED
+sw_item:SLAT/FLAP|SET, USUALLY 2:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:FLIGHT CONTROLS|CHECKED
+sw_item:APU|OFF
+sw_continue:Taxi
+
+sw_checklist:Taxi:6 Taxi
+sw_item:STEERING|ENGAGED, NO STEER OFF MESSAGE
+sw_item:TAXI LIGHTS|ON
+sw_item:FASTEN BELTS AND STERILE SIGNS|ON
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:7 Before Takeoff
+sw_item:BRAKE TEMPERATURE|CHECKED
+sw_item:EICAS|CHECKED
+sw_item:AUTOBRAKE|RTO
+sw_item:LIGHTS|ALL ON
+sw_item:TRANSPONDER|TA/RA
+sw_item:T/O CONFIG|CHECKED
+sw_item:AUTOTHROTTLE WHEN LINED UP|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:8 Takeoff
+sw_item:THRUST|40 PCT, THEN TAKEOFF:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.6
+sw_item:AIRSPEED|80 KNOTS CHECK:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=80
+sw_item:ROTATE|VR, ABOUT 10 DEG NOSE UP:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:FLAPS|RETRACT ON SCHEDULE:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AUTOPILOT|ON ABOVE 400 FT AGL
+sw_continue:Climb
+
+sw_checklist:Climb:9 Climb
+sw_item:STERILE SIGN AT 10000 FT|OFF
+sw_item:ALTIMETERS AT TRANSITION|STANDARD
+sw_item:LANDING LIGHTS|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:10 Cruise
+sw_item:SYSTEM SYNOPTIC PAGES|MONITOR
+sw_item:THREE ALTIMETERS|CROSSCHECK
+sw_item:FUEL BURN|CHECK
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:11 Descent
+sw_item:VREF AND LANDING FLAPS|SET
+sw_item:APPROACH AIDS AND MINIMUMS|SET
+sw_item:AUTOBRAKE|LO OR MED
+sw_item:ALTIMETERS AT TRANSITION|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:EXTERNAL LIGHTS|ALL ON
+sw_item:FASTEN BELTS AND STERILE SIGNS|ON
+sw_item:SPEED BELOW 10000 FT|250 KNOTS MAXIMUM:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<=255
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:12 Before Landing
+sw_item:ALTIMETERS|SET, CROSSCHECKED:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SLAT/FLAP|SET:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_continue:Landing
+
+sw_checklist:Landing:13 Landing
+sw_item:THRUST FROM 50 FT|IDLE BY 20 FT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:TOUCHDOWN|CHECK:sim/flightmodel/failures/onground_any:1
+sw_item:REVERSE THRUST|UNTIL 80 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<80
+sw_continue:After Landing
+
+sw_checklist:After Landing:14 After Landing
+sw_item:FLAPS|RETRACT:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:LANDING LIGHTS|OFF
+sw_item:TAXI LIGHTS|AS REQUIRED
+sw_item:APU|ON OR AS REQUIRED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:15 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:START/STOP SELECTORS|STOP:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:HYDRAULIC PUMP 3A|OFF
+sw_item:PASSENGER SIGNS|OFF
+sw_item:GPU AND APU|OFF
+sw_item:BATTERIES 1 AND 2|OFF

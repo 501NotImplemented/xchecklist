@@ -1,0 +1,143 @@
+# McDonnell Douglas MD-11 (Rotate) - interactive checklist for Xchecklist
+# Source: Rotate MD-11 Normal Checklists.pdf, pages 1-2; speeds from Rotate MD-11 Limitations.pdf
+# Note: Items marked MANUAL apply only when the system is in manual mode
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: Rotate-MD-11.acf
+# Pages marked (generic) are NOT from the source document: it does not cover these phases.
+# They are built from the aircraft .acf data and cockpit switches.
+
+sw_checklist:Before Start:1 Before Start
+sw_item:FUEL QUANTITY|CHECKED
+sw_item:OXYGEN|CHECKED
+sw_item:IRS|CHECKED
+sw_item:ALTIMETERS|SET
+sw_item:STATUS PAGE|CHECKED
+sw_item:TAKEOFF WARNING|CHECKED
+sw_item:RADAR|CHECKED
+sw_item:AUX PUMP|ON
+sw_item:PARKING BRAKE|SET / RELEASED
+sw_item:WINDOWS|CLOSED AND LOCKED
+sw_item:DOORS|CLOSED
+sw_item:BEACON|ON
+sw_item:IGNITION|A / B
+sw_item:FUEL MANUAL - PUMPS 1, 2, 3|ON
+sw_item:FUEL MANUAL - L/R AUX TRANS|OFF
+sw_item:FUEL MANUAL - TAIL TANK TRANS|OFF
+sw_continue:Engine Start (generic)
+
+sw_checklist:Engine Start (generic):2 Engine Start (generic)
+sw_item:THROTTLE|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:ENGINE AREA|CLEAR
+sw_item:ENGINE 1|START:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 2|START:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 3|START:sim/flightmodel/engine/ENGN_running[2]:1
+sw_continue:After Start
+
+sw_checklist:After Start:3 After Start
+sw_item:ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)&&(sim/flightmodel/engine/ENGN_running[2]:1)
+sw_item:ANTI-ICE|OFF / ON
+sw_item:APU AND APU AIR|OFF
+sw_item:HYD MANUAL - AUX PUMPS|OFF
+sw_item:HYD MANUAL - L PUMPS 1, 2, 3|OFF
+sw_item:HYD MANUAL - R PUMPS 1, 2, 3|CHECK OFF
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:FLAPS|SET AND CHECKED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.1
+sw_item:SPOILERS|ARMED
+sw_item:PITCH CONTROL|CHECKED:(sim/cockpit2/controls/yoke_pitch_ratio:>0.9)||(sim/cockpit2/controls/yoke_pitch_ratio:<-0.9)
+sw_item:ROLL CONTROL|CHECKED:(sim/cockpit2/controls/yoke_roll_ratio:>0.9)||(sim/cockpit2/controls/yoke_roll_ratio:<-0.9)
+sw_item:RUDDER|CHECKED:(sim/cockpit2/controls/yoke_heading_ratio:>0.9)||(sim/cockpit2/controls/yoke_heading_ratio:<-0.9)
+sw_item:TRIM|ZERO, ZERO, SET
+sw_item:BRIEFING|COMPLETE
+sw_item:SEAT BELTS|FASTENED
+sw_item:HYD MANUAL - RMPS 1-3, 2-3|ON
+sw_item:V SPEEDS|CHECKED
+sw_item:RADAR|OFF / ON
+sw_item:EAD|CHECKED
+sw_item:FCP|SET
+sw_item:LIGHTS|ON
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:After Takeoff
+
+sw_checklist:After Takeoff:5 After Takeoff
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:GEAR|UP AND LIGHTS OUT:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_itemvoid:Gear retraction limit 230 KIAS / Mach 0.70
+sw_item:FLAPS AND SLATS|UP AND RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:SPOILERS|DISARMED
+sw_item:AUTO BRAKES|OFF / NOT INSTALLED
+sw_item:FLAP T.O. SELECTOR|15 / 0 DEG STOP
+sw_item:EAD|CHECKED
+sw_item:HYD MANUAL - RMPS 1-3, 2-3|OFF
+sw_item:FUEL MANUAL - L/R AUX TRANS|OFF / ON
+sw_item:FUEL MANUAL - TAIL TANK TRANS|OFF / ON
+sw_item:FUEL MANUAL - FILL VALVES|OFF / ARM
+sw_item:FUEL MANUAL - TANK 2 TRANS|OFF / ON
+sw_item:ALTIMETERS|SET
+sw_item:CLIMB AND CRUISE|COMPLETE
+sw_continue:In Range
+
+sw_checklist:In Range:6 In Range
+sw_item:ALTIMETERS|SET
+sw_item:WINDSHIELD ANTI-ICE|ON
+sw_item:SEAT BELT SIGN|ON
+sw_item:WING AND RUNWAY LIGHTS|ON
+sw_item:STATUS PAGE|CHECKED
+sw_item:SEAT BELTS|FASTENED
+sw_item:HYD MANUAL - RMPS 1-3, 2-3|ON
+sw_item:FUEL MANUAL - L/R AUX TRANS|OFF
+sw_item:FUEL MANUAL - TAIL TANK TRANS|OFF
+sw_continue:Approach
+
+sw_checklist:Approach:7 Approach
+sw_item:BRIEFING|COMPLETE
+sw_item:ALTIMETERS|SET
+sw_item:MINIMUMS|SET RA / BARO
+sw_item:NAVAIDS|CHECKED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:LIGHTS|AS REQUIRED
+sw_item:SPOILERS|ARMED
+sw_item:AUTOBRAKES|SET / NOT INSTALLED
+sw_itemvoid:Gear extension limit 260 KIAS / Mach 0.70
+sw_item:GEAR|DOWN, GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS|SET AND CHECKED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.6
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:APU|OFF / ON
+sw_item:LIGHTS|AS REQUIRED
+sw_item:STABILIZER TRIM|3/2 DEG ANU
+sw_item:FLAPS AND SLATS|UP AND RETRACTED:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:AUTOBRAKES|OFF / NOT INSTALLED
+sw_item:SPOILERS|RETRACTED
+sw_item:RADAR|OFF
+sw_item:OXYGEN|CHECKED
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:IRS|OFF
+sw_item:EMERGENCY POWER|OFF
+sw_item:ANTI-ICE|OFF
+sw_item:WINDSHIELD ANTI-ICE|OFF
+sw_item:DEFOG|OFF
+sw_item:IGNITION OVERRIDE|OFF
+sw_item:EMERGENCY LIGHTS|OFF
+sw_item:SEAT BELT SIGN|OFF
+sw_item:BEACON|OFF
+sw_item:FUEL LEVERS|OFF
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)&&(sim/flightmodel/engine/ENGN_running[2]:0)
+sw_item:STATUS PAGE|CHECKED
+sw_item:HYD MANUAL - RMPS 1-3, 2-3|SET
+sw_item:FUEL MANUAL - PUMPS 1, 2, 3|OFF
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Flaps 0-15 255 KIAS / M0.51, to 20 240, to 25 220
+sw_itemvoid:Flaps 28 210, flaps 35 190, flaps 50 175 KIAS
+sw_itemvoid:Slats extended 280 KIAS / M0.55
+sw_itemvoid:Gear extension 260, retraction 230, extended 300 KIAS
+sw_itemvoid:VMO 365 KIAS / MMO 0.87 at 25700 ft, tip tanks 90 percent or more
+sw_itemvoid:Taxi max 10 kts in 90 deg turns, 15 kts in 45 deg turns
+sw_item:SPEEDS|READ

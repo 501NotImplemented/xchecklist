@@ -1,0 +1,126 @@
+# Martin B-26B Marauder - interactive checklist for Xchecklist
+# Source: checklist.txt in the aircraft folder (Martin B-26B-10 checklist, adapted by its author for X-Plane)
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: b26b15.acf
+
+sw_checklist:Before Starting:1 Before Starting
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ALL AVIONICS|OFF
+sw_item:LANDING GEAR HANDLE|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:COWL FLAPS|OPEN:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:>0.9)
+sw_item:FUEL SELECTORS|ON
+sw_item:ALL SWITCHES|CHECK
+sw_item:BATTERY AND GENERATORS|ON
+sw_item:FUEL QUANTITY|CHECK
+sw_item:GEAR POSITION LIGHTS|CHECK
+sw_continue:Start Left then Right
+
+sw_checklist:Start Left then Right:2 Start Left then Right
+sw_item:MIXTURE|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLER|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLE|FULL OPEN
+sw_item:FUEL BOOST PUMP|HIGH, OFF WHEN FLOW PEAKS
+sw_item:THROTTLE|CLOSE, THEN OPEN 1/2 INCH
+sw_item:STARTER|START, THEN BOTH
+sw_item:THROTTLE|900-1000 RPM
+sw_item:OIL PRESSURE|50 PSI WITHIN 30 SEC
+sw_item:ALTERNATOR|ON
+sw_item:VOLTMETER|CHECK CHARGE
+sw_item:START LIGHT|OUT
+sw_item:BOTH ENGINES|RUNNING:(sim/flightmodel/engine/ENGN_running[0]:1)&&(sim/flightmodel/engine/ENGN_running[1]:1)
+sw_continue:Taxi
+
+sw_checklist:Taxi:3 Taxi
+sw_item:AVIONICS|ON
+sw_item:EXTERIOR LIGHTS|AS REQUIRED
+sw_item:BRAKES|RELEASE AND CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:4 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FUEL BOOST PUMPS|OFF
+sw_itemvoid:Low boost above 32 C
+sw_item:INSTRUMENTS, FUEL|CHECKED
+sw_item:THROTTLES|2200 RPM
+sw_item:PROPELLERS|EXERCISE, 200-300 RPM DROP
+sw_item:THROTTLES|1700 RPM
+sw_item:MAGNETOS|MAX DROP 150, DIFF 50 RPM
+sw_item:THROTTLES|1500 RPM
+sw_item:PROPELLERS|FEATHERING CHECK
+sw_item:THROTTLES|IDLE, THEN 900-1000 RPM
+sw_item:TRIM|SET FOR TAKEOFF
+sw_item:FLAPS|15-30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:FLIGHT CONTROLS|FREE AND CORRECT
+sw_item:ICE PROTECTION|AS REQUIRED
+sw_item:OIL TEMPERATURE|24 C MINIMUM
+sw_item:MIXTURE|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLERS|MAX RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:PARKING BRAKE|OFF:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:5 Takeoff
+sw_item:THROTTLES|MAX 52 IN, 2700 RPM:sim/cockpit2/engine/actuators/throttle_ratio_all:>=0.7
+sw_item:NOSEWHEEL|LIFT AT 80-90 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=70
+sw_item:LIFT OFF|110-120 MPH:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:CLIMB SPEED|160 MPH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=139
+sw_item:POWER|41 IN, 2400 RPM
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:6 Climb
+sw_item:THROTTLES|35 IN
+sw_item:PROPELLERS|2300 RPM
+sw_item:MIXTURE|AUTO RICH
+sw_item:COWL FLAPS|OPEN, LESS ONCE AT 180 C
+sw_item:CRUISE CLIMB SPEED|160-180 MPH
+sw_item:ENGINE TEMPERATURES|MONITOR
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:7 Cruise
+sw_item:COWL FLAPS|AS REQUIRED
+sw_item:MIXTURE|AUTO LEAN
+sw_itemvoid:Never auto lean above 31 in or 2100 rpm
+sw_item:FUEL BOOST PUMPS ABOVE 10000 FT|ON
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:8 Descent
+sw_item:ALTIMETER|SET
+sw_item:MIXTURE|AS REQUIRED
+sw_item:COWL FLAPS|CLOSED:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:<0.1)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:<0.1)
+sw_item:POWER|NO PROLONGED IDLE
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:9 Before Landing
+sw_item:FUEL SELECTORS|ON
+sw_item:FUEL BOOST PUMPS|ON
+sw_item:COWL FLAPS|AS REQUIRED
+sw_item:MIXTURE|AUTO RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:FLAPS BELOW 165 MPH|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0
+sw_item:LANDING GEAR BELOW 180 MPH|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:FLAPS BELOW 140 MPH|FULL 30 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_item:APPROACH|140-150 MPH, 12-18 IN
+sw_item:PROPELLERS|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_continue:After Landing
+
+sw_checklist:After Landing:10 After Landing
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM TABS|ZERO
+sw_item:COWL FLAPS|OPEN:(sim/cockpit2/engine/actuators/cowl_flap_ratio[0]:>0.9)&&(sim/cockpit2/engine/actuators/cowl_flap_ratio[1]:>0.9)
+sw_item:FUEL BOOST PUMPS|ON
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:11 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:PROPELLERS|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLES|1000 RPM
+sw_item:FUEL BOOST PUMPS|OFF
+sw_item:AVIONICS, ELECTRICAL|OFF
+sw_item:MIXTURE|IDLE CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:MAGNETOS|OFF
+sw_item:BATTERY AND GENERATORS|OFF

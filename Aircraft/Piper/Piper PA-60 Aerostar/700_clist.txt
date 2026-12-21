@@ -1,0 +1,129 @@
+# Piper PA-60 Aerostar - interactive checklist for Xchecklist
+# Source: Normal Procedures Checklist for Piper Aerostar (Docs folder of the aircraft)
+# Note: The document has no emergency procedures
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: 700.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIOS AND ELECTRICAL EQUIPMENT|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:MASTER BATTERY|ON:sim/cockpit2/electrical/battery_on[0]:1
+sw_item:ALTERNATORS|ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:LANDING GEAR SWITCH|CHECK DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:FLAP HANDLE|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:GEAR POSITION LIGHTS|3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:LIGHTS|AS REQUIRED
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:2 Engine Start
+sw_item:FUEL SELECTORS|ON, LEFT AND RIGHT:sim/cockpit2/fuel/fuel_tank_selector:!0
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROP SYNCHROPHASER|MANUAL
+sw_item:PROPS|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLES|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL PUMPS|ON, PRESSURE IN GREEN:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:START SWITCH|ENGAGE ENGINE 2:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:HYDRAULIC PRESSURE|1000-1500 PSI
+sw_item:START SWITCH|ENGAGE ENGINE 1:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:OIL PRESSURE|CHECK
+sw_item:RADIOS AND ELECTRICAL EQUIPMENT|ON AS REQUIRED:sim/cockpit2/switches/avionics_power_on:1
+sw_item:SUCTION|CHECK
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|CHECK
+sw_item:ELEVATOR TRIM|TAKEOFF SETTING
+sw_item:THROTTLE|1300 RPM:(sim/cockpit2/engine/indicators/engine_speed_rpm[0]:1200|1400)&&(sim/cockpit2/engine/indicators/engine_speed_rpm[1]:1200|1400)
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:AMMETER|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:MAGNETOS|CHECK - 100 RPM MAX DROP, THEN BOTH
+sw_item:PROPELLERS|CYCLE, RETURN TO HIGH RPM
+sw_item:FLIGHT INSTRUMENTS AND RADIOS|SET
+sw_item:THROTTLE|600-750 RPM
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:WING FLAPS|10 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.15|0.6
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:BRAKES|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|FULL THROTTLE:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ELEVATOR|LIFT NOSE WHEEL AROUND 90 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=88
+sw_item:AIRBORNE|CONFIRM:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|120-140 KNOTS:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=115
+sw_item:LANDING GEAR|UP WHEN CLEAR OF OBSTACLES:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:THROTTLE|40 INHG
+sw_item:PROP|2500 RPM
+sw_item:PROP SYNCHROPHASER|PHASE
+sw_item:MIXTURE|AS REQUIRED
+sw_item:FUEL PUMPS|AS REQUIRED
+sw_item:LANDING LIGHTS|OFF
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:POWER|ADJUST MANIFOLD PRESSURE AND RPM
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:MIXTURE|ADJUST AS REQUIRED
+sw_item:PITOT HEAT|AS REQUIRED
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:POWER|AS DESIRED
+sw_item:MIXTURE|ADJUST TO RICHEN
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:INSTRUMENTS|CHECK AND SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:LANDING LIGHTS|ON
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:PROP SYNCHROPHASER|MANUAL
+sw_item:FUEL PUMPS|ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:MIXTURE|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROP|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:LANDING GEAR|DOWN BELOW 153 KNOTS:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:WING FLAPS|AS REQUIRED
+sw_item:AIRSPEED|90 KNOTS APPROACH:sim/cockpit2/gauges/indicators/airspeed_kts_pilot:85|100
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:LANDING|COMPLETE:sim/flightmodel/position/groundspeed:<10
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:STROBE LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:LANDING LIGHTS|AS REQUIRED
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM TABS|TAKEOFF RANGE
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:AVIONICS AND ELECTRICAL EQUIPMENT|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:PROPELLERS|HIGH RPM:sim/cockpit2/engine/actuators/prop_ratio_all:>0.95
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURES|IDLE CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:STARTER SWITCHES|OFF AFTER ENGINES STOP:(sim/cockpit2/engine/actuators/ignition_key[0]:0)&&(sim/cockpit2/engine/actuators/ignition_key[1]:0)
+sw_item:MASTER BATTERY|OFF:sim/cockpit2/electrical/battery_on[0]:0
+sw_item:ALTERNATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+
+sw_checklist:Go Around:E Go Around
+sw_item:POWER|FULL THROTTLE:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:WING FLAPS|1ST NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:0.15|0.6
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Lift nose wheel around 90 knots
+sw_itemvoid:Climb 120-140 knots until obstacles are cleared
+sw_itemvoid:Landing gear down below 153 knots
+sw_itemvoid:Approach 90 knots
+sw_item:SPEEDS|READ
