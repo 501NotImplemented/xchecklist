@@ -1,6 +1,6 @@
 # Aircraft covered
 
-332 aircraft models plus 24 VSKYLABS RC models, 710 checklists in total. Variants are grouped;
+333 aircraft models plus 24 VSKYLABS RC models, 711 checklists in total. Variants are grouped;
 [`CHECKLISTS.md`](CHECKLISTS.md) lists every file.
 
 ## Airliners and transports (64)
@@ -94,7 +94,7 @@
 - Piper PA-31T3
 - Piper PA-46-500TP Meridian
 
-## General aviation (71)
+## General aviation (72)
 
 - Aermacchi AL-60 / C4M Kudu
 - Aero Ae-145
@@ -107,6 +107,7 @@
 - Beechcraft Baron 58
 - Beechcraft Baron E55
 - Beechcraft F33 Bonanza
+- Beechcraft Twin Bonanza D50B
 - Beechcraft V35 Bonanza
 - Britten-Norman BN-2 Islander
 - CAP 10

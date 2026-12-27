@@ -1,0 +1,137 @@
+# Beechcraft Twin Bonanza D50B (X-Hangar) - interactive checklist for Xchecklist
+# Source: docs/twin_bonanza_checklist.txt in the aircraft folder (X-Hangar) ; docs/User_Manual_Twin_Bonanza.pdf (model notes)
+# Note: Speeds in mph as in the source, knots in brackets. Fuel selector items are added for the model
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: TB.acf
+
+sw_checklist:Before Starting:1 Before Starting
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:RADIOS AND ELECTRICAL EQUIPMENT|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_itemvoid:The battery 2 switch is under a cover, click it first
+sw_item:MASTER BATTERIES|BOTH ON:(sim/cockpit2/electrical/battery_on[0]:1)&&(sim/cockpit2/electrical/battery_on[1]:1)
+sw_item:GENERATORS|BOTH ON:(sim/cockpit2/electrical/generator_on[0]:1)&&(sim/cockpit2/electrical/generator_on[1]:1)
+sw_item:LANDING GEAR SWITCH|DOWN:sim/cockpit2/controls/gear_handle_down:1
+sw_item:LANDING GEAR LIGHT|GREEN
+sw_item:CIRCUIT BREAKERS|CHECK
+sw_item:LIGHTS|AS REQUIRED
+sw_item:FUEL SELECTORS|LEFT AND RIGHT ON, NOT OFF
+sw_itemvoid:Most of the fuel is in the center tank (66 percent)
+sw_continue:Starting
+
+sw_checklist:Starting:2 Starting
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_itemvoid:The carburetors adjust themselves, leave the levers rich
+sw_item:PROP SYNC|OFF:sim/cockpit2/switches/prop_sync_on:0
+sw_item:PROPELLERS|LOW PITCH, LEVERS FORWARD:(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[0]:>240)&&(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[1]:>240)
+sw_item:THROTTLES|CLOSED:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:FUEL PUMPS|BOTH ON, PRESSURE GREEN:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:PRIMER|AS NEEDED
+sw_item:ENGINE 2 MAGNETO 1|ON:sim/cockpit2/engine/actuators/ignition_on[1]:!0
+sw_item:ENGINE 2 STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 2 MAGNETO 2|ON:sim/cockpit2/engine/actuators/ignition_on[1]:3
+sw_item:ENGINE 1 MAGNETO 1|ON:sim/cockpit2/engine/actuators/ignition_on[0]:!0
+sw_item:ENGINE 1 STARTER|ENGAGE:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE 1 MAGNETO 2|ON:sim/cockpit2/engine/actuators/ignition_on[0]:3
+sw_item:OIL PRESSURE|CHECK
+sw_item:RADIOS AND ELECTRICAL EQUIPMENT|ON:sim/cockpit2/switches/avionics_power_on:1
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:3 Before Takeoff
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:FLIGHT CONTROLS|CHECK FREE MOVEMENT
+sw_item:ELEVATOR TRIM|TAKEOFF, NEAR 0:(sim/cockpit2/controls/elevator_trim:<0.1)&&(sim/cockpit2/controls/elevator_trim:>-0.1)
+sw_item:THROTTLES|1300 TO 2000 RPM
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:AMMETER, HYDRAULIC, VACUUM GAUGES|CHECK
+sw_item:FUEL QUANTITY|CHECK
+sw_item:TRIM TABS|SET
+sw_item:MAGNETOS|CHECK, MAX DROP 100 RPM
+sw_item:MAGNETOS|ALL ON:(sim/cockpit2/engine/actuators/ignition_on[0]:3)&&(sim/cockpit2/engine/actuators/ignition_on[1]:3)
+sw_item:PROPELLERS|CYCLE TO HIGH PITCH AND BACK
+sw_item:PROPELLERS|LOW PITCH:(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[0]:>240)&&(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[1]:>240)
+sw_item:FLIGHT INSTRUMENTS AND RADIOS|CHECK
+sw_item:THROTTLES|1300 RPM
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:4 Takeoff
+sw_item:WING FLAPS|20 DEG, FIRST NOTCH:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:POWER|FULL THROTTLE:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:LIFT NOSE WHEEL|75 MPH (65 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=65
+sw_item:LIFT-OFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:CLIMB SPEED|95 TO 115 MPH (83-100 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=83
+sw_itemvoid:Hold until all obstacles are cleared
+sw_item:LANDING GEAR|UP AFTER OBSTACLES:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_continue:Climb
+
+sw_checklist:Climb:5 Climb
+sw_item:THROTTLES|AS NEEDED
+sw_item:PROPELLERS|3100 RPM
+sw_item:PROP SYNC|ON:sim/cockpit2/switches/prop_sync_on:1
+sw_item:MIXTURES|AS REQUIRED
+sw_item:FUEL PUMPS|AS REQUIRED
+sw_item:TAXI AND LANDING LIGHTS|OFF:sim/cockpit2/switches/landing_lights_switch[0]:0
+sw_item:CRUISE ALTITUDE|REACHED
+sw_continue:Cruise
+
+sw_checklist:Cruise:6 Cruise
+sw_item:POWER|SET MANIFOLD PRESSURE AND RPM
+sw_itemvoid:70 percent at 7000 ft gives 203 mph (176 kt)
+sw_item:ELEVATOR TRIM|ADJUST
+sw_item:MIXTURES|AS REQUIRED
+sw_item:FUEL SELECTORS|CHECK TANK IN USE
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:7 Descent
+sw_item:POWER|AS DESIRED
+sw_item:MIXTURES|RICHEN
+sw_item:ALTIMETER|SET:1:closer_than({sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot},{sim/weather/barometer_sealevel_inhg},0.03)
+sw_item:INSTRUMENTS|CHECK AND SET
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:8 Before Landing
+sw_item:LANDING LIGHT|ON:sim/cockpit2/switches/landing_lights_switch[0]:1
+sw_item:AUTOPILOT|OFF:sim/cockpit2/autopilot/servos_on:0
+sw_item:PROP SYNC|OFF:sim/cockpit2/switches/prop_sync_on:0
+sw_item:FUEL PUMPS|BOTH ON:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:!0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:!0)
+sw_item:MIXTURES|FULL RICH:(sim/cockpit2/engine/actuators/mixture_ratio[0]:>0.95)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:>0.95)
+sw_item:PROPELLERS|LOW PITCH:(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[0]:>240)&&(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[1]:>240)
+sw_item:LANDING GEAR|DOWN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:WING FLAPS|AS REQUIRED:sim/cockpit2/controls/flap_handle_request_ratio:>=0.42
+sw_item:APPROACH SPEED|95 MPH (83 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<95
+sw_item:ELEVATOR TRIM|ADJUST
+sw_continue:After Landing
+
+sw_checklist:After Landing:9 After Landing
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:COLLISION LIGHTS|OFF:sim/cockpit2/switches/strobe_lights_on:0
+sw_item:PITOT HEAT|OFF:sim/cockpit2/ice/ice_pitot_heat_on_pilot:0
+sw_item:LANDING AND TAXI LIGHTS|AS REQUIRED
+sw_item:WING FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:TRIM TABS|NEAR 0
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:10 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:ELECTRICAL AND AVIONICS EQUIPMENT|OFF:sim/cockpit2/switches/avionics_power_on:0
+sw_item:FUEL PUMPS|OFF:(sim/cockpit2/engine/actuators/fuel_pump_on[0]:0)&&(sim/cockpit2/engine/actuators/fuel_pump_on[1]:0)
+sw_item:PROPELLERS|LOW PITCH:(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[0]:>240)&&(sim/cockpit2/engine/actuators/prop_rotation_speed_rad_sec[1]:>240)
+sw_item:THROTTLES|IDLE:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:MIXTURES|IDLE CUT-OFF:(sim/cockpit2/engine/actuators/mixture_ratio[0]:<0.05)&&(sim/cockpit2/engine/actuators/mixture_ratio[1]:<0.05)
+sw_item:ENGINES|STOPPED:(sim/flightmodel/engine/ENGN_running[0]:0)&&(sim/flightmodel/engine/ENGN_running[1]:0)
+sw_item:MAGNETOS|OFF:(sim/cockpit2/engine/actuators/ignition_on[0]:0)&&(sim/cockpit2/engine/actuators/ignition_on[1]:0)
+sw_item:GENERATORS|OFF:(sim/cockpit2/electrical/generator_on[0]:0)&&(sim/cockpit2/electrical/generator_on[1]:0)
+sw_item:MASTER BATTERIES|BOTH OFF:(sim/cockpit2/electrical/battery_on[0]:0)&&(sim/cockpit2/electrical/battery_on[1]:0)
+
+sw_checklist:Balked Landing:E Balked Landing
+sw_item:POWER|FULL THROTTLE
+sw_item:WING FLAPS|FIRST NOTCH, 20 DEG
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Lift nose wheel 75 mph (65 kt)
+sw_itemvoid:Climb 95-115 mph (83-100 kt) until clear of obstacles
+sw_itemvoid:Approach 95 mph (83 kt)
+sw_item:SPEEDS|READ
