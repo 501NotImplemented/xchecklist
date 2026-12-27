@@ -108,6 +108,8 @@ Every checklist in this repository, its type and (for document-based ones) the s
 | `Aircraft/Aérospatiale/XP12 - JRX - SA 342 - Gazelle/342_clist.txt` | document | JRX Design SA 341/2 Gazelle user guide v1.0.0 (PDF in the Manual folder of the aircraft), pages 1, 12-13, 25 |
 | `Aircraft/Aérospatiale/XP12_SA315B - Lama V2.5/Lama_clist.txt` | document | X-Plane 12 Sa-315 B V2.0 Checklist (PDF in the aircraft folder) |
 | `Aircraft/Beechcraft/B1900d/B1900d_clist.txt` | document | Fly UK B1900D Normal Operating Checklist, https://flyuk.aero/assets/downloads/resources/checklists/UKV_B1900D_NOC.pdf, pages 1-2 |
+| `Aircraft/Beechcraft/Beechcraft Baron E55 G5/Baron_E55_G5_clist.txt` | document | The E55 Project POH.pdf in the aircraft folder (ChordLineSims, version 1.5.0), Sections III and IV ; README.txt (G5 avionics) |
+| `Aircraft/Beechcraft/Beechcraft Baron E55/Baron_E55_clist.txt` | document | The E55 Project POH.pdf in the aircraft folder (ChordLineSims, version 1.5.0), Sections III and IV |
 | `Aircraft/Beechcraft/Beechcraft Bonanza A36/MP_A36_TN_clist.txt` | document | SimCoders REP Bonanza A36 Checklists (checklists.txt in the PAE Beech Bonanza A36 REP folder) |
 | `Aircraft/Beechcraft/Beechcraft Bonanza A36/MP_A36_clist.txt` | document | SimCoders REP Bonanza A36 Checklists (checklists.txt in the PAE Beech Bonanza A36 REP folder) |
 | `Aircraft/Beechcraft/Beechcraft Bonanza V35B/Thranda_V35_clist.txt` | document | Thranda Bonanza checklist.txt (the same file is in the V35B and F33A folders) |
