@@ -1,6 +1,6 @@
 # Xchecklist checklists for X-Plane 12 aircraft
 
-**708 interactive checklists (`clist.txt`)** for the
+**710 interactive checklists (`clist.txt`)** for the
 [Xchecklist](https://github.com/sparker256/xchecklist) plugin, covering a
 large X-Plane 12 hangar: airliners, bizjets, turboprops, GA aircraft,
 warbirds, military jets, helicopters, gyroplanes, ultralights and the
@@ -23,7 +23,7 @@ kinds, and the header of each file says which one it is:
 
 | Type | Files | What it is |
 |---|---|---|
-| **document-based** | 537 | Follows the aircraft's own documentation: the manual or checklist PDF that came with the add-on, a real-world POH/AFM or operator manual for the type, or another public source. The steps are paraphrased, not copied. The `# Source:` line names the document and pages. Items added because the model needs them (for example a cold and dark start) are marked. |
+| **document-based** | 539 | Follows the aircraft's own documentation: the manual or checklist PDF that came with the add-on, a real-world POH/AFM or operator manual for the type, or another public source. The steps are paraphrased, not copied. The `# Source:` line names the document and pages. Items added because the model needs them (for example a cold and dark start) are marked. |
 | **generic** | 171 | For aircraft with no usable documentation. Built from the `.acf` data (engine type, gear, flaps, systems) and the switches that actually exist in the 3D cockpit. Marked `GENERIC ... NOT taken from a POH`. |
 
 Items with a dataref are checked automatically; items without one have to

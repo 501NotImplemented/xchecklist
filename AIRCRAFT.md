@@ -1,9 +1,9 @@
 # Aircraft covered
 
-331 aircraft models plus 24 VSKYLABS RC models, 708 checklists in total. Variants are grouped;
+332 aircraft models plus 24 VSKYLABS RC models, 710 checklists in total. Variants are grouped;
 [`CHECKLISTS.md`](CHECKLISTS.md) lists every file.
 
-## Airliners and transports (63)
+## Airliners and transports (64)
 
 - Airbus A220-100 / A220-300
 - Airbus A300-600ST Beluga
@@ -50,6 +50,7 @@
 - Fokker 50
 - Fokker F27 / Fairchild F-27 / FH-227
 - Ford Tri-Motor 5-AT
+- Ilyushin Il-18 / Il-22
 - Ilyushin Il-76
 - Ilyushin Il-86
 - Leonardo C-27J Spartan

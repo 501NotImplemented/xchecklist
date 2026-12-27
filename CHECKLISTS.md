@@ -385,6 +385,8 @@ Every checklist in this repository, its type and (for document-based ones) the s
 | `Aircraft/ICON Aircraft/VSKYLABS Test-Pilot ICON-A5/clist.txt` | generic |  |
 | `Aircraft/Icarus/Ikarus C42 1.2/C42-Floats_clist.txt` | document | C42 Owner's Manual (Microlight) sections 1-4 (Documents/POH.pdf); POH C42 Series Issue 3 Rev 1, 4.1-4.8 |
 | `Aircraft/Icarus/Ikarus C42 1.2/C42_clist.txt` | document | C42 Owner's Manual (Microlight) sections 1-4 (Documents/POH.pdf); POH C42 Series Issue 3 Rev 1, 4.1-4.8 |
+| `Aircraft/Ilyushin/IL18/IL18_XP12_clist.txt` | document | docs/RLE.pdf in the aircraft folder (Il-18 flight manual with AI-20 engines, in Russian), chapters 1-3, 5 and 6 |
+| `Aircraft/Ilyushin/IL18/IL22_XP12_clist.txt` | document | docs/RLE.pdf in the aircraft folder (Il-18 flight manual with AI-20 engines, in Russian), chapters 1-3, 5 and 6 |
 | `Aircraft/Ilyushin/IL-76_MD_VD_v1.39/ilyushin_il-76_VD_clist.txt` | document | DOC/Il-76_v1.36_xplane11 ENG.pdf in the aircraft folder (add-on author's instructions) |
 | `Aircraft/Ilyushin/Ilyushin IL-86/clist.txt` | generic |  |
 | `Aircraft/Junkers/JU 87B2 Stuka/JU87_clist.txt` | document | Original German manual Betriebsanleitung Ju 87 B-2, June 1940, section 10 |

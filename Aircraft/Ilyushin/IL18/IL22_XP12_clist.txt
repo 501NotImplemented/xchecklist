@@ -1,0 +1,270 @@
+# Ilyushin Il-18 and Il-22 (IL18_XP12, IL22_XP12) - interactive checklist for Xchecklist
+# Source: docs/RLE.pdf in the aircraft folder (Il-18 flight manual with AI-20 engines, in Russian), chapters 1-3, 5 and 6
+# Note: Speeds in km/h as on the gauges, knots in brackets. The Il-22 uses the Il-18 manual
+# Items with a dataref are checked automatically, the others must be clicked.
+# Aircraft: IL22_XP12.acf
+
+sw_checklist:Before Start:1 Before Start
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_item:DOORS|CLOSED:(cust/il18/external/doors/main_door_1:<0.05)&&(cust/il18/external/doors/main_door_2:<0.05)
+sw_item:BATTERIES|ALL FOUR ON:(cust/il18/cockpit/radist/bat_left_1_sw:1)&&(cust/il18/cockpit/radist/bat_left_2_sw:1)&&(cust/il18/cockpit/radist/bat_right_sw:1)&&(cust/il18/cockpit/radist/bat_aux_sw:1)
+sw_item:AIRFIELD / ONBOARD POWER SWITCH|ONBOARD:cust/il18/cockpit/radist/bort_aerodrome_sw:1
+sw_item:GYRO AND INVERTER POWER|ON:(cust/il18/cockpit/radist/cgw_pit_sw:1)&&(cust/il18/cockpit/radist/agd_pit_sw:1)&&(cust/il18/cockpit/radist/volt_35_pit_sw:1)&&(cust/il18/cockpit/radist/energy_pt_1000_cs_sw:1)&&(cust/il18/cockpit/radist/energy_po_1500_sw:1)
+sw_item:FUEL GAUGES|ON:(cust/il18/cockpit/radist/topliwomeri_left_sw:1)&&(cust/il18/cockpit/radist/topliwomeri_right_sw:1)
+sw_item:FUEL QUANTITY|CHECK
+sw_itemvoid:Ground fuel norm 500 kg, reserve not less than 2200 kg
+sw_item:BEACON|ON:cust/il18/cockpit/over/beacon_light_sw:1
+sw_item:FIRE SHUTOFF VALVES|FOUR OPEN:(cust/il18/cockpit/pedestal/pozharn_kran_sw_1:1)&&(cust/il18/cockpit/pedestal/pozharn_kran_sw_2:1)&&(cust/il18/cockpit/pedestal/pozharn_kran_sw_3:1)&&(cust/il18/cockpit/pedestal/pozharn_kran_sw_4:1)
+sw_item:ENGINE STOP SWITCHES|FOUR TO RUN:(cust/il18/cockpit/pedestal/ostanov_sw_1:1)&&(cust/il18/cockpit/pedestal/ostanov_sw_2:1)&&(cust/il18/cockpit/pedestal/ostanov_sw_3:1)&&(cust/il18/cockpit/pedestal/ostanov_sw_4:1)
+sw_item:FUEL BOOST PUMPS|FOUR ON:(cust/il18/cockpit/pedestal/podkach_1_sw:1)&&(cust/il18/cockpit/pedestal/podkach_2_sw:1)&&(cust/il18/cockpit/pedestal/podkach_3_sw:1)&&(cust/il18/cockpit/pedestal/podkach_4_sw:1)
+sw_item:FUEL TRANSFER PUMPS|CHECK, GREEN LAMPS
+sw_item:PROPELLERS|OFF STOPS, RED LAMPS ON:cust/il18/cockpit/pedestal/upor_sw_1:0
+sw_item:THROTTLES|GROUND IDLE, 0 DEG UPRT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:OIL COOLER FLAPS|AUTOMATIC, FULL OPEN ABOVE 25 C
+sw_item:ALL GENERATOR SWITCHES|OFF:(cust/il18/cockpit/radist/gen_1_eng_1_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_1_sw:0)&&(cust/il18/cockpit/radist/gen_1_eng_2_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_2_sw:0)&&(cust/il18/cockpit/radist/gen_1_eng_3_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_3_sw:0)&&(cust/il18/cockpit/radist/gen_1_eng_4_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_4_sw:0)
+sw_item:UNNEEDED CONSUMERS|OFF
+sw_continue:TG-16 Start
+
+sw_checklist:TG-16 Start:2 TG-16 Start
+sw_itemvoid:Auxiliary turbine generator. Not to be started in flight
+sw_item:MAIN ENGINE START SWITCH|ON:cust/il18/cockpit/left/glavn_startup_sw:1
+sw_item:TG-16 LOUVRES|OPEN, GREEN LAMP:cust/il18/cockpit/left/stvor_otkrita_flag:1
+sw_item:TG-16 MODE SWITCH|START:cust/il18/cockpit/left/tg16_zap_holodn_prokrut_sw:1
+sw_item:TG-16 START BUTTON|HOLD 1.5-2 SEC, RELEASE
+sw_itemvoid:Running speed within 28-30 sec, warm up 1 min
+sw_itemvoid:Stop it if there is no ignition by the 13th second
+sw_item:TG-16|RUNNING:sim/cockpit/engine/APU_N1:>95
+sw_item:TG-16 GENERATOR|ON:cust/il18/cockpit/left/tg16_gener_sw:1
+sw_item:VOLTAGE|28-29 V, CHECK
+sw_continue:Engine Start
+
+sw_checklist:Engine Start:3 Engine Start
+sw_itemvoid:Inner engines first. Next engine only when the last one is at idle
+sw_item:START / COLD CRANK SWITCH|START:cust/il18/cockpit/left/zap_holodn_prokrut_sw:1
+sw_item:ENGINE SELECTOR|ENGINE 2:cust/il18/cockpit/left/engine_start_selector:1
+sw_item:START BUTTON|HOLD UNTIL ENGINE 2 TURNS
+sw_item:ENGINE 2|RUNNING, 80.5-82.5 PERCENT:sim/flightmodel/engine/ENGN_running[1]:1
+sw_item:ENGINE 2 OIL PRESSURE|NOT LESS THAN 4 KG/CM2
+sw_item:ENGINE SELECTOR|ENGINE 3:cust/il18/cockpit/left/engine_start_selector:2
+sw_item:START BUTTON|HOLD UNTIL ENGINE 3 TURNS
+sw_item:ENGINE 3|RUNNING, 80.5-82.5 PERCENT:sim/flightmodel/engine/ENGN_running[2]:1
+sw_item:ENGINE SELECTOR|ENGINE 1:cust/il18/cockpit/left/engine_start_selector:0
+sw_item:START BUTTON|HOLD UNTIL ENGINE 1 TURNS
+sw_item:ENGINE 1|RUNNING, 80.5-82.5 PERCENT:sim/flightmodel/engine/ENGN_running[0]:1
+sw_item:ENGINE SELECTOR|ENGINE 4:cust/il18/cockpit/left/engine_start_selector:3
+sw_item:START BUTTON|HOLD UNTIL ENGINE 4 TURNS
+sw_item:ENGINE 4|RUNNING, 80.5-82.5 PERCENT:sim/flightmodel/engine/ENGN_running[3]:1
+sw_itemvoid:Abort if gas temperature tends to exceed 750 C
+sw_itemvoid:Abort if no light-up or oil pressure in 30 sec
+sw_itemvoid:Abort if idle is not reached in 120 sec
+sw_item:DC GENERATORS|ALL EIGHT ON:(cust/il18/cockpit/radist/gen_1_eng_1_sw:1)&&(cust/il18/cockpit/radist/gen_2_eng_1_sw:1)&&(cust/il18/cockpit/radist/gen_1_eng_2_sw:1)&&(cust/il18/cockpit/radist/gen_2_eng_2_sw:1)&&(cust/il18/cockpit/radist/gen_1_eng_3_sw:1)&&(cust/il18/cockpit/radist/gen_2_eng_3_sw:1)&&(cust/il18/cockpit/radist/gen_1_eng_4_sw:1)&&(cust/il18/cockpit/radist/gen_2_eng_4_sw:1)
+sw_item:OIL PRESSURE, ALL ENGINES|NOT LESS THAN 4 KG/CM2
+sw_continue:After Start
+
+sw_checklist:After Start:4 After Start
+sw_item:MAIN ENGINE START SWITCH|OFF:cust/il18/cockpit/left/glavn_startup_sw:0
+sw_item:TG-16|STOP 30 SEC AFTER THE LAST START
+sw_item:TG-16 GENERATOR|OFF:cust/il18/cockpit/left/tg16_gener_sw:0
+sw_item:TG-16 LOUVRES|CLOSED AFTER COOLING:cust/il18/cockpit/left/stvor_otkrita_flag:0
+sw_item:RADIOS AND TRANSPONDER|ON
+sw_item:FLIGHT CONTROLS|FREE, CHECK
+sw_item:ENGINE WARM-UP|5 MIN, OIL 20 C OR MORE
+sw_itemvoid:Not longer than 30 min at idle on the ground
+sw_continue:Taxi
+
+sw_checklist:Taxi:5 Taxi
+sw_item:PROPELLERS|OFF STOPS, 8 RED LAMPS:cust/il18/cockpit/pedestal/upor_sw_1:0
+sw_item:TAXI LIGHTS|AS REQUIRED
+sw_item:PARKING BRAKE|RELEASE:sim/cockpit2/controls/parking_brake_ratio:<0.1
+sw_item:BRAKES|CHECK
+sw_item:ATTITUDE INDICATORS AND COMPASSES|CHECK IN TURNS
+sw_itemvoid:No turns above 40 km/h (22 kt)
+sw_itemvoid:Keep idle rpm or balanced rpm, not in between
+sw_item:WINDSHIELD HEAT|LOW
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:OIL TEMPERATURE|50 C OR MORE
+sw_item:AUTOFEATHER|CHECK, FIRST FLIGHT OF THE DAY
+sw_continue:Before Takeoff
+
+sw_checklist:Before Takeoff:6 Before Takeoff
+sw_item:AIRCRAFT|LINED UP, WHEELS STRAIGHT
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:0.42|0.58
+sw_item:PROPELLERS|ON STOPS, RED LAMPS OFF:cust/il18/cockpit/pedestal/upor_sw_1:1
+sw_itemvoid:Takeoff with the propellers off the stops is forbidden
+sw_item:GYROS|3 MIN AFTER POWER ON, NO FLAGS
+sw_item:HEADINGS|SET TO RUNWAY
+sw_item:PITOT HEAT|BOTH ON:(cust/il18/cockpit/over/ppd_1_sw:1)&&(cust/il18/cockpit/over/ppd_2_sw:1)
+sw_itemvoid:1 min before takeoff, 3 min at 0 C and below
+sw_item:ELEVATOR TRIM|1-1.5 DEG NOSE UP
+sw_item:WARNING LAMPS|ALL OUT
+sw_item:TRANSPONDER|ALT
+sw_item:READY FOR TAKEOFF|CONFIRM
+sw_continue:Takeoff
+
+sw_checklist:Takeoff:7 Takeoff
+sw_itemvoid:Outer throttles first, then inner, 5-8 sec each, on the brakes
+sw_item:TAKEOFF POWER|SET:sim/cockpit2/engine/actuators/throttle_ratio_all:>0.95
+sw_item:ROTATE, 61 T|232 KM/H (125 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=125
+sw_itemvoid:Lift-off 245 km/h (132 kt), pitch 4-5 deg
+sw_item:LIFT-OFF|AIRBORNE:sim/flightmodel/failures/onground_any:0
+sw_item:LANDING GEAR|UP ABOVE 5 M:(sim/flightmodel2/gear/deploy_ratio[0]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[1]:<0.01)&&(sim/flightmodel2/gear/deploy_ratio[2]:<0.01)
+sw_item:ACCELERATE|290-300 KM/H (157 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:>=157
+sw_item:FLAPS|UP ABOVE 120 M:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_itemvoid:Not in a turn. Stop retraction if the aircraft starts to roll
+sw_itemvoid:Takeoff power 15 min at most
+sw_continue:Climb
+
+sw_checklist:Climb:8 Climb
+sw_item:NOMINAL POWER|SET AT 400 M, INNER ENGINES FIRST
+sw_item:LANDING LIGHTS|OFF
+sw_item:CLIMB SPEED|390 KM/H (211 KT) UP TO 4000 M
+sw_itemvoid:380 at 5000 m, 370 at 6000, 360 at 7000, 350 at 8000 m
+sw_itemvoid:Never below 345 km/h (186 kt) or above 510 km/h (275 kt)
+sw_item:AUTOPILOT|AS REQUIRED ABOVE 400 M
+sw_item:ALTIMETERS|760 MM (1013) AT TRANSITION ALTITUDE
+sw_item:CRUISE ALTITUDE|REACHED
+sw_itemvoid:Limit 7800 m at 63 t, 8600 m at 58.5 t, 9600 m at 52.5 t
+sw_continue:Cruise
+
+sw_checklist:Cruise:9 Cruise
+sw_item:POWER|56-72 DEG UPRT
+sw_itemvoid:72 deg is 0.85 nominal, the continuous cruise limit
+sw_itemvoid:55 t at 7200 m - 640 km/h TAS, about 2200 kg/h
+sw_item:SPEED|MAX 510 KM/H (275 KT), MACH 0.65
+sw_item:FUEL BALANCE|WITHIN 600 KG
+sw_item:ENGINE INSTRUMENTS|CHECK
+sw_item:ANTI-ICE|ON IN CLOUD OR RAIN AT 5 C AND BELOW
+sw_item:TOP OF DESCENT|REACHED
+sw_continue:Descent
+
+sw_checklist:Descent:10 Descent
+sw_itemvoid:From 8100 m - 130 km, 17 min, 480 kg of fuel
+sw_item:POWER|16-72 DEG UPRT
+sw_item:DESCENT RATE|10 M/S (2000 FPM)
+sw_item:SPEED|MAX 510 KM/H (275 KT)
+sw_itemvoid:Transition level and below 450 km/h (243 kt) at most
+sw_item:ALTIMETERS|AIRFIELD PRESSURE SET
+sw_item:RADIO ALTIMETER BUG|60 M OR DECISION HEIGHT
+sw_item:APPROACH|BRIEFED
+sw_continue:Before Landing
+
+sw_checklist:Before Landing:11 Before Landing
+sw_item:SPEED|BELOW 350 KM/H (189 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<189
+sw_item:LANDING GEAR|DOWN, 3 GREEN:(sim/flightmodel2/gear/deploy_ratio[0]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[1]:>0.99)&&(sim/flightmodel2/gear/deploy_ratio[2]:>0.99)
+sw_item:SPEED|BELOW 320 KM/H (173 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<173
+sw_item:FLAPS|15 DEG:sim/cockpit2/controls/flap_handle_request_ratio:>=0.42
+sw_item:SPEED|BELOW 300 KM/H (162 KT):sim/cockpit2/gauges/indicators/airspeed_kts_pilot:<162
+sw_item:FLAPS|30 DEG BEFORE THE GLIDE PATH:sim/cockpit2/controls/flap_handle_request_ratio:>0.95
+sw_itemvoid:Never lower flaps while starting down the glide path
+sw_item:GLIDE PATH SPEED, 52 T|265 KM/H (143 KT)
+sw_item:PROPELLERS|ON STOPS:cust/il18/cockpit/pedestal/upor_sw_1:1
+sw_item:LANDING LIGHTS|ON AT 90-100 M AT NIGHT
+sw_continue:Landing
+
+sw_checklist:Landing:12 Landing
+sw_itemvoid:Keep 16 deg UPRT or more until the flare (20 at -6 C, 23 at -21 C)
+sw_itemvoid:Flare from 8-10 m, touch down 30 km/h below glide speed
+sw_item:TOUCHDOWN|ON THE GROUND:sim/flightmodel/failures/onground_any:1
+sw_item:THROTTLES|GROUND IDLE, 0 DEG UPRT:sim/cockpit2/engine/actuators/throttle_ratio_all:<0.05
+sw_item:NOSE WHEEL|LOWER
+sw_item:PROPELLERS|OFF STOPS:cust/il18/cockpit/pedestal/upor_sw_1:0
+sw_item:BRAKES|AFTER PROPELLERS ARE OFF STOPS
+sw_continue:After Landing
+
+sw_checklist:After Landing:13 After Landing
+sw_item:FLAPS|UP:sim/cockpit2/controls/flap_handle_request_ratio:<0.05
+sw_item:OUTER ENGINES|MAY BE STOPPED FOR TAXI
+sw_item:PITOT HEAT|OFF:(cust/il18/cockpit/over/ppd_1_sw:0)&&(cust/il18/cockpit/over/ppd_2_sw:0)
+sw_item:WINDSHIELD HEAT|OFF
+sw_item:LANDING LIGHTS|OFF
+sw_continue:Shutdown
+
+sw_checklist:Shutdown:14 Shutdown
+sw_item:PARKING BRAKE|SET:sim/cockpit2/controls/parking_brake_ratio:>0.5
+sw_itemvoid:After power above 32 deg UPRT cool 2-3 min at ground idle
+sw_item:UNNEEDED CONSUMERS|OFF
+sw_item:GENERATORS 1, 3, 4|OFF:(cust/il18/cockpit/radist/gen_1_eng_1_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_1_sw:0)&&(cust/il18/cockpit/radist/gen_1_eng_3_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_3_sw:0)&&(cust/il18/cockpit/radist/gen_1_eng_4_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_4_sw:0)
+sw_item:ENGINES 1 AND 4|STOP SWITCHES TO STOP:(cust/il18/cockpit/pedestal/ostanov_sw_1:0)&&(cust/il18/cockpit/pedestal/ostanov_sw_4:0)
+sw_item:ENGINE 3|STOP:cust/il18/cockpit/pedestal/ostanov_sw_3:0
+sw_item:BATTERY VOLTAGE|24 V OR MORE
+sw_item:GENERATORS 2|OFF:(cust/il18/cockpit/radist/gen_1_eng_2_sw:0)&&(cust/il18/cockpit/radist/gen_2_eng_2_sw:0)
+sw_item:ENGINE 2|STOP:cust/il18/cockpit/pedestal/ostanov_sw_2:0
+sw_item:FIRE SHUTOFF VALVES|FOUR CLOSED:(cust/il18/cockpit/pedestal/pozharn_kran_sw_1:0)&&(cust/il18/cockpit/pedestal/pozharn_kran_sw_2:0)&&(cust/il18/cockpit/pedestal/pozharn_kran_sw_3:0)&&(cust/il18/cockpit/pedestal/pozharn_kran_sw_4:0)
+sw_item:FUEL BOOST PUMPS|FOUR OFF:(cust/il18/cockpit/pedestal/podkach_1_sw:0)&&(cust/il18/cockpit/pedestal/podkach_2_sw:0)&&(cust/il18/cockpit/pedestal/podkach_3_sw:0)&&(cust/il18/cockpit/pedestal/podkach_4_sw:0)
+sw_item:PROPELLERS|STOPPED
+sw_item:LIGHTS AND CONSUMERS|OFF
+sw_item:AIRFIELD / ONBOARD POWER SWITCH|OFF:cust/il18/cockpit/radist/bort_aerodrome_sw:0
+sw_item:BATTERIES|OFF:(cust/il18/cockpit/radist/bat_left_1_sw:0)&&(cust/il18/cockpit/radist/bat_left_2_sw:0)&&(cust/il18/cockpit/radist/bat_right_sw:0)&&(cust/il18/cockpit/radist/bat_aux_sw:0)
+
+sw_checklist:Engine Failure On Takeoff:E Engine Failure On Takeoff
+sw_itemvoid:Below V1 stop, above V1 continue on three engines
+sw_item:STOP - THROTTLES|GROUND IDLE
+sw_item:STOP - TWO SYMMETRIC PROPELLERS|OFF STOPS
+sw_item:STOP - BRAKES|FULL
+sw_item:GO - FAILED ENGINE|CHECK FEATHERED, OR FEATHER BUTTON
+sw_item:GO - BANK|UP TO 5 DEG TO THE LIVE ENGINES
+sw_item:GO - LANDING GEAR|UP ABOVE 5 M
+sw_item:GO - FLAPS|UP ABOVE 120 M AT V2 PLUS 30 KM/H
+sw_item:GO - STOP SWITCH, FIRE VALVE|STOP, CLOSED ABOVE 400 M
+sw_item:GO - CLIMB SPEED|350 KM/H (189 KT)
+sw_item:LAND|DEPARTURE OR NEAREST AIRFIELD
+
+sw_checklist:Engine Failure In Flight:E Engine Failure In Flight
+sw_item:YAW|STOP IT, BANK UP TO 5 DEG TO LIVE ENGINES
+sw_item:FAILED ENGINE|CHECK FEATHERED, OR FEATHER BUTTON
+sw_item:STOP SWITCH|STOP
+sw_item:FIRE SHUTOFF VALVE|CLOSED
+sw_item:TRIM|AS REQUIRED
+sw_item:SPEED|NOT BELOW 360 KM/H (194 KT)
+sw_itemvoid:380 km/h (205 kt) in turbulence. Descend if it cannot be held
+sw_item:FUEL BALANCE|WITHIN 600 KG
+
+sw_checklist:Engine Fire:E Engine Fire
+sw_itemvoid:The first extinguisher shot in the nacelle fires automatically
+sw_item:FEATHER BUTTON|PRESS
+sw_item:STOP SWITCH|STOP
+sw_item:FIRE SHUTOFF VALVE|CLOSED
+sw_item:EXTINGUISHER TO ENGINE|ON
+sw_item:FIRST SHOT|BY HAND IF NOT AUTOMATIC
+sw_item:SECOND SHOT|IF STILL BURNING AFTER 6 SEC
+sw_item:GENERATORS OF THAT ENGINE|OFF
+sw_item:EMERGENCY DESCENT|TO MINIMUM SAFE ALTITUDE
+sw_item:LAND|NEAREST AIRFIELD
+sw_itemvoid:Never restart an engine that has been on fire
+
+sw_checklist:Emergency Descent:E Emergency Descent
+sw_item:THROTTLES|GROUND IDLE
+sw_item:SPEED|REDUCE TO 350 KM/H (189 KT)
+sw_item:OXYGEN MASKS|ON
+sw_item:LANDING GEAR|DOWN
+sw_item:DESCENT RATE|40-45 M/S
+sw_item:MACH|NOT ABOVE 0.63-0.65
+sw_item:SPEED|NOT ABOVE 610 KM/H (329 KT)
+sw_item:LEVEL OFF|START 500-600 M ABOVE, MAX 1.2 G
+sw_itemvoid:After decompression down to 4000 m
+
+sw_checklist:Emergency Gear Extension:E Emergency Gear Extension
+sw_item:SPEED|BELOW 350 KM/H (189 KT)
+sw_item:EMERGENCY GEAR HANDLE|FULL UP, LATCHED
+sw_item:GEAR|3 GREEN
+sw_itemvoid:If a leg is not locked, up to 400 km/h (216 kt) may push it down
+
+sw_checklist:Go Around:E Go Around
+sw_itemvoid:From 10 m or higher, from 25 m above 30 C
+sw_item:TAKEOFF POWER|SET
+sw_item:SPEED|HOLD UNTIL THE AIRCRAFT CLIMBS
+sw_item:LANDING GEAR|UP
+sw_item:FLAPS|15 DEG IN STEPS AT V2 OR MORE
+sw_item:FLAPS|UP ABOVE 120 M AT 290 KM/H (157 KT)
+
+sw_checklist:Speeds:E Speeds
+sw_itemvoid:Rotate / lift-off / V2 at 50 t - 210, 220, 240 km/h
+sw_itemvoid:Rotate / lift-off / V2 at 60 t - 230, 240, 260 km/h
+sw_itemvoid:Glide path - 260 km/h up to 50 t, 274 at 55 t, 288 at 60 t
+sw_itemvoid:Touchdown - about 30 km/h less, 228 at 50 t
+sw_itemvoid:Max flaps 15 deg 320 km/h, 30 deg 300 km/h (173, 162 kt)
+sw_itemvoid:Max gear 350 km/h, minimum in cruise 340 km/h (189, 184 kt)
+sw_itemvoid:Max level 510, emergency descent 610 km/h, Mach 0.65
+sw_itemvoid:Crosswind 18 m/s takeoff, 15 m/s landing, tailwind 5 m/s
+sw_itemvoid:Takeoff run 1250 m at 61.2 t, landing roll 1000 m at 52 t
+sw_item:SPEEDS|READ
